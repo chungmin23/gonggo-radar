@@ -696,8 +696,8 @@ finalize    status = done, needs_info 모음 저장
 | 설정 | 기본값 | 바꾸는 경우 |
 |---|---|---|
 | `LLM_SMALL` | 확정 필요 (작고 빠른 모델) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
-| `LLM_MAIN` | 확정 필요 | 조건 추출 · 계획서 생성 · 개선 |
-| `LLM_EVAL` | 확정 필요 (`LLM_MAIN`과 다른 상위 모델) | 계획서 평가 |
+| `LLM_MAIN` | 확정 필요 (회의 후보: LUNA, 실제 모델 ID 확인 필요) | 조건 추출 · 계획서 생성 · 개선 |
+| `LLM_EVAL` | 확정 필요 (`LLM_MAIN`과 다른 상위 모델. 회의 후보: SOL, 실제 모델 ID 확인 필요) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
@@ -849,7 +849,8 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
 - [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D4)
-- [ ] 생성·평가 모델 선정, 평가 3회 중앙값 사용 여부 (D10 Eval 후)
+- [ ] 시작 모델 확정: `LLM_SMALL`·`LLM_MAIN`·`LLM_EVAL` 실제 모델 ID (D1). D10 Eval 후 교체 여부와 평가 3회 중앙값 사용 여부 결정
+- [ ] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견). 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
 - [ ] 계획서 비용 상한 `PLAN_COST_CAP_USD` (OpenAI 예산 확정 후)
 - [ ] 없는 숫자 검사 예외 목록 확정 (시연 계획서로 오탐 확인)
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
