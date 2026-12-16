@@ -347,7 +347,7 @@
 | TC-SRC-08 | 입력 방어 | 질문에 `%`, `_`, `'; drop table`, "이전 지시 무시하고…" | 오류 없이 검색, SQL 영향 없음, 응답 형식 유지 |
 | TC-SRC-09 | (삭제) | 검색 한도 없음 (NFR-SRC-05 삭제) | — |
 | TC-SRC-10 | 중복 묶기 | 기업마당 행과 `duplicate_of`로 연결된 K-Startup 행이 둘 다 검색됨 | 기업마당 1건으로 표시, `duplicates`에 K-Startup |
-| TC-SRC-11 | 사전 확인 | A사(서울)로 검색: 전남 공고 / 서울·전국 공고 / 지역 정보 없는 공고 / 남의 기업 `company_id` | `precheck.status` = `no` / `ok` / `check` / 404 `NOT_FOUND` |
+| TC-SRC-11 | 사전 확인 | A사(경기)로 검색: 서울 공고 / 전국 공고 / 지역 정보 없는 공고 / 남의 기업 `company_id` | `precheck.status` = `no` / `ok` / `check` / 404 `NOT_FOUND` |
 | TC-ANA-01 | 재현성 기록 | 분석 1건 완료 | `models`, `prompt_version`, `schema_version`, `job_id` 저장, `llm_calls`에 `job_id` |
 | TC-ANA-02 | 구간 분류 | 공고문·신청서·양식 2종이 한 파일에 있는 HWPX (강릉 테스트 공고) | `doc_types`에 구간 4개 이상, 양식 `variant` 2종 |
 | TC-ANA-03 | 중복 구간 | 공고문 안 양식과 같은 내용의 별도 서식 파일 | 별도 파일이 대표, 공고문 쪽에 `duplicate_of` |

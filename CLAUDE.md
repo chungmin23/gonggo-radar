@@ -13,15 +13,20 @@
 - 문서끼리 다르면 **DATA_MODEL > API_SPEC > TRD** 순서로 따르고, 다른 쪽 문서를 같은 PR에서 고칩니다.
 - 요구사항 ID(FR·NFR·US·TC)를 커밋·PR·테스트 이름에 적어 추적합니다.
 
-## 명령어 (코드가 생기면 실제 명령으로 갱신)
+## 명령어
 ```bash
-npx supabase start          # 로컬 DB·Auth·Storage (Docker 필요)
-npx supabase db reset       # 마이그레이션 전체 재적용 + 시드
-cd apps/api && uvicorn main:app --reload   # 백엔드 서버 실행 127.0.0.1:8000
-cd apps/api && pytest       # 백엔드 테스트
-pnpm dev                    # 웹 실행 127.0.0.1:3000
-pnpm gen:types              # 백엔드 OpenAPI → apps/web/lib/types/api.ts
+pnpm install                                  # 처음 한 번 (웹 + Supabase CLI)
+pnpm supabase start                           # 로컬 DB·Auth·Storage (Docker 필요). 키는 `pnpm supabase status`
+pnpm supabase db reset                        # 마이그레이션 전체 재적용 + 시드
+cd apps/api && python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # 처음 한 번
+cd apps/api && .venv/Scripts/uvicorn main:app --reload   # 백엔드 서버 실행 127.0.0.1:8000
+cd apps/api && .venv/Scripts/pytest           # 백엔드 테스트 (ruff check . 도 함께)
+pnpm dev                                      # 웹 실행 127.0.0.1:3000
+pnpm --filter web test                        # 웹 테스트 (typecheck·lint·build도 있음)
+pnpm gen:types                                # 백엔드 OpenAPI → apps/web/lib/types/api.ts (백엔드 실행 중일 때)
 ```
+- 환경변수: `apps/api/.env`, `apps/web/.env.local` (각 `.env.example` 참고, 커밋 금지)
+- Mac·Linux는 `.venv/Scripts/` 대신 `.venv/bin/`
 
 ## 폴더 구조
 - `apps/web/lib/api.ts`: API 서버 호출은 여기만. `lib/supabase/*`: Supabase 클라이언트는 여기만

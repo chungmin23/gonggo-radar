@@ -1,0 +1,3 @@
+# 편집 설치(pip install -e .)가 만드는 메타데이터
+*.egg-info/
+build/

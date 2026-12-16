@@ -1,15 +1,66 @@
-# 공고 레이더 문서 안내
+# 공고 레이더
 
-처음이라면 **SERVICE_PLAN → PRD → REQUIREMENTS → TRD → PLAN** 순서로 읽으세요. API_SPEC과 DATA_MODEL은 구현할 때 찾아보는 참고 문서입니다.
+정부지원사업 공고를 질문으로 찾고, 공고 첨부를 분석해 자격을 판정하고, 사업계획서 초안을 만들어 평가·개선하는 서비스.
 
-| 문서 | 어떤 문서인가 | 주요 내용 | 이럴 때 보세요 |
-|---|---|---|---|
-| [SERVICE_PLAN.md](SERVICE_PLAN.md) | 서비스 기획서 | 서비스 개요·원칙, 페르소나, 사용자 여정, 메뉴·화면 구조, 기능별 워크플로우, 운영 정책, 예외 처리, 성공 기준, 팀 협업 흐름 | 서비스가 사용자에게 어떻게 동작하는지 한눈에 볼 때 |
-| [PRD.md](PRD.md) | 제품 요구사항 (요약) | 제품 개요, MVP 범위·제외 범위, 핵심 기능 목록, 사용자 시나리오, 기술 스택 요약, 화면 표기 규칙 | 무엇을, 왜 만드는지 알고 싶을 때 |
-| [REQUIREMENTS.md](REQUIREMENTS.md) | 요구사항 상세 | 기능(FR)·비기능(NFR) 요구사항, 사용자 스토리(US), 테스트 케이스(TC), 추적 매트릭스 | 기능 하나의 정확한 동작과 완료 기준(TC)을 확인할 때 |
-| [TRD.md](TRD.md) | 기술 요구사항 | 시스템 아키텍처, 기술 스택, 데이터 흐름, 계층 경계, 배포, 성능, 보안, 오류 처리, 열린 항목 | 어떻게 구현할지, 기술 결정을 확인할 때 |
-| [API_SPEC.md](API_SPEC.md) | API 명세 | 공통 규칙, 엔드포인트 목록, 기능별 요청·응답(수집·사용자·검색·상세·분석·기업·판정·계획서), 외부 API | API 서버를 만들거나 웹에서 호출할 때 |
-| [DATA_MODEL.md](DATA_MODEL.md) | 데이터 모델 | ERD, 테이블 정의, 인덱스·제약, RLS 정책, JSONB 구조, RPC, 마이그레이션 규칙, 분야·지역·KSIC 매핑표 | 테이블·마이그레이션을 작성할 때 |
-| [WORKFLOW.md](WORKFLOW.md) | 에이전트 워크플로우 | 전체 흐름(체이닝·라우터·병렬·루프), 사업계획서 개선 루프(LangGraph), 패턴별 사용 위치 | LLM 단계가 어떻게 이어지는지 볼 때 |
-| [PLAN.md](PLAN.md) | 구현 계획 | 개발 환경·환경변수, 마일스톤(D1–D14), 단계별 구현, 의존 관계, 담당별 일정, 결정 일정, 리스크, 완료 정의 | 누가 언제 무엇을 만드는지 확인할 때 |
-| [prototype.html](prototype.html) | 화면 프로토타입 | 브라우저에서 여는 클릭 가능한 화면 시안 | 화면 구성과 표기를 맞출 때 |
+- 웹: Next.js (`apps/web`) · API 서버: FastAPI (`apps/api`) · DB: Supabase (`supabase/`)
+- 문서는 [docs/](docs/), 할 일은 [docs/tasks/](docs/tasks/)
+
+## 준비 (처음 한 번)
+필요한 것: Docker Desktop, Node 22, pnpm, Python 3.12 이상
+
+```bash
+# 웹 패키지 + Supabase CLI
+pnpm install
+
+# API 서버 가상환경
+cd apps/api
+python -m venv .venv
+.venv/Scripts/pip install -e ".[dev]"
+cd ../..
+```
+
+환경변수 파일을 `.env.example`에서 복사해 채웁니다 (커밋 금지).
+
+| 파일 | 채울 값 |
+|---|---|
+| `apps/api/.env` | `SUPABASE_SERVICE_ROLE_KEY`(`pnpm supabase status`), `ADMIN_SECRET`(아무 문자열), `OPENAI_API_KEY`·`DATA_GO_KR_KEY`(팀 비공개 채널) |
+| `apps/web/.env.local` | `NEXT_PUBLIC_SUPABASE_ANON_KEY`(`pnpm supabase status`) |
+
+## 실행 (터미널 3개)
+```bash
+# 1. DB (Docker Desktop 켜 두기)
+pnpm supabase start          # 관리 화면 http://127.0.0.1:54323
+pnpm supabase db reset       # 테이블·시드를 처음부터 다시 (스키마를 바꿨을 때)
+
+# 2. API 서버
+cd apps/api
+.venv/Scripts/uvicorn main:app --reload   # http://127.0.0.1:8000 , API 문서 /docs
+
+# 3. 웹
+pnpm dev                     # http://localhost:3000
+```
+
+끌 때: API 서버·웹은 `Ctrl+C`, DB는 `pnpm supabase stop`
+
+## 테스트·검사
+```bash
+# API 서버
+cd apps/api
+.venv/Scripts/pytest
+.venv/Scripts/ruff check .
+.venv/Scripts/ruff format .
+
+# 웹 (저장소 루트에서)
+pnpm --filter web test
+pnpm --filter web typecheck
+pnpm --filter web lint
+pnpm --filter web build
+
+# API 서버 응답 형식을 바꿨을 때 웹 타입 다시 만들기 (API 서버 실행 중)
+pnpm gen:types
+```
+
+## 터미널별 차이
+- **Git Bash·Mac·Linux:** 경로를 `/`로 씁니다. Mac·Linux는 `.venv/Scripts/` 대신 `.venv/bin/`.
+- **PowerShell·cmd:** 경로를 `\`로 씁니다 (예: `.venv\Scripts\uvicorn main:app --reload`).
+- 가상환경을 켜 두면 경로 없이 `uvicorn`, `pytest`를 쓸 수 있습니다: Git Bash `source .venv/Scripts/activate`, PowerShell `.venv\Scripts\activate`.

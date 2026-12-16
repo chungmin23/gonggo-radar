@@ -1,0 +1,9 @@
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 12px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.01em }
+.brand:hover { color: var(--ink) }
+.menu { display: flex; gap: 4px; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none }
+.menu a { padding: 10px 14px; border-radius: 8px; color: var(--ink-2); text-decoration: none; white-space: nowrap }
+.menu a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-deep); font-weight: 600 }
+.anon { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12px; color: var(--ink-2); font-family: var(--mono); white-space: nowrap }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok) }

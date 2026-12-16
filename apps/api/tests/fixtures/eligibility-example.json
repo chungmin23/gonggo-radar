@@ -1,0 +1,82 @@
+{
+  "announcement_id": 128244,
+  "company_id": 1,
+  "reference_date": { "value": "2026-12-20", "source": "notice_date", "label": "공고일 기준" },
+  "overall": "unknown",
+  "conditions": [
+    {
+      "rule_id": "r1",
+      "group": "g1",
+      "kind": "eligibility",
+      "text": "예비창업자",
+      "field": "is_pre_founder",
+      "company_value": true,
+      "status": "met",
+      "evidence": [ { "file_id": 5121, "line": 41, "quote": "공고일 현재 창업 경험이 없는 예비창업자" } ]
+    },
+    {
+      "rule_id": "r2",
+      "group": "g1",
+      "kind": "eligibility",
+      "text": "창업 3년 이내 기업",
+      "field": "business_age_years",
+      "company_value": null,
+      "status": "unknown",
+      "reason": "missing_info",
+      "evidence": [ { "file_id": 5121, "line": 42, "quote": "또는 창업 3년 이내 기업(개업일 기준)" } ],
+      "question": { "target": "column", "key": "founded_at", "label": "개업일이 언제인가요?", "input": "date" }
+    },
+    {
+      "rule_id": "r3",
+      "kind": "eligibility",
+      "text": "서울 소재",
+      "field": "region",
+      "company_value": "경기",
+      "status": "remediable",
+      "evidence": [
+        { "file_id": 5121, "line": 43, "quote": "서울특별시에 소재한 기업(예비창업자는 협약 체결 전까지 서울 소재로 창업 시 인정)" }
+      ],
+      "remediation": {
+        "text": "협약 체결 전까지 서울로 이전 시 인정",
+        "plan": { "value": "서울", "by": "2027-02-28" },
+        "deadline_unclear": true
+      }
+    },
+    {
+      "rule_id": "r4",
+      "kind": "exclusion",
+      "text": "국세·지방세 체납 기업",
+      "field": "custom",
+      "custom_key": "tax_delinquent",
+      "company_value": null,
+      "status": "unknown",
+      "reason": "missing_info",
+      "evidence": [ { "file_id": 5121, "line": 52, "quote": "국세 또는 지방세를 체납 중인 자(기업)" } ],
+      "question": { "target": "extra_fields", "key": "tax_delinquent", "label": "국세·지방세 체납이 있나요?", "input": "boolean" }
+    },
+    {
+      "rule_id": "r5",
+      "kind": "eligibility",
+      "text": "AI 기술 기반 혁신 아이템 보유",
+      "field": "custom",
+      "status": "unknown",
+      "reason": "qualitative",
+      "evidence": [ { "file_id": 5121, "line": 45, "quote": "인공지능(AI) 기술을 활용한 혁신적인 아이템을 보유한 자" } ],
+      "opinion": {
+        "leaning": "likely_met",
+        "reason": "판매 데이터 기반 발주량 추천 기능이 AI 기술 활용에 해당할 가능성이 높음"
+      }
+    }
+  ],
+  "groups": [ { "id": "g1", "op": "OR", "rule_ids": ["r1", "r2"], "status": "met" } ],
+  "questions": [
+    { "rule_id": "r4", "target": "extra_fields", "key": "tax_delinquent", "label": "국세·지방세 체납이 있나요?", "input": "boolean" }
+  ],
+  "preferences": [
+    { "text": "여성 대표 기업 가점 2점", "applies": null },
+    { "text": "벤처기업 인증 보유 가점 1점", "applies": false }
+  ],
+  "template_variant": { "name": "예비창업자용", "applies_when": "pre_founder" },
+  "stale_analysis": false,
+  "warnings": []
+}

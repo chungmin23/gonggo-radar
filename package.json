@@ -1,0 +1,18 @@
+{
+  "name": "gonggo-radar",
+  "private": true,
+  "packageManager": "pnpm@10.25.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "test": "pnpm --filter web test",
+    "gen:types": "openapi-typescript http://127.0.0.1:8000/openapi.json -o apps/web/lib/types/api.ts",
+    "supabase": "supabase"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "supabase": "3.6.0",
+    "typescript": "5.9.3"
+  }
+}

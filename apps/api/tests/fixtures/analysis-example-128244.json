@@ -1,0 +1,272 @@
+{
+  "id": 1,
+  "announcement_id": 128244,
+  "schema_version": "v1",
+  "basic": {
+    "status": "found",
+    "value": {
+      "amount": "최대 5,000만 원 (평균 3,500만 원)",
+      "support_content": "사업화 자금, 창업 교육·멘토링, 투자 연계(IR) 지원",
+      "apply_method": "K-Startup 누리집 온라인 접수 (www.k-startup.go.kr)",
+      "schedule": [
+        "접수: 2027.01.05.(화) ~ 2027.01.26.(화) 16:00",
+        "서류평가: 2027.02월 초",
+        "발표평가: 2027.02월 중",
+        "협약 체결: 2027.03월 초"
+      ]
+    },
+    "evidence": [
+      { "file_id": 5121, "line": 30, "quote": "창업기업당 최대 5,000만 원(평균 3,500만 원) 이내 사업화 자금 지원" },
+      { "file_id": 5121, "line": 88, "quote": "접수기간 : 2027. 1. 5.(화) ~ 2027. 1. 26.(화) 16:00까지" }
+    ]
+  },
+  "eligibility_rules": {
+    "status": "found",
+    "reference_date": {
+      "type": "notice_date",
+      "value": null,
+      "evidence": [ { "file_id": 5121, "line": 40, "quote": "※ 자격 요건은 공고일 기준으로 판단" } ]
+    },
+    "root": {
+      "op": "AND",
+      "items": [
+        {
+          "id": "g1",
+          "op": "OR",
+          "rules": [
+            {
+              "id": "r1",
+              "kind": "eligibility",
+              "field": "is_pre_founder",
+              "op": "eq",
+              "value": true,
+              "text": "예비창업자",
+              "evidence": [ { "file_id": 5121, "line": 41, "quote": "공고일 현재 창업 경험이 없는 예비창업자" } ]
+            },
+            {
+              "id": "r2",
+              "kind": "eligibility",
+              "field": "business_age_years",
+              "op": "lte",
+              "value": 3,
+              "unit": "year",
+              "text": "창업 3년 이내 기업",
+              "evidence": [ { "file_id": 5121, "line": 42, "quote": "또는 창업 3년 이내 기업(개업일 기준)" } ]
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "kind": "eligibility",
+          "field": "region",
+          "op": "in",
+          "value": ["서울"],
+          "text": "서울 소재",
+          "remediable": true,
+          "remediation": {
+            "text": "협약 체결 전까지 서울로 이전 시 인정",
+            "deadline_type": "before_agreement",
+            "deadline": null
+          },
+          "evidence": [
+            { "file_id": 5121, "line": 43, "quote": "서울특별시에 소재한 기업(예비창업자는 협약 체결 전까지 서울 소재로 창업 시 인정)" }
+          ]
+        },
+        {
+          "id": "r4",
+          "kind": "exclusion",
+          "field": "custom",
+          "custom_key": "tax_delinquent",
+          "op": "eq",
+          "value": true,
+          "text": "국세·지방세 체납 기업",
+          "evidence": [ { "file_id": 5121, "line": 52, "quote": "국세 또는 지방세를 체납 중인 자(기업)" } ]
+        },
+        {
+          "id": "r5",
+          "kind": "eligibility",
+          "field": "custom",
+          "custom_key": null,
+          "qualitative": true,
+          "text": "AI 기술 기반 혁신 아이템 보유",
+          "evidence": [ { "file_id": 5121, "line": 45, "quote": "인공지능(AI) 기술을 활용한 혁신적인 아이템을 보유한 자" } ]
+        }
+      ]
+    }
+  },
+  "preferences": {
+    "status": "found",
+    "type": "bonus_points",
+    "value": [
+      {
+        "text": "여성 대표 기업 가점 2점",
+        "points": 2,
+        "custom_key": "founder_gender",
+        "evidence": [ { "file_id": 5121, "line": 61, "quote": "여성기업 확인서 보유 기업 2점" } ]
+      },
+      {
+        "text": "벤처기업 인증 보유 가점 1점",
+        "points": 1,
+        "custom_key": "certifications",
+        "evidence": [ { "file_id": 5121, "line": 62, "quote": "벤처기업 확인서 보유 기업 1점" } ]
+      }
+    ],
+    "evidence": [ { "file_id": 5121, "line": 60, "quote": "가점 사항(최대 3점)" } ]
+  },
+  "evaluation_criteria": {
+    "status": "found",
+    "value": {
+      "stages": [
+        {
+          "name": "서류평가",
+          "order": 1,
+          "method": "사업계획서 서면 평가",
+          "pass_rule": "고득점순 선정 규모의 2배수",
+          "items": [
+            { "id": "c1", "name": "문제 인식 (Problem)", "points": 25, "description": "창업 아이템의 개발 동기와 목표 시장의 문제" },
+            { "id": "c2", "name": "실현 가능성 (Solution)", "points": 30, "description": "개발·사업화 전략과 사업비 집행 계획" },
+            { "id": "c3", "name": "성장 전략 (Scale-up)", "points": 25, "description": "시장 진입·확장 전략과 자금 조달 계획" },
+            { "id": "c4", "name": "팀 구성 (Team)", "points": 20, "description": "대표자와 팀원의 역량" }
+          ]
+        },
+        {
+          "name": "발표평가",
+          "order": 2,
+          "method": "대면 발표 10분 + 질의응답 10분",
+          "pass_rule": "70점 이상 고득점순",
+          "items": [
+            { "id": "c5", "name": "사업 모델 타당성", "points": 50 },
+            { "id": "c6", "name": "대표자 역량·의지", "points": 50 }
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      { "file_id": 5121, "line": 102, "quote": "서류평가 : 사업계획서 서면 평가(고득점순 선정 규모의 2배수)" },
+      { "file_id": 5123, "page": 4, "quote": "문제인식 25 / 실현가능성 30 / 성장전략 25 / 팀구성 20" }
+    ]
+  },
+  "template_sections": {
+    "status": "found",
+    "variants": [
+      {
+        "name": "예비창업자용",
+        "applies_when": "pre_founder",
+        "sections": [
+          {
+            "key": "s1",
+            "title": "문제 인식 (Problem)",
+            "guidance": "창업 아이템의 개발 동기, 목표 시장(고객)의 현황과 문제점을 기재",
+            "max_chars": 1500,
+            "blind": true,
+            "official_criteria": [ { "id": "c1", "name": "문제 인식 (Problem)", "points": 25 } ],
+            "evidence": [ { "file_id": 5122, "line": 12, "quote": "1. 문제 인식(Problem) : 창업 아이템의 개발 동기" } ]
+          },
+          {
+            "key": "s2",
+            "title": "실현 가능성 (Solution)",
+            "guidance": "아이템의 개발 방안과 차별성, 사업비 집행 계획을 기재",
+            "max_chars": 2000,
+            "blind": true,
+            "budget": { "total_key": "budget_total", "items_required": true },
+            "required_inputs": [ { "key": "budget", "label": "사업비 항목별 금액", "scope": "profile" } ],
+            "official_criteria": [ { "id": "c2", "name": "실현 가능성 (Solution)", "points": 30 } ],
+            "evidence": [ { "file_id": 5122, "line": 30, "quote": "2. 실현 가능성(Solution) : 개발 방안 및 사업비 집행 계획" } ]
+          },
+          {
+            "key": "s3",
+            "title": "성장 전략 (Scale-up)",
+            "guidance": "목표 시장 진입 전략과 자금 조달 방안을 기재",
+            "max_chars": 1500,
+            "blind": true,
+            "required_inputs": [ { "key": "target_market_size", "label": "목표 시장 규모와 출처", "scope": "announcement" } ],
+            "official_criteria": [ { "id": "c3", "name": "성장 전략 (Scale-up)", "points": 25 } ],
+            "evidence": [ { "file_id": 5122, "line": 51, "quote": "3. 성장 전략(Scale-up) : 시장 진입 및 자금 조달 계획" } ]
+          },
+          {
+            "key": "s4",
+            "title": "팀 구성 (Team)",
+            "guidance": "대표자·팀원의 보유 역량과 채용 계획을 기재 (성명·학교명 등 개인정보 기재 금지)",
+            "max_chars": 1000,
+            "blind": true,
+            "official_criteria": [ { "id": "c4", "name": "팀 구성 (Team)", "points": 20 } ],
+            "evidence": [ { "file_id": 5122, "line": 70, "quote": "4. 팀 구성(Team) : 대표자 및 팀원의 보유 역량" } ]
+          }
+        ]
+      },
+      {
+        "name": "초기창업자용",
+        "applies_when": "early_stage",
+        "sections": [
+          {
+            "key": "s1",
+            "title": "문제 인식 (Problem)",
+            "guidance": "현재 사업의 매출 현황과 해결하려는 문제를 기재",
+            "max_chars": 1500,
+            "blind": true,
+            "official_criteria": [ { "id": "c1", "name": "문제 인식 (Problem)", "points": 25 } ],
+            "evidence": [ { "file_id": 5122, "line": 112, "quote": "1. 문제 인식(Problem) : 기업 현황 및 개발 동기" } ]
+          },
+          {
+            "key": "s2",
+            "title": "실현 가능성 (Solution)",
+            "guidance": "제품·서비스 고도화 계획과 사업비 집행 계획을 기재",
+            "max_chars": 2000,
+            "blind": true,
+            "budget": { "total_key": "budget_total", "items_required": true },
+            "required_inputs": [ { "key": "budget", "label": "사업비 항목별 금액", "scope": "profile" } ],
+            "official_criteria": [ { "id": "c2", "name": "실현 가능성 (Solution)", "points": 30 } ],
+            "evidence": [ { "file_id": 5122, "line": 130, "quote": "2. 실현 가능성(Solution) : 고도화 방안 및 사업비 집행 계획" } ]
+          },
+          {
+            "key": "s3",
+            "title": "성장 전략 (Scale-up)",
+            "guidance": "매출 확대 전략과 투자 유치 계획을 기재",
+            "max_chars": 1500,
+            "blind": true,
+            "official_criteria": [ { "id": "c3", "name": "성장 전략 (Scale-up)", "points": 25 } ],
+            "evidence": [ { "file_id": 5122, "line": 151, "quote": "3. 성장 전략(Scale-up) : 매출 확대 및 투자 유치 계획" } ]
+          },
+          {
+            "key": "s4",
+            "title": "팀 구성 (Team)",
+            "guidance": "대표자·팀원의 보유 역량과 채용 계획을 기재 (성명·학교명 등 개인정보 기재 금지)",
+            "max_chars": 1000,
+            "blind": true,
+            "official_criteria": [ { "id": "c4", "name": "팀 구성 (Team)", "points": 20 } ],
+            "evidence": [ { "file_id": 5122, "line": 170, "quote": "4. 팀 구성(Team) : 대표자 및 팀원의 보유 역량" } ]
+          }
+        ]
+      }
+    ],
+    "required_inputs": [ { "key": "item_name", "label": "창업 아이템명", "scope": "profile" } ]
+  },
+  "template_source": "designated",
+  "template_ref": "5122",
+  "blocked_reason": null,
+  "required_documents": {
+    "status": "found",
+    "value": [
+      { "name": "사업계획서", "required": true },
+      { "name": "개인정보 수집·이용 동의서", "required": true },
+      { "name": "사업자등록증명원", "required": false, "note": "초기창업자만 제출" },
+      { "name": "가점 증빙서류", "required": false, "note": "해당자만" }
+    ],
+    "evidence": [ { "file_id": 5121, "line": 120, "quote": "제출서류 : 사업계획서(필수), 개인정보 수집·이용 동의서(필수)" } ]
+  },
+  "warnings": [
+    {
+      "code": "file_conflict",
+      "message": "지원 금액이 공고문(5천만 원)과 시행지침(4천만 원)에서 다름. 공고문 값 사용",
+      "file_ids": [5121, 5123]
+    },
+    { "code": "guideline_referenced", "message": "공고문에 '시행지침 참조' 문구. 지침 파일 포함", "file_ids": [5123] },
+    { "code": "file_failed", "message": "평가표.hwp 파싱 실패", "file_ids": [5124] }
+  ],
+  "source_file_ids": [5121, 5122, 5123],
+  "analyzed_hash": "9f2c1e7a4b3d5c6e8f0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6a",
+  "models": { "classify": "gpt-6-luna", "extract": "gpt-6-luna" },
+  "prompt_version": "analysis-v0.1",
+  "job_id": 77,
+  "analyzed_at": "2026-12-14T02:12:40Z"
+}

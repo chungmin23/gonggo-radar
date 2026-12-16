@@ -20,7 +20,7 @@
 | API 서버 | Python + FastAPI (`uvicorn`), 로컬 실행. 필요하면 API 서버만 `docker-compose`로 | `127.0.0.1:8000` |
 | 웹 | Next.js (`pnpm dev`) | `127.0.0.1:3000` |
 
-- 익명 로그인은 `supabase/config.toml`의 `[auth] enable_anonymous_sign_ins = true`로 켭니다 (기본 꺼짐).
+- 익명 로그인은 `supabase/config.jsonc`의 `auth.enable_anonymous_sign_ins = true`로 켭니다 (기본 꺼짐. Supabase CLI 3.x는 `config.toml` 대신 `config.jsonc`를 만듭니다).
 - 스키마 변경은 `supabase/migrations/` → `npx supabase db reset`으로 전체 재적용 + 시드 (DATA_MODEL 8장).
 - 공용 결정: Docker Desktop 실행 필요, Node 22, Python 3.12 이상.
 
@@ -50,6 +50,7 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
+- 로컬 Supabase는 ES256(JWKS)으로 토큰을 서명해 별도 값이 필요 없습니다. 옛 HS256 방식으로 서명하는 환경에서만 선택값 `SUPABASE_JWT_SECRET`을 넣습니다.
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
   - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): API 서버 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
