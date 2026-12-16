@@ -388,7 +388,7 @@ Browser
 | 필터 | 조건 |
 |---|---|
 | `open_only` (기본 true) | `apply_end is null or apply_end >= 오늘(KST)` — 날짜 없는 공고는 마감 안 된 것으로 봄 |
-| `region` | `region && array[선택 지역, '전국']` — 전국 공고는 어느 지역을 골라도 포함 |
+| `region` | `region is null or cardinality(region) = 0 or region && array[선택 지역, '전국']` — 전국 공고는 어느 지역을 골라도 포함. 지역 정보가 없는 공고도 빠뜨리지 않고 포함하고 화면에 "지역 정보 없음" 표시. 나중에 AI로 지역을 채우더라도 원래 값과 구분해 저장 (필터에 AI 추정값을 그대로 쓰지 않음) |
 | `category_std` | `category_std = any(선택 값들)` |
 | `source` | `source = any(선택 값들)` |
 

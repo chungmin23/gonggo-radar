@@ -791,7 +791,7 @@ language sql stable as $$
   from announcements a
   cross join unnest(keywords) as k
   where (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   group by a.id, a.apply_end
@@ -820,7 +820,7 @@ language sql stable as $$
   join announcements a on a.id = e.announcement_id
   where e.model = model_name
     and (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   order by e.embedding <=> query_embedding

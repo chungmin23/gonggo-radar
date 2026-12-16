@@ -251,7 +251,7 @@
 |---|---|---|---|
 | `query` | string | `""` | 자연어 질문. 최대 200자. 비면 목록 모드 |
 | `filters.open_only` | boolean | `true` | 마감 지난 공고 숨김 (날짜 없는 공고는 표시) |
-| `filters.region` | string[] | `null` | 시도명. 선택한 지역 + 전국 공고 |
+| `filters.region` | string[] | `null` | 시도명. 선택한 지역 + 전국 공고 + 지역 정보가 없는 공고(`items[].region = null`, 화면에 "지역 정보 없음") |
 | `filters.category_std` | string[] | `null` | 공통 분야 (DATA_MODEL 부록 A) |
 | `filters.source` | `("bizinfo" \| "kstartup")[]` | `null` | 출처 |
 | `limit` | int | 20 | 최대 50 |
