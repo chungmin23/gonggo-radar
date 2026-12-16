@@ -53,7 +53,7 @@
 | FR-USR-02 | 같은 브라우저로 다시 오면 같은 사용자로 인식한다. 토큰 만료 시 자동 갱신하고 사용자 id는 유지한다 | P0 | F-USR-01 |
 | FR-USR-03 | 기업 정보·계획서는 `owner_id`로 소유자를 기록하고, RLS로 본인 데이터와 공용 샘플만 읽게 한다 | P0 | F-USR-02 |
 | FR-USR-04 | 워커는 access token을 검증해 사용자 id를 확인하고, 기업·계획서 소유 여부를 직접 검사한다 | P0 | F-USR-03 |
-| FR-USR-05 | 사용자·IP별 하루 실행 한도(분석 요청, 계획서 생성, 다시 평가)를 두고, 초과 시 이유와 다시 가능한 시각을 안내한다 | P1 | F-OPS-04 |
+| FR-USR-05 | 사용자·IP별 하루 실행 한도(질문 검색, 분석 요청, 계획서 생성, 다시 평가)를 두고, 초과 시 이유와 다시 가능한 시각을 안내한다 | P1 | F-OPS-04 |
 | FR-USR-06 | 오늘 남은 실행 횟수를 조회해 화면에 표시한다 | P1 | — |
 | FR-USR-07 | 일정 기간 활동이 없는 익명 계정과 그 데이터를 정리한다 | P2 | F-USR-04 |
 
@@ -282,7 +282,7 @@
 | US-USR-02 | FR-USR-03, FR-USR-04 | NFR-USR-02, NFR-USR-03, NFR-USR-04 | TC-USR-03, TC-USR-04, TC-USR-05, TC-USR-06 | 미구현 |
 | US-USR-03 | FR-USR-02 | NFR-USR-07 | TC-USR-02 | 미구현 |
 | US-USR-04 | FR-USR-06 | — | TC-USR-08 | 미구현 |
-| US-USR-05 | FR-USR-05 | NFR-USR-05, NFR-USR-06 | TC-USR-07, TC-USR-09 | 미구현 |
+| US-USR-05 | FR-USR-05 | NFR-USR-05, NFR-USR-06, NFR-SRC-05 | TC-USR-07, TC-USR-09, TC-SRC-09 | 미구현 |
 | US-SRC-01 | FR-SRC-03, FR-SRC-05, FR-SRC-06, FR-SRC-07 | NFR-SRC-01, NFR-SRC-03 | TC-SRC-01, TC-SRC-02, TC-SRC-03 | 미구현 |
 | US-SRC-02 | FR-SRC-01, FR-SRC-04 | — | TC-SRC-04, TC-SRC-05 | 미구현 |
 | US-SRC-03 | FR-SRC-02 | NFR-SRC-02 | TC-SRC-06 | 미구현 |
