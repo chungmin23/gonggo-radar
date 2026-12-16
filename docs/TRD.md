@@ -843,14 +843,14 @@ finalize    status = done, needs_info 모음 저장
 
 ## 10. 열린 항목
 - [ ] 워커 배포처 (조건: 잠들지 않음, 인스턴스 1대), Python·주요 라이브러리 버전
-- [ ] 실패 알림 채널 (`ALERT_WEBHOOK_URL`: Slack / Discord 등, 또는 알림 없이 로그만)
+- [x] 실패 알림 채널: MVP는 알림 없이 로그만 (`ALERT_WEBHOOK_URL` 비움). 시연 당일 아침 `GET /internal/collect/runs`로 직접 확인
 - [x] 임베딩 모델: `text-embedding-3-small` (1536차원, `vector(1536)`)
 - [ ] 한 출처만 실패한 실행의 `status` 값 (`partial` 추가 여부)
-- [ ] 수집 시각 (현재 안: KST 06:00)
+- [x] 수집 시각: KST 06:00
 - [ ] 성능 기준 수치 팀 확인
 - [x] 하루 한도 값: 검색 50 · 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 5배. 시연 당일은 `.env`로 올림
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
-- [ ] CAPTCHA를 MVP에 넣을지
+- [x] CAPTCHA: MVP 제외 (하루 한도로 충분)
 - [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
 - [x] 작업별 비용 상한 값 `ANALYSIS_COST_CAP_USD` = 0.05 (D5 실측 후 조정)
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
