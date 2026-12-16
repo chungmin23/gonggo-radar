@@ -288,7 +288,7 @@ Browser
 | 질문 해석 LLM | OpenAI 작은 모델 + Structured Output | 모델 확정 필요 | 질문 → 키워드·필터 | 빠르고 저렴, 응답 형식 고정 |
 | 추출 LLM | OpenAI + Structured Output (`LLM_MAIN`), 구간 분류 보조는 작은 모델(`LLM_SMALL`) | 모델 확정 필요 | 그룹별 추출, 애매한 구간 분류 | Pydantic 스키마를 그대로 출력 형식으로 사용 |
 | HWPX 파서 | Python 표준 라이브러리 (zipfile + xml) | — | 텍스트·표 추출 | 외부 의존성 없음 (테스트에서 확인) |
-| HWP 파서 | pyhwp(hwp5txt) 계열, 필요 시 HWP→PDF 변환 | 확정 필요 (D4) | 텍스트 추출 | 기업마당 첨부 최다 형식 |
+| HWP 파서 | pyhwp(hwp5txt) 계열, 필요 시 HWP→PDF 변환 | 확정 필요 (D3) | 텍스트 추출 | 기업마당 첨부 최다 형식 |
 | PDF 파서 | 확정 필요 (pypdf / pdfplumber 등) | 확정 필요 | 텍스트 + 페이지 번호 | |
 | 파일 저장 | Supabase Storage (비공개 버킷) | — | 첨부 원본 보관 | 다운로드 토큰 만료 대비, DB와 같은 곳 |
 | 자격 판정 | 순수 Python (규칙 엔진 직접 구현) | — | 조건 비교·4단계 판정 | 연산자 7종·AND/OR 1단계라 라이브러리 불필요, 결과가 결정적 |
@@ -703,7 +703,7 @@ finalize    status = done, needs_info 모음 저장
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
 | `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
-| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 예시 0.2 / 0.5 (D7 확정) | 예산 확정 후 |
+| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 예시 0.2 / 0.5 (D5 확정) | 예산 확정 후 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 3배) | 시연 규모에 맞춰 조정 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
@@ -844,12 +844,12 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 하루 한도 값 (현재 안: 검색 50 · 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 3배)
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
 - [ ] CAPTCHA를 MVP에 넣을지
-- [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D4)
+- [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
 - [ ] 작업별 비용 상한 값 `ANALYSIS_COST_CAP_USD` (OpenAI 예산 확정 후)
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
-- [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D4)
-- [ ] 시작 모델 확정: `LLM_SMALL`·`LLM_MAIN`·`LLM_EVAL` 실제 모델 ID (D1). D10 Eval 후 교체 여부와 평가 3회 중앙값 사용 여부 결정
+- [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D3)
+- [ ] 시작 모델 확정: `LLM_SMALL`·`LLM_MAIN`·`LLM_EVAL` 실제 모델 ID (D1). D8 Eval 후 교체 여부와 평가 3회 중앙값 사용 여부 결정
 - [ ] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견). 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
 - [ ] 계획서 비용 상한 `PLAN_COST_CAP_USD` (OpenAI 예산 확정 후)
 - [ ] 없는 숫자 검사 예외 목록 확정 (시연 계획서로 오탐 확인)
