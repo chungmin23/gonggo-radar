@@ -53,7 +53,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
 | `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
-| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 예시 0.2 / 0.5 (D5 확정) | 예산 확정 후 |
+| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 3배) | 시연 규모에 맞춰 조정 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
@@ -237,7 +237,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 | D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정), 하루 한도 값, CAPTCHA 여부, 실패 알림 채널 | 전원 |
 | D2 | `pg_trgm` 한글 동작 확인, 기업마당 단건 조회 지원 여부, K-Startup 분야 전체 값, 실제 수집 데이터의 `region` null 비율 기록 | P1 · P2 |
 | D3 | HWP 파싱 방식, 고정 필드 8개·정해진 키 8종, KSIC 매핑 방식(LLM / 사전) | P2 · P3 |
-| D5 | 비용 상한 값(분석·계획서), "다시 분석" 차감 여부 | P2 · P4 |
+| D5 | 비용 상한 실측 후 조정(분석·계획서), "다시 분석" 차감 여부 | P2 · P4 |
 | D8 | 생성·평가 모델 교체 여부(Eval 결과 기준), 평가 3회 중앙값 여부, 의미 검색 거리 기준선, 없는 숫자 검사 예외 목록 | P1 · P4 |
 | D9 | 익명 계정 정리 기간·기준, 같은 질문 결과 캐시 여부, 한 출처만 실패한 수집의 상태 값 | P1 · P3 |
 

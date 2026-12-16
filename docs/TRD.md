@@ -710,7 +710,7 @@ finalize    status = done, needs_info 모음 저장
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
 | `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
-| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 예시 0.2 / 0.5 (D5 확정) | 예산 확정 후 |
+| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 3배) | 시연 규모에 맞춰 조정 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
@@ -852,14 +852,14 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
 - [ ] CAPTCHA를 MVP에 넣을지
 - [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
-- [ ] 작업별 비용 상한 값 `ANALYSIS_COST_CAP_USD` (OpenAI 예산 확정 후)
+- [x] 작업별 비용 상한 값 `ANALYSIS_COST_CAP_USD` = 0.05 (D5 실측 후 조정)
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
 - [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D3)
 - [x] 시작 모델: `LLM_SMALL`·`LLM_MAIN` = `gpt-6-luna`, `LLM_EVAL` = `gpt-6-sol`. 버전 고정 ID는 D1에 콘솔에서 확인
 - [ ] D8 Eval 후 계획서 생성 모델 교체(Luna → Sol) 여부와 평가 3회 중앙값 사용 여부
 - [x] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견): MVP 제외, OpenAI 하나로 유지. 나중에 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
-- [ ] 계획서 비용 상한 `PLAN_COST_CAP_USD` (OpenAI 예산 확정 후)
+- [x] 계획서 비용 상한 `PLAN_COST_CAP_USD` = 0.5 (D5 실측 후 조정)
 - [ ] 없는 숫자 검사 예외 목록 확정 (시연 계획서로 오탐 확인)
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
 - [ ] 의미 검색 거리 기준선 (예: 0.5 넘으면 제외) — 검색 Eval 20문항으로 결정
