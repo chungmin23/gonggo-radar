@@ -52,12 +52,12 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
 | `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
+- 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
 - 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다. 별칭(버전 없는 이름)은 OpenAI가 버전을 올리면 결과가 바뀌어 Eval 비교가 깨집니다.
 
 - 웹 선택값: CAPTCHA를 쓰면 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 추가. MVP에서는 쓰지 않습니다 (하루 한도로 충분).

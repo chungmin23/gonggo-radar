@@ -179,7 +179,7 @@ Browser ── POST /v1/announcements/{id}/analysis ──┐   GET /v1/analysis
                                                    ▼
 apps/worker (FastAPI)
    ├─ analysis/router.py      요청: 재사용·합류 판단, 한도 확인, 작업 생성
-   ├─ analysis/queue.py       프로세스 내 작업 큐 (asyncio, 동시 ANALYSIS_CONCURRENCY=2)
+   ├─ analysis/queue.py       프로세스 내 작업 큐 (asyncio, 동시 2, 코드 상수)
    │                          시작 시 running → failed, queued → 다시 큐에
    ├─ analysis/pipeline.py    단계 실행, analysis_jobs.step·heartbeat_at 갱신
    ├─ analysis/download.py    ① 다운로드, 토큰 만료 시 단건 재조회
@@ -230,7 +230,7 @@ Browser (apps/web)
                                      │
 apps/worker (FastAPI)                ▼
    ├─ plans/router.py        요청 검증, 소유 확인, 자격 재계산(eligibility/*), 한도
-   ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 PLAN_CONCURRENCY = 1)
+   ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 1, 코드 상수)
    ├─ plans/graph.py         LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize
    ├─ plans/facts.py         허용 사실 집합 만들기, 숫자 추출·단위 정규화
    ├─ plans/code_check.py    필수 조건 검증 (누락·분량·예산 합계·블라인드·없는 숫자)
@@ -698,7 +698,7 @@ finalize    status = done, needs_info 모음 저장
 
 
 ### 6-1. 선택 설정 (코드 기본값)
-환경변수는 **비밀값만 필수**입니다. 모델 이름·동시 실행 수·비용 상한·한도·수집 시각은 아래처럼 코드 기본값을 두고, 바꿀 때만 같은 이름의 환경변수로 덮어씁니다.
+환경변수는 **비밀값만 필수**입니다. 모델 이름·수집 시각 등은 아래처럼 코드 기본값을 두고, 바꿀 때만 같은 이름의 환경변수로 덮어씁니다.
 
 | 설정 | 기본값 | 바꾸는 경우 |
 |---|---|---|
@@ -709,12 +709,12 @@ finalize    status = done, needs_info 모음 저장
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
 | `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
+- 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
 - 모델 이름은 코드 기본값이 확정되기 전까지 `.env`에 적어 씁니다.
 
 ---
