@@ -278,7 +278,7 @@ Browser
 | HTTP 클라이언트 | httpx | 확정 필요 | 외부 API 호출 (타임아웃·재시도) | async 지원 |
 | 데이터 모델 | Pydantic | v2 | 정규화 결과 검증, OpenAPI 타입 원본 | 스키마 단일 원본 |
 | DB | Supabase PostgreSQL + pgvector | 확정 필요 | 공고 저장, 공고 벡터 검색 | DB·Auth·Storage 한 곳 |
-| 임베딩 | OpenAI Embeddings | 모델 확정 필요 | 공고당 벡터 1개 | 생성 LLM과 같은 제공사 |
+| 임베딩 | OpenAI Embeddings (`text-embedding-3-small`, 1536차원) | 확정 | 공고당 벡터 1개 | 생성 LLM과 같은 제공사 |
 | 스케줄러 | APScheduler (`AsyncIOScheduler`, 워커 프로세스 안) | 확정 필요 | 매일 수집 실행 | 외부 설정 없음, KST로 정확한 시각 지정 |
 | 인증 | Supabase Auth (Anonymous sign-ins) | — | 방문자별 사용자 id 발급 | 로그인 화면 없이 사용자 분리, 나중에 정식 계정 전환 가능 |
 | 웹 인증 클라이언트 | `@supabase/supabase-js` + `@supabase/ssr` | 확정 필요 | 세션 쿠키 저장·갱신 | Server Component에서도 세션 사용 |
@@ -698,7 +698,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_SMALL` | 확정 필요 (작고 빠른 모델) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
 | `LLM_MAIN` | 확정 필요 | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | 확정 필요 (`LLM_MAIN`과 다른 상위 모델) | 계획서 평가 |
-| `EMBEDDING_MODEL` | 확정 필요 (벡터 차원을 결정) | 임베딩 모델 교체 |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
@@ -837,7 +837,7 @@ finalize    status = done, needs_info 모음 저장
 ## 10. 열린 항목
 - [ ] 워커 배포처 (조건: 잠들지 않음, 인스턴스 1대), Python·주요 라이브러리 버전
 - [ ] 실패 알림 채널 (`ALERT_WEBHOOK_URL`: Slack / Discord 등, 또는 알림 없이 로그만)
-- [ ] 임베딩 모델 (차원 수가 `vector(n)`을 결정)
+- [x] 임베딩 모델: `text-embedding-3-small` (1536차원, `vector(1536)`)
 - [ ] 한 출처만 실패한 실행의 `status` 값 (`partial` 추가 여부)
 - [ ] 수집 시각 (현재 안: KST 06:00)
 - [ ] 성능 기준 수치 팀 확인

@@ -317,7 +317,7 @@ erDiagram
 |---|---|---|---|---|
 | `announcement_id` | bigint | ❌ | 수집 | FK `announcements.id`, ON DELETE CASCADE |
 | `model` | text | ❌ | 수집 | 임베딩 모델 이름. PK (`announcement_id`, `model`) |
-| `embedding` | vector(1536) | ❌ | 수집 | 차원은 임베딩 모델 확정 후 결정 |
+| `embedding` | vector(1536) | ❌ | 수집 | `text-embedding-3-small`의 1536차원. 차원이 다른 모델로 바꾸면 8장 규칙대로 새 컬럼·테이블 |
 | `source_hash` | text | ❌ | 수집 | 벡터를 만들 때의 `announcements.content_hash`. 다르면 다시 만듦 |
 | `created_at` | timestamptz | ❌ | 수집 | |
 - `announcements`와 분리한 이유: 공고 조회에 벡터(1건당 약 6KB)가 딸려 오지 않게, 모델 교체 중에도 기존 벡터로 검색을 유지하게, 벡터를 웹에 노출하지 않게.
