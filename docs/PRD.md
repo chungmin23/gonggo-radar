@@ -5,7 +5,7 @@
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 팀 / 기간 | 4명 / 2주 |
-| 관련 문서 | [REQUIREMENTS.md](REQUIREMENTS.md) (FR 상세) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) · 상세 PRD [공고레이더-PRD.md](../공고레이더-PRD.md) · 화면 프로토타입 [prototype.html](prototype.html) |
+| 관련 문서 | [REQUIREMENTS.md](REQUIREMENTS.md) (FR 상세) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) · 화면 프로토타입 [prototype.html](prototype.html) |
 
 ---
 
@@ -51,7 +51,7 @@
 | 자격 판정 | 고정 필드 8개 + 자주 나오는 조건 8종 코드 판정, 정성 조건은 AI 의견(참고) |
 | 계획서 | 양식 결정 → 빈 정보만 질문 → 섹션 생성 → 평가 4종 → 개선 최대 2회 → 비교·채택·편집·다시 평가 |
 | 결과물 | 섹션별·전체 복사, DOCX 다운로드 (채택 버전) |
-| 운영 | 사용자·IP별 하루 한도, LLM 호출·비용 기록, 작업별 비용 상한 |
+| 운영 | LLM 호출·비용 기록, OpenAI 프로젝트 월 예산 한도 (사용자·IP별 하루 한도와 작업별 비용 상한은 P1) |
 | 측정 | 검색 20문항 · 추출 20공고 · 평가자 12개 · 개선 루프 허위 탐지 Eval |
 
 ### 2-2. 제외 범위
@@ -135,16 +135,16 @@
 | 영역 | 기술 | 비고 |
 |---|---|---|
 | 웹 | Next.js (App Router) + TypeScript, Vercel | 공고 상세·기업·내 계획서는 Supabase 직접 읽기 |
-| 워커 | FastAPI + Python, Docker (항상 켜진 인스턴스 1대) | 수집 스케줄러(APScheduler), 작업 큐, 분석·판정·계획서 |
+| API 서버 | FastAPI + Python, Docker (항상 켜진 인스턴스 1대) | 수집 스케줄러(APScheduler), 작업 큐, 분석·판정·계획서 |
 | 워크플로 | 일반 Python 파이프라인(분석), 규칙 엔진(판정), **LangGraph**(계획서 개선 루프) | 반복·분기는 계획서에만 |
 | DB | Supabase PostgreSQL + RLS, pgvector(의미 검색), pg_trgm(키워드 검색) | 테이블 16개 ([DATA_MODEL.md](DATA_MODEL.md)) |
-| 인증 | Supabase Auth 익명 로그인, 워커는 JWKS로 토큰 검증 | 로그인 화면 없음 |
+| 인증 | Supabase Auth 익명 로그인, API 서버는 JWKS로 토큰 검증 | 로그인 화면 없음 |
 | 파일 | Supabase Storage (비공개 버킷) | 첨부 원본 보관 |
-| LLM | OpenAI — 임베딩, Structured Output(질문 해석·구간 분류·추출·정성 의견·생성·평가) | 생성 모델 ≠ 평가 모델, 모델명 확정 필요 |
+| LLM | OpenAI — 임베딩, Structured Output(질문 해석·구간 분류·추출·정성 의견·생성·평가) | 생성 모델(GPT-6 Luna) ≠ 평가 모델(GPT-6 Sol) |
 | 문서 처리 | HWPX(표준 라이브러리), HWP(hwp5txt 계열), PDF 파서, python-docx(내보내기) | |
 | 스키마 | Pydantic 단일 원본 → Structured Output · JSONB 검증 · OpenAPI → TS 타입 | |
 | 외부 데이터 | 공공데이터포털 기업마당·K-Startup API | 인증키 1개로 둘 다 사용 |
-| 배포 | 웹 Vercel / 워커 Railway·Fly·Render 중 확정 필요 / DB 마이그레이션 Supabase CLI | |
+| 배포 | 웹 Vercel / API 서버 Railway·Fly·Render 중 확정 필요 / DB 마이그레이션 Supabase CLI | |
 
 상세 구조와 흐름은 [TRD.md](TRD.md), API 계약은 [API_SPEC.md](API_SPEC.md)를 봅니다.
 

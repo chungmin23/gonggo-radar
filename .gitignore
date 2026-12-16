@@ -1,0 +1,18 @@
+# 비밀값
+.env
+.env.local
+.env.*.local
+
+# Claude Code 개인 설정
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Node
+node_modules/
+.next/
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

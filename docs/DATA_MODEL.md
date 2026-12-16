@@ -5,7 +5,7 @@
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 작성 범위 | 공고 수집, 사용자 구분, 공고 검색, 공고 분석, 기업 정보·자격 판정, 사업계획서 (전체) |
-| 관련 문서 | [PRD.md](PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [기획 3-3](../공고레이더-기획.md) |
+| 관련 문서 | [PRD.md](PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) |
 
 ---
 
@@ -16,7 +16,7 @@
 |---|---|
 | DB | Supabase PostgreSQL |
 | 확장 | `vector` (pgvector, 의미 검색) · `pg_trgm` (키워드 검색) |
-| 스키마 원본 | Pydantic 모델 (워커). DB 마이그레이션은 이 모델과 맞춤 |
+| 스키마 원본 | Pydantic 모델 (API 서버). DB 마이그레이션은 이 모델과 맞춤 |
 
 ### 1-2. 명명·공통 규칙
 | 규칙 | 내용 |
@@ -65,11 +65,11 @@ erDiagram
 |---|---|---|---|
 | 수집 | `collect_runs` | 시스템 | ❌ |
 | 공고 (공유) | `announcements`, `announcement_files`, `announcement_analysis` | 시스템 | ✅ 누구나 |
-| 공고 (내부) | `announcement_embeddings`, `analysis_jobs` | 시스템 | ❌ (워커 API) |
+| 공고 (내부) | `announcement_embeddings`, `analysis_jobs` | 시스템 | ❌ (API 서버) |
 | 사용자 | `auth.users`(Supabase), `usage_events` | 사용자 / 시스템 | ❌ |
 | 기업 | `company_profiles` | 샘플 = 공유, 그 외 = 사용자 | ✅ 샘플 + 내 것 (쓰기도 내 것) |
 | 자격 | `eligibility_opinions` | 시스템 (캐시) | ❌ (판정 API) |
-| 계획서 | `business_plans`, `plan_section_versions` | 사용자 | ✅ 내 것 (쓰기는 워커) |
+| 계획서 | `business_plans`, `plan_section_versions` | 사용자 | ✅ 내 것 (쓰기는 API 서버) |
 | 비용 | `llm_calls` | 시스템 | ❌ |
 
 ### 2-2. 공고 수집
@@ -274,14 +274,14 @@ erDiagram
 | 컬럼 | 타입 | NULL | 기본값 | 설명 |
 |---|---|---|---|---|
 | `id` | bigint | ❌ | identity | PK |
-| `trigger` | text | ❌ | `'schedule'` | `schedule`(매일 06:00) / `catchup`(워커 시작 시 따라잡기) / `manual`(수동 API) |
+| `trigger` | text | ❌ | `'schedule'` | `schedule`(매일 06:00) / `catchup`(API 서버 시작 시 따라잡기) / `manual`(수동 API) |
 | `status` | text | ❌ | `'running'` | `running` / `done` / `failed` |
 | `started_at` | timestamptz | ❌ | `now()` | |
 | `finished_at` | timestamptz | ✅ | | 끝나면 기록 |
 | `source_counts` | jsonb | ✅ | | 출처별 건수·오류 (6-1) |
 | `duplicates_linked` | int | ✅ | | 이번 실행에서 새로 연결한 중복 수 |
 | `embedded` | int | ✅ | | 임베딩 생성 건수 |
-| `anon_users_deleted` | int | ✅ | | 정리한 익명 계정 수 |
+| `anon_users_deleted` | int | ✅ | | 정리한 익명 계정 수. 익명 계정 정리(FR-USR-07)는 MVP 제외라 MVP에서는 0 |
 | `error` | text | ✅ | | 실행 전체 실패 사유 |
 
 ### 3-2. `announcements` — 공고 1건 = 1행
@@ -317,11 +317,11 @@ erDiagram
 |---|---|---|---|---|
 | `announcement_id` | bigint | ❌ | 수집 | FK `announcements.id`, ON DELETE CASCADE |
 | `model` | text | ❌ | 수집 | 임베딩 모델 이름. PK (`announcement_id`, `model`) |
-| `embedding` | vector(1536) | ❌ | 수집 | 차원은 임베딩 모델 확정 후 결정 |
+| `embedding` | vector(1536) | ❌ | 수집 | `text-embedding-3-small`의 1536차원. 차원이 다른 모델로 바꾸면 8장 규칙대로 새 컬럼·테이블 |
 | `source_hash` | text | ❌ | 수집 | 벡터를 만들 때의 `announcements.content_hash`. 다르면 다시 만듦 |
 | `created_at` | timestamptz | ❌ | 수집 | |
 - `announcements`와 분리한 이유: 공고 조회에 벡터(1건당 약 6KB)가 딸려 오지 않게, 모델 교체 중에도 기존 벡터로 검색을 유지하게, 벡터를 웹에 노출하지 않게.
-- 모델을 바꾸는 동안에는 공고 1건에 모델별 행이 2개 있을 수 있습니다. 검색은 `SEARCH_EMBEDDING_MODEL`의 행만 씁니다.
+- 모델을 바꾸는 동안(P1)에는 공고 1건에 모델별 행이 2개 있을 수 있습니다. 검색은 `EMBEDDING_MODEL`의 행만 쓰고, 교체 기간에는 P1의 `SEARCH_EMBEDDING_MODEL`로 이전 모델을 유지합니다.
 
 ### 3-3. `announcement_files` — 첨부파일 1개 = 1행
 | 컬럼 | 타입 | NULL | 채우는 단계 | 설명 |
@@ -357,7 +357,7 @@ erDiagram
 | `usage_events.user_id` | ✅ | SET NULL | IP별 한도 계산 유지 |
 - `owner_id` 기본값은 `auth.uid()`입니다. 클라이언트가 다른 값을 보내도 RLS `with check`가 본인 id만 허용합니다.
 
-### 3-5. `usage_events` — 한도 대상 실행 1회 = 1행
+### 3-5. `usage_events` — 한도 대상 실행 1회 = 1행 (P1, 하루 한도를 만들 때 추가)
 | 컬럼 | 타입 | NULL | 기본값 | 설명 |
 |---|---|---|---|---|
 | `id` | bigint | ❌ | identity | PK |
@@ -402,7 +402,7 @@ erDiagram
 | `step` | text | ✅ | | `download` / `parse` / `segment` / `extract` / `verify` / `template` / `store` |
 | `requested_by` | uuid | ✅ | | FK `auth.users.id`, ON DELETE SET NULL |
 | `force` | boolean | ❌ | `false` | "다시 분석" 요청 여부 |
-| `error_code` | text | ✅ | | `download_failed` / `download_expired` / `parse_failed_all` / `cost_cap_reached` / `worker_restarted` / `stalled` / `internal` |
+| `error_code` | text | ✅ | | `download_failed` / `download_expired` / `parse_failed_all` / `cost_cap_reached` / `server_restarted` / `stalled` / `internal` |
 | `error` | text | ✅ | | 사람이 읽는 실패 사유 |
 | `created_at` | timestamptz | ❌ | `now()` | 요청 시각 |
 | `started_at` | timestamptz | ✅ | | 실행 시작 |
@@ -491,7 +491,7 @@ erDiagram
 | `models` | jsonb | ❌ | | `{"generate": "...", "evaluate": "..."}` |
 | `prompt_version` | text | ❌ | | |
 | `warnings` | jsonb | ❌ | `'[]'` | `cost_cap_reached`, `default_template` 등 |
-| `error_code` / `error` | text | ✅ | | `cost_cap_reached` / `worker_restarted` / `stalled` / `internal` |
+| `error_code` / `error` | text | ✅ | | `cost_cap_reached` / `server_restarted` / `stalled` / `internal` |
 | `heartbeat_at` | timestamptz | ✅ | | 노드 진행마다 갱신 |
 | `created_at` / `started_at` / `finished_at` / `updated_at` | timestamptz | | | |
 - 한 번 생성한 계획서를 "다시 생성"하면 같은 행을 재사용하고 섹션 버전은 모두 지웁니다.
@@ -550,7 +550,7 @@ erDiagram
 | `eligibility_opinions` | `eligibility_opinions_uq` | UNIQUE (`company_id`, `announcement_id`, `rule_id`) | upsert 기준 |
 | `usage_events` | `usage_events_user_idx` | btree (`user_id`, `action`, `created_at`) | 사용자별 하루 사용량 |
 | `usage_events` | `usage_events_ip_idx` | btree (`ip_hash`, `action`, `created_at`) | IP별 하루 사용량 |
-| `usage_events` | — | `check (action in ('search','analysis','plan','reeval'))` | |
+| `usage_events` | — | `check (action in ('analysis','plan','reeval'))` | |
 |  |  |  |  |
 
 ---
@@ -559,9 +559,9 @@ erDiagram
 
 | 테이블 | SELECT | INSERT / UPDATE / DELETE |
 |---|---|---|
-| `announcements` | 모두 (`using (true)`) | 정책 없음 → service role(워커)만 |
+| `announcements` | 모두 (`using (true)`) | 정책 없음 → service role(API 서버)만 |
 | `announcement_files` | 모두 (`using (true)`) | 정책 없음 → service role만 |
-| `announcement_embeddings` | 정책 없음 → 웹에서 읽기 불가 (검색은 워커가 RPC로) | 정책 없음 → service role만 |
+| `announcement_embeddings` | 정책 없음 → 웹에서 읽기 불가 (검색은 API 서버가 RPC로) | 정책 없음 → service role만 |
 | `collect_runs` | 정책 없음 → 웹에서 읽기 불가 | 정책 없음 → service role만 |
 | `usage_events` | 정책 없음 → 웹에서 읽기 불가 (남은 횟수는 `GET /v1/me`) | 정책 없음 → service role만 |
 | `announcement_analysis` | 모두 (`using (true)`) | 정책 없음 → service role만 |
@@ -665,7 +665,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ### 6-6. Storage
 | 버킷 | 공개 | 경로 | 설명 |
 |---|---|---|---|
-| `announcement-files` | 비공개 | `{announcement_id}/{file_id}/{원본 파일명}` | 첨부 원본. 워커만 접근. ZIP 내부 파일도 각자 경로 |
+| `announcement-files` | 비공개 | `{announcement_id}/{file_id}/{원본 파일명}` | 첨부 원본. API 서버만 접근. ZIP 내부 파일도 각자 경로 |
 
 ---
 
@@ -772,7 +772,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 
 ## 7. DB 함수 (RPC)
 
-워커가 service role로 호출합니다. 웹에는 실행 권한을 주지 않습니다 (`revoke execute ... from anon, authenticated`).
+API 서버가 service role로 호출합니다. 웹에는 실행 권한을 주지 않습니다 (`revoke execute ... from anon, authenticated`).
 
 ### 7-1. `search_keyword` — 키워드 검색
 ```sql
@@ -791,7 +791,7 @@ language sql stable as $$
   from announcements a
   cross join unnest(keywords) as k
   where (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   group by a.id, a.apply_end
@@ -807,7 +807,7 @@ $$;
 ```sql
 create function search_vector(
   query_embedding vector(1536),
-  model_name text,                 -- SEARCH_EMBEDDING_MODEL
+  model_name text,                 -- EMBEDDING_MODEL
   open_only boolean default true,
   regions text[] default null,
   categories text[] default null,
@@ -820,7 +820,7 @@ language sql stable as $$
   join announcements a on a.id = e.announcement_id
   where e.model = model_name
     and (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   order by e.embedding <=> query_embedding
@@ -840,11 +840,11 @@ $$;
 | 한 파일 한 주제 | 테이블 하나 또는 기능 하나 단위. 테이블을 만드는 파일에서 **RLS 활성화와 정책까지** 함께 작성 (RLS 없는 테이블이 잠깐이라도 생기지 않게) |
 | 순서 | 확장(`vector`, `pg_trgm`) → 공고 → 사용자·한도 → 분석 → 기업·자격 → 계획서 → RPC 함수 → Storage 버킷 |
 | 시드 | 샘플 기업 A사·B사는 `supabase/seed.sql` (로컬 `db reset` 때 적용). 운영에는 별도 마이그레이션 `..._seed_sample_companies.sql`로 1회 |
-| 스키마 원본 일치 | JSONB 구조는 워커 Pydantic 모델이 원본. 컬럼·enum(check)을 바꾸면 같은 PR에서 Pydantic 모델과 이 문서를 함께 수정. 워커 테스트에서 DB check 값과 Pydantic enum이 같은지 검사 |
+| 스키마 원본 일치 | JSONB 구조는 API 서버 Pydantic 모델이 원본. 컬럼·enum(check)을 바꾸면 같은 PR에서 Pydantic 모델과 이 문서를 함께 수정. API 서버 테스트에서 DB check 값과 Pydantic enum이 같은지 검사 |
 | 파괴적 변경 | 컬럼 삭제·이름 변경은 2단계: ① 새 컬럼 추가·코드 전환 배포 ② 다음 마이그레이션에서 옛 컬럼 삭제 |
 | 임베딩 모델 교체 | 차원이 같으면 스키마 변경 없이 `EMBEDDING_MODEL`만 바꿔 모델별 행을 추가하고 전환 (3-2-1). 차원이 다르면 `vector(n)` 컬럼에 들어가지 않으므로 새 마이그레이션으로 차원별 테이블(예: `announcement_embeddings_3072`)과 HNSW 인덱스를 추가한 뒤 전환하고, 옛 테이블은 다음 마이그레이션에서 삭제 |
-| 로컬 확인 | `supabase db reset`(전체 재적용 + seed) 후 워커 테스트 통과 |
-| 운영 적용 | main 병합 → CI에서 `supabase db push` (수동 승인 단계 후). 워커 배포보다 **먼저** 적용 (새 코드가 새 컬럼을 기대하므로) |
+| 로컬 확인 | `supabase db reset`(전체 재적용 + seed) 후 API 서버 테스트 통과 |
+| 운영 적용 | main 병합 → CI에서 `supabase db push` (수동 승인 단계 후). API 서버 배포보다 **먼저** 적용 (새 코드가 새 컬럼을 기대하므로) |
 | 리뷰 체크 | RLS 활성화 여부, 정책이 `auth.uid()` 기준인지, service role 전용 테이블에 정책이 없는지, 인덱스, `on delete` 규칙이 3-4 참조 규칙과 같은지 |
 
 ---
@@ -864,7 +864,7 @@ $$;
 | 기타 | 기타 | 행사ㆍ네트워크, 매핑표에 없는 값 |
 
 - 샘플 응답에서 확인한 값: 기업마당 `기술`·`내수`, K-Startup `사업화`·`시설ㆍ공간ㆍ보육`·`멘토링ㆍ컨설팅ㆍ교육`. 나머지는 전체 수집 후 실제 값으로 확정합니다.
-- 매핑표는 워커 `collect/mapping.py`에 둡니다. 바꾸면 전체 공고의 `category_std`를 다시 계산합니다 (`content_hash`에는 넣지 않으므로 임베딩·분석은 영향 없음).
+- 매핑표는 API 서버 `collect/mapping.py`에 둡니다. 바꾸면 전체 공고의 `category_std`를 다시 계산합니다 (`content_hash`에는 넣지 않으므로 임베딩·분석은 영향 없음).
 
 ## 부록 B. 지역 표준화 (`region`)
 
@@ -891,5 +891,5 @@ $$;
 | K | 금융 및 보험업 | | |
 
 - 샘플: A사(AI 재고관리 SaaS) → `J`, B사(센서 제조) → `C`.
-- 값은 워커 `shared/ksic.py`에 두고 웹 선택지는 API로 받습니다.
+- 값은 API 서버 `shared/ksic.py`에 두고 웹 선택지는 API로 받습니다.
 

@@ -14,7 +14,7 @@
 ### 0-1. 기본 주소
 | 서버 | 주소 | 비고 |
 |---|---|---|
-| 워커 (FastAPI) | `{WORKER_URL}` | 배포처 확정 후 기입 |
+| API 서버 (FastAPI) | `{API_URL}` | 배포처 확정 후 기입 |
 | 웹 (Next.js) | Vercel 배포 주소 | 화면. 공고 상세·기업·계획서 읽기는 Supabase 직접 |
 | Supabase | `{SUPABASE_URL}` | `supabase-js`로 직접 접근하는 테이블은 각 장에 명시 |
 
@@ -65,7 +65,7 @@
 
 | 메서드 | 경로 | 설명 | 인증 | 호출 주체 | 요구사항 |
 |---|---|---|---|---|---|
-| POST | `/internal/collect` | 수집 수동 실행 (정기 실행은 워커 내부 스케줄러) | 관리자 비밀값 | 운영자 | FR-COL-01~09 |
+| POST | `/internal/collect` | 수집 수동 실행 (정기 실행은 API 서버 내부 스케줄러) | 관리자 비밀값 | 운영자 | FR-COL-01~09 |
 | GET | `/internal/collect/runs` | 최근 수집 실행 목록 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/internal/collect/runs/{run_id}` | 수집 실행 1건 상세 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/v1/me` | 내 사용자 정보와 오늘 남은 횟수 | 사용자 토큰 | 웹 | FR-USR-06 |
@@ -95,7 +95,7 @@
 
 ### 2-1. `POST /internal/collect`
 수집을 **수동으로** 시작하고 바로 응답합니다. 실제 수집은 백그라운드에서 진행됩니다.
-매일 정기 수집은 워커 내부 스케줄러가 하므로 이 API를 부르지 않습니다. 시연 직전 갱신이나 장애 복구에 씁니다.
+매일 정기 수집은 API 서버 내부 스케줄러가 하므로 이 API를 부르지 않습니다. 시연 직전 갱신이나 장애 복구에 씁니다.
 
 **요청 헤더**
 | 이름 | 필수 | 값 |
@@ -171,7 +171,7 @@
 
 ## 3. 사용자 구분 (익명 로그인)
 
-### 3-1. 익명 로그인 (Supabase Auth, 워커 API 아님)
+### 3-1. 익명 로그인 (Supabase Auth, API 서버 아님)
 웹이 Supabase SDK로 직접 호출합니다. 우리 서버에는 로그인 엔드포인트가 없습니다.
 
 | 동작 | SDK 호출 | 결과 |
@@ -179,7 +179,7 @@
 | 세션 확인 | `supabase.auth.getSession()` | 세션 또는 null |
 | 익명 로그인 | `supabase.auth.signInAnonymously({ options: { captchaToken } })` | `user.id`, `is_anonymous: true`, access/refresh token (쿠키 저장) |
 | 토큰 갱신 | SDK 자동 갱신 + middleware | 새 access token, 같은 `user.id` |
-| 워커 호출용 토큰 | `session.access_token` | `Authorization` 헤더에 사용 |
+| API 서버 호출용 토큰 | `session.access_token` | `Authorization` 헤더에 사용 |
 
 | 실패 | 원인 | 웹 처리 |
 |---|---|---|
@@ -187,7 +187,7 @@
 | 요청 제한 | 같은 IP의 익명 로그인 과다 | "잠시 후 다시 시도" 안내 |
 | 네트워크 | — | 1회 자동 재시도 후 안내 |
 
-### 3-2. `GET /v1/me`
+### 3-2. `GET /v1/me` (P1)
 내 사용자 정보와 오늘(KST) 남은 실행 횟수를 돌려줍니다. 상단 익명 사용자 칩에서 씁니다.
 
 **요청 헤더**
@@ -201,7 +201,6 @@
   "user_id": "8f3c2a1e-5b7d-4c9a-9e2f-1a2b3c4d5e6f",
   "is_anonymous": true,
   "quota": {
-    "search":   { "limit": 50, "used": 7, "remaining": 43 },
     "analysis": { "limit": 5,  "used": 2, "remaining": 3 },
     "plan":     { "limit": 3,  "used": 0, "remaining": 3 },
     "reeval":   { "limit": 10, "used": 0, "remaining": 10 }
@@ -217,12 +216,12 @@
 |---|---|---|
 | 401 | `UNAUTHORIZED` | 토큰 없음, 만료, 서명 불일치 |
 
-### 3-3. 한도가 걸리는 API (공통 동작)
+### 3-3. 한도가 걸리는 API (공통 동작, P1)
+MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때의 동작입니다. 질문 검색은 1회 비용이 작아 한도 대상이 아닙니다.
 | action | 대상 API (해당 단계에서 정의) | 차감 시점 | 차감 안 하는 경우 |
 |---|---|---|---|
 | `analysis` | 공고 분석 요청 | 작업 생성 시 | 이미 분석된 공고 재사용, 이미 진행 중인 같은 공고 작업에 합류, 시스템 오류로 실패(`failed`)한 작업은 차감분을 돌려줌 |
 | `plan` | 사업계획서 생성 | 작업 생성 시 | 시스템 오류로 실패 |
-| `search` | 공고 검색 (질문 있음) | 요청 시 | 질문 없는 목록, 질문 해석·임베딩이 모두 실패해 LLM 비용이 안 든 경우 |
 | `reeval` | 다시 평가 | 요청 시 | — |
 
 **한도 초과 응답 429**
@@ -251,11 +250,12 @@
 |---|---|---|---|
 | `query` | string | `""` | 자연어 질문. 최대 200자. 비면 목록 모드 |
 | `filters.open_only` | boolean | `true` | 마감 지난 공고 숨김 (날짜 없는 공고는 표시) |
-| `filters.region` | string[] | `null` | 시도명. 선택한 지역 + 전국 공고 |
+| `filters.region` | string[] | `null` | 시도명. 선택한 지역 + 전국 공고 + 지역 정보가 없는 공고(`items[].region = null`, 화면에 "지역 정보 없음") |
 | `filters.category_std` | string[] | `null` | 공통 분야 (DATA_MODEL 부록 A) |
 | `filters.source` | `("bizinfo" \| "kstartup")[]` | `null` | 출처 |
 | `limit` | int | 20 | 최대 50 |
 | `offset` | int | 0 | 목록 모드에서만 사용 |
+| `company_id` | bigint | `null` | 선택. 주면 결과마다 사전 확인(참고) `precheck`를 계산 (내 기업 또는 샘플) |
 
 - 사용자가 보낸 `filters`는 질문에서 뽑은 필터보다 우선합니다.
 
@@ -268,6 +268,7 @@
 {
   "mode": "search",
   "interpreted": {
+    "query_type": "sentence",
     "keywords": ["농업", "농식품", "스마트팜", "귀농", "축산"],
     "filters": { "open_only": true, "region": ["전남"], "category_std": null, "source": null },
     "fallback": false
@@ -285,7 +286,8 @@
       "d_day": 49,
       "analysis_supported": true,
       "duplicates": [ { "id": 912, "source": "kstartup", "detail_url": "https://www.k-startup.go.kr/..." } ],
-      "match": { "keyword_rank": 3, "vector_rank": 1, "score": 0.0323 }
+      "match": { "keyword_rank": 3, "vector_rank": 1, "score": 0.0323 },
+      "precheck": { "status": "no", "reason": "지역이 맞지 않음 (공고: 전남, 기업: 서울)" }
     }
   ],
   "total": 18,
@@ -298,10 +300,12 @@
 | `mode` | `search`(질문 있음) / `browse`(목록) |
 | `interpreted` | 질문 해석 결과. 화면에 "이렇게 찾았어요" 칩으로 표시. 목록 모드에서는 `null` |
 | `interpreted.fallback` | 질문 해석 실패로 원문을 키워드로 쓴 경우 `true` |
+| `interpreted.query_type` | 질문 유형 `keyword`(단어 나열) / `sentence`(문장) / `question`(물음). MVP는 검색 방식에 쓰지 않고 Eval 유형별 분석용으로만 돌려줌. 해석 실패 시 `null` |
 | `items[].d_day` | 오늘(KST) 기준 남은 일수. 날짜 없는 공고는 `null` (`apply_period_text` 표시) |
 | `items[].analysis_supported` | 기업마당이거나 기업마당 공고와 연결된 경우 `true` |
 | `items[].duplicates` | 같은 공고로 묶인 다른 출처 행 |
 | `items[].match` | 검색 모드에서만. 두 검색의 순위와 RRF 점수 (디버그·Eval용) |
+| `items[].precheck` | `company_id`를 준 경우만 (아니면 `null`). 사전 확인(참고) `{ status: ok \| check \| no, reason }` — 화면 표기 맞음 / 확인 필요 / 맞지 않음. MVP는 지역만 비교: 공고 지역에 기업 소재지나 `전국`이 있으면 `ok`, 없으면 `no`, 공고나 기업의 지역 정보가 없으면 `check`. 판정 4단계와 섞지 않음 |
 | `total` | 목록 모드: 전체 건수 / 검색 모드: 반환한 건수 |
 | `warnings` | `vector_skipped`(의미 검색 생략) 등 |
 
@@ -310,7 +314,7 @@
 |---|---|---|
 | 400 | `INVALID_REQUEST` | `query` 200자 초과, 허용 목록에 없는 필터 값, `limit` > 50 |
 | 401 | `UNAUTHORIZED` | 토큰 없음·만료·위조 |
-| 429 | `QUOTA_EXCEEDED` | 오늘 검색 한도 초과 (`details.action = "search"`) |
+| 404 | `NOT_FOUND` | 남의 기업 `company_id` |
 
 ### 4-2. `GET /v1/search/filters`
 필터 선택지를 돌려줍니다. 웹은 분야·지역 목록을 따로 정의하지 않고 이 값을 씁니다.
@@ -326,9 +330,9 @@
 
 ## 5. 공고 상세
 
-공고 원문 정보는 웹이 Supabase에서 직접 읽고(공유 데이터, RLS 공개 읽기), AI 분석 칸 상태만 워커에 묻습니다.
+공고 원문 정보는 웹이 Supabase에서 직접 읽고(공유 데이터, RLS 공개 읽기), AI 분석 칸 상태만 API 서버에 묻습니다.
 
-### 5-1. 원문 정보 (Supabase 직접, 워커 API 아님)
+### 5-1. 원문 정보 (Supabase 직접, API 서버 아님)
 ```ts
 supabase.from('announcements')
   .select(`id, source, title, category, category_std, organization, ministry, target, region,
@@ -468,7 +472,7 @@ supabase.from('announcements')
 
 ## 7. 기업 정보
 
-### 7-1. 기업 CRUD (Supabase 직접, 워커 API 아님)
+### 7-1. 기업 CRUD (Supabase 직접, API 서버 아님)
 웹이 `supabase-js`로 `company_profiles`를 직접 읽고 씁니다. RLS가 "샘플 + 내 것 읽기, 내 것만 쓰기"를 보장합니다.
 
 | 동작 | 호출 | 비고 |
@@ -571,7 +575,7 @@ supabase.from('announcements')
 
 ## 9. 사업계획서
 
-### 9-0. 계획서 목록 (Supabase 직접, 워커 API 아님)
+### 9-0. 계획서 목록 (Supabase 직접, API 서버 아님)
 사업계획서 메뉴 첫 화면. RLS로 내 계획서만 보입니다.
 ```ts
 supabase.from('business_plans')
@@ -782,22 +786,22 @@ supabase.from('business_plans')
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/embeddings` |
-| 모델 | 확정 필요 |
+| 모델 | `EMBEDDING_MODEL` (`text-embedding-3-small`, 1536차원) |
 | 입력 | 공고당 `[제목] [분야] [대상] [요약] [해시태그]`, 요청당 최대 100건 |
 
 ### 10-4. OpenAI 질문 해석 (검색)
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | `LLM_SMALL` (작은 모델, 확정 필요) |
+| 모델 | `LLM_SMALL` (`gpt-6-luna`) |
 | 타임아웃 | 3초 |
-| 출력 스키마 | `{ keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
+| 출력 스키마 | `{ query_type: "keyword" \| "sentence" \| "question", keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
 
 ### 10-5. OpenAI 공고 분석
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | 구간 분류 보조 `LLM_SMALL`, 그룹별 추출 `LLM_MAIN` (확정 필요) |
+| 모델 | 구간 분류 보조 `LLM_SMALL`, 그룹별 추출 `LLM_MAIN` (둘 다 `gpt-6-luna`) |
 | 출력 스키마 | `schemas/analysis_v1.py`의 그룹별 Pydantic 모델 |
 | 입력 | 그룹 관련 구간만, 줄마다 `[file_id:line]` 표시, 문서 텍스트는 구분자로 감쌈 |
 | 기록 | 호출마다 `llm_calls` (purpose `analysis_segment` / `analysis_extract` / `analysis_reextract`, `job_id`) |
@@ -813,7 +817,7 @@ supabase.from('business_plans')
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | `LLM_SMALL` (확정 필요) |
+| 모델 | `LLM_SMALL` (`gpt-6-luna`) |
 | 입력 | 조건 원문·근거 인용 + 기업 정보 (판정 필드, `plan_info` 요약) |
 | 출력 스키마 | `{ leaning: "likely_met" \| "likely_unmet" \| "unclear", reason: string, company_fields: string[] }` |
 | 기록 | `llm_calls` (purpose `eligibility_opinion`), 결과는 `eligibility_opinions` |
@@ -821,7 +825,7 @@ supabase.from('business_plans')
 ### 10-8. OpenAI 사업계획서 생성·평가
 | 항목 | 생성·개선 | 평가 |
 |---|---|---|
-| 모델 | `LLM_MAIN` | `LLM_EVAL` (생성과 다른 상위 모델) |
+| 모델 | `LLM_MAIN` (`gpt-6-luna`) | `LLM_EVAL` (`gpt-6-sol`, 생성보다 상위 등급) |
 | 설정 | | temperature 0, Structured Output |
 | 입력 | 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
 | 출력 | `{ text, needs_info[] }` | `{ official[], rubric[ {item, grade, quote, reason, suggestion} ], needs_info[] }` |
