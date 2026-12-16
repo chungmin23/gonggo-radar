@@ -17,7 +17,7 @@
 | 구성 | 방법 | 주소 |
 |---|---|---|
 | DB · Auth · Storage | **Supabase CLI 로컬** (`npx supabase start`, Docker 위에서 실행). pgvector·pg_trgm·익명 로그인·RLS·Storage가 운영과 같음 | API `127.0.0.1:54321` · DB `127.0.0.1:54322` · Studio `127.0.0.1:54323` |
-| 워커 | Python + FastAPI (`uvicorn`), 로컬 실행. 필요하면 워커만 `docker-compose`로 | `127.0.0.1:8000` |
+| API 서버 | Python + FastAPI (`uvicorn`), 로컬 실행. 필요하면 API 서버만 `docker-compose`로 | `127.0.0.1:8000` |
 | 웹 | Next.js (`pnpm dev`) | `127.0.0.1:3000` |
 
 - 익명 로그인은 `supabase/config.toml`의 `[auth] enable_anonymous_sign_ins = true`로 켭니다 (기본 꺼짐).
@@ -25,10 +25,10 @@
 - 공용 결정: Docker Desktop 실행 필요, Node 22, Python 3.12 이상.
 
 ### 1-2. 환경변수
-**꼭 넣어야 하는 것은 9개뿐입니다 (워커 6, 웹 3).** `.env.example`로 공유하고 실제 값은 커밋하지 않습니다.
+**꼭 넣어야 하는 것은 9개뿐입니다 (API 서버 6, 웹 3).** `.env.example`로 공유하고 실제 값은 커밋하지 않습니다.
 
 ```env
-# 워커 (6개)
+# API 서버 (6개)
 DATA_GO_KR_KEY=              # 공공데이터포털 Decoding 키. 없으면 SERVICE_KEY를 읽음 (기존 .env 호환)
 OPENAI_API_KEY=
 SUPABASE_URL=http://127.0.0.1:54321
@@ -39,7 +39,7 @@ WEB_ORIGIN=http://localhost:3000  # CORS 허용 웹 주소. 운영은 Vercel 주
 # 웹 (3개, 브라우저에 공개되어도 되는 값만)
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
-NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
 **선택 설정 (코드 기본값, 바꿀 때만 `.env`에 추가)**
@@ -50,9 +50,9 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
-- 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
+- 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
-  - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
+  - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): API 서버 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
   - 수집 시각 KST 06:00 (`scheduler.py`)
   - 프롬프트 버전 `PROMPT_VERSION` (프롬프트 파일 옆): 분석 결과·계획서·`llm_calls`에 함께 저장. 프롬프트를 고칠 때 같은 커밋에서 올림. 환경변수로 바꾸면 실제 프롬프트와 기록이 어긋남
   - Storage 버킷 이름 `announcement-files`: 마이그레이션에서 만드는 이름과 같아야 함
@@ -70,7 +70,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 
 | 기간 | 날짜 | 마일스톤 | 산출물 | 완료 기준 |
 |---|---|---|---|---|
-| **D1** | 12/17 (목) | 킥오프 · 뼈대 | 모노레포, Supabase 로컬, 첫 마이그레이션, Pydantic Schema v0, 공고 20개 후보 | 4명 모두 로컬에서 `supabase start` + 워커 `/health` + 웹 첫 화면 |
+| **D1** | 12/17 (목) | 킥오프 · 뼈대 | 모노레포, Supabase 로컬, 첫 마이그레이션, Pydantic Schema v0, 공고 20개 후보 | 4명 모두 로컬에서 `supabase start` + API 서버 `/health` + 웹 첫 화면 |
 | **D2** | 12/18 (금) | 데이터 조사 · 골든 데이터셋 | 공고 20개 정답 표시, 파싱 테스트 결과, 루브릭 예시 18개, 검색 Eval 20문항 | 1인당 공고 5개 정답 완료, HWP 파싱 성공·실패 사례 기록 |
 | **D3** | 12/19 (토) | Schema v1 확정 | `schemas/analysis_v1.py`, 고정 필드 8개·정해진 키 8종, HWP 파싱 방식 | 이후 Schema 변경은 팀 합의 + 같은 PR에서 문서 수정 |
 | **D4–D7** | 12/20 – 12/23 | 기능 구현 | 단계별 P0 기능 (가짜 데이터 → 실제 연동) | 각 단계 P0 TC 통과 (3장) |
@@ -93,14 +93,14 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `npx supabase init`, 익명 로그인 켜기, Storage 비공개 버킷 `announcement-files` | `supabase/` | P3 |
 | 마이그레이션 순서대로 작성: 확장 → 공고 → 사용자·한도 → 분석 → 기업·판정 → 계획서 → RPC → Storage (테이블 파일마다 RLS 포함) | `supabase/migrations/` | 각 담당 테이블 |
 | 시드: 샘플 기업 A사·B사 | `supabase/seed.sql` | P3 |
-| Pydantic Schema v0: 공고, 분석 결과(가짜 데이터 = `analysis-example-128244.json`), 판정 응답, 계획서 섹션 | `apps/worker/schemas/` | P2 주도, 전원 합의 |
-| 워커 골격: `main.py`, `/health`, `auth/deps.py`(JWKS 토큰 검증), `llm/client.py`(호출·비용 기록), `shared/db.py` | `apps/worker/` | P3 · P4 |
+| Pydantic Schema v0: 공고, 분석 결과(가짜 데이터 = `analysis-example-128244.json`), 판정 응답, 계획서 섹션 | `apps/api/schemas/` | P2 주도, 전원 합의 |
+| API 서버 골격: `main.py`, `/health`, `auth/deps.py`(JWKS 토큰 검증), `llm/client.py`(호출·비용 기록), `shared/db.py` | `apps/api/` | P3 · P4 |
 | 웹 골격: `lib/supabase/client.ts·server.ts`, `AuthGate`(익명 로그인), `lib/api.ts` | `apps/web/` | P3 |
-| 타입 생성 스크립트 + CI(타입 diff 검사, 워커 테스트) | `.github/workflows/` | P1 |
+| 타입 생성 스크립트 + CI(타입 diff 검사, API 서버 테스트) | `.github/workflows/` | P1 |
 
 **완료 기준:** TC-USR-01(첫 방문 익명 계정 생성), 로컬 `db reset` 후 테이블·RLS 확인.
 
-**D1 전 준비 파일 (아직 저장소에 없음):** 아래 파일이 있어야 다른 담당이 기다리지 않고 시작할 수 있습니다. 위치는 `apps/worker/tests/fixtures/`.
+**D1 전 준비 파일 (아직 저장소에 없음):** 아래 파일이 있어야 다른 담당이 기다리지 않고 시작할 수 있습니다. 위치는 `apps/api/tests/fixtures/`.
 
 | 파일 | 용도 | 담당 |
 |---|---|---|
@@ -181,7 +181,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 개선 루프 | 개선 전/후 | 점수 변화, 근거 없는 수치 신규 발생 0건 | P4 |
 
 - 시연 공고 20개는 Eval 과정에서 분석되어 결과가 캐시됩니다 (시연 중 분석 대기 없음).
-- D9: 운영 배포 (DB 마이그레이션 먼저 → 워커 → 웹). D10(12/26)까지 시나리오 3회 연속 성공 확인.
+- D9: 운영 배포 (DB 마이그레이션 먼저 → API 서버 → 웹). D10(12/26)까지 시나리오 3회 연속 성공 확인.
 
 ---
 
@@ -209,7 +209,7 @@ flowchart LR
 | 판정·계획서 ← 분석 결과 | `announcement_analysis` 형식 | D1 Schema v0 + `analysis-example-128244.json` 가짜 데이터 |
 | 계획서 ← 판정 | `template_variant`, 우대 해당 여부 | 판정 응답 형식(API_SPEC 8-1)을 고정해 두고 목 응답 사용 |
 | 검색 ← 수집 | `announcements`, `announcement_embeddings` | 저장된 응답 파일로 오프라인 적재 스크립트 |
-| 모든 워커 API ← 인증 | `auth/deps.py`, `auth/quota.py` | D1에 P3가 먼저 완성 |
+| 모든 API 서버 ← 인증 | `auth/deps.py`, `auth/quota.py` | D1에 P3가 먼저 완성 |
 
 ---
 
@@ -217,7 +217,7 @@ flowchart LR
 
 | 일차 | P1 데이터·검색 | P2 문서·분석 | P3 사용자·기업·판정 | P4 계획서·Eval |
 |---|---|---|---|---|
-| D1 (12/17) | 모노레포·CI·수집 테이블 | Schema v0 주도·분석 테이블 | Supabase·익명 로그인·RLS·워커 인증 | `llm/client.py`·계획서 테이블 |
+| D1 (12/17) | 모노레포·CI·수집 테이블 | Schema v0 주도·분석 테이블 | Supabase·익명 로그인·RLS·API 서버 인증 | `llm/client.py`·계획서 테이블 |
 | D2 (12/18) | 공고 정답 5개, 검색 Eval 20문항 | 공고 정답 5개, 파싱 테스트 | 공고 정답 5개, 고정 필드 후보 | 공고 정답 5개, 루브릭 예시 18개 |
 | D3 (12/19) | Schema v1 합의 | Schema v1 확정, HWP 방식 결정 | 고정 필드·정해진 키 확정 | 루브릭·기본 양식 확정 |
 | D4–D5 (12/20–21) | 수집 → 검색 | 다운로드·파싱·구간 분류 | 기업 관리·판정 엔진 | LangGraph 루프 (가짜 분석) |
@@ -234,7 +234,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 
 | 기한 | 결정할 것 | 담당 |
 |---|---|---|
-| D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정) | 전원 |
+| D1 | API 서버 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정) | 전원 |
 | D2 | `pg_trgm` 한글 동작 확인, 기업마당 단건 조회 지원 여부, K-Startup 분야 전체 값, 실제 수집 데이터의 `region` null 비율 기록 | P1 · P2 |
 | D3 | HWP 파싱 방식, 고정 필드 8개·정해진 키 8종, KSIC 매핑 방식(LLM / 사전) | P2 · P3 |
 | D5 | "다시 분석" 차감 여부 | P2 · P4 |

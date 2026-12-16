@@ -5,7 +5,7 @@ description: 팀 기준(CLAUDE.md, TRD 5장 계층 경계)으로 현재 변경 �
 현재 브랜치의 `main` 대비 변경(`git diff main...HEAD`, 커밋 안 된 변경 포함)을 팀 기준으로 리뷰하세요. 코드는 고치지 말고 결과만 보고합니다.
 
 확인할 것:
-1. **계층 경계** (`docs/TRD.md` 5장): LLM은 `llm/client.py` 경유, 사용자 id는 토큰에서만, service role 키는 워커에만, 판정·점수는 코드가 결정, 수집은 `run_collect()`로만
+1. **계층 경계** (`docs/TRD.md` 5장): LLM은 `llm/client.py` 경유, 사용자 id는 토큰에서만, service role 키는 API 서버에만, 판정·점수는 코드가 결정, 수집은 `run_collect()`로만
 2. **문서 일치**: API 응답·DB 컬럼·상태 값이 `API_SPEC.md`·`DATA_MODEL.md`와 같은지. 다르면 어느 쪽을 고쳐야 하는지
 3. **보안**: 비밀값 하드코딩, RLS 없는 새 테이블, SQL 문자열 이어 붙이기
 4. **테스트**: 바뀐 동작에 해당하는 TC가 있는지

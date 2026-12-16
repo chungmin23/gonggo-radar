@@ -4,9 +4,9 @@
 
 ## 기술 스택
 - 웹: Next.js (App Router) + TypeScript, Vercel — `apps/web`
-- 워커: Python 3.12 + FastAPI, LangGraph — `apps/worker`
+- API 서버: Python 3.12 + FastAPI, LangGraph — `apps/api`
 - DB: Supabase (Postgres, pgvector, pg_trgm, 익명 로그인, RLS, Storage) — `supabase/`
-- LLM: OpenAI만 사용. 모든 호출은 `apps/worker/llm/client.py` 경유
+- LLM: OpenAI만 사용. 모든 호출은 `apps/api/llm/client.py` 경유
 
 ## 문서 (구현 전에 먼저 확인)
 - 읽는 순서: `docs/PRD.md` → `REQUIREMENTS.md` → `TRD.md` → `PLAN.md`. 구현 중에는 `API_SPEC.md`, `DATA_MODEL.md`를 찾아봅니다.
@@ -17,26 +17,26 @@
 ```bash
 npx supabase start          # 로컬 DB·Auth·Storage (Docker 필요)
 npx supabase db reset       # 마이그레이션 전체 재적용 + 시드
-cd apps/worker && uvicorn main:app --reload   # 백엔드 서버 실행 127.0.0.1:8000
-cd apps/worker && pytest    # 백엔드 테스트
+cd apps/api && uvicorn main:app --reload   # 백엔드 서버 실행 127.0.0.1:8000
+cd apps/api && pytest       # 백엔드 테스트
 pnpm dev                    # 웹 실행 127.0.0.1:3000
-pnpm gen:types              # 백엔드 OpenAPI → apps/web/lib/types/worker.ts
+pnpm gen:types              # 백엔드 OpenAPI → apps/web/lib/types/api.ts
 ```
 
 ## 폴더 구조
-- `apps/web/lib/api.ts`: 워커 호출은 여기만. `lib/supabase/*`: Supabase 클라이언트는 여기만
-- `apps/worker/{collect,search,analysis,eligibility,plans,auth}/`: 기능별 모듈
-- `apps/worker/schemas/`: Pydantic 모델 = Structured Output = JSONB = OpenAPI의 단일 원본
+- `apps/web/lib/api.ts`: API 서버 호출은 여기만. `lib/supabase/*`: Supabase 클라이언트는 여기만
+- `apps/api/{collect,search,analysis,eligibility,plans,auth}/`: 기능별 모듈
+- `apps/api/schemas/`: Pydantic 모델 = Structured Output = JSONB = OpenAPI의 단일 원본
 - `supabase/migrations/`: 스키마·RLS·RPC SQL. `eval/`: Eval 데이터와 스크립트
 
 ## 코딩 규칙
 - 계층 경계는 TRD 5장 표를 따릅니다. 자주 틀리는 것:
   - OpenAI SDK 직접 호출 금지 → `llm/client.py`
   - 사용자 id는 검증한 토큰에서만. 요청 바디의 `user_id`·`owner_id`는 무시
-  - service role 키는 워커에서만. 웹에는 절대 넣지 않음
+  - service role 키는 API 서버에서만. 웹에는 절대 넣지 않음
   - 자격 판정·계획서 점수는 코드가 결정. LLM 출력은 근거·등급만
   - 수집은 `collect/runner.py`의 `run_collect()` 한 곳으로만 시작
-- 자동 생성 파일(`apps/web/lib/types/worker.ts`)은 직접 고치지 않습니다.
+- 자동 생성 파일(`apps/web/lib/types/api.ts`)은 직접 고치지 않습니다.
 - 포맷: Python은 ruff, TS·JS는 Prettier (파일 수정 후 훅이 자동 실행)
 
 ## 브랜치·커밋

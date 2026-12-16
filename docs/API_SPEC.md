@@ -14,7 +14,7 @@
 ### 0-1. 기본 주소
 | 서버 | 주소 | 비고 |
 |---|---|---|
-| 워커 (FastAPI) | `{WORKER_URL}` | 배포처 확정 후 기입 |
+| API 서버 (FastAPI) | `{API_URL}` | 배포처 확정 후 기입 |
 | 웹 (Next.js) | Vercel 배포 주소 | 화면. 공고 상세·기업·계획서 읽기는 Supabase 직접 |
 | Supabase | `{SUPABASE_URL}` | `supabase-js`로 직접 접근하는 테이블은 각 장에 명시 |
 
@@ -65,7 +65,7 @@
 
 | 메서드 | 경로 | 설명 | 인증 | 호출 주체 | 요구사항 |
 |---|---|---|---|---|---|
-| POST | `/internal/collect` | 수집 수동 실행 (정기 실행은 워커 내부 스케줄러) | 관리자 비밀값 | 운영자 | FR-COL-01~09 |
+| POST | `/internal/collect` | 수집 수동 실행 (정기 실행은 API 서버 내부 스케줄러) | 관리자 비밀값 | 운영자 | FR-COL-01~09 |
 | GET | `/internal/collect/runs` | 최근 수집 실행 목록 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/internal/collect/runs/{run_id}` | 수집 실행 1건 상세 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/v1/me` | 내 사용자 정보와 오늘 남은 횟수 | 사용자 토큰 | 웹 | FR-USR-06 |
@@ -95,7 +95,7 @@
 
 ### 2-1. `POST /internal/collect`
 수집을 **수동으로** 시작하고 바로 응답합니다. 실제 수집은 백그라운드에서 진행됩니다.
-매일 정기 수집은 워커 내부 스케줄러가 하므로 이 API를 부르지 않습니다. 시연 직전 갱신이나 장애 복구에 씁니다.
+매일 정기 수집은 API 서버 내부 스케줄러가 하므로 이 API를 부르지 않습니다. 시연 직전 갱신이나 장애 복구에 씁니다.
 
 **요청 헤더**
 | 이름 | 필수 | 값 |
@@ -171,7 +171,7 @@
 
 ## 3. 사용자 구분 (익명 로그인)
 
-### 3-1. 익명 로그인 (Supabase Auth, 워커 API 아님)
+### 3-1. 익명 로그인 (Supabase Auth, API 서버 아님)
 웹이 Supabase SDK로 직접 호출합니다. 우리 서버에는 로그인 엔드포인트가 없습니다.
 
 | 동작 | SDK 호출 | 결과 |
@@ -179,7 +179,7 @@
 | 세션 확인 | `supabase.auth.getSession()` | 세션 또는 null |
 | 익명 로그인 | `supabase.auth.signInAnonymously({ options: { captchaToken } })` | `user.id`, `is_anonymous: true`, access/refresh token (쿠키 저장) |
 | 토큰 갱신 | SDK 자동 갱신 + middleware | 새 access token, 같은 `user.id` |
-| 워커 호출용 토큰 | `session.access_token` | `Authorization` 헤더에 사용 |
+| API 서버 호출용 토큰 | `session.access_token` | `Authorization` 헤더에 사용 |
 
 | 실패 | 원인 | 웹 처리 |
 |---|---|---|
@@ -330,9 +330,9 @@ MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때
 
 ## 5. 공고 상세
 
-공고 원문 정보는 웹이 Supabase에서 직접 읽고(공유 데이터, RLS 공개 읽기), AI 분석 칸 상태만 워커에 묻습니다.
+공고 원문 정보는 웹이 Supabase에서 직접 읽고(공유 데이터, RLS 공개 읽기), AI 분석 칸 상태만 API 서버에 묻습니다.
 
-### 5-1. 원문 정보 (Supabase 직접, 워커 API 아님)
+### 5-1. 원문 정보 (Supabase 직접, API 서버 아님)
 ```ts
 supabase.from('announcements')
   .select(`id, source, title, category, category_std, organization, ministry, target, region,
@@ -472,7 +472,7 @@ supabase.from('announcements')
 
 ## 7. 기업 정보
 
-### 7-1. 기업 CRUD (Supabase 직접, 워커 API 아님)
+### 7-1. 기업 CRUD (Supabase 직접, API 서버 아님)
 웹이 `supabase-js`로 `company_profiles`를 직접 읽고 씁니다. RLS가 "샘플 + 내 것 읽기, 내 것만 쓰기"를 보장합니다.
 
 | 동작 | 호출 | 비고 |
@@ -575,7 +575,7 @@ supabase.from('announcements')
 
 ## 9. 사업계획서
 
-### 9-0. 계획서 목록 (Supabase 직접, 워커 API 아님)
+### 9-0. 계획서 목록 (Supabase 직접, API 서버 아님)
 사업계획서 메뉴 첫 화면. RLS로 내 계획서만 보입니다.
 ```ts
 supabase.from('business_plans')
