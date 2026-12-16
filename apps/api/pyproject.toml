@@ -1,0 +1,47 @@
+[project]
+name = "gonggo-radar-api"
+version = "0.1.0"
+description = "공고 레이더 API 서버 (FastAPI)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "httpx>=0.28",
+    "supabase>=2.34",
+    "pyjwt[crypto]>=2.15",
+    "openai>=3.71",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# 앱은 apps/api를 작업 디렉터리로 실행한다 (uvicorn main:app). 패키지 목록은 편집 설치용
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["shared*", "llm*", "auth*", "collect*", "search*", "analysis*", "eligibility*", "plans*", "schemas*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]

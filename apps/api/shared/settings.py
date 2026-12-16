@@ -1,0 +1,58 @@
+"""API 서버 설정 (TRD 6-1, PLAN 1-2).
+
+필수 6개는 환경변수 또는 apps/api/.env 에서 읽는다. 선택 설정은 코드 기본값을 두고
+같은 이름의 환경변수가 있으면 덮어쓴다.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import AliasChoices, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+API_DIR = Path(__file__).resolve().parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=API_DIR / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        populate_by_name=True,
+    )
+
+    # 필수 (PLAN 1-2)
+    # 공공데이터포털 Decoding 키. 없으면 기존 .env 호환으로 SERVICE_KEY를 읽는다
+    DATA_GO_KR_KEY: str = Field(validation_alias=AliasChoices("DATA_GO_KR_KEY", "SERVICE_KEY"))
+    OPENAI_API_KEY: str
+    SUPABASE_URL: str
+    SUPABASE_SERVICE_ROLE_KEY: str
+    ADMIN_SECRET: str
+    WEB_ORIGIN: str  # 쉼표로 여러 개
+
+    # 선택 (TRD 6-1). 등급 이름이므로 고정 모델 ID 확인 후 교체
+    LLM_SMALL: str = "gpt-6-luna"
+    LLM_MAIN: str = "gpt-6-luna"
+    LLM_EVAL: str = "gpt-6-sol"
+    EMBEDDING_MODEL: str = "text-embedding-3-small"
+
+    # 선택: 로컬 Supabase가 비대칭 키(JWKS) 대신 HS256 레거시 비밀값으로 서명할 때만 넣는다.
+    # 비어 있으면 JWKS(`{SUPABASE_URL}/auth/v1/.well-known/jwks.json`)로만 검증한다.
+    SUPABASE_JWT_SECRET: str | None = None
+
+    @property
+    def web_origins(self) -> list[str]:
+        return [o.strip() for o in self.WEB_ORIGIN.split(",") if o.strip()]
+
+    @property
+    def jwks_url(self) -> str:
+        return f"{self.SUPABASE_URL.rstrip('/')}/auth/v1/.well-known/jwks.json"
+
+    @property
+    def jwt_issuer(self) -> str:
+        return f"{self.SUPABASE_URL.rstrip('/')}/auth/v1"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]  # 값은 환경변수에서 채움

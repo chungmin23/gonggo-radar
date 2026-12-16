@@ -1,0 +1,36 @@
+/* docs/prototype.html 디자인 기준값 (색·글꼴). 바꿀 때는 prototype과 함께 바꿉니다. */
+:root {
+  --bg: #F6F6F3; --surface: #FFFFFF; --subtle: #FAFAF8; --chip: #F0F0EC; --line: #E3E3DE; --line-2: #EEEEEA; --line-3: #C9C9C2;
+  --ink: #17191E; --ink-2: #3D414A; --muted: #5B5F68; --faint: #6B6F78;
+  --accent: #2445C8; --accent-deep: #18318F; --accent-soft: #EAEEFC; --accent-mid: #9DAFEB;
+  --dark: #17191E; --on-dark: #FFFFFF;
+  --ok: #146C3A; --ok-soft: #E6F4EB; --ok-line: #B9D9C4; --ok-bg: #F3FAF5;
+  --fix: #7A4300; --fix-soft: #FDF0DC; --fix-line: #F1D7AE;
+  --unk: #3F4372; --unk-soft: #ECEDF5; --unk-line: #CDD0E3;
+  --no: #B3261E; --no-deep: #8F1D17; --no-soft: #FCE8E6; --no-line: #E8B4AF;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
+  --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
+  --dark: #ECEDEF; --on-dark: #17191E;
+  --ok: #6FD198; --ok-soft: #173525; --ok-line: #2A5A3E; --ok-bg: #142A1E;
+  --fix: #F0B866; --fix-soft: #3A2A12; --fix-line: #5C4420;
+  --unk: #B3B8EC; --unk-soft: #262A47; --unk-line: #3C4170;
+  --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
+  --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
+  --dark: #ECEDEF; --on-dark: #17191E;
+  --ok: #6FD198; --ok-soft: #173525; --ok-line: #2A5A3E; --ok-bg: #142A1E;
+  --fix: #F0B866; --fix-soft: #3A2A12; --fix-line: #5C4420;
+  --unk: #B3B8EC; --unk-soft: #262A47; --unk-line: #3C4170;
+  --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark }
+
+:root {
+  --radius-card: 14px; --radius-btn: 10px; --radius-pill: 999px;
+  --max-width: 1280px;
+}

@@ -1,0 +1,77 @@
+{
+  "response": {
+    "header": { "resultCode": "00", "resultMsg": "NORMAL SERVICE." },
+    "body": {
+      "pageNo": 1,
+      "numOfRows": 100,
+      "totalCount": 3,
+      "items": {
+        "item": [
+          {
+            "pblancId": "PBLN_000000000128244",
+            "pblancNm": "2027년 서울 AI 예비·초기창업 패키지 창업기업 모집 공고",
+            "jrsdInsttNm": "서울특별시",
+            "excInsttNm": "서울경제진흥원",
+            "pldirSportRealmLclasCodeNm": "창업",
+            "trgetNm": "예비창업자, 창업 3년 이내 기업",
+            "reqstBeginEndDe": "20270105 ~ 20270126",
+            "bsnsSumryCn": "<p>서울 소재 AI 기반 예비·초기창업자에게 <strong>최대 5,000만 원</strong>의 사업화 자금과 멘토링을 지원합니다.</p>",
+            "reqstMthPapersCn": "K-Startup 누리집 온라인 접수",
+            "refrncNm": "서울경제진흥원 창업지원팀 02-0000-0000",
+            "hashtags": "창업,서울,AI,사업화,2027",
+            "pblancUrl": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128244",
+            "rceptEngnHmpgUrl": "https://www.k-startup.go.kr",
+            "printFileNm": "2027_서울AI창업패키지_공고문.hwpx",
+            "printFlpthNm": "https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000500001&fileSn=0",
+            "fileNm": "붙임1_사업계획서_양식.hwp@붙임2_시행지침.pdf",
+            "flpthNm": "https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000500002&fileSn=0@https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000500002&fileSn=1",
+            "creatPnttm": "2026-12-20 09:12:33",
+            "inqireCo": 312
+          },
+          {
+            "pblancId": "PBLN_000000000128301",
+            "pblancNm": "2027년 경기도 소상공인 스마트기술 보급 지원사업 공고",
+            "jrsdInsttNm": "경기도",
+            "excInsttNm": "경기도경제과학진흥원",
+            "pldirSportRealmLclasCodeNm": "내수",
+            "trgetNm": "경기도 소재 소상공인",
+            "reqstBeginEndDe": "20270110 ~ 20270210",
+            "bsnsSumryCn": "<p>키오스크, 서빙로봇 등 스마트기술 도입 비용의 70%를 지원합니다 (최대 500만 원).</p>",
+            "reqstMthPapersCn": "이메일 접수",
+            "refrncNm": "경기도경제과학진흥원 031-000-0000",
+            "hashtags": "소상공인,경기,스마트상점",
+            "pblancUrl": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128301",
+            "rceptEngnHmpgUrl": "",
+            "printFileNm": "공고문.pdf",
+            "printFlpthNm": "https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000500010&fileSn=0",
+            "fileNm": "",
+            "flpthNm": "",
+            "creatPnttm": "2026-12-21 14:03:10",
+            "inqireCo": 87
+          },
+          {
+            "pblancId": "PBLN_000000000128355",
+            "pblancNm": "2027년 중소기업 수출바우처 사업 참여기업 모집",
+            "jrsdInsttNm": "중소벤처기업부",
+            "excInsttNm": "중소벤처기업진흥공단",
+            "pldirSportRealmLclasCodeNm": "수출",
+            "trgetNm": "중소기업",
+            "reqstBeginEndDe": "예산 소진 시까지",
+            "bsnsSumryCn": "<p>해외 마케팅, 통번역, 인증 등 수출 지원 서비스를 바우처로 지원합니다.</p>",
+            "reqstMthPapersCn": "수출바우처 누리집 온라인 신청",
+            "refrncNm": "중소기업 통합콜센터 1357",
+            "hashtags": "수출,바우처,전국",
+            "pblancUrl": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128355",
+            "rceptEngnHmpgUrl": "https://www.exportvoucher.com",
+            "printFileNm": "수출바우처_공고문.hwp",
+            "printFlpthNm": "https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000500020&fileSn=0",
+            "fileNm": "",
+            "flpthNm": "",
+            "creatPnttm": "2026-12-22 10:45:00",
+            "inqireCo": 1204
+          }
+        ]
+      }
+    }
+  }
+}

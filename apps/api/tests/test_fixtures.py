@@ -1,0 +1,79 @@
+"""가짜 데이터가 Schema v0와 맞는지 확인 (다른 담당이 이 파일로 먼저 개발)."""
+
+import json
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from schemas.analysis_v1 import AnnouncementAnalysisRow, Rule, RuleGroup
+from schemas.common import Evidence, FieldValue
+from schemas.eligibility import EligibilityResponse
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def _load(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def _rule_ids(row: AnnouncementAnalysisRow) -> set[str]:
+    assert row.eligibility_rules.root is not None
+    ids: set[str] = set()
+    for item in row.eligibility_rules.root.items:
+        ids |= {r.id for r in item.rules} if isinstance(item, RuleGroup) else {item.id}
+    return ids
+
+
+def test_analysis_fixture_validates():
+    row = AnnouncementAnalysisRow.model_validate(_load("analysis-example-128244.json"))
+    root = row.eligibility_rules.root
+    assert root is not None and root.op == "AND"
+    group = root.items[0]
+    assert isinstance(group, RuleGroup) and group.op == "OR"
+    rules = {r.id: r for r in root.items if isinstance(r, Rule)}
+    assert rules["r3"].remediable and rules["r3"].remediation is not None
+    assert rules["r4"].kind == "exclusion" and rules["r4"].custom_key == "tax_delinquent"
+    assert rules["r5"].qualitative
+    assert len(row.template_sections.variants) == 2
+
+
+def test_eligibility_fixture_validates():
+    res = EligibilityResponse.model_validate(_load("eligibility-example.json"))
+    assert res.overall == "unknown"
+    assert res.template_variant is not None
+
+
+def test_eligibility_fixture_matches_analysis_rules():
+    analysis = AnnouncementAnalysisRow.model_validate(_load("analysis-example-128244.json"))
+    res = EligibilityResponse.model_validate(_load("eligibility-example.json"))
+    assert {c.rule_id for c in res.conditions} == _rule_ids(analysis)
+
+
+def test_found_requires_evidence():
+    with pytest.raises(ValidationError):
+        FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+    assert FieldValue[str].model_validate({"status": "not_found"}).value is None
+    Evidence.model_validate({"file_id": 1, "page": 3, "quote": "q"})
+
+
+def test_unknown_key_rejected():
+    data = _load("eligibility-example.json")
+    data["unexpected"] = 1
+    with pytest.raises(ValidationError):
+        EligibilityResponse.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("name", "path", "id_key"),
+    [
+        ("bizinfo-response.json", ("response", "body", "items", "item"), "pblancId"),
+        ("kstartup-response.json", ("data",), "pbanc_sn"),
+    ],
+)
+def test_source_fixtures_shape(name, path, id_key):
+    items = _load(name)
+    for key in path:
+        items = items[key]
+    assert 2 <= len(items) <= 3
+    assert all(id_key in it for it in items)

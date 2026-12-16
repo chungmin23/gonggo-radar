@@ -1,0 +1,41 @@
+"""공고 레이더 API 서버 진입점.
+
+실행: cd apps/api && uvicorn main:app --reload  (127.0.0.1:8000)
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from shared.errors import install_error_handlers
+from shared.settings import get_settings
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(title="공고 레이더 API", version="0.1.0")
+
+    # CORS: WEB_ORIGIN에 적힌 웹 주소만 허용 (TRD 8-2)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.web_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+    install_error_handlers(app)
+
+    @app.get("/health", tags=["system"])
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    # 라우터는 각 담당이 기능 모듈에 만들고 여기서 등록한다
+    # app.include_router(collect.router)      # /internal/collect (A)
+    # app.include_router(search.router)       # /v1/search (A)
+    # app.include_router(analysis.router)     # /v1/announcements/{id}/analysis (B)
+    # app.include_router(eligibility.router)  # /v1/eligibility (B)
+    # app.include_router(plans.router)        # /v1/plans (C)
+
+    return app
+
+
+app = create_app()
