@@ -711,7 +711,7 @@ finalize    status = done, needs_info 모음 저장
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
 | `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
 | `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
-| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 3배) | 시연 규모에 맞춰 조정 |
+| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
@@ -848,7 +848,7 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 한 출처만 실패한 실행의 `status` 값 (`partial` 추가 여부)
 - [ ] 수집 시각 (현재 안: KST 06:00)
 - [ ] 성능 기준 수치 팀 확인
-- [ ] 하루 한도 값 (현재 안: 검색 50 · 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 3배)
+- [x] 하루 한도 값: 검색 50 · 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 5배. 시연 당일은 `.env`로 올림
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
 - [ ] CAPTCHA를 MVP에 넣을지
 - [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)

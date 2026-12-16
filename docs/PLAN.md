@@ -54,7 +54,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
 | `ANALYSIS_CONCURRENCY` / `PLAN_CONCURRENCY` | 2 / 1 | 워커 사양이 바뀔 때 |
 | `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
-| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 3배) | 시연 규모에 맞춰 조정 |
+| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
@@ -181,7 +181,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 개선 루프 | 개선 전/후 | 점수 변화, 근거 없는 수치 신규 발생 0건 | P4 |
 
 - 시연 공고 20개는 Eval 과정에서 분석되어 결과가 캐시됩니다 (시연 중 분석 대기 없음).
-- D9: 운영 배포 (DB 마이그레이션 먼저 → 워커 → 웹). D10(12/26)까지 시나리오 3회 연속 성공 확인.
+- D9: 운영 배포 (DB 마이그레이션 먼저 → 워커 → 웹). 시연 당일에는 워커 `.env`의 `QUOTA_*`를 올려 한도에 막히지 않게 합니다. D10(12/26)까지 시나리오 3회 연속 성공 확인.
 
 ---
 
@@ -234,7 +234,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 
 | 기한 | 결정할 것 | 담당 |
 |---|---|---|
-| D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정), 하루 한도 값, CAPTCHA 여부, 실패 알림 채널 | 전원 |
+| D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정) | 전원 |
 | D2 | `pg_trgm` 한글 동작 확인, 기업마당 단건 조회 지원 여부, K-Startup 분야 전체 값, 실제 수집 데이터의 `region` null 비율 기록 | P1 · P2 |
 | D3 | HWP 파싱 방식, 고정 필드 8개·정해진 키 8종, KSIC 매핑 방식(LLM / 사전) | P2 · P3 |
 | D5 | 비용 상한 실측 후 조정(분석·계획서), "다시 분석" 차감 여부 | P2 · P4 |
