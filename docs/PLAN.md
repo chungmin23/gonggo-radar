@@ -52,12 +52,12 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
+- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)은 P1이며 만들 때 이 표에 추가합니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
 - 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다. 별칭(버전 없는 이름)은 OpenAI가 버전을 올리면 결과가 바뀌어 Eval 비교가 깨집니다.
 
 - 웹 선택값: CAPTCHA를 쓰면 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 추가. MVP에서는 쓰지 않습니다 (하루 한도로 충분).
@@ -94,7 +94,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 마이그레이션 순서대로 작성: 확장 → 공고 → 사용자·한도 → 분석 → 기업·판정 → 계획서 → RPC → Storage (테이블 파일마다 RLS 포함) | `supabase/migrations/` | 각 담당 테이블 |
 | 시드: 샘플 기업 A사·B사 | `supabase/seed.sql` | P3 |
 | Pydantic Schema v0: 공고, 분석 결과(가짜 데이터 = `analysis-example-128244.json`), 판정 응답, 계획서 섹션 | `apps/worker/schemas/` | P2 주도, 전원 합의 |
-| 워커 골격: `main.py`, `/health`, `auth/deps.py`(JWKS 토큰 검증), `llm/client.py`(기록·비용 상한), `shared/db.py` | `apps/worker/` | P3 · P4 |
+| 워커 골격: `main.py`, `/health`, `auth/deps.py`(JWKS 토큰 검증), `llm/client.py`(호출·비용 기록), `shared/db.py` | `apps/worker/` | P3 · P4 |
 | 웹 골격: `lib/supabase/client.ts·server.ts`, `AuthGate`(익명 로그인), `lib/api.ts` | `apps/web/` | P3 |
 | 타입 생성 스크립트 + CI(타입 diff 검사, 워커 테스트) | `.github/workflows/` | P1 |
 
@@ -138,7 +138,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 파서 HWPX·HWP·PDF (별도 프로세스, 60초) | `analysis/parsers/` | FR-ANA-04·05 |
 | 구간 분류(규칙 → LLM), 중복 구간 | `analysis/segment.py` | FR-ANA-06 |
 | 그룹별 추출, 자격 조건 정규화, 근거 검증·재추출, 병합·충돌 | `analysis/extract.py`, `analysis/verify.py` | FR-ANA-07·08·09·13·14, FR-ELG-09 |
-| 양식 결정, 저장(`analyzed_hash`, `models`, `prompt_version`), 비용 상한 | `analysis/template.py`, `analysis/store.py` | FR-ANA-10·11·15·18 |
+| 양식 결정, 저장(`analyzed_hash`, `models`, `prompt_version`) | `analysis/template.py`, `analysis/store.py` | FR-ANA-10·11·15 |
 | 공고 상세·분석 결과 화면 (판정 요약 → 조건·근거 → 접힌 분석 상세, 실패 상태) | `apps/web/app/notices/[id]` | FR-ANA-12·19 |
 
 **완료 기준:** TC-ANA-01~14. D4–D5는 가짜 분석 데이터로 P3·P4가 병렬 진행, D6에 실제 결과로 교체.
@@ -161,7 +161,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 기본 양식 PSST(P0) 섹션 정의, 루브릭 기준 문장 + 고정 예시 18개 | `plans/templates/`, `plans/rubric/` | FR-PLN-13, FR-PLN-06 |
 | 준비 API (양식·빈 입력·자격 결과), 생성 요청 (자격 경고·조합당 1개) | `plans/router.py` | FR-PLN-01·02·19·20·21 |
 | LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize | `plans/graph.py` | FR-PLN-03~09·16 |
-| 허용 사실·없는 숫자 검사, 점수 환산, 평가 캐시, 비용 상한 | `plans/facts.py`, `plans/scoring.py`, `plans/code_check.py` | FR-PLN-18·22 |
+| 허용 사실·없는 숫자 검사, 점수 환산, 평가 캐시 | `plans/facts.py`, `plans/scoring.py`, `plans/code_check.py` | FR-PLN-18·22 |
 | 섹션 버전·채택·편집·다시 평가·섹션 다시 쓰기 | `plans/router.py` | FR-PLN-10·11·17 |
 | DOCX 내보내기, 계획서 목록·평가 화면·문서 보기 | `plans/export_docx.py`, `apps/web/app/plans` | FR-PLN-23~26 |
 
@@ -237,7 +237,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 | D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정) | 전원 |
 | D2 | `pg_trgm` 한글 동작 확인, 기업마당 단건 조회 지원 여부, K-Startup 분야 전체 값, 실제 수집 데이터의 `region` null 비율 기록 | P1 · P2 |
 | D3 | HWP 파싱 방식, 고정 필드 8개·정해진 키 8종, KSIC 매핑 방식(LLM / 사전) | P2 · P3 |
-| D5 | 비용 상한 실측 후 조정(분석·계획서), "다시 분석" 차감 여부 | P2 · P4 |
+| D5 | "다시 분석" 차감 여부 | P2 · P4 |
 | D8 | 생성·평가 모델 교체 여부(Eval 결과 기준), 평가 3회 중앙값 여부, 의미 검색 거리 기준선, 없는 숫자 검사 예외 목록 | P1 · P4 |
 | D9 | 익명 계정 정리 기간·기준, 같은 질문 결과 캐시 여부, 한 출처만 실패한 수집의 상태 값 | P1 · P3 |
 
@@ -255,7 +255,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 | 일정 압축 (10일) | D6 E2E 실패, D8까지 P0 TC 미통과 | P1 기능 중단, Eval은 검색·추출 2종 우선, 시연 경로에 없는 화면 상태는 뒤로 |
 | 분석 1~3분 소요로 시연 지연 | E2E에서 대기 | 시연 공고는 Eval 때 미리 분석해 캐시 |
 | 개선 루프의 허위 수치 | Eval에서 신규 수치 발생 | 허용 사실 검사 강화, 예외 목록 축소 |
-| LLM 비용 초과 | `llm_calls` 일별 합계 상승 | 작업별 상한, 하루 한도, 평가 캐시 |
+| LLM 비용 초과 | `llm_calls` 일별 합계 상승 | OpenAI 프로젝트 월 예산 한도, 루프 횟수 제한, 평가 캐시 (작업별 상한·하루 한도는 P1) |
 | Docker 로컬 환경 차이 | 팀원별 `supabase start` 실패 | D1에 4명 모두 같은 절차로 확인, Docker Desktop 메모리 4GB 이상 |
 
 ---

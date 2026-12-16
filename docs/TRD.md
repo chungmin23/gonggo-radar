@@ -72,7 +72,7 @@
             │  Auth   익명 로그인           │◀────│  scheduler   매일 06:00 수집, 시작 시 정리      │
             │  DB     PostgreSQL + RLS     │ service│  queue       분석 2건 · 계획서 1건 동시 실행  │
             │         pgvector · pg_trgm   │  role  │  LangGraph   계획서 생성·평가·개선            │
-            │  Storage 비공개 버킷          │     │  llm/client  모든 LLM 호출 기록·비용 상한       │
+            │  Storage 비공개 버킷          │     │  llm/client  모든 LLM 호출·비용 기록            │
             └─────────────────────────────┘     └──────┬──────────────┬──────────────┬─────────┘
                                                        │              │              │
                                               공공데이터포털 API   기업마당 첨부 URL     OpenAI
@@ -190,7 +190,7 @@ apps/worker (FastAPI)
    ├─ analysis/verify.py      ⑤ 근거 검증, 실패 그룹 재추출
    ├─ analysis/template.py    ⑥ 양식 결정
    ├─ analysis/store.py       ⑦ 저장
-   ├─ llm/client.py           모든 LLM 호출: llm_calls 기록, 작업별 비용 상한 확인
+   ├─ llm/client.py           모든 LLM 호출: llm_calls 기록 (작업별 비용 상한 확인은 P1)
    └─ schemas/analysis_v1.py  Pydantic 모델 = Structured Output 스키마 = DB JSONB 형식
         │
         ├──▶ 기업마당 첨부 URL (다운로드), 기업마당 API (토큰 만료 시 단건 재조회)
@@ -239,7 +239,7 @@ apps/worker (FastAPI)                ▼
    ├─ plans/rubric/          루브릭 기준 문장 + 고정 예시 18개
    ├─ plans/templates/       분야별 기본 양식 7종 섹션 정의 (Pydantic)
    ├─ plans/export_docx.py   채택 버전 → DOCX (python-docx, 요청 시 생성·저장 안 함)
-   └─ llm/client.py          llm_calls 기록, 계획서별 비용 상한 (plan_id)
+   └─ llm/client.py          llm_calls 기록 (계획서별 비용 상한은 P1, plan_id)
         │
         └──▶ Supabase DB: business_plans · plan_section_versions · company_profiles · llm_calls · usage_events
 ```
@@ -496,9 +496,9 @@ status = done, finished_at
 
 **모든 LLM 호출 공통 (`llm/client.py`)**
 ```
-호출 전: 이 job_id의 llm_calls.cost_usd 합계 ≥ ANALYSIS_COST_CAP_USD → CostCapReached
+(P1) 호출 전: 이 job_id의 llm_calls.cost_usd 합계 ≥ ANALYSIS_COST_CAP_USD → CostCapReached
 호출 후: llm_calls INSERT (purpose, model, prompt_version, tokens, cost_usd, announcement_id, job_id, user_id)
-CostCapReached → 남은 그룹 추출 생략, 검증된 그룹만 ⑦ 저장, 나머지 칸 status = unavailable, warnings: cost_cap_reached
+(P1) CostCapReached → 남은 그룹 추출 생략, 검증된 그룹만 ⑦ 저장, 나머지 칸 status = unavailable, warnings: cost_cap_reached
 ```
 
 **진행 표시 (`analysis_jobs.step`)**
@@ -623,7 +623,7 @@ evaluate    섹션별 LLM_EVAL, temperature 0, 생성 프롬프트·맥락 없�
             eval_cache_key 같은 평가가 있으면 재사용
             scoring.py: 등급 → 배점 (코드), ④ 가점 표시
 decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 code_check 실패
-            종료: 미달 없음 / iteration = 2 / 이전 회차보다 미달 섹션 점수 합이 오르지 않음 / 비용 상한
+            종료: 미달 없음 / iteration = 2 / 이전 회차보다 미달 섹션 점수 합이 오르지 않음 / 비용 상한(P1)
 improve     미달 섹션만 LLM_MAIN (기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
             허용 사실에 없는 숫자·실적이 필요하면 쓰지 않고 needs_info로 반환
             → plan_section_versions (source = improved, adopted = false)  → code_check
@@ -668,7 +668,7 @@ finalize    status = done, needs_info 모음 저장
 | 소유·한도 확인 | 워커 `auth/ownership.py`, `auth/quota.py` 함수 경유 | 각 라우터에서 개별 구현 |
 | 검색 쿼리 | `search_keyword`, `search_vector` RPC (파라미터 바인딩) | 키워드를 SQL 문자열에 이어 붙이기 |
 | 분야·지역 매핑 | `collect/mapping.py` 한 곳 (수집·검색 필터 UI가 같은 값 사용) | 화면·모듈마다 분야 목록 따로 정의 |
-| LLM 호출 | `llm/client.py` 경유 (기록·비용 상한 자동) | OpenAI SDK 직접 호출 |
+| LLM 호출 | `llm/client.py` 경유 (호출·비용 기록 자동) | OpenAI SDK 직접 호출 |
 | 판정 상태 결정 | 코드 (`eligibility/*`). LLM 의견은 표시용 | LLM 출력으로 충족·불충족 결정 |
 | 계획서 점수 | LLM은 등급·인용만, 배점 환산은 `plans/scoring.py` | LLM이 점수 숫자를 직접 산출 |
 | 계획서 사실 | 허용 사실(`plans/facts.py`)만 생성 프롬프트에 제공 | 공고 원문 전체·다른 기업 정보 제공 |
@@ -709,12 +709,12 @@ finalize    status = done, needs_info 모음 저장
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `ANALYSIS_COST_CAP_USD` / `PLAN_COST_CAP_USD` | 0.05 / 0.5 (추정 비용: 분석 약 $0.005, 계획서 생성·평가 3회 약 $0.2) | D5 실측 후 조정 |
 | `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
+- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)은 P1이며 만들 때 이 표에 추가합니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
 - 모델 이름은 코드 기본값이 확정되기 전까지 `.env`에 적어 씁니다.
 
 ---
@@ -825,10 +825,10 @@ finalize    status = done, needs_info 모음 저장
 | 다운로드·파싱 실패 (일부 파일) | 나머지 파일로 진행. 실패 파일에서 나올 칸은 `unavailable`, `warnings`에 실패 파일 | `announcement_files.parse_status` |
 | 다운로드·파싱 실패 (전부) | `status = failed`, 실패 사유와 원문 링크 표시. 기본 양식 자동 적용 안 함 | `error_code` |
 | 근거 검증 실패 | 그 그룹 1회 재추출 → 그래도 실패한 값은 버리고 `warnings` | `warnings` |
-| 비용 상한 도달 | 남은 그룹 생략, 검증된 결과만 저장, `warnings: cost_cap_reached` | `llm_calls` 합계 |
+| (P1) 비용 상한 도달 | 남은 그룹 생략, 검증된 결과만 저장, `warnings: cost_cap_reached` | `llm_calls` 합계 |
 | 분석 중 워커 재시작 | 시작 시 `running` → `failed`(`worker_restarted`), `queued` → 다시 큐 | `error_code` |
-| 계획서 첫 생성 중 비용 상한 | `failed`(`cost_cap_reached`) | `llm_calls` 합계 |
-| 평가·개선 중 비용 상한 | 개선 중단, 현재 버전으로 `done`, 미평가 섹션 표시, `warnings: cost_cap_reached` | `warnings` |
+| (P1) 계획서 첫 생성 중 비용 상한 | `failed`(`cost_cap_reached`) | `llm_calls` 합계 |
+| (P1) 평가·개선 중 비용 상한 | 개선 중단, 현재 버전으로 `done`, 미평가 섹션 표시, `warnings: cost_cap_reached` | `warnings` |
 | 평가 인용 무효 | 그 항목 1회 재평가 → 또 무효면 등급 없이 "평가 실패" 표시 | `evaluation.invalid` |
 | 개선 중 없는 사실 필요 | 개선하지 않고 `needs_info` 질문으로 전환 | `needs_info` |
 | 계획서 생성 중 워커 재시작 | `running` → `failed`(`worker_restarted`), 저장된 버전은 유지, `queued` → 다시 큐 | `error_code` |
@@ -852,14 +852,14 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
 - [x] CAPTCHA: MVP 제외 (하루 한도로 충분)
 - [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
-- [x] 작업별 비용 상한 값 `ANALYSIS_COST_CAP_USD` = 0.05 (D5 실측 후 조정)
+- [x] 작업별 비용 상한 `ANALYSIS_COST_CAP_USD`: MVP 제외(P1). MVP는 OpenAI 프로젝트 월 예산 한도로 대신. 만들 때 시작값 0.05
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
 - [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D3)
 - [x] 시작 모델: `LLM_SMALL`·`LLM_MAIN` = `gpt-6-luna`, `LLM_EVAL` = `gpt-6-sol`. 버전 고정 ID는 D1에 콘솔에서 확인
 - [ ] D8 Eval 후 계획서 생성 모델 교체(Luna → Sol) 여부와 평가 3회 중앙값 사용 여부
 - [x] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견): MVP 제외, OpenAI 하나로 유지. 나중에 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
-- [x] 계획서 비용 상한 `PLAN_COST_CAP_USD` = 0.5 (D5 실측 후 조정)
+- [x] 계획서 비용 상한 `PLAN_COST_CAP_USD`: MVP 제외(P1). 만들 때 시작값 0.5
 - [ ] 없는 숫자 검사 예외 목록 확정 (시연 계획서로 오탐 확인)
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
 - [ ] 의미 검색 거리 기준선 (예: 0.5 넘으면 제외) — 검색 Eval 20문항으로 결정
