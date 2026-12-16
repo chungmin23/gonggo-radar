@@ -14,7 +14,7 @@
 ## 1. 문서 개요
 
 ### 1-1. 목적
-- 공고 레이더 MVP를 **어떻게 구현할지** 팀원 4명이 같은 기준으로 개발할 수 있게 정합니다. 무엇을 만드는지는 [PRD](PRD.md)에 있습니다.
+- 공고 레이더 MVP를 **어떻게 구현할지** 팀원 3명이 같은 기준으로 개발할 수 있게 정합니다. 무엇을 만드는지는 [PRD](PRD.md)에 있습니다.
 - 이 문서가 정하는 것: 시스템 구성, 모듈 경계, 기능별 데이터 흐름, 성능 기준, 보안, 오류 처리, 배포.
 - 함께 보는 문서: API 요청·응답은 [API_SPEC.md](API_SPEC.md), 테이블·인덱스·RLS는 [DATA_MODEL.md](DATA_MODEL.md), 요구사항·테스트 추적은 [REQUIREMENTS.md](REQUIREMENTS.md).
 - 문서 사이에 충돌이 있으면 **DATA_MODEL(스키마) > API_SPEC(계약) > TRD(흐름)** 순서로 따르고, 발견한 사람이 나머지를 고칩니다.
@@ -22,12 +22,12 @@
 ### 1-2. 범위
 | 기능 | 담당 | 상태 |
 |---|---|---|
-| 공고 수집 | P1 | 작성 |
-| 공고 검색 | P1 | 작성 |
-| 사용자 구분 (익명 로그인) | P3 | 작성 |
-| 공고 분석 (Workflow A) | P2 | 작성 |
-| 기업 정보·자격 판정 (Workflow B) | P3 | 작성 |
-| 사업계획서 (Workflow C) | P4 | 작성 |
+| 공고 수집 | A | 작성 |
+| 공고 검색 | A | 작성 |
+| 사용자 구분 (익명 로그인) | A | 작성 |
+| 공고 분석 (Workflow A) | B | 작성 |
+| 기업 정보 A · 자격 판정 B (Workflow B) | A · B | 작성 |
+| 사업계획서 (Workflow C) | C | 작성 |
 
 ### 1-3. 용어
 | 용어 | 설명 |
@@ -142,7 +142,7 @@ apps/api (FastAPI, 항상 켜진 인스턴스 1대)
    ├─ collect/store.py         upsert, content_hash 비교, 첨부 동기화
    ├─ collect/dedup.py         중복 연결
    ├─ collect/embed.py         임베딩 생성
-   └─ (6단계) auth/cleanup.py 호출만 — 익명 계정 정리는 P3 담당 (FR-USR-07, P2라 MVP에서는 호출 안 함)
+   └─ (6단계) auth/cleanup.py 호출만 — 익명 계정 정리는 A 담당 (FR-USR-07, 우선순위 P2라 MVP에서는 호출 안 함)
    │
    ├──▶ 공공데이터포털 API (기업마당, K-Startup)
    ├──▶ OpenAI Embeddings API
