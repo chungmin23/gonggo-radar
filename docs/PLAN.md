@@ -45,9 +45,9 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 
 | 설정 | 기본값 | 바꾸는 경우 |
 |---|---|---|
-| `LLM_SMALL` | 확정 필요 (작고 빠른 모델) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
-| `LLM_MAIN` | 확정 필요 (회의 후보: LUNA, 실제 모델 ID 확인 필요) | 조건 추출 · 계획서 생성 · 개선 |
-| `LLM_EVAL` | 확정 필요 (`LLM_MAIN`과 다른 상위 모델. 회의 후보: SOL, 실제 모델 ID 확인 필요) | 계획서 평가 |
+| `LLM_SMALL` | `gpt-6-luna` (가장 작고 빠른 등급) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
+| `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
+| `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
@@ -58,7 +58,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
-- 모델 이름은 코드 기본값이 확정되기 전까지 `.env`에 적어 씁니다.
+- 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다. 별칭(버전 없는 이름)은 OpenAI가 버전을 올리면 결과가 바뀌어 Eval 비교가 깨집니다.
 
 - 웹 선택값: CAPTCHA를 쓰면 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 추가.
 
@@ -234,7 +234,7 @@ TRD 10장의 열린 항목을 **언제까지, 누가** 정할지 배정합니다
 
 | 기한 | 결정할 것 | 담당 |
 |---|---|---|
-| D1 | 워커 배포처(잠들지 않음·1대), 시작 모델(`LLM_SMALL`·`LLM_MAIN`·`LLM_EVAL` 실제 ID, 평가 모델 제공사), 하루 한도 값, CAPTCHA 여부, 실패 알림 채널 | 전원 |
+| D1 | 워커 배포처(잠들지 않음·1대), 시작 모델의 버전 고정 ID 확인(1-2 선택 설정), 하루 한도 값, CAPTCHA 여부, 실패 알림 채널 | 전원 |
 | D2 | `pg_trgm` 한글 동작 확인, 기업마당 단건 조회 지원 여부, K-Startup 분야 전체 값, 실제 수집 데이터의 `region` null 비율 기록 | P1 · P2 |
 | D3 | HWP 파싱 방식, 고정 필드 8개·정해진 키 8종, KSIC 매핑 방식(LLM / 사전) | P2 · P3 |
 | D5 | 비용 상한 값(분석·계획서), "다시 분석" 차감 여부 | P2 · P4 |

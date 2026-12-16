@@ -140,7 +140,7 @@
 | DB | Supabase PostgreSQL + RLS, pgvector(의미 검색), pg_trgm(키워드 검색) | 테이블 16개 ([DATA_MODEL.md](DATA_MODEL.md)) |
 | 인증 | Supabase Auth 익명 로그인, 워커는 JWKS로 토큰 검증 | 로그인 화면 없음 |
 | 파일 | Supabase Storage (비공개 버킷) | 첨부 원본 보관 |
-| LLM | OpenAI — 임베딩, Structured Output(질문 해석·구간 분류·추출·정성 의견·생성·평가) | 생성 모델 ≠ 평가 모델, 모델명 확정 필요 |
+| LLM | OpenAI — 임베딩, Structured Output(질문 해석·구간 분류·추출·정성 의견·생성·평가) | 생성 모델(GPT-6 Luna) ≠ 평가 모델(GPT-6 Sol) |
 | 문서 처리 | HWPX(표준 라이브러리), HWP(hwp5txt 계열), PDF 파서, python-docx(내보내기) | |
 | 스키마 | Pydantic 단일 원본 → Structured Output · JSONB 검증 · OpenAPI → TS 타입 | |
 | 외부 데이터 | 공공데이터포털 기업마당·K-Startup API | 인증키 1개로 둘 다 사용 |

@@ -788,14 +788,14 @@ supabase.from('business_plans')
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/embeddings` |
-| 모델 | 확정 필요 |
+| 모델 | `EMBEDDING_MODEL` (`text-embedding-3-small`, 1536차원) |
 | 입력 | 공고당 `[제목] [분야] [대상] [요약] [해시태그]`, 요청당 최대 100건 |
 
 ### 10-4. OpenAI 질문 해석 (검색)
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | `LLM_SMALL` (작은 모델, 확정 필요) |
+| 모델 | `LLM_SMALL` (`gpt-6-luna`) |
 | 타임아웃 | 3초 |
 | 출력 스키마 | `{ query_type: "keyword" \| "sentence" \| "question", keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
 
@@ -803,7 +803,7 @@ supabase.from('business_plans')
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | 구간 분류 보조 `LLM_SMALL`, 그룹별 추출 `LLM_MAIN` (확정 필요) |
+| 모델 | 구간 분류 보조 `LLM_SMALL`, 그룹별 추출 `LLM_MAIN` (둘 다 `gpt-6-luna`) |
 | 출력 스키마 | `schemas/analysis_v1.py`의 그룹별 Pydantic 모델 |
 | 입력 | 그룹 관련 구간만, 줄마다 `[file_id:line]` 표시, 문서 텍스트는 구분자로 감쌈 |
 | 기록 | 호출마다 `llm_calls` (purpose `analysis_segment` / `analysis_extract` / `analysis_reextract`, `job_id`) |
@@ -819,7 +819,7 @@ supabase.from('business_plans')
 | 항목 | 값 |
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
-| 모델 | `LLM_SMALL` (확정 필요) |
+| 모델 | `LLM_SMALL` (`gpt-6-luna`) |
 | 입력 | 조건 원문·근거 인용 + 기업 정보 (판정 필드, `plan_info` 요약) |
 | 출력 스키마 | `{ leaning: "likely_met" \| "likely_unmet" \| "unclear", reason: string, company_fields: string[] }` |
 | 기록 | `llm_calls` (purpose `eligibility_opinion`), 결과는 `eligibility_opinions` |
@@ -827,7 +827,7 @@ supabase.from('business_plans')
 ### 10-8. OpenAI 사업계획서 생성·평가
 | 항목 | 생성·개선 | 평가 |
 |---|---|---|
-| 모델 | `LLM_MAIN` | `LLM_EVAL` (생성과 다른 상위 모델) |
+| 모델 | `LLM_MAIN` (`gpt-6-luna`) | `LLM_EVAL` (`gpt-6-sol`, 생성보다 상위 등급) |
 | 설정 | | temperature 0, Structured Output |
 | 입력 | 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
 | 출력 | `{ text, needs_info[] }` | `{ official[], rubric[ {item, grade, quote, reason, suggestion} ], needs_info[] }` |

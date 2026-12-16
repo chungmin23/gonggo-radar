@@ -287,18 +287,18 @@ Browser
 | 워커 토큰 검증 | PyJWT (JWKS) | 확정 필요 | access token 서명·만료 검증 | 요청마다 Supabase 호출 없이 로컬 검증 |
 | 남용 방지 (선택) | Cloudflare Turnstile | — | 익명 로그인 시 CAPTCHA | Supabase Auth가 기본 지원 |
 | 키워드 검색 | PostgreSQL `pg_trgm` (GIN trigram 인덱스 + `ILIKE`) | Supabase 기본 제공 | 제목·요약 부분 일치 | 기본 전문 검색은 한국어 형태소를 몰라 "농업"으로 "스마트농업"을 못 찾음. 형태소 분석기 설치 불필요 |
-| 질문 해석 LLM | OpenAI 작은 모델 + Structured Output | 모델 확정 필요 | 질문 → 키워드·필터 | 빠르고 저렴, 응답 형식 고정 |
-| 추출 LLM | OpenAI + Structured Output (`LLM_MAIN`), 구간 분류 보조는 작은 모델(`LLM_SMALL`) | 모델 확정 필요 | 그룹별 추출, 애매한 구간 분류 | Pydantic 스키마를 그대로 출력 형식으로 사용 |
+| 질문 해석 LLM | OpenAI 작은 모델 + Structured Output (`LLM_SMALL`) | `gpt-6-luna` | 질문 → 키워드·필터 | 빠르고 저렴, 응답 형식 고정 |
+| 추출 LLM | OpenAI + Structured Output (`LLM_MAIN`), 구간 분류 보조는 작은 모델(`LLM_SMALL`) | `gpt-6-luna` | 그룹별 추출, 애매한 구간 분류 | Pydantic 스키마를 그대로 출력 형식으로 사용 |
 | HWPX 파서 | Python 표준 라이브러리 (zipfile + xml) | — | 텍스트·표 추출 | 외부 의존성 없음 (테스트에서 확인) |
 | HWP 파서 | pyhwp(hwp5txt) 계열, 필요 시 HWP→PDF 변환 | 확정 필요 (D3) | 텍스트 추출 | 기업마당 첨부 최다 형식 |
 | PDF 파서 | 확정 필요 (pypdf / pdfplumber 등) | 확정 필요 | 텍스트 + 페이지 번호 | |
 | 파일 저장 | Supabase Storage (비공개 버킷) | — | 첨부 원본 보관 | 다운로드 토큰 만료 대비, DB와 같은 곳 |
 | 자격 판정 | 순수 Python (규칙 엔진 직접 구현) | — | 조건 비교·4단계 판정 | 연산자 7종·AND/OR 1단계라 라이브러리 불필요, 결과가 결정적 |
-| 정성 의견 LLM | OpenAI + Structured Output (`LLM_SMALL`) | 모델 확정 필요 | custom 정성 조건 의견 | 근거 필드를 강제하는 출력 형식 |
+| 정성 의견 LLM | OpenAI + Structured Output (`LLM_SMALL`) | `gpt-6-luna` | custom 정성 조건 의견 | 근거 필드를 강제하는 출력 형식 |
 | 워크플로 | LangGraph | 확정 필요 | 계획서 생성·평가·개선 루프 | 반복·분기가 있는 유일한 워크플로 |
 | 문서 내보내기 | python-docx | 확정 필요 | 계획서 DOCX 생성 | 순수 Python, 한글 프로그램·Word에서 열림. HWPX 채우기는 P2 |
-| 생성 LLM | OpenAI (`LLM_MAIN`) | 모델 확정 필요 | 섹션 생성·개선 | |
-| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 | 모델 확정 필요 | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
+| 생성 LLM | OpenAI (`LLM_MAIN`) | `gpt-6-luna` | 섹션 생성·개선 | |
+| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 | `gpt-6-sol` | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
 |  |  |  |  |  |
 
 ---
@@ -702,9 +702,9 @@ finalize    status = done, needs_info 모음 저장
 
 | 설정 | 기본값 | 바꾸는 경우 |
 |---|---|---|
-| `LLM_SMALL` | 확정 필요 (작고 빠른 모델) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
-| `LLM_MAIN` | 확정 필요 (회의 후보: LUNA, 실제 모델 ID 확인 필요) | 조건 추출 · 계획서 생성 · 개선 |
-| `LLM_EVAL` | 확정 필요 (`LLM_MAIN`과 다른 상위 모델. 회의 후보: SOL, 실제 모델 ID 확인 필요) | 계획서 평가 |
+| `LLM_SMALL` | `gpt-6-luna` (가장 작고 빠른 등급) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
+| `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
+| `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
@@ -856,8 +856,9 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
 - [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D3)
-- [ ] 시작 모델 확정: `LLM_SMALL`·`LLM_MAIN`·`LLM_EVAL` 실제 모델 ID (D1). D8 Eval 후 교체 여부와 평가 3회 중앙값 사용 여부 결정
-- [ ] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견). 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
+- [x] 시작 모델: `LLM_SMALL`·`LLM_MAIN` = `gpt-6-luna`, `LLM_EVAL` = `gpt-6-sol`. 버전 고정 ID는 D1에 콘솔에서 확인
+- [ ] D8 Eval 후 계획서 생성 모델 교체(Luna → Sol) 여부와 평가 3회 중앙값 사용 여부
+- [x] 평가 모델에 다른 회사 모델(Claude 등)을 섞을지 (멘토 의견): MVP 제외, OpenAI 하나로 유지. 나중에 섞으면 함께 바뀌는 것: `ANTHROPIC_API_KEY` 비밀값 추가(PLAN 1-2), `llm/client.py` 다중 제공사 지원·비용 기록, Structured Output 방식 차이, 2-1 구성도·3장 기술 스택의 "OpenAI" 표기
 - [ ] 계획서 비용 상한 `PLAN_COST_CAP_USD` (OpenAI 예산 확정 후)
 - [ ] 없는 숫자 검사 예외 목록 확정 (시연 계획서로 오탐 확인)
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
