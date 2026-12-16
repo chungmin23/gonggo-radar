@@ -160,7 +160,7 @@ Browser
 apps/worker (FastAPI)                       ▼
    ├─ search/router.py       요청 검증, 한도 확인(auth/quota.py)
    ├─ search/interpret.py    질문 해석: 작은 LLM + Structured Output → query_type, keywords, filters
-   ├─ search/embed_query.py  질문 임베딩 (SEARCH_EMBEDDING_MODEL)
+   ├─ search/embed_query.py  질문 임베딩 (EMBEDDING_MODEL)
    ├─ search/retrieve.py     키워드 RPC + 의미 RPC 병렬 호출
    ├─ search/fuse.py         RRF로 합치기, duplicate_of로 묶기
    ├─ search/browse.py       질문 없는 목록 (필터 + 마감 임박순)
@@ -364,7 +364,7 @@ Browser
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
      - 실패·타임아웃 → keywords = [질문 원문], 필터는 사용자 값만 (검색은 계속)
-   3-b. embed_query: 질문 원문을 SEARCH_EMBEDDING_MODEL로 임베딩
+   3-b. embed_query: 질문 원문을 EMBEDDING_MODEL로 임베딩
      - 실패 → 의미 검색 생략, 키워드 검색만
 4. 두 결과가 모두 오면 (해석의 필터가 두 검색에 다 필요) 다음 단계로
 5. retrieve (병렬, 같은 필터, 각 상위 50건)
@@ -689,7 +689,7 @@ finalize    status = done, needs_info 모음 저장
 | 대상 | 배포처 | 트리거 | 필요한 환경변수 |
 |---|---|---|---|
 | apps/web | Vercel | main 병합 시 | 필수 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_WORKER_URL` · 선택 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (CAPTCHA) |
-| apps/worker | **잠들지 않는 플랜, 인스턴스 1대** (Railway / Fly 최소 1대 유지 / Render 유료 중 확정 필요, Docker). 프로세스도 1개 (`uvicorn --workers 1`) | main 병합 시 | 필수 `DATA_GO_KR_KEY`, `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET` · 그 외는 6-1 선택 설정 |
+| apps/worker | **잠들지 않는 플랜, 인스턴스 1대** (Railway / Fly 최소 1대 유지 / Render 유료 중 확정 필요, Docker). 프로세스도 1개 (`uvicorn --workers 1`) | main 병합 시 | 필수 `DATA_GO_KR_KEY`, `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `WEB_ORIGIN`(웹 Vercel 주소) · 그 외는 6-1 선택 설정 |
 | DB 마이그레이션 | Supabase (CLI `supabase db push`) | main 병합 시 CI 작업 (수동 승인 단계 포함) | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` (GitHub Secrets) |
 | Supabase Storage | 대시보드 또는 마이그레이션 | 최초 1회 | 비공개 버킷 `announcement-files` 생성 (public 끔) |
 | Supabase Auth 설정 | 대시보드 (수동) | 최초 1회 | Anonymous sign-ins 켜기, 익명 로그인 IP 제한, CAPTCHA(선택) |
@@ -697,7 +697,7 @@ finalize    status = done, needs_info 모음 저장
 
 
 ### 6-1. 선택 설정 (코드 기본값)
-환경변수는 **비밀값만 필수**입니다. 모델 이름·수집 시각 등은 아래처럼 코드 기본값을 두고, 바꿀 때만 같은 이름의 환경변수로 덮어씁니다.
+필수 환경변수는 PLAN 1-2의 9개입니다. 모델 이름은 아래처럼 코드 기본값을 두고, 바꿀 때만 같은 이름의 환경변수로 덮어씁니다.
 
 | 설정 | 기본값 | 바꾸는 경우 |
 |---|---|---|
@@ -705,15 +705,15 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
-| `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
-| `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
-| `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
-| `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
-- 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
+- MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
+  - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
+  - 수집 시각 KST 06:00 (`scheduler.py`)
+  - 프롬프트 버전 `PROMPT_VERSION` (프롬프트 파일 옆): 분석 결과·계획서·`llm_calls`에 함께 저장. 프롬프트를 고칠 때 같은 커밋에서 올림. 환경변수로 바꾸면 실제 프롬프트와 기록이 어긋남
+  - Storage 버킷 이름 `announcement-files`: 마이그레이션에서 만드는 이름과 같아야 함
+- P1에서 추가하는 설정: `ALERT_WEBHOOK_URL`(수집 실패 알림. MVP는 `GET /internal/collect/runs`로 확인), `SEARCH_EMBEDDING_MODEL`(임베딩 모델 교체 기간에 검색 모델만 따로 유지)
 - **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)과 하루 한도(`QUOTA_ANALYSIS`·`QUOTA_PLAN`·`QUOTA_REEVAL`, FR-USR-05·06)는 P1이며 만들 때 이 표에 추가합니다. 질문 검색은 1회 약 $0.0001이라 P1에서도 한도 대상이 아닙니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
-- 모델 이름은 코드 기본값이 확정되기 전까지 `.env`에 적어 씁니다.
+- 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다.
 
 ---
 
@@ -766,6 +766,7 @@ finalize    status = done, needs_info 모음 저장
 | 대상 | 규칙 |
 |---|---|
 | `/internal/*` (수동 수집·조회) | `X-Admin-Secret` 헤더가 일치하지 않으면 401 |
+| 워커 CORS | `WEB_ORIGIN`에 적힌 웹 주소만 허용 |
 | `announcements`, `announcement_files` | RLS: 누구나 SELECT, 쓰기 정책 없음 (service role만 쓰기) |
 | `collect_runs` | RLS: 정책 없음 → 웹에서 읽기 불가, 워커만 접근 |
 | `company_profiles` | RLS: 읽기는 샘플(`owner_id is null`) + 내 것, 쓰기는 내 것만 |
@@ -808,8 +809,8 @@ finalize    status = done, needs_info 모음 저장
 | 외부 API 일시 오류 | 3회 재시도 후 해당 출처만 실패 처리, 다른 출처는 계속 | `collect_runs.source_counts.<source>.error` |
 | 정규화 실패 (공고 1건) | 그 공고만 건너뛰고 계속, 건수 기록 | `source_counts.<source>.skipped` |
 | 임베딩 실패 | 공고는 저장 유지. 벡터 행이 없거나 `source_hash`가 달라 다음 실행에서 자동으로 다시 대상이 됨 | 대상 조회 건수 |
-| 임베딩 모델 교체 | `EMBEDDING_MODEL`을 새 모델로 바꿔 수집 실행 → 새 모델 행 생성. 검색 모델(`SEARCH_EMBEDDING_MODEL`)은 다 만든 뒤 전환, 이전 모델 행 삭제 | 모델별 행 수 |
-| 수집 전체 실패 | `status=failed`, `error` 기록. `ALERT_WEBHOOK_URL`이 있으면 알림 전송 | 워커 로그, `GET /internal/collect/runs`, 알림 |
+| (P1) 임베딩 모델 교체 | `SEARCH_EMBEDDING_MODEL`을 추가해 이전 모델로 고정 → `EMBEDDING_MODEL`을 새 모델로 바꿔 수집 실행 → 새 모델 행 생성 → 다 만든 뒤 검색 모델 전환, 이전 모델 행 삭제 | 모델별 행 수 |
+| 수집 전체 실패 | `status=failed`, `error` 기록. (P1) `ALERT_WEBHOOK_URL` 알림 전송 | 워커 로그, `GET /internal/collect/runs`, 알림 |
 | 06:00에 워커가 꺼져 있음 (배포·재시작) | 워커 시작 시 따라잡기 실행 | `trigger = catchup` 행 |
 | 수집 중 워커가 죽음 | running 행이 남아 다음 실행을 막음 → 시작 시 30분 넘은 running 행을 failed 처리 | `error = worker restarted` |
 | 인스턴스·프로세스가 2개 이상 떠서 스케줄러가 둘 | 먼저 시작한 쪽만 실행, 나머지는 unique 제약으로 건너뜀 | 워커 로그 |
@@ -841,7 +842,7 @@ finalize    status = done, needs_info 모음 저장
 
 ## 10. 열린 항목
 - [ ] 워커 배포처 (조건: 잠들지 않음, 인스턴스 1대), Python·주요 라이브러리 버전
-- [x] 실패 알림 채널: MVP는 알림 없이 로그만 (`ALERT_WEBHOOK_URL` 비움). 시연 당일 아침 `GET /internal/collect/runs`로 직접 확인
+- [x] 실패 알림 채널: MVP는 알림 없이 로그만 (`ALERT_WEBHOOK_URL`은 P1). 시연 당일 아침 `GET /internal/collect/runs`로 직접 확인
 - [x] 임베딩 모델: `text-embedding-3-small` (1536차원, `vector(1536)`)
 - [ ] 한 출처만 실패한 실행의 `status` 값 (`partial` 추가 여부)
 - [x] 수집 시각: KST 06:00

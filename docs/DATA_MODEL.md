@@ -321,7 +321,7 @@ erDiagram
 | `source_hash` | text | ❌ | 수집 | 벡터를 만들 때의 `announcements.content_hash`. 다르면 다시 만듦 |
 | `created_at` | timestamptz | ❌ | 수집 | |
 - `announcements`와 분리한 이유: 공고 조회에 벡터(1건당 약 6KB)가 딸려 오지 않게, 모델 교체 중에도 기존 벡터로 검색을 유지하게, 벡터를 웹에 노출하지 않게.
-- 모델을 바꾸는 동안에는 공고 1건에 모델별 행이 2개 있을 수 있습니다. 검색은 `SEARCH_EMBEDDING_MODEL`의 행만 씁니다.
+- 모델을 바꾸는 동안(P1)에는 공고 1건에 모델별 행이 2개 있을 수 있습니다. 검색은 `EMBEDDING_MODEL`의 행만 쓰고, 교체 기간에는 P1의 `SEARCH_EMBEDDING_MODEL`로 이전 모델을 유지합니다.
 
 ### 3-3. `announcement_files` — 첨부파일 1개 = 1행
 | 컬럼 | 타입 | NULL | 채우는 단계 | 설명 |
@@ -807,7 +807,7 @@ $$;
 ```sql
 create function search_vector(
   query_embedding vector(1536),
-  model_name text,                 -- SEARCH_EMBEDDING_MODEL
+  model_name text,                 -- EMBEDDING_MODEL
   open_only boolean default true,
   regions text[] default null,
   categories text[] default null,

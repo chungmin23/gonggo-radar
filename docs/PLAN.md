@@ -25,15 +25,16 @@
 - 공용 결정: Docker Desktop 실행 필요, Node 22, Python 3.12 이상.
 
 ### 1-2. 환경변수
-**꼭 넣어야 하는 것은 비밀값 8개뿐입니다.** `.env.example`로 공유하고 실제 값은 커밋하지 않습니다.
+**꼭 넣어야 하는 것은 9개뿐입니다 (워커 6, 웹 3).** `.env.example`로 공유하고 실제 값은 커밋하지 않습니다.
 
 ```env
-# 워커 (비밀값 5개)
+# 워커 (6개)
 DATA_GO_KR_KEY=              # 공공데이터포털 Decoding 키. 없으면 SERVICE_KEY를 읽음 (기존 .env 호환)
 OPENAI_API_KEY=
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_SERVICE_ROLE_KEY=   # npx supabase start 출력값
-ADMIN_SECRET=                # 수동 수집 API용 임의 문자열
+ADMIN_SECRET=                # 수동 수집·수집 기록 API 잠금용 임의 문자열 (openssl rand -hex 32)
+WEB_ORIGIN=http://localhost:3000  # CORS 허용 웹 주소. 운영은 Vercel 주소 (쉼표로 여러 개)
 
 # 웹 (3개, 브라우저에 공개되어도 되는 값만)
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
@@ -49,13 +50,13 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
-| `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
-| `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
-| `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
-| `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
-- 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
+- MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
+  - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
+  - 수집 시각 KST 06:00 (`scheduler.py`)
+  - 프롬프트 버전 `PROMPT_VERSION` (프롬프트 파일 옆): 분석 결과·계획서·`llm_calls`에 함께 저장. 프롬프트를 고칠 때 같은 커밋에서 올림. 환경변수로 바꾸면 실제 프롬프트와 기록이 어긋남
+  - Storage 버킷 이름 `announcement-files`: 마이그레이션에서 만드는 이름과 같아야 함
+- P1에서 추가하는 설정: `ALERT_WEBHOOK_URL`(수집 실패 알림. MVP는 `GET /internal/collect/runs`로 확인), `SEARCH_EMBEDDING_MODEL`(임베딩 모델 교체 기간에 검색 모델만 따로 유지)
 - **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)과 하루 한도(`QUOTA_ANALYSIS`·`QUOTA_PLAN`·`QUOTA_REEVAL`, FR-USR-05·06)는 P1이며 만들 때 이 표에 추가합니다. 질문 검색은 1회 약 $0.0001이라 P1에서도 한도 대상이 아닙니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
 - 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다. 별칭(버전 없는 이름)은 OpenAI가 버전을 올리면 결과가 바뀌어 Eval 비교가 깨집니다.
 
