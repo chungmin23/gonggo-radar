@@ -1,20 +1,20 @@
 # 공고 레이더 TRD (기술 요구사항 명세)
 
-> 무엇을 만드는지는 [PRD](../공고레이더-PRD.md), 이 문서는 **어떻게 구현할지**를 다룹니다.
+> 무엇을 만드는지는 [PRD](PRD.md), 이 문서는 **어떻게 구현할지**를 다룹니다.
 
 | 항목 | 내용 |
 |---|---|
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 작성 범위 | 공고 수집, 사용자 구분(익명 로그인), 공고 검색, 공고 분석, 기업 정보·자격 판정, 사업계획서 (전체) |
-| 관련 문서 | [PRD.md](PRD.md) · [REQUIREMENTS.md](REQUIREMENTS.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) · [기획](../공고레이더-기획.md) |
+| 관련 문서 | [PRD.md](PRD.md) · [REQUIREMENTS.md](REQUIREMENTS.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) |
 
 ---
 
 ## 1. 문서 개요
 
 ### 1-1. 목적
-- 공고 레이더 MVP를 **어떻게 구현할지** 팀원 4명이 같은 기준으로 개발할 수 있게 정합니다. 무엇을 만드는지는 [PRD](../공고레이더-PRD.md), 결정 배경은 [기획](../공고레이더-기획.md)에 있습니다.
+- 공고 레이더 MVP를 **어떻게 구현할지** 팀원 4명이 같은 기준으로 개발할 수 있게 정합니다. 무엇을 만드는지는 [PRD](PRD.md)에 있습니다.
 - 이 문서가 정하는 것: 시스템 구성, 모듈 경계, 기능별 데이터 흐름, 성능 기준, 보안, 오류 처리, 배포.
 - 함께 보는 문서: API 요청·응답은 [API_SPEC.md](API_SPEC.md), 테이블·인덱스·RLS는 [DATA_MODEL.md](DATA_MODEL.md), 요구사항·테스트 추적은 [REQUIREMENTS.md](REQUIREMENTS.md).
 - 문서 사이에 충돌이 있으면 **DATA_MODEL(스키마) > API_SPEC(계약) > TRD(흐름)** 순서로 따르고, 발견한 사람이 나머지를 고칩니다.
@@ -276,7 +276,7 @@ Browser
 | 마이그레이션 | Supabase CLI | 확정 필요 | 스키마 변경 적용 | 로컬·운영 같은 SQL |
 | 워커 | Python + FastAPI | 확정 필요 | 수집 엔드포인트, 이후 분석·생성 | HWP 파서 등 Python 생태계 필요 |
 | HTTP 클라이언트 | httpx | 확정 필요 | 외부 API 호출 (타임아웃·재시도) | async 지원 |
-| 데이터 모델 | Pydantic | v2 | 정규화 결과 검증, OpenAPI 타입 원본 | 스키마 단일 원본 (기획 3-2) |
+| 데이터 모델 | Pydantic | v2 | 정규화 결과 검증, OpenAPI 타입 원본 | 스키마 단일 원본 |
 | DB | Supabase PostgreSQL + pgvector | 확정 필요 | 공고 저장, 공고 벡터 검색 | DB·Auth·Storage 한 곳 |
 | 임베딩 | OpenAI Embeddings | 모델 확정 필요 | 공고당 벡터 1개 | 생성 LLM과 같은 제공사 |
 | 스케줄러 | APScheduler (`AsyncIOScheduler`, 워커 프로세스 안) | 확정 필요 | 매일 수집 실행 | 외부 설정 없음, KST로 정확한 시각 지정 |

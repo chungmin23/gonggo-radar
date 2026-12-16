@@ -5,7 +5,7 @@
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 작성 범위 | 공고 수집, 사용자 구분(익명 로그인), 공고 검색, 공고 분석, 기업 정보·자격 판정, 사업계획서 (전체) |
-| 관련 문서 | [PRD.md](PRD.md) · [PRD](../공고레이더-PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) |
+| 관련 문서 | [PRD.md](PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) |
 
 **ID 규칙:** `FR-<기능>-<번호>`, `NFR-<기능>-<번호>`, `US-<기능>-<번호>`, `TC-<기능>-<번호>`
 기능 코드: `COL` 수집 · `SRC` 검색 · `USR` 사용자 · `CO` 기업 · `ANA` 분석 · `ELG` 자격 판정 · `PLN` 계획서

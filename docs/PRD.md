@@ -5,7 +5,7 @@
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 팀 / 기간 | 4명 / 2주 |
-| 관련 문서 | [REQUIREMENTS.md](REQUIREMENTS.md) (FR 상세) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) · 상세 PRD [공고레이더-PRD.md](../공고레이더-PRD.md) · 화면 프로토타입 [prototype.html](prototype.html) |
+| 관련 문서 | [REQUIREMENTS.md](REQUIREMENTS.md) (FR 상세) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [DATA_MODEL.md](DATA_MODEL.md) · 화면 프로토타입 [prototype.html](prototype.html) |
 
 ---
 

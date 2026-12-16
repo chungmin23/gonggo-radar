@@ -5,7 +5,7 @@
 | 버전 | v0.1 |
 | 작성일 | 2026-12-13 |
 | 작성 범위 | 공고 수집, 사용자 구분, 공고 검색, 공고 분석, 기업 정보·자격 판정, 사업계획서 (전체) |
-| 관련 문서 | [PRD.md](PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) · [기획 3-3](../공고레이더-기획.md) |
+| 관련 문서 | [PRD.md](PRD.md) · [TRD.md](TRD.md) · [API_SPEC.md](API_SPEC.md) |
 
 ---
 

@@ -96,6 +96,13 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 
 **완료 기준:** TC-USR-01(첫 방문 익명 계정 생성), 로컬 `db reset` 후 테이블·RLS 확인.
 
+**D1 전 준비 파일 (아직 저장소에 없음):** 아래 파일이 있어야 다른 담당이 기다리지 않고 시작할 수 있습니다. 위치는 `apps/worker/tests/fixtures/`.
+
+| 파일 | 용도 | 담당 |
+|---|---|---|
+| `analysis-example-128244.json` | 분석 결과 가짜 데이터. P3·P4가 분석 완성 전에 개발 | P2 |
+| `bizinfo-response.json`, `kstartup-response.json` | 수집 API 저장 응답. 오프라인 테스트·적재 | P1 |
+
 ### 단계 1. 공고 수집 (D5–D6, P1)
 | 작업 | 위치 | FR |
 |---|---|---|
