@@ -17,10 +17,10 @@
 ```bash
 npx supabase start          # 로컬 DB·Auth·Storage (Docker 필요)
 npx supabase db reset       # 마이그레이션 전체 재적용 + 시드
-cd apps/worker && uvicorn main:app --reload   # 워커 127.0.0.1:8000
-cd apps/worker && pytest    # 워커 테스트
-pnpm dev                    # 웹 127.0.0.1:3000
-pnpm gen:types              # 워커 OpenAPI → apps/web/lib/types/worker.ts
+cd apps/worker && uvicorn main:app --reload   # 백엔드 서버 실행 127.0.0.1:8000
+cd apps/worker && pytest    # 백엔드 테스트
+pnpm dev                    # 웹 실행 127.0.0.1:3000
+pnpm gen:types              # 백엔드 OpenAPI → apps/web/lib/types/worker.ts
 ```
 
 ## 폴더 구조
