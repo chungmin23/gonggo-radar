@@ -159,7 +159,7 @@ Browser
                                             │
 apps/worker (FastAPI)                       ▼
    ├─ search/router.py       요청 검증, 한도 확인(auth/quota.py)
-   ├─ search/interpret.py    질문 해석: 작은 LLM + Structured Output → keywords, filters
+   ├─ search/interpret.py    질문 해석: 작은 LLM + Structured Output → query_type, keywords, filters
    ├─ search/embed_query.py  질문 임베딩 (SEARCH_EMBEDDING_MODEL)
    ├─ search/retrieve.py     키워드 RPC + 의미 RPC 병렬 호출
    ├─ search/fuse.py         RRF로 합치기, duplicate_of로 묶기
@@ -356,9 +356,11 @@ Browser
 1. 웹 → POST /v1/search { query: "농업 관련 지원사업", filters: { region: "전남" } }
 2. router: 토큰 검증 → 한도 확인 (action = search)
 3. interpret (작은 LLM, Structured Output, 타임아웃 3초)
-     → { keywords: ["농업","농식품","스마트팜","귀농","축산"],
+     → { query_type: "sentence", keywords: ["농업","농식품","스마트팜","귀농","축산"],
          filters: { region: null, category_std: null, open_only: true } }
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
+     - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
+       MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
      - 실패·타임아웃 → keywords = [질문 원문], 필터는 사용자 값만 (검색은 계속)
 4. embed_query: 질문 원문을 SEARCH_EMBEDDING_MODEL로 임베딩
      - 실패 → 의미 검색 생략, 키워드 검색만

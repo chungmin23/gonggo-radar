@@ -269,6 +269,7 @@
 {
   "mode": "search",
   "interpreted": {
+    "query_type": "sentence",
     "keywords": ["농업", "농식품", "스마트팜", "귀농", "축산"],
     "filters": { "open_only": true, "region": ["전남"], "category_std": null, "source": null },
     "fallback": false
@@ -300,6 +301,7 @@
 | `mode` | `search`(질문 있음) / `browse`(목록) |
 | `interpreted` | 질문 해석 결과. 화면에 "이렇게 찾았어요" 칩으로 표시. 목록 모드에서는 `null` |
 | `interpreted.fallback` | 질문 해석 실패로 원문을 키워드로 쓴 경우 `true` |
+| `interpreted.query_type` | 질문 유형 `keyword`(단어 나열) / `sentence`(문장) / `question`(물음). MVP는 검색 방식에 쓰지 않고 Eval 유형별 분석용으로만 돌려줌. 해석 실패 시 `null` |
 | `items[].d_day` | 오늘(KST) 기준 남은 일수. 날짜 없는 공고는 `null` (`apply_period_text` 표시) |
 | `items[].analysis_supported` | 기업마당이거나 기업마당 공고와 연결된 경우 `true` |
 | `items[].duplicates` | 같은 공고로 묶인 다른 출처 행 |
@@ -795,7 +797,7 @@ supabase.from('business_plans')
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
 | 모델 | `LLM_SMALL` (작은 모델, 확정 필요) |
 | 타임아웃 | 3초 |
-| 출력 스키마 | `{ keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
+| 출력 스키마 | `{ query_type: "keyword" \| "sentence" \| "question", keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
 
 ### 10-5. OpenAI 공고 분석
 | 항목 | 값 |
