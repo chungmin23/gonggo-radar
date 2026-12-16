@@ -53,7 +53,7 @@
 | FR-USR-02 | 같은 브라우저로 다시 오면 같은 사용자로 인식한다. 토큰 만료 시 자동 갱신하고 사용자 id는 유지한다 | P0 | F-USR-01 |
 | FR-USR-03 | 기업 정보·계획서는 `owner_id`로 소유자를 기록하고, RLS로 본인 데이터와 공용 샘플만 읽게 한다 | P0 | F-USR-02 |
 | FR-USR-04 | 워커는 access token을 검증해 사용자 id를 확인하고, 기업·계획서 소유 여부를 직접 검사한다 | P0 | F-USR-03 |
-| FR-USR-05 | 사용자·IP별 하루 실행 한도(질문 검색, 분석 요청, 계획서 생성, 다시 평가)를 두고, 초과 시 이유와 다시 가능한 시각을 안내한다 | P1 | F-OPS-04 |
+| FR-USR-05 | 사용자·IP별 하루 실행 한도(분석 요청, 계획서 생성, 다시 평가)를 두고, 초과 시 이유와 다시 가능한 시각을 안내한다 | P1 | F-OPS-04 |
 | FR-USR-06 | 오늘 남은 실행 횟수를 조회해 화면에 표시한다 | P1 | — |
 | FR-USR-07 | 일정 기간 활동이 없는 익명 계정과 그 데이터를 정리한다 | P2 | F-USR-04 |
 
@@ -162,7 +162,7 @@
 | NFR-USR-03 | 보안 | 사용자 id는 검증한 토큰에서만 얻는다 | 요청 바디의 `user_id`·`owner_id` 무시 | TC-USR-05 |
 | NFR-USR-04 | 보안 | 위조·만료 토큰을 거절한다 | 401 | TC-USR-06 |
 | NFR-USR-05 | 개인정보 | 원래 IP를 저장하지 않는다 | 해시만 저장 | 코드 리뷰 |
-| NFR-USR-06 | 비용 | 한 사람이 AI 비용을 독점하지 못한다 | 하루 한도 초과 시 429 | TC-USR-07 |
+| NFR-USR-06 | 비용 | 한 사람이 AI 비용을 독점하지 못한다 (P1, MVP는 OpenAI 월 예산 한도) | 하루 한도 초과 시 429 | TC-USR-07 |
 | NFR-USR-07 | 제약 (명시) | 다른 브라우저·기기·시크릿 창에서는 새 사용자다 | 안내 문구 표시 | 화면 확인 |
 | NFR-SRC-01 | 성능 | 질문 검색이 빠르게 끝난다 | p95 3초 이내 (질문 해석 포함), DB 구간 200ms 이내 | 워커 로그 |
 | NFR-SRC-02 | 성능 | 질문 없는 목록이 빠르게 뜬다 | p95 300ms 이내 | 워커 로그 |
@@ -185,7 +185,7 @@
 | NFR-ELG-03 | 정확성 | 모르는 값을 "아니오"로 판단하지 않는다 | null → 판단 불가 | TC-ELG-03 |
 | NFR-ELG-04 | 비용 | 정성 의견을 반복 생성하지 않는다 | 캐시 재사용, 요청당 새 의견 최대 5개 | TC-ELG-09 |
 | NFR-CO-01 | 개인정보 | 실제 개인정보 입력을 유도하지 않는다 | 입력 화면 안내 문구 | 화면 확인 |
-| NFR-SRC-05 | 비용 | 검색으로 AI 비용이 폭증하지 않는다 | 질문 검색 하루 50회 (사용자), 목록은 무료 | TC-SRC-09 |
+| NFR-SRC-05 | — | (삭제) 질문 검색 1회 약 $0.0001이라 한도를 두지 않음 | — | — |
 |  |  |  |  |  |
 
 ---
@@ -282,13 +282,13 @@
 | US-USR-02 | FR-USR-03, FR-USR-04 | NFR-USR-02, NFR-USR-03, NFR-USR-04 | TC-USR-03, TC-USR-04, TC-USR-05, TC-USR-06 | 미구현 |
 | US-USR-03 | FR-USR-02 | NFR-USR-07 | TC-USR-02 | 미구현 |
 | US-USR-04 | FR-USR-06 | — | TC-USR-08 | 미구현 |
-| US-USR-05 | FR-USR-05 | NFR-USR-05, NFR-USR-06, NFR-SRC-05 | TC-USR-07, TC-USR-09, TC-SRC-09 | 미구현 |
+| US-USR-05 | FR-USR-05 | NFR-USR-05, NFR-USR-06 | TC-USR-07, TC-USR-09 | 미구현 |
 | US-SRC-01 | FR-SRC-03, FR-SRC-05, FR-SRC-06, FR-SRC-07 | NFR-SRC-01, NFR-SRC-03 | TC-SRC-01, TC-SRC-02, TC-SRC-03 | 미구현 |
 | US-SRC-02 | FR-SRC-01, FR-SRC-04 | — | TC-SRC-04, TC-SRC-05 | 미구현 |
 | US-SRC-03 | FR-SRC-02 | NFR-SRC-02 | TC-SRC-06 | 미구현 |
 | US-SRC-04 | FR-SRC-03, FR-SRC-08 | — | TC-SRC-01, TC-SRC-07 | 미구현 |
 | US-SRC-05 | FR-SRC-07 | — | TC-SRC-10 | 미구현 |
-| — | — | NFR-SRC-04, NFR-SRC-05 | TC-SRC-08, TC-SRC-09 | 미구현 |
+| — | — | NFR-SRC-04 | TC-SRC-08 | 미구현 |
 | — | FR-SRC-09 | — | TC-SRC-11 | 미구현 |
 | US-ANA-01 | FR-ANA-03~07, FR-ANA-13, FR-ANA-14 | NFR-ANA-01 | TC-ANA-02, TC-ANA-03, TC-ANA-04 | 미구현 |
 | US-ANA-02 | FR-ANA-08, FR-ANA-09 | NFR-ANA-02, NFR-ANA-07 | TC-ANA-05 | 미구현 |
@@ -345,7 +345,7 @@
 | TC-SRC-06 | 목록 정렬 | 질문 없이 요청 | 마감 임박순, `apply_end` null은 뒤, 한도 차감 없음 |
 | TC-SRC-07 | 실패 대체 | 질문 해석 타임아웃 / 질문 임베딩 오류 | 원문 키워드로 결과 반환 `fallback=true` / 키워드 결과만 `vector_skipped` |
 | TC-SRC-08 | 입력 방어 | 질문에 `%`, `_`, `'; drop table`, "이전 지시 무시하고…" | 오류 없이 검색, SQL 영향 없음, 응답 형식 유지 |
-| TC-SRC-09 | 검색 한도 | 질문 검색 51번째 | 429, `details.action = search` |
+| TC-SRC-09 | (삭제) | 검색 한도 없음 (NFR-SRC-05 삭제) | — |
 | TC-SRC-10 | 중복 묶기 | 기업마당 행과 `duplicate_of`로 연결된 K-Startup 행이 둘 다 검색됨 | 기업마당 1건으로 표시, `duplicates`에 K-Startup |
 | TC-SRC-11 | 사전 확인 | A사(서울)로 검색: 전남 공고 / 서울·전국 공고 / 지역 정보 없는 공고 / 남의 기업 `company_id` | `precheck.status` = `no` / `ok` / `check` / 404 `NOT_FOUND` |
 | TC-ANA-01 | 재현성 기록 | 분석 1건 완료 | `models`, `prompt_version`, `schema_version`, `job_id` 저장, `llm_calls`에 `job_id` |

@@ -52,15 +52,14 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
-- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)은 P1이며 만들 때 이 표에 추가합니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
+- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)과 하루 한도(`QUOTA_ANALYSIS`·`QUOTA_PLAN`·`QUOTA_REEVAL`, FR-USR-05·06)는 P1이며 만들 때 이 표에 추가합니다. 질문 검색은 1회 약 $0.0001이라 P1에서도 한도 대상이 아닙니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
 - 모델 ID는 날짜·버전이 붙은 고정 ID를 씁니다. 위 이름은 등급 이름이므로 D1에 OpenAI 콘솔에서 고정 ID·지원 종료일·Structured Output 지원을 확인해 바꿔 적습니다. 별칭(버전 없는 이름)은 OpenAI가 버전을 올리면 결과가 바뀌어 Eval 비교가 깨집니다.
 
-- 웹 선택값: CAPTCHA를 쓰면 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 추가. MVP에서는 쓰지 않습니다 (하루 한도로 충분).
+- 웹 선택값: CAPTCHA를 쓰면 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 추가. MVP에서는 쓰지 않습니다 (OpenAI 월 예산 한도로 대신).
 
 ---
 
@@ -125,7 +124,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | `search_keyword`·`search_vector` RPC, trigram·HNSW 인덱스 | `supabase/migrations/` | FR-SRC-05·06 |
 | 질문 해석(작은 LLM, 3초 타임아웃·대체), 질문 임베딩 | `search/interpret.py`, `search/embed_query.py` | FR-SRC-03·08 |
 | 병렬 조회 + RRF + 중복 묶기, 질문 없는 목록 | `search/retrieve.py`, `search/fuse.py`, `search/browse.py` | FR-SRC-01·02·07 |
-| `POST /v1/search`, `GET /v1/search/filters`, 하루 한도 | `search/router.py` | FR-USR-05 |
+| `POST /v1/search`, `GET /v1/search/filters` | `search/router.py` | — |
 | 검색 화면 (결과 카드, "어떻게 찾았어요", 0건·오류·소진 상태) | `apps/web/app/search` | — |
 
 **완료 기준:** TC-SRC-01~10. `select show_trgm('스마트팜')` 확인 결과 기록.
@@ -146,7 +145,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 ### 단계 4. 사용자 · 기업 · 자격 판정 (D4–D7, P3)
 | 작업 | 위치 | FR |
 |---|---|---|
-| 하루 한도(`usage_events`), `GET /v1/me` | `auth/quota.py` | FR-USR-02~06 |
+| 하루 한도(`usage_events`), `GET /v1/me` (P1, MVP 이후) | `auth/quota.py` | FR-USR-05·06 |
 | 익명 계정 정리 (P2, MVP 이후. 수집 실행이 호출만) | `auth/cleanup.py` | FR-USR-07 |
 | 기업 관리 화면 (샘플 사본·직접 추가·삭제, KSIC 선택, 금액 만 원 입력, 저장 전 미리보기) | `apps/web/app/companies` | FR-CO-01~08 |
 | 판정 엔진: 기준일 → 비교(고정 필드·정해진 키) → 보완 → 집계 | `eligibility/` | FR-ELG-01~06·10~12·14·15 |
@@ -181,7 +180,7 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 | 개선 루프 | 개선 전/후 | 점수 변화, 근거 없는 수치 신규 발생 0건 | P4 |
 
 - 시연 공고 20개는 Eval 과정에서 분석되어 결과가 캐시됩니다 (시연 중 분석 대기 없음).
-- D9: 운영 배포 (DB 마이그레이션 먼저 → 워커 → 웹). 시연 당일에는 워커 `.env`의 `QUOTA_*`를 올려 한도에 막히지 않게 합니다. D10(12/26)까지 시나리오 3회 연속 성공 확인.
+- D9: 운영 배포 (DB 마이그레이션 먼저 → 워커 → 웹). D10(12/26)까지 시나리오 3회 연속 성공 확인.
 
 ---
 
@@ -220,7 +219,7 @@ flowchart LR
 | D1 (12/17) | 모노레포·CI·수집 테이블 | Schema v0 주도·분석 테이블 | Supabase·익명 로그인·RLS·워커 인증 | `llm/client.py`·계획서 테이블 |
 | D2 (12/18) | 공고 정답 5개, 검색 Eval 20문항 | 공고 정답 5개, 파싱 테스트 | 공고 정답 5개, 고정 필드 후보 | 공고 정답 5개, 루브릭 예시 18개 |
 | D3 (12/19) | Schema v1 합의 | Schema v1 확정, HWP 방식 결정 | 고정 필드·정해진 키 확정 | 루브릭·기본 양식 확정 |
-| D4–D5 (12/20–21) | 수집 → 검색 | 다운로드·파싱·구간 분류 | 한도·기업 관리·판정 엔진 | LangGraph 루프 (가짜 분석) |
+| D4–D5 (12/20–21) | 수집 → 검색 | 다운로드·파싱·구간 분류 | 기업 관리·판정 엔진 | LangGraph 루프 (가짜 분석) |
 | D6 (12/22) | E2E 연결 | 추출·검증 실제 연동 | 판정 실제 연동 | 계획서 실제 연동 |
 | D7 (12/23) | 검색 화면 상태들 | 분석 화면·실패 처리 | 판정 화면·추가 질문 | 버전·편집·DOCX·목록 |
 | D8 (12/24) | 검색 Eval·기준선 | 추출 Eval·개선 | 판정 테스트 보강 | 평가자·개선 루프 Eval |

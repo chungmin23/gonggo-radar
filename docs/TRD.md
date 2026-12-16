@@ -355,7 +355,7 @@ Browser
 **질문이 있는 검색**
 ```
 1. 웹 → POST /v1/search { query: "농업 관련 지원사업", filters: { region: "전남" } }
-2. router: 토큰 검증 → 한도 확인 (action = search)
+2. router: 토큰 검증 (질문 검색은 한도 없음)
 3. interpret ∥ embed_query (동시 실행. 임베딩은 원문 질문만 쓰므로 해석을 기다리지 않음)
    3-a. interpret (작은 LLM, Structured Output, 타임아웃 3초)
      → { query_type: "sentence", keywords: ["농업","농식품","스마트팜","귀농","축산"],
@@ -378,13 +378,13 @@ Browser
           (기업마당 행이 결과에 없으면 K-Startup 행을 대표로 남김)
      6-3. 상위 limit건(기본 20, 최대 50)
      6-4. company_id가 있으면 소유 확인(auth/ownership.py) 후 결과마다 precheck 계산 (LLM 없음)
-7. usage_events 기록 (action = search) → 응답
+7. 응답
 ```
 
 **질문 없는 목록 (필터만, 첫 화면)**
 ```
 1. POST /v1/search { query: "", filters: {...} }
-2. browse: LLM·임베딩 호출 없음, 한도 차감 없음
+2. browse: LLM·임베딩 호출 없음
 3. 필터 적용 → 마감 임박순 정렬. 날짜 없는 공고(상시 접수 등)는 뒤로
 4. 중복 묶기 → company_id가 있으면 precheck 계산 → 응답 (offset 페이지네이션)
 ```
@@ -399,7 +399,6 @@ Browser
 
 | 단계 | 읽기 | 쓰기 |
 |---|---|---|
-| 2, 7 | `usage_events` | `usage_events` |
 | 3-a | — | `llm_calls` (purpose = `search_interpret`) |
 | 3-b | — | `llm_calls` (purpose = `search_embed`) |
 | 5-1 | `announcements` | — |
@@ -434,8 +433,8 @@ Component → supabase.from('company_profiles').select()
 1. 웹 lib/api.ts → POST {WORKER_URL}/v1/... (Authorization: Bearer <access token>)
 2. auth/deps.py: JWKS로 서명 검증, aud = "authenticated", exp 확인 → CurrentUser(id = sub)
 3. auth/ownership.py: 요청한 company_id가 owner_id = id 이거나 owner_id is null 인지 확인 → 아니면 404
-4. auth/quota.py: 오늘(KST) usage_events 건수 확인 → 한도 초과 시 429
-5. 작업 실행 → usage_events에 1행 기록, LLM 호출은 llm_calls.user_id = id
+4. (P1) auth/quota.py: 오늘(KST) usage_events 건수 확인 → 한도 초과 시 429
+5. 작업 실행 → (P1) usage_events에 1행 기록, LLM 호출은 llm_calls.user_id = id
 ```
 
 **⑤ 정리 (`auth/cleanup.py`, 수집 실행 6단계에서 호출. FR-USR-07 P2라 MVP 제외)**
@@ -460,10 +459,10 @@ Component → supabase.from('company_profiles').select()
 2. 대상 결정: kstartup + duplicate_of → 연결된 bizinfo 공고 / kstartup 단독 → 422 ANALYSIS_NOT_SUPPORTED
 3. 최신 결과 있음 (analyzed_hash = content_hash, force 아님)          → 200 { status: done }      (차감 없음)
 4. 같은 공고 queued/running 작업 있음                                  → 202 { job_id, joined: true } (차감 없음)
-5. 한도 확인 (usage_events, action = analysis)                         → 초과 시 429
+5. (P1) 한도 확인 (usage_events, action = analysis)                         → 초과 시 429
 6. analysis_jobs INSERT (status = queued, requested_by) — 공고당 대기·실행 중 1건 unique
    - 동시 요청으로 unique 위반 → 4번처럼 기존 작업에 합류
-7. usage_events INSERT → 큐에 넣고 202 { job_id, joined: false }
+7. (P1) usage_events INSERT → 큐에 넣고 202 { job_id, joined: false }
 ```
 
 **파이프라인 (큐에서 꺼낸 작업 1건)**
@@ -606,8 +605,8 @@ status = done, finished_at
 2. 필수 입력이 아직 비어 있으면 400 INPUTS_MISSING (빠진 키 목록)
 3. 자격 재계산: overall = unmet 이고 confirm_unmet ≠ true → 409 ELIGIBILITY_UNMET
 4. 기존 계획서 있음: regenerate ≠ true → 409 PLAN_EXISTS / true → 기존 버전 삭제 후 재사용
-5. 한도 확인 (action = plan) → business_plans UPSERT (status = queued, sections_def 스냅샷,
-   inputs, company_updated_at, analyzed_hash, models, prompt_version) → usage_events → 큐 → 202
+5. (P1) 한도 확인 (action = plan) → business_plans UPSERT (status = queued, sections_def 스냅샷,
+   inputs, company_updated_at, analyzed_hash, models, prompt_version) → (P1) usage_events → 큐 → 202
 ```
 
 **LangGraph (계획서 1건)**
@@ -709,12 +708,11 @@ finalize    status = done, needs_info 모음 저장
 | `SEARCH_EMBEDDING_MODEL` | `EMBEDDING_MODEL`과 같음 | 모델 교체 기간에만 (새 벡터를 다 만든 뒤 전환) |
 | `PROMPT_VERSION` | 코드에 고정된 버전 문자열 | 프롬프트를 고칠 때 코드와 함께 올림 |
 | `COLLECT_CRON` | `0 6 * * *` (KST) | 수집 시각 변경 |
-| `QUOTA_SEARCH` / `QUOTA_ANALYSIS` / `QUOTA_PLAN` / `QUOTA_REEVAL` | 50 / 5 / 3 / 10 (IP별은 5배: 시연 때 여러 명이 같은 IP로 접속) | 시연 당일 `.env`로 올림 |
 | `STORAGE_BUCKET` | `announcement-files` | 거의 바꾸지 않음 |
 | `ALERT_WEBHOOK_URL` | 없음 (알림 끔) | 수집 실패 알림을 받을 때 |
 - 모두 `apps/worker/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - 동시 실행 수(분석 2, 계획서 1)는 설정이 아니라 `analysis/queue.py`의 코드 상수입니다. 워커 1대의 메모리와 OpenAI 속도 제한에 맞춘 값이라 MVP에서 바꿀 일이 없습니다.
-- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)은 P1이며 만들 때 이 표에 추가합니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
+- **MVP 비용 안전장치는 OpenAI 프로젝트 월 예산 한도**(예: $20)입니다. 작업별 비용 상한(`ANALYSIS_COST_CAP_USD`·`PLAN_COST_CAP_USD`, FR-ANA-18·FR-PLN-22)과 하루 한도(`QUOTA_ANALYSIS`·`QUOTA_PLAN`·`QUOTA_REEVAL`, FR-USR-05·06)는 P1이며 만들 때 이 표에 추가합니다. 질문 검색은 1회 약 $0.0001이라 P1에서도 한도 대상이 아닙니다. 루프 횟수가 정해져 있어(개선 최대 2회, 재추출 1회) 한 작업의 비용이 끝없이 늘지 않고, Luna 기준 분석 1건 약 $0.005, 계획서 1건 약 $0.2입니다.
 - 모델 이름은 코드 기본값이 확정되기 전까지 `.env`에 적어 씁니다.
 
 ---
@@ -774,9 +772,9 @@ finalize    status = done, needs_info 모음 저장
 | `business_plans`, `plan_section_versions` | RLS: 내 것만 읽기, 쓰기는 워커만 (웹 삭제는 내 것만 허용) |
 | `usage_events` | RLS: 정책 없음 → 워커만 접근 |
 | 워커 `/v1/*` | 유효한 access token 필수 (없거나 만료·위조 시 401). 남의 기업·계획서는 404 (존재 여부도 숨김) |
-| 익명 로그인 남용 | Supabase 익명 로그인 IP별 제한, CAPTCHA(선택), 사용자·IP별 하루 한도 |
-| `POST /v1/search` | 유효한 access token 필수. 질문 있는 검색은 하루 한도(`search`) 적용 |
-| 분석 API | 유효한 access token 필수. 새 작업 생성 시에만 하루 한도(`analysis`) 적용. 작업 상태는 누구나 job_id로 조회 가능 (공유 데이터, 개인 정보 없음) |
+| 익명 로그인 남용 | Supabase 익명 로그인 IP별 제한, CAPTCHA(선택), 사용자·IP별 하루 한도(P1). MVP는 OpenAI 월 예산 한도 |
+| `POST /v1/search` | 유효한 access token 필수. 한도 없음 (질문 검색 1회 약 $0.0001) |
+| 분석 API | 유효한 access token 필수. (P1) 새 작업 생성 시에만 하루 한도(`analysis`) 적용. 작업 상태는 누구나 job_id로 조회 가능 (공유 데이터, 개인 정보 없음) |
 | `announcement_analysis` | RLS: 누구나 SELECT, 쓰기는 service role만 |
 | `analysis_jobs`, `llm_calls` | RLS: 정책 없음 → 워커만 |
 | `eligibility_opinions` | RLS: 정책 없음 → 워커만 (판정 응답에 포함) |
@@ -848,9 +846,9 @@ finalize    status = done, needs_info 모음 저장
 - [ ] 한 출처만 실패한 실행의 `status` 값 (`partial` 추가 여부)
 - [x] 수집 시각: KST 06:00
 - [ ] 성능 기준 수치 팀 확인
-- [x] 하루 한도 값: 검색 50 · 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 5배. 시연 당일은 `.env`로 올림
+- [x] 하루 한도: MVP 제외(P1). 만들 때 시작값 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 5배. 질문 검색은 한도 대상 아님
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
-- [x] CAPTCHA: MVP 제외 (하루 한도로 충분)
+- [x] CAPTCHA: MVP 제외 (OpenAI 월 예산 한도로 대신)
 - [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
 - [x] 작업별 비용 상한 `ANALYSIS_COST_CAP_USD`: MVP 제외(P1). MVP는 OpenAI 프로젝트 월 예산 한도로 대신. 만들 때 시작값 0.05
 - [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`

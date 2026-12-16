@@ -357,7 +357,7 @@ erDiagram
 | `usage_events.user_id` | ✅ | SET NULL | IP별 한도 계산 유지 |
 - `owner_id` 기본값은 `auth.uid()`입니다. 클라이언트가 다른 값을 보내도 RLS `with check`가 본인 id만 허용합니다.
 
-### 3-5. `usage_events` — 한도 대상 실행 1회 = 1행
+### 3-5. `usage_events` — 한도 대상 실행 1회 = 1행 (P1, 하루 한도를 만들 때 추가)
 | 컬럼 | 타입 | NULL | 기본값 | 설명 |
 |---|---|---|---|---|
 | `id` | bigint | ❌ | identity | PK |
@@ -550,7 +550,7 @@ erDiagram
 | `eligibility_opinions` | `eligibility_opinions_uq` | UNIQUE (`company_id`, `announcement_id`, `rule_id`) | upsert 기준 |
 | `usage_events` | `usage_events_user_idx` | btree (`user_id`, `action`, `created_at`) | 사용자별 하루 사용량 |
 | `usage_events` | `usage_events_ip_idx` | btree (`ip_hash`, `action`, `created_at`) | IP별 하루 사용량 |
-| `usage_events` | — | `check (action in ('search','analysis','plan','reeval'))` | |
+| `usage_events` | — | `check (action in ('analysis','plan','reeval'))` | |
 |  |  |  |  |
 
 ---
