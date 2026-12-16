@@ -163,7 +163,8 @@ apps/worker (FastAPI)                       ▼
    ├─ search/embed_query.py  질문 임베딩 (SEARCH_EMBEDDING_MODEL)
    ├─ search/retrieve.py     키워드 RPC + 의미 RPC 병렬 호출
    ├─ search/fuse.py         RRF로 합치기, duplicate_of로 묶기
-   └─ search/browse.py       질문 없는 목록 (필터 + 마감 임박순)
+   ├─ search/browse.py       질문 없는 목록 (필터 + 마감 임박순)
+   └─ eligibility/precheck.py  사전 확인(참고) 비교 함수 (P3 작성, 검색은 호출만). MVP는 지역만
         │
         ├──▶ OpenAI (질문 해석 LLM, 임베딩)
         └──▶ Supabase RPC
@@ -371,6 +372,7 @@ Browser
      6-2. 중복 묶기: duplicate_of가 있는 K-Startup 행은 연결된 기업마당 행에 합침
           (기업마당 행이 결과에 없으면 K-Startup 행을 대표로 남김)
      6-3. 상위 limit건(기본 20, 최대 50)
+     6-4. company_id가 있으면 소유 확인(auth/ownership.py) 후 결과마다 precheck 계산 (LLM 없음)
 7. usage_events 기록 (action = search) → 응답
 ```
 
@@ -379,7 +381,7 @@ Browser
 1. POST /v1/search { query: "", filters: {...} }
 2. browse: LLM·임베딩 호출 없음, 한도 차감 없음
 3. 필터 적용 → 마감 임박순 정렬. 날짜 없는 공고(상시 접수 등)는 뒤로
-4. 중복 묶기 → 응답 (offset 페이지네이션)
+4. 중복 묶기 → company_id가 있으면 precheck 계산 → 응답 (offset 페이지네이션)
 ```
 
 **필터 규칙 (두 RPC 공통)**

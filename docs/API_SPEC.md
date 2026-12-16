@@ -256,6 +256,7 @@
 | `filters.source` | `("bizinfo" \| "kstartup")[]` | `null` | 출처 |
 | `limit` | int | 20 | 최대 50 |
 | `offset` | int | 0 | 목록 모드에서만 사용 |
+| `company_id` | bigint | `null` | 선택. 주면 결과마다 사전 확인(참고) `precheck`를 계산 (내 기업 또는 샘플) |
 
 - 사용자가 보낸 `filters`는 질문에서 뽑은 필터보다 우선합니다.
 
@@ -285,7 +286,8 @@
       "d_day": 49,
       "analysis_supported": true,
       "duplicates": [ { "id": 912, "source": "kstartup", "detail_url": "https://www.k-startup.go.kr/..." } ],
-      "match": { "keyword_rank": 3, "vector_rank": 1, "score": 0.0323 }
+      "match": { "keyword_rank": 3, "vector_rank": 1, "score": 0.0323 },
+      "precheck": { "status": "no", "reason": "지역이 맞지 않음 (공고: 전남, 기업: 서울)" }
     }
   ],
   "total": 18,
@@ -302,6 +304,7 @@
 | `items[].analysis_supported` | 기업마당이거나 기업마당 공고와 연결된 경우 `true` |
 | `items[].duplicates` | 같은 공고로 묶인 다른 출처 행 |
 | `items[].match` | 검색 모드에서만. 두 검색의 순위와 RRF 점수 (디버그·Eval용) |
+| `items[].precheck` | `company_id`를 준 경우만 (아니면 `null`). 사전 확인(참고) `{ status: ok \| check \| no, reason }` — 화면 표기 맞음 / 확인 필요 / 맞지 않음. MVP는 지역만 비교: 공고 지역에 기업 소재지나 `전국`이 있으면 `ok`, 없으면 `no`, 공고나 기업의 지역 정보가 없으면 `check`. 판정 4단계와 섞지 않음 |
 | `total` | 목록 모드: 전체 건수 / 검색 모드: 반환한 건수 |
 | `warnings` | `vector_skipped`(의미 검색 생략) 등 |
 
@@ -310,6 +313,7 @@
 |---|---|---|
 | 400 | `INVALID_REQUEST` | `query` 200자 초과, 허용 목록에 없는 필터 값, `limit` > 50 |
 | 401 | `UNAUTHORIZED` | 토큰 없음·만료·위조 |
+| 404 | `NOT_FOUND` | 남의 기업 `company_id` |
 | 429 | `QUOTA_EXCEEDED` | 오늘 검색 한도 초과 (`details.action = "search"`) |
 
 ### 4-2. `GET /v1/search/filters`

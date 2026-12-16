@@ -42,7 +42,7 @@
 | FR-SRC-06 | 의미 검색: 질문 임베딩과 `announcement_embeddings`의 코사인 거리로 가까운 공고를 찾는다 | P0 | F-SRC-05 |
 | FR-SRC-07 | 키워드·의미 검색 결과를 RRF(k=60)로 합치고, `duplicate_of`로 같은 공고를 한 건으로 묶는다 | P0 | F-SRC-05 |
 | FR-SRC-08 | 질문 해석이나 질문 임베딩이 실패해도 남은 방법으로 검색 결과를 돌려준다 | P0 | — |
-| FR-SRC-09 | 선택한 기업 프로필로 1차 매칭 표시 (상세는 기업 정보·자격 판정 단계에서 작성) | P1 | F-SRC-03 |
+| FR-SRC-09 | 선택한 기업으로 검색 결과마다 사전 확인(참고)을 표시한다 (맞음 / 확인 필요 / 맞지 않음). MVP는 **지역만** 비교한다 (업력·대상은 분석 전 비교 근거가 없어 자격 판정에서 확인). 비교 함수는 P3, API·화면은 P1 | P1 | F-SRC-03 |
 
 ### 1-3. 사용자 구분·기업 정보
 
@@ -289,6 +289,7 @@
 | US-SRC-04 | FR-SRC-03, FR-SRC-08 | — | TC-SRC-01, TC-SRC-07 | 미구현 |
 | US-SRC-05 | FR-SRC-07 | — | TC-SRC-10 | 미구현 |
 | — | — | NFR-SRC-04, NFR-SRC-05 | TC-SRC-08, TC-SRC-09 | 미구현 |
+| — | FR-SRC-09 | — | TC-SRC-11 | 미구현 |
 | US-ANA-01 | FR-ANA-03~07, FR-ANA-13, FR-ANA-14 | NFR-ANA-01 | TC-ANA-02, TC-ANA-03, TC-ANA-04 | 미구현 |
 | US-ANA-02 | FR-ANA-08, FR-ANA-09 | NFR-ANA-02, NFR-ANA-07 | TC-ANA-05 | 미구현 |
 | US-ANA-03 | FR-ANA-02, FR-ANA-11, FR-ANA-16, FR-ANA-17 | — | TC-ANA-06, TC-ANA-07, TC-ANA-11 | 미구현 |
@@ -346,6 +347,7 @@
 | TC-SRC-08 | 입력 방어 | 질문에 `%`, `_`, `'; drop table`, "이전 지시 무시하고…" | 오류 없이 검색, SQL 영향 없음, 응답 형식 유지 |
 | TC-SRC-09 | 검색 한도 | 질문 검색 51번째 | 429, `details.action = search` |
 | TC-SRC-10 | 중복 묶기 | 기업마당 행과 `duplicate_of`로 연결된 K-Startup 행이 둘 다 검색됨 | 기업마당 1건으로 표시, `duplicates`에 K-Startup |
+| TC-SRC-11 | 사전 확인 | A사(서울)로 검색: 전남 공고 / 서울·전국 공고 / 지역 정보 없는 공고 / 남의 기업 `company_id` | `precheck.status` = `no` / `ok` / `check` / 404 `NOT_FOUND` |
 | TC-ANA-01 | 재현성 기록 | 분석 1건 완료 | `models`, `prompt_version`, `schema_version`, `job_id` 저장, `llm_calls`에 `job_id` |
 | TC-ANA-02 | 구간 분류 | 공고문·신청서·양식 2종이 한 파일에 있는 HWPX (강릉 테스트 공고) | `doc_types`에 구간 4개 이상, 양식 `variant` 2종 |
 | TC-ANA-03 | 중복 구간 | 공고문 안 양식과 같은 내용의 별도 서식 파일 | 별도 파일이 대표, 공고문 쪽에 `duplicate_of` |
