@@ -355,15 +355,17 @@ Browser
 ```
 1. 웹 → POST /v1/search { query: "농업 관련 지원사업", filters: { region: "전남" } }
 2. router: 토큰 검증 → 한도 확인 (action = search)
-3. interpret (작은 LLM, Structured Output, 타임아웃 3초)
+3. interpret ∥ embed_query (동시 실행. 임베딩은 원문 질문만 쓰므로 해석을 기다리지 않음)
+   3-a. interpret (작은 LLM, Structured Output, 타임아웃 3초)
      → { query_type: "sentence", keywords: ["농업","농식품","스마트팜","귀농","축산"],
          filters: { region: null, category_std: null, open_only: true } }
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
      - 실패·타임아웃 → keywords = [질문 원문], 필터는 사용자 값만 (검색은 계속)
-4. embed_query: 질문 원문을 SEARCH_EMBEDDING_MODEL로 임베딩
+   3-b. embed_query: 질문 원문을 SEARCH_EMBEDDING_MODEL로 임베딩
      - 실패 → 의미 검색 생략, 키워드 검색만
+4. 두 결과가 모두 오면 (해석의 필터가 두 검색에 다 필요) 다음 단계로
 5. retrieve (병렬, 같은 필터, 각 상위 50건)
      5-1. search_keyword(keywords, filters)
           점수 = 키워드마다 (제목 포함 2점 + 요약 포함 1점)의 합 → 점수순, 같으면 마감 임박순
@@ -397,8 +399,8 @@ Browser
 | 단계 | 읽기 | 쓰기 |
 |---|---|---|
 | 2, 7 | `usage_events` | `usage_events` |
-| 3 | — | `llm_calls` (purpose = `search_interpret`) |
-| 4 | — | `llm_calls` (purpose = `search_embed`) |
+| 3-a | — | `llm_calls` (purpose = `search_interpret`) |
+| 3-b | — | `llm_calls` (purpose = `search_embed`) |
 | 5-1 | `announcements` | — |
 | 5-2 | `announcement_embeddings`, `announcements` | — |
 
@@ -729,7 +731,7 @@ finalize    status = done, needs_info 모음 저장
 | 첫 방문 익명 로그인 | 화면 표시 전 대기 1초 이내 | 브라우저 성능 측정 |
 | 워커 토큰 검증 | 요청당 10ms 이내 (JWKS 캐시, 외부 호출 없음) | 워커 로그 |
 | 한도 확인 | 요청당 쿼리 1회 (`usage_events` 인덱스 사용) | 쿼리 계획 확인 |
-| 검색 전체 (질문 있음) | p95 2초 이내 (질문 해석 LLM 포함) | 워커 로그 단계별 소요 시간 |
+| 검색 전체 (질문 있음) | p95 3초 이내 (질문 해석 LLM 포함. 해석 타임아웃 3초와 맞춤, 해석과 질문 임베딩은 동시 실행) | 워커 로그 단계별 소요 시간 |
 | 검색 DB 구간 | 두 RPC 합쳐 200ms 이내 (약 1,200건) | 워커 로그 |
 | 질문 없는 목록 | p95 300ms 이내 | 워커 로그 |
 | 질문 해석 | 타임아웃 3초, 넘으면 원문 키워드로 진행 | 워커 로그 |
