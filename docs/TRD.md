@@ -142,7 +142,7 @@ apps/worker (FastAPI, 항상 켜진 인스턴스 1대)
    ├─ collect/store.py         upsert, content_hash 비교, 첨부 동기화
    ├─ collect/dedup.py         중복 연결
    ├─ collect/embed.py         임베딩 생성
-   └─ collect/cleanup.py       오래된 익명 계정 정리
+   └─ (6단계) auth/cleanup.py 호출만 — 익명 계정 정리는 P3 담당 (FR-USR-07, P2라 MVP에서는 호출 안 함)
    │
    ├──▶ 공공데이터포털 API (기업마당, K-Startup)
    ├──▶ OpenAI Embeddings API
@@ -260,7 +260,8 @@ Browser
             └──▶ apps/worker (FastAPI)
                    ├─ auth/deps.py      토큰 검증 → CurrentUser(id, is_anonymous)
                    ├─ auth/ownership.py 기업·계획서 소유 확인 (내 것 또는 공용 샘플)
-                   └─ auth/quota.py     하루 한도 확인·기록 (usage_events)
+                   ├─ auth/quota.py     하루 한도 확인·기록 (usage_events)
+                   └─ auth/cleanup.py   오래된 익명 계정 정리 (수집 실행 6단계에서 호출, MVP 제외)
 ```
 - 로그인·회원가입 화면은 없습니다. 사용자는 로그인했다는 사실을 모릅니다.
 - 워커는 service role 키로 DB에 접근하므로 RLS가 적용되지 않습니다. 소유 확인과 한도 확인은 워커 코드가 책임집니다.
@@ -334,7 +335,7 @@ Browser
 5. embed: 대상 조회 → 배치로 생성 → announcement_embeddings UPSERT (embedding, source_hash)
         대상 = announcements LEFT JOIN announcement_embeddings (model = EMBEDDING_MODEL)
                WHERE 행 없음 OR source_hash <> content_hash
-6. cleanup: 미사용 익명 계정 삭제
+6. cleanup: auth/cleanup.py 호출 (미사용 익명 계정 삭제). MVP에서는 건너뜀 → anon_users_deleted = 0
 7. collect_runs UPDATE (finished_at, status, source_counts, embedded, error)
 ```
 
@@ -437,7 +438,7 @@ Component → supabase.from('company_profiles').select()
 5. 작업 실행 → usage_events에 1행 기록, LLM 호출은 llm_calls.user_id = id
 ```
 
-**⑤ 정리 (수집 실행 6단계)**
+**⑤ 정리 (`auth/cleanup.py`, 수집 실행 6단계에서 호출. FR-USR-07 P2라 MVP 제외)**
 ```
 기준 기간 동안 활동이 없는 익명 사용자 → auth admin API로 삭제
   → company_profiles, business_plans: ON DELETE CASCADE

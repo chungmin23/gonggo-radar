@@ -146,7 +146,8 @@ NEXT_PUBLIC_WORKER_URL=http://127.0.0.1:8000
 ### 단계 4. 사용자 · 기업 · 자격 판정 (D4–D7, P3)
 | 작업 | 위치 | FR |
 |---|---|---|
-| 하루 한도(`usage_events`), `GET /v1/me`, 익명 계정 정리 | `auth/quota.py` | FR-USR-02~07 |
+| 하루 한도(`usage_events`), `GET /v1/me` | `auth/quota.py` | FR-USR-02~06 |
+| 익명 계정 정리 (P2, MVP 이후. 수집 실행이 호출만) | `auth/cleanup.py` | FR-USR-07 |
 | 기업 관리 화면 (샘플 사본·직접 추가·삭제, KSIC 선택, 금액 만 원 입력, 저장 전 미리보기) | `apps/web/app/companies` | FR-CO-01~08 |
 | 판정 엔진: 기준일 → 비교(고정 필드·정해진 키) → 보완 → 집계 | `eligibility/` | FR-ELG-01~06·10~12·14·15 |
 | 정성 의견 + 캐시 | `eligibility/opinion.py` | FR-ELG-07·13 |

@@ -281,7 +281,7 @@ erDiagram
 | `source_counts` | jsonb | ✅ | | 출처별 건수·오류 (6-1) |
 | `duplicates_linked` | int | ✅ | | 이번 실행에서 새로 연결한 중복 수 |
 | `embedded` | int | ✅ | | 임베딩 생성 건수 |
-| `anon_users_deleted` | int | ✅ | | 정리한 익명 계정 수 |
+| `anon_users_deleted` | int | ✅ | | 정리한 익명 계정 수. 익명 계정 정리(FR-USR-07)는 MVP 제외라 MVP에서는 0 |
 | `error` | text | ✅ | | 실행 전체 실패 사유 |
 
 ### 3-2. `announcements` — 공고 1건 = 1행
