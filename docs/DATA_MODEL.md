@@ -677,7 +677,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   "root": {
     "op": "AND",
     "items": [
-      { "op": "OR", "rules": [
+      { "id": "g1", "op": "OR", "rules": [
         { "id": "r1", "kind": "eligibility", "field": "is_pre_founder", "op": "eq", "value": true, "text": "예비창업자", "evidence": [ … ] },
         { "id": "r2", "kind": "eligibility", "field": "business_age_years", "op": "lte", "value": 3, "unit": "year", "text": "창업 3년 이내 기업", "evidence": [ … ] }
       ] },
@@ -702,7 +702,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 | `remediation.deadline_type` | `date` / `before_deadline` / `before_agreement` / `text` |
 | `reference_date.type` | `date` / `notice_date` / `deadline` / `agreement_date` / `not_found` |
 - `industry` 조건의 `value`는 KSIC 대분류 코드 배열. 대분류로 바꾸지 못하면 `field = custom`, `qualitative = true`.
-- 중첩은 `root` 아래 1단계까지 (`items` 안의 `{op, rules}`).
+- 중첩은 `root` 아래 1단계까지 (`items` 안의 `{id, op, rules}`). 그룹 `id`(예: `g1`)는 판정 응답(API_SPEC 8-1)의 `groups[].id`·`conditions[].group`과 연결됩니다.
 
 ### 6-8. `company_profiles.extra_fields`·`planned_changes`
 ```json
@@ -784,14 +784,16 @@ create function search_keyword(
   sources text[] default null,
   match_count int default 50
 ) returns table (id bigint, score int)
-language sql stable as $$
+language sql stable
+set search_path = public, extensions  -- vector·pg_trgm 연산자가 extensions 스키마에 있음
+as $$
   select a.id,
          sum( (case when a.title   ilike '%' || k || '%' then 2 else 0 end)
             + (case when a.summary ilike '%' || k || '%' then 1 else 0 end) )::int as score
   from announcements a
   cross join unnest(keywords) as k
   where (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'::text))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   group by a.id, a.apply_end
@@ -814,13 +816,15 @@ create function search_vector(
   sources text[] default null,
   match_count int default 50
 ) returns table (id bigint, distance float)
-language sql stable as $$
+language sql stable
+set search_path = public, extensions  -- vector·pg_trgm 연산자가 extensions 스키마에 있음
+as $$
   select a.id, e.embedding <=> query_embedding as distance
   from announcement_embeddings e
   join announcements a on a.id = e.announcement_id
   where e.model = model_name
     and (not open_only or a.apply_end is null or a.apply_end >= (now() at time zone 'Asia/Seoul')::date)
-    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'))
+    and (regions is null or a.region is null or cardinality(a.region) = 0 or a.region && (regions || '전국'::text))
     and (categories is null or a.category_std = any(categories))
     and (sources is null or a.source = any(sources))
   order by e.embedding <=> query_embedding
