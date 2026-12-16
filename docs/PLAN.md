@@ -109,6 +109,8 @@ C가 D1 오전에 모노레포·개발 환경을 먼저 올려야 A·B가 그 �
 |---|---|---|
 | `analysis-example-128244.json` | 분석 결과 가짜 데이터. B의 판정과 C의 계획서가 분석 완성 전에 개발 | B |
 | `bizinfo-response.json`, `kstartup-response.json` | 수집 API 저장 응답. 오프라인 테스트·적재 | A |
+| `eligibility-example.json` | 판정 응답 가짜 데이터 (API_SPEC 8-1 형식). C가 판정 완성 전에 계획서 개발 | B |
+| 첨부 샘플 HWP·HWPX·PDF | 다운로드 없이 파서 테스트 | B |
 
 ### 단계 1. 공고 수집 (D4–D5, A)
 | 작업 | 위치 | FR |
