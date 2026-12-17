@@ -1,6 +1,6 @@
 """계획서 LangGraph 흐름 (FR-PLN-03·08·09·16·17, TC-PLN-04·07·08)."""
 
-from plans.graph import run_plan
+from plans.graph import run_plan, run_reevaluate, run_rewrite
 from plans.repo import PlanJob
 from schemas.analysis_v1 import BudgetRule, OfficialCriterionRef, TemplateSection
 from tests.plan_fakes import FakeLLM, evaluation, write
@@ -52,6 +52,10 @@ class FakeStore:
 
     def cached_evaluation(self, plan_id, cache_key):
         return self.cache.get(cache_key)
+
+    def section_rows(self, plan_id, section_key):
+        rows = [v for (k, _), v in self.versions.items() if k == section_key]
+        return sorted(rows, key=lambda r: r["version"])
 
     def finish(self, plan_id, needs_info):
         self.finished = needs_info
@@ -229,3 +233,70 @@ async def test_failure_marks_plan_failed():
     store = FakeStore(sections=[SECTIONS[1]])
     await run_plan(57, store=store, llm=llm)
     assert store.failed[0] == "internal" and store.finished is None
+
+
+# ---- 다시 평가·섹션 다시 쓰기 (API_SPEC 9-7·9-8, TC-PLN-11) ----
+
+
+def _edited_store(text: str) -> FakeStore:
+    store = FakeStore(sections=[SECTIONS[1]])
+    store.job = store.job.__class__(
+        **{
+            **store.job.__dict__,
+            "iteration": 1,
+            "needs_info": [
+                {
+                    "section_key": "s2",
+                    "key": "hiring_plan_in_term",
+                    "label": "채용 계획",
+                    "reason": None,
+                    "scope": "plan",
+                },
+                {
+                    "section_key": "s1",
+                    "key": "founder_career",
+                    "label": "경력",
+                    "reason": None,
+                    "scope": "profile",
+                },
+            ],
+        }
+    )
+    store.add_version(
+        57,
+        {"section_key": "s2", "version": 1, "source": "generated", "text": WEAK, "adopted": False},
+    )
+    store.add_version(
+        57,
+        {"section_key": "s2", "version": 2, "source": "user_edit", "text": text, "adopted": True},
+    )
+    return store
+
+
+async def test_reevaluate_scores_adopted_version_without_new_version():
+    store = _edited_store(GOOD)
+    llm = FakeLLM(default={"plan_evaluate": _eval_for({GOOD: {}})})
+    await run_reevaluate(57, ["s2"], store=store, llm=llm)
+
+    assert store.failed is None and llm.count("plan_evaluate") == 1
+    v2 = store.versions[("s2", 2)]
+    assert v2["scores"]["rubric_total"] == 80 and v2["code_checks"]
+    assert ("s2", 3) not in store.versions
+    assert len(store.finished) == 2  # 기존 질문 유지
+
+
+async def test_rewrite_makes_unadopted_candidate_and_refreshes_section_questions():
+    store = _edited_store(WEAK)
+    llm = FakeLLM(default={"plan_improve": write(BETTER), "plan_evaluate": _eval_for({BETTER: {}})})
+    await run_rewrite(57, "s2", store=store, llm=llm)
+
+    v3 = store.versions[("s2", 3)]
+    assert (v3["source"], v3["adopted"], v3["parent_version"], v3["iteration"]) == (
+        "improved",
+        False,
+        2,
+        1,
+    )
+    assert store.versions[("s2", 2)]["adopted"] is True
+    assert WEAK in llm.calls[0]["messages"][1]["content"]  # 채택 버전을 고친다
+    assert [n["key"] for n in store.finished] == ["founder_career"]  # s2 질문은 답해서 사라짐

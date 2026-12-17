@@ -5,14 +5,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Protocol
 
 from supabase import Client
 
 from auth.deps import CurrentUser
-from auth.ownership import get_readable_company
+from auth.ownership import get_owned_plan, get_readable_company
 from schemas.analysis_v1 import AnnouncementAnalysisRow, TemplateSection
 from shared.errors import not_found
 
@@ -27,6 +27,13 @@ class PlanRepo(Protocol):
     ) -> dict[str, Any] | None: ...
     def create_plan(self, row: dict[str, Any]) -> int: ...
     def reset_plan(self, plan_id: int, row: dict[str, Any]) -> None: ...
+    def plan(self, user: CurrentUser, plan_id: int) -> dict[str, Any]: ...
+    def versions(self, plan_id: int, section_key: str | None = None) -> list[dict[str, Any]]: ...
+    def adopt(self, plan_id: int, section_key: str, version: int) -> None: ...
+    def add_version(self, plan_id: int, row: dict[str, Any]) -> None: ...
+    def update_plan(self, plan_id: int, fields: dict[str, Any]) -> None: ...
+    def freshness(self, company_id: int, announcement_id: int) -> tuple[str | None, str | None]: ...
+    def job(self, plan_id: int) -> PlanJob: ...
 
 
 class SupabasePlanRepo:
@@ -87,6 +94,63 @@ class SupabasePlanRepo:
         self.db.table("plan_section_versions").delete().eq("plan_id", plan_id).execute()
         self.db.table("business_plans").update(row).eq("id", plan_id).execute()
 
+    def plan(self, user: CurrentUser, plan_id: int) -> dict[str, Any]:
+        return get_owned_plan(self.db, user, plan_id)
+
+    def versions(self, plan_id: int, section_key: str | None = None) -> list[dict[str, Any]]:
+        q = self.db.table("plan_section_versions").select("*").eq("plan_id", plan_id)
+        if section_key is not None:
+            q = q.eq("section_key", section_key)
+        return q.order("version").execute().data
+
+    def adopt(self, plan_id: int, section_key: str, version: int) -> None:
+        """섹션당 채택 1개(부분 unique 인덱스)라 기존 채택을 먼저 내린다."""
+        rows = self.db.table("plan_section_versions")
+        (
+            rows.update({"adopted": False})
+            .eq("plan_id", plan_id)
+            .eq("section_key", section_key)
+            .eq("adopted", True)
+            .execute()
+        )
+        (
+            rows.update({"adopted": True})
+            .eq("plan_id", plan_id)
+            .eq("section_key", section_key)
+            .eq("version", version)
+            .execute()
+        )
+
+    def add_version(self, plan_id: int, row: dict[str, Any]) -> None:
+        self.db.table("plan_section_versions").insert({**row, "plan_id": plan_id}).execute()
+
+    def update_plan(self, plan_id: int, fields: dict[str, Any]) -> None:
+        self.db.table("business_plans").update(fields).eq("id", plan_id).execute()
+
+    def freshness(self, company_id: int, announcement_id: int) -> tuple[str | None, str | None]:
+        """다시 생성 권장 판단용: 기업 updated_at, 현재 분석 analyzed_hash."""
+        company = (
+            self.db.table("company_profiles")
+            .select("updated_at")
+            .eq("id", company_id)
+            .execute()
+            .data
+        )
+        analysis = (
+            self.db.table("announcement_analysis")
+            .select("analyzed_hash")
+            .eq("announcement_id", announcement_id)
+            .execute()
+            .data
+        )
+        return (
+            company[0]["updated_at"] if company else None,
+            analysis[0]["analyzed_hash"] if analysis else None,
+        )
+
+    def job(self, plan_id: int) -> PlanJob:
+        return SupabasePlanStore(self.db).load(plan_id)
+
 
 # ---- 생성 그래프 (plans/graph.py) ----
 
@@ -107,6 +171,8 @@ class PlanJob:
     inputs: dict[str, Any]
     announcement: dict[str, Any]  # 공고 기본 정보 (허용 사실)
     prompt_version: str
+    iteration: int = 0
+    needs_info: list[dict[str, Any]] = field(default_factory=list)
 
 
 class PlanStore(Protocol):
@@ -117,6 +183,7 @@ class PlanStore(Protocol):
         self, plan_id: int, section_key: str, version: int, fields: dict[str, Any]
     ) -> None: ...
     def cached_evaluation(self, plan_id: int, cache_key: str) -> dict[str, Any] | None: ...
+    def section_rows(self, plan_id: int, section_key: str) -> list[dict[str, Any]]: ...
     def finish(self, plan_id: int, needs_info: list[dict[str, Any]]) -> None: ...
     def fail(self, plan_id: int, error_code: str, error: str) -> None: ...
 
@@ -138,7 +205,10 @@ class SupabasePlanStore:
     def load(self, plan_id: int) -> PlanJob:
         plan = (
             self._plans()
-            .select("id,company_id,announcement_id,sections_def,inputs,models,prompt_version")
+            .select(
+                "id,company_id,announcement_id,sections_def,inputs,models,prompt_version,"
+                "iteration,needs_info"
+            )
             .eq("id", plan_id)
             .single()
             .execute()
@@ -180,6 +250,8 @@ class SupabasePlanStore:
             inputs=plan["inputs"] or {},
             announcement={**announcement, **basic_value},
             prompt_version=plan["prompt_version"],
+            iteration=plan["iteration"],
+            needs_info=plan["needs_info"] or [],
         )
 
     def set_step(self, plan_id: int, step: str, iteration: int) -> None:
@@ -220,6 +292,17 @@ class SupabasePlanStore:
             .data
         )
         return rows[0] if rows else None
+
+    def section_rows(self, plan_id: int, section_key: str) -> list[dict[str, Any]]:
+        return (
+            self._versions()
+            .select("version,text,adopted,code_checks,evaluation,scores")
+            .eq("plan_id", plan_id)
+            .eq("section_key", section_key)
+            .order("version")
+            .execute()
+            .data
+        )
 
     def finish(self, plan_id: int, needs_info: list[dict[str, Any]]) -> None:
         self._plans().update(

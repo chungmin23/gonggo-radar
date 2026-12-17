@@ -232,7 +232,8 @@ apps/api (FastAPI)                   ▼
    ├─ plans/router.py        요청 검증, 소유 확인, 자격 재계산(eligibility/*), 한도
    ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 1, 코드 상수)
    ├─ plans/graph.py         LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize
-   │                         큐 진입점 run_plan_job(plan_id)
+   │                         큐 진입점 run_plan_job · run_reevaluate_job · run_rewrite_job
+   │                         (라우터는 큐에 (plan_id, 작업 함수)를 넣고, 큐는 작업 함수를 실행만 함)
    ├─ plans/facts.py         허용 사실 집합 만들기, 숫자 추출·단위 정규화
    ├─ plans/code_check.py    필수 조건 검증 (누락·분량·예산 합계·블라인드·없는 숫자)
    ├─ plans/evaluate.py      공식 기준·루브릭 평가 (LLM_EVAL, temperature 0, 캐시), 인용 확인
@@ -242,6 +243,7 @@ apps/api (FastAPI)                   ▼
    ├─ plans/export_docx.py   채택 버전 → DOCX (python-docx, 요청 시 생성·저장 안 함)
    ├─ plans/prompts.py       생성·개선·평가 프롬프트, PROMPT_VERSION (시스템 프롬프트 본문은 plans/prompt_text/)
    ├─ plans/repo.py          라우터·그래프의 DB 읽기·쓰기 (PlanRepo, PlanStore)
+   ├─ plans/worker.py        섹션 단위 쓰기·검증·평가·저장 (그래프와 다시 평가·섹션 다시 쓰기가 함께 사용)
    └─ llm/client.py          llm_calls 기록 (계획서별 비용 상한은 P1, plan_id)
         │
         └──▶ Supabase DB: business_plans · plan_section_versions · company_profiles · llm_calls · usage_events
