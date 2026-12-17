@@ -739,6 +739,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ```json
 [ { "section_key": "s4", "key": "target_market_size", "label": "목표 시장 규모와 출처", "reason": "성장 전략에 시장 규모 수치가 필요하지만 입력된 정보에 없음", "scope": "profile" } ]
 ```
+- `scope`는 `key`가 `plan_info` 표준 키면 `profile`, 아니면 `plan`입니다.
+- 개선을 거친 버전에 `unknown_number`가 남으면 `key: "number_evidence"`(`scope: plan`)로 근거를 묻습니다 (TC-PLN-04).
 
 ### 6-11. `plan_section_versions.code_checks`·`evaluation`
 ```json
@@ -758,7 +760,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   ],
   "preferences": [ { "text": "여성 대표 기업 가점 2점", "applies": false } ],
   "needs_info": [ … ],
-  "invalid": []
+  "invalid": []   // 인용이 본문에 없거나 등급이 0~5 밖이라 재평가 후에도 무효인 item·criterion_id. 하나라도 있으면 scores = null (평가 실패)
 }
 ```
 | 루브릭 `item` | 배점 |

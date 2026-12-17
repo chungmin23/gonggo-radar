@@ -55,7 +55,7 @@ def get_eligibility_judge() -> EligibilityJudge:
 
 
 async def _no_queue(plan_id: int) -> int:
-    # TODO(C): analysis/queue.py(계획서 동시 1) + plans/graph.py 연결
+    # TODO(B): analysis/queue.py(계획서 동시 1)에 넣고 plans.graph.run_plan_job(plan_id)로 실행
     logger.warning("계획서 큐 미연결: plan_id=%s 는 queued 상태로 남음", plan_id)
     return 0
 
