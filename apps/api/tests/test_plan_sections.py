@@ -146,6 +146,7 @@ def test_get_plan_shows_adopted_candidate_and_totals(setup):
     assert body["totals"]["rubric"] == {"before": 65.0, "after": 75.0}
     assert body["totals"]["official"] == {"total": 15.0, "max": 25.0, "available": True}
     assert body["stale"] is False and body["template"]["default_notice"] is False
+    assert (body["announcement_id"], body["company_id"]) == (128244, 7)
 
 
 def test_get_plan_without_official_points_is_unavailable(setup):

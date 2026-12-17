@@ -352,6 +352,10 @@ export interface components {
         PlanDetail: {
             /** Plan Id */
             plan_id: number;
+            /** Announcement Id */
+            announcement_id: number;
+            /** Company Id */
+            company_id: number;
             /** Status */
             status: string;
             /** Step */

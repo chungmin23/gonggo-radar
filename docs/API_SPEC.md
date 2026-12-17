@@ -648,6 +648,8 @@ supabase.from('business_plans')
 ```json
 {
   "plan_id": 57,
+  "announcement_id": 128244,
+  "company_id": 7,
   "status": "running",
   "step": "evaluate",
   "iteration": 1,

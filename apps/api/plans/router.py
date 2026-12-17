@@ -350,6 +350,8 @@ class PlanTemplateOut(BaseModel):
 
 class PlanDetail(BaseModel):
     plan_id: int
+    announcement_id: int
+    company_id: int
     status: str
     step: str | None
     iteration: int
@@ -494,6 +496,8 @@ async def get_plan(plan_id: PlanIdPath, user: CurrentUserDep, repo: RepoDep) -> 
     available = official_max > 0
     return PlanDetail(
         plan_id=plan_id,
+        announcement_id=plan["announcement_id"],
+        company_id=plan["company_id"],
         status=plan["status"],
         step=plan.get("step"),
         iteration=plan["iteration"],
