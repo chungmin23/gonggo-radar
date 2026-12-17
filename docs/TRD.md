@@ -231,6 +231,7 @@ Browser (apps/web)
 apps/api (FastAPI)                   ▼
    ├─ plans/router.py        요청 검증, 소유 확인, 자격 재계산(eligibility/*), 한도
    ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 1, 코드 상수)
+   │                         (임시: B의 큐 전까지 plans/runner.py가 프로세스 안에서 동시 1로 실행, 재시작 복구 없음)
    ├─ plans/graph.py         LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize
    │                         큐 진입점 run_plan_job · run_reevaluate_job · run_rewrite_job
    │                         (라우터는 큐에 (plan_id, 작업 함수)를 넣고, 큐는 작업 함수를 실행만 함)
@@ -710,6 +711,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
+| `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
   - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): API 서버 1대의 메모리와 OpenAI 속도 제한에 맞춘 값

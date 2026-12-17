@@ -1,7 +1,7 @@
 """계획서 API (API_SPEC 9-1~9-8, TRD 4-6 준비·생성 요청·결과 화면 이후).
 
 자격 재계산(B의 eligibility 엔진)과 작업 큐(analysis/queue.py)는 아직 없어 의존성으로 받는다.
-연결 전 기본값: 판정 없음(overall = null), 큐 대기 상태로만 저장.
+연결 전 기본값: 판정 없음(overall = null), 작업은 임시 실행기(plans/runner.py)로 실행.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from plans.facts import build_facts
 from plans.graph import run_plan_job, run_reevaluate_job, run_rewrite_job
 from plans.prompts import PROMPT_VERSION
 from plans.repo import PlanRepo, SupabasePlanRepo
+from plans.runner import local_runner
 from plans.templates import ResolvedTemplate, missing_inputs, required_inputs, resolve_template
 from schemas.analysis_v1 import AnnouncementAnalysisRow, TemplateSection
 from schemas.plans import CodeCheck, MissingInput, NeedsInfo, SectionScores
@@ -61,14 +62,9 @@ def get_eligibility_judge() -> EligibilityJudge:
     return _no_judge
 
 
-async def _no_queue(plan_id: int, _task: PlanTask) -> int:
-    # TODO(B): analysis/queue.py(계획서 동시 1)에 넣고 task()를 실행
-    logger.warning("계획서 큐 미연결: plan_id=%s 작업이 실행되지 않음", plan_id)
-    return 0
-
-
 def get_plan_enqueuer() -> PlanEnqueuer:
-    return _no_queue
+    # TODO(B): analysis/queue.py(공용 큐)가 생기면 그 큐로 바꾸고 plans/runner.py를 지운다
+    return local_runner.enqueue
 
 
 RepoDep = Annotated[PlanRepo, Depends(get_plan_repo)]

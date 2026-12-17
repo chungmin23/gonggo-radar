@@ -216,10 +216,13 @@ async def _fail(store: PlanStore, plan_id: int, e: Exception) -> None:
 
 def _default_deps() -> tuple[PlanStore, StructuredLLM]:
     from llm.client import get_llm
+    from plans.demo_llm import DemoLLM
     from plans.repo import SupabasePlanStore
     from shared.db import get_db
+    from shared.settings import get_settings
 
-    return SupabasePlanStore(get_db()), get_llm()
+    llm: StructuredLLM = DemoLLM() if get_settings().PLAN_DEMO_LLM else get_llm()
+    return SupabasePlanStore(get_db()), llm
 
 
 async def run_plan_job(plan_id: int) -> None:
