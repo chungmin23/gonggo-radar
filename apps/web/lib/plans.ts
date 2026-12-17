@@ -30,8 +30,8 @@ export const planApi = {
     apiFetch<S["EditResponse"]>(`/v1/plans/${id}/sections/${enc(key)}`, { method: "PATCH", json: { text } }),
   reevaluate: (id: number, sectionKeys?: string[]) =>
     apiFetch<S["JobAccepted"]>(`/v1/plans/${id}/reevaluate`, { method: "POST", json: sectionKeys ? { section_keys: sectionKeys } : {} }),
-  rewrite: (id: number, key: string, inputs: Record<string, unknown>) =>
-    apiFetch<S["JobAccepted"]>(`/v1/plans/${id}/sections/${enc(key)}/rewrite`, { method: "POST", json: { inputs } }),
+  rewrite: (id: number, key: string, inputs: Record<string, unknown>, profile: Record<string, unknown> = {}) =>
+    apiFetch<S["JobAccepted"]>(`/v1/plans/${id}/sections/${enc(key)}/rewrite`, { method: "POST", json: { inputs, profile } }),
   exportDocx: (id: number) => apiDownload(`/v1/plans/${id}/export.docx`),
 };
 

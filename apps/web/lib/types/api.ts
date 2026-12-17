@@ -424,6 +424,10 @@ export interface components {
             inputs?: {
                 [key: string]: unknown;
             };
+            /** Profile */
+            profile?: {
+                [key: string]: unknown;
+            };
         };
         /** RubricTotals */
         RubricTotals: {

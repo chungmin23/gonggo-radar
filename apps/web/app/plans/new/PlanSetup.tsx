@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { ApiError } from "@/lib/api";
-import { savePlanInfo } from "@/lib/companies";
+import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
 import type { StatusValue } from "@/lib/status";
 import { PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
@@ -49,6 +49,30 @@ export function PlanSetup() {
       </>
     );
   }
+  return <ResolveCompany announcementId={announcementId} companyId={companyId} />;
+}
+
+/**
+ * 샘플 기업에 내 사본이 이미 있으면 사본 기준으로 엽니다. 표준 키 답과 계획서가 사본에 있으므로
+ * 샘플 기준으로 열면 이미 답한 것을 다시 묻고, 기존 계획서를 못 찾아 생성이 PLAN_EXISTS로 막힙니다.
+ */
+function ResolveCompany({ announcementId, companyId }: { announcementId: number; companyId: number }) {
+  const router = useRouter();
+  const [resolved, setResolved] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    ownCopyId(companyId)
+      .then((copy) => {
+        if (cancelled) return;
+        if (copy !== null) router.replace(`/plans/new?announcement_id=${announcementId}&company_id=${copy}`);
+        else setResolved(true);
+      })
+      .catch(() => !cancelled && setResolved(true)); // 확인 실패 시 받은 기업 그대로
+    return () => {
+      cancelled = true;
+    };
+  }, [announcementId, companyId, router]);
+  if (!resolved) return <Loading />;
   return <Setup announcementId={announcementId} companyId={companyId} />;
 }
 

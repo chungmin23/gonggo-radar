@@ -30,14 +30,25 @@ export async function savePlanInfo(companyId: number, answers: Record<string, un
   return target.id;
 }
 
-async function ensureOwnCopy(sampleId: number): Promise<CompanyRow> {
-  const supabase = getSupabaseBrowserClient();
-  const { data: existing } = await supabase
+/** 샘플 기업이면 내 사본의 id (없으면 null). 내 기업이면 null. RLS로 내 사본만 보입니다. */
+export async function ownCopyId(companyId: number): Promise<number | null> {
+  return (await findOwnCopy(companyId))?.id ?? null;
+}
+
+async function findOwnCopy(sampleId: number): Promise<CompanyRow | null> {
+  const { data, error } = await getSupabaseBrowserClient()
     .from("company_profiles")
     .select("id, owner_id, plan_info")
     .eq("based_on", sampleId)
     .not("owner_id", "is", null)
     .maybeSingle<CompanyRow>();
+  if (error) throw error;
+  return data;
+}
+
+async function ensureOwnCopy(sampleId: number): Promise<CompanyRow> {
+  const supabase = getSupabaseBrowserClient();
+  const existing = await findOwnCopy(sampleId);
   if (existing) return existing;
 
   const { data: sample, error } = await supabase.from("company_profiles").select(COPY_COLUMNS).eq("id", sampleId).single();
@@ -49,22 +60,4 @@ async function ensureOwnCopy(sampleId: number): Promise<CompanyRow> {
     .single<CompanyRow>();
   if (insertError) throw insertError;
   return copy;
-}
-
-/** 내 기업이면 plan_info에 합쳐 저장하고 true. 샘플이면 저장하지 않고 false (사본을 만들지 않음). */
-export async function savePlanInfoIfOwned(companyId: number, answers: Record<string, unknown>): Promise<boolean> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase
-    .from("company_profiles")
-    .select("id, owner_id, plan_info")
-    .eq("id", companyId)
-    .single<CompanyRow>();
-  if (error) throw error;
-  if (data.owner_id === null) return false;
-  const { error: updateError } = await supabase
-    .from("company_profiles")
-    .update({ plan_info: { ...(data.plan_info ?? {}), ...answers } })
-    .eq("id", companyId);
-  if (updateError) throw updateError;
-  return true;
 }

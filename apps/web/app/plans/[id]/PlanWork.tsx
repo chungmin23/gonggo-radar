@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type SyntheticEvent } from "react";
 import { Badge, Button, ButtonLink, Card, ErrorState, Loading, PageHeader, Spinner, StatusBadge, useToast } from "@/components/ui";
 import { ApiError } from "@/lib/api";
-import { savePlanInfoIfOwned } from "@/lib/companies";
 import { formatDate } from "@/lib/format";
 import {
   CHECK_LABELS,
@@ -27,7 +26,6 @@ import s from "../plans.module.css";
 import { useExport } from "../useExport";
 
 const POLL_MS = 2500;
-const PLAN_INFO_KEYS = new Set(["item_name", "item_summary", "target_customer", "problem", "solution", "business_model", "founder_name", "founder_career", "team"]);
 
 /** 평가·개선 화면 (FR-PLN-10·11·16·17, API_SPEC 9-3~9-8) */
 export function PlanWork({ planId }: { planId: number }) {
@@ -459,13 +457,16 @@ function NeedsInfoCard({ plan, reload }: { plan: PlanDetail; reload: () => Promi
   const busy = isBusy(plan.status);
 
   async function rewrite(sectionKey: string, items: NeedsInfo[]) {
-    const filled = Object.fromEntries(items.map((n) => [n.key, (answers[`${sectionKey}:${n.key}`] ?? "").trim()]).filter(([, v]) => v));
+    const inputs: Record<string, string> = {};
+    const profile: Record<string, string> = {};
+    for (const n of items) {
+      const v = (answers[`${sectionKey}:${n.key}`] ?? "").trim();
+      if (v) (n.scope === "profile" ? profile : inputs)[n.key] = v;
+    }
     setSending(sectionKey);
     try {
-      // 표준 키는 내 기업 정보에도 저장해 다른 공고에서 다시 묻지 않게 함 (샘플 기업은 저장하지 않음)
-      const profile = Object.fromEntries(Object.entries(filled).filter(([k]) => PLAN_INFO_KEYS.has(k)));
-      if (Object.keys(profile).length) await savePlanInfoIfOwned(plan.company_id, profile);
-      await planApi.rewrite(plan.plan_id, sectionKey, filled);
+      // 표준 키(profile)는 서버가 기업 정보에 저장한다 (다시 생성 권장 표시가 잘못 뜨지 않게, API_SPEC 9-8)
+      await planApi.rewrite(plan.plan_id, sectionKey, inputs, profile);
       toast("답을 반영해 이 섹션을 다시 쓰는 중입니다");
       await reload();
     } catch (e) {
