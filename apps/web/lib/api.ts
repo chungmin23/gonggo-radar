@@ -42,6 +42,32 @@ export type ApiFetchInit = Omit<RequestInit, "body"> & {
 
 /** API 서버 호출 (TRD 4-3 ④). 토큰을 붙이고, 401이면 세션을 갱신해 한 번만 다시 요청합니다. */
 export async function apiFetch<T>(path: string, init: ApiFetchInit = {}): Promise<T> {
+  return request(path, init, async (res) => (res.status === 204 ? (undefined as T) : ((await res.json()) as T)));
+}
+
+/** 파일 내려받기 (예: 계획서 DOCX). 파일 이름은 Content-Disposition에서 읽습니다. */
+export async function apiDownload(path: string, init: ApiFetchInit = {}): Promise<{ blob: Blob; filename: string | null }> {
+  return request(path, init, async (res) => ({
+    blob: await res.blob(),
+    filename: filenameFromDisposition(res.headers.get("Content-Disposition")),
+  }));
+}
+
+/** `filename*=UTF-8''…`(RFC 5987)을 먼저, 없으면 `filename="…"`을 씁니다. */
+export function filenameFromDisposition(header: string | null): string | null {
+  if (!header) return null;
+  const star = header.match(/filename\*=UTF-8''([^;]+)/i);
+  if (star) {
+    try {
+      return decodeURIComponent(star[1].trim());
+    } catch {
+      // 잘못 인코딩된 값이면 아래 filename을 씁니다
+    }
+  }
+  return header.match(/filename="?([^";]+)"?/i)?.[1] ?? null;
+}
+
+async function request<T>(path: string, init: ApiFetchInit, read: (res: Response) => Promise<T>): Promise<T> {
   const { json, supabase = getSupabaseBrowserClient(), headers, ...rest } = init;
   const body = json !== undefined ? JSON.stringify(json) : rest.body;
 
@@ -60,8 +86,7 @@ export async function apiFetch<T>(path: string, init: ApiFetchInit = {}): Promis
       if (refreshed.session) res = await send(refreshed.session.access_token);
     }
     if (!res.ok) throw await toApiError(res);
-    if (res.status === 204) return undefined as T;
-    return (await res.json()) as T;
+    return await read(res);
   } catch (e) {
     if (e instanceof ApiError) throw e;
     throw new ApiError(0, "NETWORK", "서버에 연결하지 못했습니다.");
