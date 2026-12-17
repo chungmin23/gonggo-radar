@@ -82,7 +82,7 @@ class Judge:
 def setup():
     enqueued: list[int] = []
 
-    async def enqueue(plan_id: int) -> int:
+    async def enqueue(plan_id: int, _task) -> int:
         enqueued.append(plan_id)
         return 0
 

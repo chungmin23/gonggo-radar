@@ -668,8 +668,9 @@ supabase.from('business_plans')
   "error_code": null
 }
 ```
-- `candidate`는 채택되지 않은 최신 개선 버전입니다. 없으면 null.
-- `totals.official.available: false`면 "공식 배점 없음"을 표시하고 루브릭 점수와 합치지 않습니다.
+- `candidate`는 채택되지 않은 최신 개선 버전입니다 (채택 버전보다 나중 것). 없으면 null.
+- `totals.rubric.before`는 채택 버전 루브릭 점수의 섹션 평균(100점 기준), `after`는 후보가 있는 섹션을 후보 점수로 바꿔 낸 평균입니다. 평가된 섹션이 없으면 null.
+- `totals.official`은 채택 버전의 공식 점수 합입니다. `available: false`면 "공식 배점 없음"을 표시하고 루브릭 점수와 합치지 않습니다.
 
 ### 9-4. `GET /v1/plans/{id}/sections/{key}/versions`
 ```json
@@ -687,6 +688,7 @@ supabase.from('business_plans')
 ### 9-7. `POST /v1/plans/{id}/reevaluate`
 바디 `{ "section_keys": ["s3"] }` (생략 시 미평가·편집된 채택 버전 전부) → 202 `{ "plan_id": 57, "status": "running", "step": "evaluate" }`
 - 캐시 키가 같은 섹션은 LLM을 부르지 않습니다. 한도 `reeval` 1회.
+- 다시 평가할 섹션이 없으면 작업을 만들지 않고 현재 `status`·`step`을 그대로 돌려줍니다.
 - 오류: 409 `PLAN_BUSY`, 429 (`details.action = "reeval"`)
 
 ### 9-8. `POST /v1/plans/{id}/sections/{key}/rewrite`

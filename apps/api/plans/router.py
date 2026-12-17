@@ -1,4 +1,4 @@
-"""계획서 준비·생성 요청 (API_SPEC 9-1·9-2, TRD 4-6 준비·생성 요청).
+"""계획서 API (API_SPEC 9-1~9-8, TRD 4-6 준비·생성 요청·결과 화면 이후).
 
 자격 재계산(B의 eligibility 엔진)과 작업 큐(analysis/queue.py)는 아직 없어 의존성으로 받는다.
 연결 전 기본값: 판정 없음(overall = null), 큐 대기 상태로만 저장.
@@ -11,15 +11,18 @@ from collections.abc import Awaitable, Callable, Mapping
 from datetime import datetime
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth.deps import CurrentUser, CurrentUserDep
+from plans.code_check import run_code_checks
+from plans.facts import build_facts
+from plans.graph import run_plan_job, run_reevaluate_job, run_rewrite_job
 from plans.prompts import PROMPT_VERSION
 from plans.repo import PlanRepo, SupabasePlanRepo
 from plans.templates import ResolvedTemplate, missing_inputs, required_inputs, resolve_template
-from schemas.analysis_v1 import AnnouncementAnalysisRow
-from schemas.plans import MissingInput
+from schemas.analysis_v1 import AnnouncementAnalysisRow, TemplateSection
+from schemas.plans import CodeCheck, MissingInput, NeedsInfo, SectionScores
 from shared.db import get_db
 from shared.errors import ApiError
 from shared.settings import get_settings
@@ -37,8 +40,10 @@ BUSY = ("queued", "running")
 EligibilityJudge = Callable[
     [AnnouncementAnalysisRow, Mapping[str, Any]], Awaitable[Mapping[str, Any] | None]
 ]
-# plan_id → 대기 순번
-PlanEnqueuer = Callable[[int], Awaitable[int]]
+# 큐에 넣을 작업 (계획서 동시 1). 생성·다시 평가·섹션 다시 쓰기가 같은 큐를 쓴다
+PlanTask = Callable[[], Awaitable[None]]
+# (plan_id, 작업) → 대기 순번
+PlanEnqueuer = Callable[[int, PlanTask], Awaitable[int]]
 
 
 def get_plan_repo() -> PlanRepo:
@@ -54,9 +59,9 @@ def get_eligibility_judge() -> EligibilityJudge:
     return _no_judge
 
 
-async def _no_queue(plan_id: int) -> int:
-    # TODO(B): analysis/queue.py(계획서 동시 1)에 넣고 plans.graph.run_plan_job(plan_id)로 실행
-    logger.warning("계획서 큐 미연결: plan_id=%s 는 queued 상태로 남음", plan_id)
+async def _no_queue(plan_id: int, _task: PlanTask) -> int:
+    # TODO(B): analysis/queue.py(계획서 동시 1)에 넣고 task()를 실행
+    logger.warning("계획서 큐 미연결: plan_id=%s 작업이 실행되지 않음", plan_id)
     return 0
 
 
@@ -297,5 +302,359 @@ async def create_plan(
                 "announcement_id": body.announcement_id,
             }
         )
-    position = await enqueue(plan_id)
+    position = await enqueue(plan_id, lambda: run_plan_job(plan_id))
     return CreatePlanResponse(plan_id=plan_id, status="queued", queue_position=position)
+
+
+# ---- 결과 화면 (API_SPEC 9-3~9-8) ----
+
+
+class VersionSummary(BaseModel):
+    version: int
+    source: str
+    text: str
+    scores: SectionScores | None
+    code_checks: list[CodeCheck] | None
+
+
+class PlanSectionOut(BaseModel):
+    key: str
+    title: str
+    adopted: VersionSummary | None
+    candidate: VersionSummary | None  # 채택되지 않은 최신 개선 버전
+
+
+class RubricTotals(BaseModel):
+    before: float | None  # 채택 버전 기준 섹션 평균
+    after: float | None  # 후보가 있는 섹션은 후보로 바꿔 계산
+
+
+class OfficialTotals(BaseModel):
+    total: float | None
+    max: float | None
+    available: bool  # false = 공식 배점 없음 (루브릭과 합치지 않는다)
+
+
+class Totals(BaseModel):
+    rubric: RubricTotals
+    official: OfficialTotals
+
+
+class PlanTemplateOut(BaseModel):
+    source: str
+    variant: str | None
+    default_notice: bool
+
+
+class PlanDetail(BaseModel):
+    plan_id: int
+    status: str
+    step: str | None
+    iteration: int
+    template: PlanTemplateOut
+    stale: bool
+    sections: list[PlanSectionOut]
+    totals: Totals
+    preferences: list[dict[str, Any]]  # FR-PLN-12 (P2)
+    needs_info: list[NeedsInfo]
+    warnings: list[str]
+    error_code: str | None
+
+
+class VersionOut(BaseModel):
+    version: int
+    source: str
+    adopted: bool
+    parent_version: int | None
+    text: str
+    scores: SectionScores | None
+    evaluation: dict[str, Any] | None
+    code_checks: list[CodeCheck] | None
+    created_at: str | None
+
+
+class VersionsResponse(BaseModel):
+    items: list[VersionOut]
+
+
+class AdoptRequest(BaseModel):
+    version: int
+
+
+class AdoptResponse(BaseModel):
+    adopted_version: int
+
+
+class EditRequest(BaseModel):
+    text: str
+
+
+class EditResponse(BaseModel):
+    version: int
+    source: str
+    adopted: bool
+    evaluated: bool
+    code_checks: list[CodeCheck]
+
+
+class ReevaluateRequest(BaseModel):
+    section_keys: list[str] | None = None  # 생략 시 미평가·편집된 채택 버전 전부
+
+
+class RewriteRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    inputs: dict[str, Any] = Field(default_factory=dict)  # 공고 전용 답 (표준 키는 웹이 저장)
+
+
+class JobAccepted(BaseModel):
+    plan_id: int
+    status: str
+    step: str | None
+
+
+PlanIdPath = Annotated[int, Path()]
+SectionKeyPath = Annotated[str, Path()]
+
+
+def _sections_def(plan: Mapping[str, Any]) -> list[TemplateSection]:
+    return [TemplateSection.model_validate(s) for s in plan["sections_def"]]
+
+
+def _section_or_404(plan: Mapping[str, Any], key: str) -> TemplateSection:
+    section = next((s for s in _sections_def(plan) if s.key == key), None)
+    if section is None:
+        raise ApiError(404, "NOT_FOUND", "섹션을 찾을 수 없습니다.")
+    return section
+
+
+def _not_busy(plan: Mapping[str, Any]) -> None:
+    if plan["status"] in BUSY:
+        raise ApiError(409, "PLAN_BUSY", "계획서를 생성·평가하는 중입니다.")
+
+
+def _summary(row: Mapping[str, Any] | None) -> VersionSummary | None:
+    if row is None:
+        return None
+    return VersionSummary(
+        version=row["version"],
+        source=row["source"],
+        text=row["text"],
+        scores=row.get("scores"),
+        code_checks=row.get("code_checks"),
+    )
+
+
+def _rubric(row: Mapping[str, Any] | None) -> float | None:
+    return ((row or {}).get("scores") or {}).get("rubric_total")
+
+
+def _avg(values: list[float]) -> float | None:
+    return round(sum(values) / len(values), 1) if values else None
+
+
+@router.get("/{plan_id}", response_model=PlanDetail)
+async def get_plan(plan_id: PlanIdPath, user: CurrentUserDep, repo: RepoDep) -> PlanDetail:
+    plan = repo.plan(user, plan_id)
+    rows = repo.versions(plan_id)
+    sections: list[PlanSectionOut] = []
+    before: list[float] = []
+    after: list[float] = []
+    official_total = official_max = 0.0
+    for s in _sections_def(plan):
+        mine = [r for r in rows if r["section_key"] == s.key]
+        adopted = next((r for r in mine if r["adopted"]), None)
+        floor = adopted["version"] if adopted else 0
+        newer = [
+            r
+            for r in mine
+            if r["source"] == "improved" and not r["adopted"] and r["version"] > floor
+        ]
+        candidate = max(newer, key=lambda r: r["version"]) if newer else None
+        sections.append(
+            PlanSectionOut(
+                key=s.key, title=s.title, adopted=_summary(adopted), candidate=_summary(candidate)
+            )
+        )
+        if (b := _rubric(adopted)) is not None:
+            before.append(b)
+        if (a := _rubric(candidate) if _rubric(candidate) is not None else b) is not None:
+            after.append(a)
+        scores = (adopted or {}).get("scores") or {}
+        if scores.get("official_max") is not None:
+            official_total += scores.get("official_total") or 0
+            official_max += scores["official_max"]
+
+    company_updated_at, analyzed_hash = repo.freshness(plan["company_id"], plan["announcement_id"])
+    stale = not _same_time(plan["company_updated_at"], company_updated_at) or (
+        plan["analyzed_hash"] != analyzed_hash
+    )
+    available = official_max > 0
+    return PlanDetail(
+        plan_id=plan_id,
+        status=plan["status"],
+        step=plan.get("step"),
+        iteration=plan["iteration"],
+        template=PlanTemplateOut(
+            source=plan["template_source"],
+            variant=plan.get("variant"),
+            default_notice=plan["template_source"] == "default",
+        ),
+        stale=stale,
+        sections=sections,
+        totals=Totals(
+            rubric=RubricTotals(before=_avg(before), after=_avg(after)),
+            official=OfficialTotals(
+                total=official_total if available else None,
+                max=official_max if available else None,
+                available=available,
+            ),
+        ),
+        preferences=[],
+        needs_info=plan.get("needs_info") or [],
+        warnings=plan.get("warnings") or [],
+        error_code=plan.get("error_code"),
+    )
+
+
+@router.get("/{plan_id}/sections/{key}/versions", response_model=VersionsResponse)
+async def list_versions(
+    plan_id: PlanIdPath, key: SectionKeyPath, user: CurrentUserDep, repo: RepoDep
+) -> VersionsResponse:
+    plan = repo.plan(user, plan_id)
+    _section_or_404(plan, key)
+    rows = sorted(repo.versions(plan_id, key), key=lambda r: r["version"])
+    return VersionsResponse(
+        items=[
+            VersionOut(
+                version=r["version"],
+                source=r["source"],
+                adopted=r["adopted"],
+                parent_version=r.get("parent_version"),
+                text=r["text"],
+                scores=r.get("scores"),
+                evaluation=r.get("evaluation"),
+                code_checks=r.get("code_checks"),
+                created_at=r.get("created_at"),
+            )
+            for r in rows
+        ]
+    )
+
+
+@router.post("/{plan_id}/sections/{key}/adopt", response_model=AdoptResponse)
+async def adopt_version(
+    plan_id: PlanIdPath,
+    key: SectionKeyPath,
+    body: AdoptRequest,
+    user: CurrentUserDep,
+    repo: RepoDep,
+) -> AdoptResponse:
+    """채택 / 유지 (FR-PLN-10, TC-PLN-10). 섹션당 채택 1개."""
+    plan = repo.plan(user, plan_id)
+    _section_or_404(plan, key)
+    _not_busy(plan)
+    if all(r["version"] != body.version for r in repo.versions(plan_id, key)):
+        raise ApiError(404, "NOT_FOUND", "버전을 찾을 수 없습니다.")
+    repo.adopt(plan_id, key, body.version)
+    return AdoptResponse(adopted_version=body.version)
+
+
+@router.patch("/{plan_id}/sections/{key}", response_model=EditResponse)
+async def edit_section(
+    plan_id: PlanIdPath,
+    key: SectionKeyPath,
+    body: EditRequest,
+    user: CurrentUserDep,
+    repo: RepoDep,
+) -> EditResponse:
+    """직접 편집 → 새 user_edit 버전(채택, 미평가). 코드 검증만 바로 실행 (FR-PLN-11)."""
+    plan = repo.plan(user, plan_id)
+    section = _section_or_404(plan, key)
+    _not_busy(plan)
+    if section.max_chars is not None and len(body.text) > section.max_chars * 2:
+        raise ApiError(
+            400, "INVALID_REQUEST", f"본문이 너무 깁니다 (최대 {section.max_chars * 2}자)."
+        )
+    job = repo.job(plan_id)
+    facts = build_facts(
+        company=job.company,
+        plan_info=job.plan_info,
+        inputs=job.inputs,
+        announcement=job.announcement,
+    )
+    checks = run_code_checks(section, body.text, facts)
+    rows = repo.versions(plan_id, key)
+    adopted = next((r for r in rows if r["adopted"]), None)
+    version = max((r["version"] for r in rows), default=0) + 1
+    repo.add_version(
+        plan_id,
+        {
+            "section_key": key,
+            "version": version,
+            "source": "user_edit",
+            "parent_version": adopted["version"] if adopted else None,
+            "iteration": plan["iteration"],
+            "text": body.text,
+            "char_count": len(body.text),
+            "code_checks": [c.model_dump() for c in checks],
+            "adopted": False,
+        },
+    )
+    repo.adopt(plan_id, key, version)
+    return EditResponse(
+        version=version, source="user_edit", adopted=True, evaluated=False, code_checks=checks
+    )
+
+
+@router.post(
+    "/{plan_id}/reevaluate", status_code=status.HTTP_202_ACCEPTED, response_model=JobAccepted
+)
+async def reevaluate(
+    plan_id: PlanIdPath,
+    user: CurrentUserDep,
+    repo: RepoDep,
+    enqueue: EnqueueDep,
+    body: ReevaluateRequest | None = None,
+) -> JobAccepted:
+    """채택 버전에 코드 검증 + 평가 (캐시 적용, FR-PLN-11, TC-PLN-11)."""
+    plan = repo.plan(user, plan_id)
+    _not_busy(plan)
+    if body is not None and body.section_keys is not None:
+        keys = body.section_keys
+        for key in keys:
+            _section_or_404(plan, key)
+    else:
+        keys = [
+            r["section_key"]
+            for r in repo.versions(plan_id)
+            if r["adopted"] and r.get("evaluation") is None
+        ]
+    if not keys:  # 다시 평가할 섹션이 없다
+        return JobAccepted(plan_id=plan_id, status=plan["status"], step=plan.get("step"))
+    repo.update_plan(plan_id, {"status": "running", "step": "evaluate"})
+    await enqueue(plan_id, lambda: run_reevaluate_job(plan_id, keys))
+    return JobAccepted(plan_id=plan_id, status="running", step="evaluate")
+
+
+@router.post(
+    "/{plan_id}/sections/{key}/rewrite",
+    status_code=status.HTTP_202_ACCEPTED,
+    response_model=JobAccepted,
+)
+async def rewrite_section(
+    plan_id: PlanIdPath,
+    key: SectionKeyPath,
+    body: RewriteRequest,
+    user: CurrentUserDep,
+    repo: RepoDep,
+    enqueue: EnqueueDep,
+) -> JobAccepted:
+    """추가 정보 답을 반영해 그 섹션만 개선 → 검증 → 평가 1회 (FR-PLN-09). 결과는 새 후보."""
+    plan = repo.plan(user, plan_id)
+    _section_or_404(plan, key)
+    _not_busy(plan)
+    inputs = {**(plan.get("inputs") or {}), **body.inputs}
+    repo.update_plan(plan_id, {"inputs": inputs, "status": "running", "step": "improve"})
+    await enqueue(plan_id, lambda: run_rewrite_job(plan_id, key))
+    return JobAccepted(plan_id=plan_id, status="running", step="improve")
