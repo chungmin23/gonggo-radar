@@ -109,3 +109,58 @@ class SectionScores(Schema):
     rubric_max: float
     official_total: float | None = None  # 공식 배점 없으면 null
     official_max: float | None = None
+
+
+class PreferenceMark(Schema):
+    text: str
+    applies: bool | None
+
+
+class SectionEvaluation(Schema):
+    """plan_section_versions.evaluation. invalid = 인용이 본문에 없어 재평가 후에도 무효인 항목."""
+
+    official: list[OfficialGrade] = Field(default_factory=list)
+    rubric: list[RubricGrade] = Field(default_factory=list)
+    preferences: list[PreferenceMark] = Field(default_factory=list)  # FR-PLN-12 (P2)
+    needs_info: list[NeedsInfo] = Field(default_factory=list)
+    invalid: list[str] = Field(default_factory=list)  # 루브릭 item 또는 criterion_id
+
+
+# ---- LLM 출력 (Structured Output, API_SPEC 10-8) ----
+# 기본값·제약을 두지 않는다 (strict 스키마는 모든 필드가 필수). 값 범위는 받은 뒤 코드가 확인한다.
+
+
+class NeedsInfoOut(Schema):
+    key: str  # 영문 snake_case 키
+    label: str
+    reason: str
+
+
+class WriteOut(Schema):
+    """생성·개선 출력."""
+
+    text: str
+    needs_info: list[NeedsInfoOut]
+
+
+class OfficialGradeOut(Schema):
+    criterion_id: str
+    grade: int
+    quote: str
+    reason: str
+
+
+class RubricGradeOut(Schema):
+    item: RubricItem
+    grade: int
+    quote: str
+    reason: str
+    suggestion: str
+
+
+class EvaluateOut(Schema):
+    """평가 출력. 점수 숫자는 받지 않는다 (scoring.py가 환산)."""
+
+    official: list[OfficialGradeOut]
+    rubric: list[RubricGradeOut]
+    needs_info: list[NeedsInfoOut]

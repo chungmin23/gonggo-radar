@@ -1,0 +1,235 @@
+// 사업계획서: API 호출(API_SPEC 9장)과 화면에서 쓰는 계산. 화면 컴포넌트는 여기만 부릅니다.
+import { apiDownload, apiFetch } from "@/lib/api";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import type { components } from "@/lib/types/api";
+
+type S = components["schemas"];
+export type PrepareResponse = S["PrepareResponse"];
+export type MissingInput = S["MissingInput"];
+export type PlanDetail = S["PlanDetail"];
+export type PlanSection = S["PlanSectionOut"];
+export type VersionSummary = S["VersionSummary"];
+export type CodeCheck = S["CodeCheck"];
+export type NeedsInfo = S["NeedsInfo"];
+export type VersionOut = S["VersionOut"];
+
+export type PlanStatus = "queued" | "running" | "done" | "failed";
+export type PlanStep = "load" | "generate" | "code_check" | "evaluate" | "improve" | "finalize";
+
+const enc = encodeURIComponent;
+
+export const planApi = {
+  prepare: (announcementId: number, companyId: number) =>
+    apiFetch<PrepareResponse>(`/v1/plans/prepare?announcement_id=${announcementId}&company_id=${companyId}`),
+  create: (body: S["CreatePlanRequest"]) => apiFetch<S["CreatePlanResponse"]>("/v1/plans", { method: "POST", json: body }),
+  get: (id: number) => apiFetch<PlanDetail>(`/v1/plans/${id}`),
+  versions: (id: number, key: string) => apiFetch<S["VersionsResponse"]>(`/v1/plans/${id}/sections/${enc(key)}/versions`),
+  adopt: (id: number, key: string, version: number) =>
+    apiFetch<S["AdoptResponse"]>(`/v1/plans/${id}/sections/${enc(key)}/adopt`, { method: "POST", json: { version } }),
+  edit: (id: number, key: string, text: string) =>
+    apiFetch<S["EditResponse"]>(`/v1/plans/${id}/sections/${enc(key)}`, { method: "PATCH", json: { text } }),
+  reevaluate: (id: number, sectionKeys?: string[]) =>
+    apiFetch<S["JobAccepted"]>(`/v1/plans/${id}/reevaluate`, { method: "POST", json: sectionKeys ? { section_keys: sectionKeys } : {} }),
+  rewrite: (id: number, key: string, inputs: Record<string, unknown>, profile: Record<string, unknown> = {}) =>
+    apiFetch<S["JobAccepted"]>(`/v1/plans/${id}/sections/${enc(key)}/rewrite`, { method: "POST", json: { inputs, profile } }),
+  exportDocx: (id: number) => apiDownload(`/v1/plans/${id}/export.docx`),
+};
+
+export const isBusy = (status: string) => status === "queued" || status === "running";
+
+/** 진행 단계 표시 (business_plans.step). 개발 용어 대신 화면 용어로. */
+export const STEP_LABELS: Record<PlanStep, string> = {
+  load: "정보 불러오기",
+  generate: "초안 작성",
+  code_check: "자동 검증",
+  evaluate: "평가",
+  improve: "개선",
+  finalize: "마무리",
+};
+export const STEP_ORDER: PlanStep[] = ["load", "generate", "code_check", "evaluate", "improve", "finalize"];
+
+/** 코드 검증 이름 (DATA_MODEL 6-11 code_checks.check) */
+export const CHECK_LABELS: Record<string, string> = {
+  missing: "본문 누락",
+  length: "섹션 분량",
+  budget_sum: "예산 합계 = 총액",
+  blind: "블라인드 (기업명·대표자명)",
+  unknown_number: "입력하지 않은 수치·실적",
+};
+
+export function describeCheck(c: CodeCheck): string {
+  if (c.check === "length") return `${c.value ?? 0}자 / 최대 ${c.limit ?? "-"}자`;
+  if (c.check === "budget_sum") return c.ok ? "일치" : `항목 합계 ${won(c.value)} ≠ 총액 ${won(c.expected)}`;
+  if (c.check === "blind") return c.ok ? "노출 없음" : `노출: ${(c.found ?? []).join(", ")}`;
+  if (c.check === "unknown_number") return c.ok ? "0건" : (c.numbers ?? []).map((n) => n.text).join(", ");
+  return c.ok ? "통과" : "본문이 비어 있음";
+}
+
+const won = (v: number | null | undefined) => (v == null ? "-" : `${v.toLocaleString("ko-KR")}원`);
+
+/** 섹션 복사·전체 복사에 쓰는 텍스트 (채택 버전만, API_SPEC 9-10) */
+export function fullText(sections: { title: string; text: string | null | undefined }[]): string {
+  return sections
+    .filter((s) => s.text)
+    .map((s) => `${s.title}\n${s.text}`)
+    .join("\n\n");
+}
+
+/** 클립보드에 복사. 권한이 없으면 false (화면이 '직접 선택해 복사' 안내). */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Blob을 파일로 저장 */
+export function saveBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---- 계획서 목록 (API_SPEC 9-0, Supabase 직접 읽기 · RLS로 내 것만) ----
+
+export type PlanListRow = {
+  id: number;
+  status: PlanStatus;
+  step: PlanStep | null;
+  template_source: "designated" | "guideline" | "default";
+  template_ref: string | null;
+  variant: string | null;
+  updated_at: string;
+  company_updated_at: string;
+  analyzed_hash: string;
+  company: { id: number; name: string; updated_at: string } | null;
+  announcement: {
+    id: number;
+    title: string;
+    category_std: string | null;
+    announcement_analysis: { analyzed_hash: string }[] | { analyzed_hash: string } | null;
+  } | null;
+};
+
+export async function listMyPlans(): Promise<PlanListRow[]> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("business_plans")
+    .select(
+      `id, status, step, template_source, template_ref, variant, updated_at, company_updated_at, analyzed_hash,
+       company:company_profiles ( id, name, updated_at ),
+       announcement:announcements ( id, title, category_std, announcement_analysis ( analyzed_hash ) )`,
+    )
+    .order("updated_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as PlanListRow[];
+}
+
+/** 다시 생성 권장: 기업 정보가 바뀌었거나 공고를 다시 분석했을 때 (API_SPEC 9-0) */
+export function staleReason(row: PlanListRow): "company" | "analysis" | null {
+  if (row.company && !sameTime(row.company.updated_at, row.company_updated_at)) return "company";
+  const a = row.announcement?.announcement_analysis;
+  const hash = Array.isArray(a) ? a[0]?.analyzed_hash : a?.analyzed_hash;
+  if (hash && hash !== row.analyzed_hash) return "analysis";
+  return null;
+}
+
+const sameTime = (a: string, b: string) => new Date(a).getTime() === new Date(b).getTime();
+
+export type PlanFilter = "all" | "done" | "work";
+export const matchesFilter = (row: Pick<PlanListRow, "status">, f: PlanFilter) =>
+  f === "all" || (f === "done" ? row.status === "done" : row.status !== "done");
+
+/** 목록에서 열 화면: 완료 → 문서 보기, 그 외 → 평가·개선(진행) 화면 */
+export const planHref = (row: Pick<PlanListRow, "id" | "status">) =>
+  row.status === "done" ? `/plans/${row.id}/document` : `/plans/${row.id}`;
+
+export function templateLabel(row: Pick<PlanListRow, "template_source" | "variant">): string {
+  if (row.template_source === "default") return "기본 양식";
+  const base = row.template_source === "designated" ? "지정 양식" : "공고문 작성 지침";
+  return row.variant ? `${base} · ${row.variant}` : base;
+}
+
+// ---- 본문 표시 (문서 보기 · DOCX와 같은 규칙: 마크다운 표는 표로, 사업비 섹션은 plan_info 표만) ----
+
+export type BodyBlock = { kind: "para"; text: string } | { kind: "table"; rows: string[][] };
+
+const TABLE_ROW = /^\s*\|.*\|\s*$/;
+const TABLE_RULE = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+
+export function bodyBlocks(text: string, { keepTables = true } = {}): BodyBlock[] {
+  const blocks: BodyBlock[] = [];
+  let table: string[][] = [];
+  let para: string[] = [];
+  const flushPara = () => {
+    if (para.length) blocks.push({ kind: "para", text: para.join("\n") });
+    para = [];
+  };
+  for (const line of [...text.split("\n"), ""]) {
+    if (TABLE_ROW.test(line)) {
+      flushPara();
+      if (!TABLE_RULE.test(line)) table.push(line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      continue;
+    }
+    if (table.length) {
+      if (keepTables) blocks.push({ kind: "table", rows: table });
+      table = [];
+    }
+    if (line.trim()) para.push(line.trim());
+    else flushPara();
+  }
+  return blocks;
+}
+
+export type BudgetItem = { item: string; amount: number };
+
+/** plan_info.budget에서 올바른 항목만 */
+export function budgetItems(planInfo: Record<string, unknown> | null | undefined): BudgetItem[] {
+  const raw = planInfo?.budget;
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (b): b is BudgetItem => typeof b === "object" && b !== null && typeof b.item === "string" && typeof b.amount === "number",
+  );
+}
+
+/** 문서 보기 표지·사업비 표에 필요한 값 (Supabase 직접 읽기, RLS) */
+export type PlanMeta = { announcementTitle: string; companyName: string; planInfo: Record<string, unknown> };
+
+export async function getPlanMeta(id: number): Promise<PlanMeta> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("business_plans")
+    .select("company:company_profiles ( name, plan_info ), announcement:announcements ( title )")
+    .eq("id", id)
+    .single();
+  if (error) throw error;
+  const row = data as unknown as {
+    company: { name: string; plan_info: Record<string, unknown> | null } | null;
+    announcement: { title: string } | null;
+  };
+  return {
+    announcementTitle: row.announcement?.title ?? "",
+    companyName: row.company?.name ?? "",
+    planInfo: row.company?.plan_info ?? {},
+  };
+}
+
+/** 계획서 입력 칸 이름 (plan_info 표준 키, DATA_MODEL 3-9). 양식이 준 키는 서버의 label을 씁니다. */
+export const PLAN_INFO_LABELS: Record<string, string> = {
+  item_name: "창업 아이템명",
+  item_summary: "아이템 한 줄 소개",
+  target_customer: "목표 고객",
+  problem: "고객이 겪는 문제",
+  solution: "해결 방법과 핵심 기능",
+  business_model: "수익 모델",
+  founder_name: "대표자 이름",
+  founder_career: "대표자 주요 경력",
+  team: "팀 구성",
+  budget_total: "총 사업비",
+  budget: "사업비 항목별 금액",
+};

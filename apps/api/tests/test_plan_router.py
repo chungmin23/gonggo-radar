@@ -82,7 +82,7 @@ class Judge:
 def setup():
     enqueued: list[int] = []
 
-    async def enqueue(plan_id: int) -> int:
+    async def enqueue(plan_id: int, _task) -> int:
         enqueued.append(plan_id)
         return 0
 
@@ -277,6 +277,21 @@ def test_create_plan_exists_and_regenerate_tc_pln_13(setup):
     assert (r.status_code, r.json()["error"]["code"]) == (409, "PLAN_EXISTS")
     assert _create(client, inputs=ANSWERS, regenerate=True).status_code == 202
     assert repo.created == [] and repo.reset[0][0] == 57 and enqueued == [57]
+
+
+def test_regenerate_keeps_previous_plan_inputs_tc_pln_13(setup):
+    """준비 화면은 기존 공고 전용 답을 다시 묻지 않으므로 바디가 비어도 다시 생성된다."""
+    plan = {
+        "id": 57,
+        "status": "done",
+        "company_updated_at": COMPANY_UPDATED,
+        "analyzed_hash": "h",
+        "inputs": ANSWERS,
+    }
+    repo = FakeRepo(_analysis(), plan_info=FULL_PLAN_INFO, plan=plan)
+    client, _ = setup(repo)
+    assert _create(client, regenerate=True).status_code == 202
+    assert repo.reset[0][1]["inputs"] == ANSWERS
 
 
 def test_create_regenerate_while_running_is_busy(setup):

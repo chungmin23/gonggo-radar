@@ -739,6 +739,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ```json
 [ { "section_key": "s4", "key": "target_market_size", "label": "목표 시장 규모와 출처", "reason": "성장 전략에 시장 규모 수치가 필요하지만 입력된 정보에 없음", "scope": "profile" } ]
 ```
+- `scope`는 `key`가 `plan_info` 표준 키면 `profile`, 아니면 `plan`입니다.
+- 개선을 거친 버전에 `unknown_number`가 남으면 `key: "number_evidence"`(`scope: plan`)로 근거를 묻습니다 (TC-PLN-04).
 
 ### 6-11. `plan_section_versions.code_checks`·`evaluation`
 ```json
@@ -758,7 +760,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   ],
   "preferences": [ { "text": "여성 대표 기업 가점 2점", "applies": false } ],
   "needs_info": [ … ],
-  "invalid": []
+  "invalid": []   // 인용이 본문에 없거나 등급이 0~5 밖이라 재평가 후에도 무효인 item·criterion_id. 하나라도 있으면 scores = null (평가 실패)
 }
 ```
 | 루브릭 `item` | 배점 |
@@ -836,6 +838,13 @@ as $$
 $$;
 ```
 - 필터가 강하면 HNSW가 먼저 고른 후보 중 상당수가 걸러져 50건보다 적게 나올 수 있습니다. 결과가 모자라면 `set local hnsw.ef_search = 200`으로 후보를 늘립니다.
+
+### 7-3. `adopt_section_version` — 섹션 채택 버전 바꾸기
+```sql
+adopt_section_version(p_plan_id bigint, p_section_key text, p_version int) returns void
+```
+- 기존 채택 내리기 → 새 버전 올리기를 한 트랜잭션으로 실행합니다. 없는 버전이면 예외를 내고 내리기까지 되돌립니다 (섹션이 채택 버전 없이 남지 않음).
+- `POST /v1/plans/{id}/sections/{key}/adopt`와 직접 편집(`PATCH`)이 씁니다. 실행 권한은 `service_role`만.
 
 ---
 

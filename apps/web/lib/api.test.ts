@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, apiFetch } from "./api";
+import { ApiError, apiDownload, apiFetch, filenameFromDisposition } from "./api";
 
 function fakeSupabase(token = "t1", refreshed: string | null = "t2") {
   return {
@@ -56,5 +56,31 @@ describe("apiFetch", () => {
   it("네트워크 실패는 NETWORK", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("fetch failed"); }));
     await expect(apiFetch("/v1/me", { supabase: fakeSupabase() })).rejects.toMatchObject({ status: 0, code: "NETWORK" });
+  });
+});
+
+describe("apiDownload", () => {
+  it("파일과 한글 파일 이름을 돌려줌", async () => {
+    const name = encodeURIComponent("사업계획서_에이랩_1_20261217.docx");
+    const res = new Response(new Blob(["docx"]), {
+      status: 200,
+      headers: { "Content-Disposition": `attachment; filename="plan-1.docx"; filename*=UTF-8''${name}` },
+    });
+    vi.stubGlobal("fetch", vi.fn(async () => res));
+    const { blob, filename } = await apiDownload("/v1/plans/1/export.docx", { supabase: fakeSupabase() });
+    expect(await blob.text()).toBe("docx");
+    expect(filename).toBe("사업계획서_에이랩_1_20261217.docx");
+  });
+
+  it("오류 응답은 ApiError", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => json(409, { error: { code: "PLAN_BUSY", message: "생성 중" } })));
+    await expect(apiDownload("/v1/plans/1/export.docx", { supabase: fakeSupabase() })).rejects.toMatchObject({ code: "PLAN_BUSY" });
+  });
+});
+
+describe("filenameFromDisposition", () => {
+  it("filename*가 없으면 filename", () => {
+    expect(filenameFromDisposition('attachment; filename="a.docx"')).toBe("a.docx");
+    expect(filenameFromDisposition(null)).toBeNull();
   });
 });

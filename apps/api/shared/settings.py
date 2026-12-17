@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     LLM_EVAL: str = "gpt-6-sol"
     EMBEDDING_MODEL: str = "text-embedding-3-small"
 
+    # 로컬 시연·화면 확인용: true면 계획서 생성·평가에 가짜 LLM(plans/demo_llm.py)을 쓴다. 운영 금지
+    PLAN_DEMO_LLM: bool = False
+
     # 선택: 로컬 Supabase가 비대칭 키(JWKS) 대신 HS256 레거시 비밀값으로 서명할 때만 넣는다.
     # 비어 있으면 JWKS(`{SUPABASE_URL}/auth/v1/.well-known/jwks.json`)로만 검증한다.
     SUPABASE_JWT_SECRET: str | None = None

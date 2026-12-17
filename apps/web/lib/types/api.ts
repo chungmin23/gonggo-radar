@@ -55,10 +55,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Plan */
+        get: operations["get_plan_v1_plans__plan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/sections/{key}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Versions */
+        get: operations["list_versions_v1_plans__plan_id__sections__key__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/sections/{key}/adopt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Adopt Version
+         * @description 채택 / 유지 (FR-PLN-10, TC-PLN-10). 섹션당 채택 1개.
+         */
+        post: operations["adopt_version_v1_plans__plan_id__sections__key__adopt_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/sections/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit Section
+         * @description 직접 편집 → 새 user_edit 버전(채택, 미평가). 코드 검증만 바로 실행 (FR-PLN-11).
+         */
+        patch: operations["edit_section_v1_plans__plan_id__sections__key__patch"];
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/reevaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reevaluate
+         * @description 채택 버전에 코드 검증 + 평가 (캐시 적용, FR-PLN-11, TC-PLN-11).
+         */
+        post: operations["reevaluate_v1_plans__plan_id__reevaluate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/sections/{key}/rewrite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rewrite Section
+         * @description 추가 정보 답을 반영해 그 섹션만 개선 → 검증 → 평가 1회 (FR-PLN-09). 결과는 새 후보.
+         */
+        post: operations["rewrite_section_v1_plans__plan_id__sections__key__rewrite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans/{plan_id}/export.docx": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Docx
+         * @description 채택 버전만으로 DOCX를 만들어 바로 돌려준다 (FR-PLN-24, TC-PLN-15). 저장하지 않는다.
+         */
+        get: operations["export_docx_v1_plans__plan_id__export_docx_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdoptRequest */
+        AdoptRequest: {
+            /** Version */
+            version: number;
+        };
+        /** AdoptResponse */
+        AdoptResponse: {
+            /** Adopted Version */
+            adopted_version: number;
+        };
+        /** CodeCheck */
+        CodeCheck: {
+            /**
+             * Check
+             * @enum {string}
+             */
+            check: "missing" | "length" | "budget_sum" | "blind" | "unknown_number";
+            /** Ok */
+            ok: boolean;
+            /** Value */
+            value?: number | null;
+            /** Limit */
+            limit?: number | null;
+            /** Expected */
+            expected?: number | null;
+            /** Found */
+            found?: string[];
+            /** Numbers */
+            numbers?: components["schemas"]["UnknownNumber"][];
+        };
         /** CreatePlanRequest */
         CreatePlanRequest: {
             /** Announcement Id */
@@ -96,6 +260,24 @@ export interface components {
             /** Result */
             result: string;
         };
+        /** EditRequest */
+        EditRequest: {
+            /** Text */
+            text: string;
+        };
+        /** EditResponse */
+        EditResponse: {
+            /** Version */
+            version: number;
+            /** Source */
+            source: string;
+            /** Adopted */
+            adopted: boolean;
+            /** Evaluated */
+            evaluated: boolean;
+            /** Code Checks */
+            code_checks: components["schemas"]["CodeCheck"][];
+        };
         /** EligibilityOut */
         EligibilityOut: {
             /** Overall */
@@ -115,6 +297,15 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** JobAccepted */
+        JobAccepted: {
+            /** Plan Id */
+            plan_id: number;
+            /** Status */
+            status: string;
+            /** Step */
+            step: string | null;
+        };
         /**
          * MissingInput
          * @description GET /v1/plans/prepare 의 missing_inputs (API_SPEC 9-1).
@@ -132,6 +323,80 @@ export interface components {
              */
             scope: "profile" | "plan";
         };
+        /** NeedsInfo */
+        NeedsInfo: {
+            /** Section Key */
+            section_key: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Reason */
+            reason?: string | null;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "profile" | "plan";
+        };
+        /** OfficialTotals */
+        OfficialTotals: {
+            /** Total */
+            total: number | null;
+            /** Max */
+            max: number | null;
+            /** Available */
+            available: boolean;
+        };
+        /** PlanDetail */
+        PlanDetail: {
+            /** Plan Id */
+            plan_id: number;
+            /** Announcement Id */
+            announcement_id: number;
+            /** Company Id */
+            company_id: number;
+            /** Status */
+            status: string;
+            /** Step */
+            step: string | null;
+            /** Iteration */
+            iteration: number;
+            template: components["schemas"]["PlanTemplateOut"];
+            /** Stale */
+            stale: boolean;
+            /** Sections */
+            sections: components["schemas"]["PlanSectionOut"][];
+            totals: components["schemas"]["Totals"];
+            /** Preferences */
+            preferences: {
+                [key: string]: unknown;
+            }[];
+            /** Needs Info */
+            needs_info: components["schemas"]["NeedsInfo"][];
+            /** Warnings */
+            warnings: string[];
+            /** Error Code */
+            error_code: string | null;
+        };
+        /** PlanSectionOut */
+        PlanSectionOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            adopted: components["schemas"]["VersionSummary"] | null;
+            candidate: components["schemas"]["VersionSummary"] | null;
+        };
+        /** PlanTemplateOut */
+        PlanTemplateOut: {
+            /** Source */
+            source: string;
+            /** Variant */
+            variant: string | null;
+            /** Default Notice */
+            default_notice: boolean;
+        };
         /** PrepareResponse */
         PrepareResponse: {
             template: components["schemas"]["TemplateOut"];
@@ -148,12 +413,46 @@ export interface components {
             eligibility: components["schemas"]["EligibilityOut"];
             existing_plan: components["schemas"]["ExistingPlan"] | null;
         };
+        /** ReevaluateRequest */
+        ReevaluateRequest: {
+            /** Section Keys */
+            section_keys?: string[] | null;
+        };
+        /** RewriteRequest */
+        RewriteRequest: {
+            /** Inputs */
+            inputs?: {
+                [key: string]: unknown;
+            };
+            /** Profile */
+            profile?: {
+                [key: string]: unknown;
+            };
+        };
+        /** RubricTotals */
+        RubricTotals: {
+            /** Before */
+            before: number | null;
+            /** After */
+            after: number | null;
+        };
         /** SectionOut */
         SectionOut: {
             /** Key */
             key: string;
             /** Title */
             title: string;
+        };
+        /** SectionScores */
+        SectionScores: {
+            /** Rubric Total */
+            rubric_total: number;
+            /** Rubric Max */
+            rubric_max: number;
+            /** Official Total */
+            official_total?: number | null;
+            /** Official Max */
+            official_max?: number | null;
         };
         /** TemplateOut */
         TemplateOut: {
@@ -172,6 +471,18 @@ export interface components {
             /** Detail Url */
             detail_url: string | null;
         };
+        /** Totals */
+        Totals: {
+            rubric: components["schemas"]["RubricTotals"];
+            official: components["schemas"]["OfficialTotals"];
+        };
+        /** UnknownNumber */
+        UnknownNumber: {
+            /** Text */
+            text: string;
+            /** Normalized */
+            normalized: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -184,6 +495,45 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VersionOut */
+        VersionOut: {
+            /** Version */
+            version: number;
+            /** Source */
+            source: string;
+            /** Adopted */
+            adopted: boolean;
+            /** Parent Version */
+            parent_version: number | null;
+            /** Text */
+            text: string;
+            scores: components["schemas"]["SectionScores"] | null;
+            /** Evaluation */
+            evaluation: {
+                [key: string]: unknown;
+            } | null;
+            /** Code Checks */
+            code_checks: components["schemas"]["CodeCheck"][] | null;
+            /** Created At */
+            created_at: string | null;
+        };
+        /** VersionSummary */
+        VersionSummary: {
+            /** Version */
+            version: number;
+            /** Source */
+            source: string;
+            /** Text */
+            text: string;
+            scores: components["schemas"]["SectionScores"] | null;
+            /** Code Checks */
+            code_checks: components["schemas"]["CodeCheck"][] | null;
+        };
+        /** VersionsResponse */
+        VersionsResponse: {
+            /** Items */
+            items: components["schemas"]["VersionOut"][];
         };
     };
     responses: never;
@@ -268,6 +618,243 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CreatePlanResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_plan_v1_plans__plan_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_versions_v1_plans__plan_id__sections__key__versions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adopt_version_v1_plans__plan_id__sections__key__adopt_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdoptRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdoptResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_section_v1_plans__plan_id__sections__key__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reevaluate_v1_plans__plan_id__reevaluate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReevaluateRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rewrite_section_v1_plans__plan_id__sections__key__rewrite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RewriteRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_docx_v1_plans__plan_id__export_docx_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": unknown;
                 };
             };
             /** @description Validation Error */

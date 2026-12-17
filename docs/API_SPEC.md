@@ -648,6 +648,8 @@ supabase.from('business_plans')
 ```json
 {
   "plan_id": 57,
+  "announcement_id": 128244,
+  "company_id": 7,
   "status": "running",
   "step": "evaluate",
   "iteration": 1,
@@ -668,8 +670,9 @@ supabase.from('business_plans')
   "error_code": null
 }
 ```
-- `candidate`는 채택되지 않은 최신 개선 버전입니다. 없으면 null.
-- `totals.official.available: false`면 "공식 배점 없음"을 표시하고 루브릭 점수와 합치지 않습니다.
+- `candidate`는 채택되지 않은 최신 개선 버전입니다 (채택 버전보다 나중 것). 없으면 null.
+- `totals.rubric.before`는 채택 버전 루브릭 점수의 섹션 평균(100점 기준), `after`는 후보가 있는 섹션을 후보 점수로 바꿔 낸 평균입니다. 평가된 섹션이 없으면 null.
+- `totals.official`은 채택 버전의 공식 점수 합입니다. `available: false`면 "공식 배점 없음"을 표시하고 루브릭 점수와 합치지 않습니다.
 
 ### 9-4. `GET /v1/plans/{id}/sections/{key}/versions`
 ```json
@@ -687,11 +690,15 @@ supabase.from('business_plans')
 ### 9-7. `POST /v1/plans/{id}/reevaluate`
 바디 `{ "section_keys": ["s3"] }` (생략 시 미평가·편집된 채택 버전 전부) → 202 `{ "plan_id": 57, "status": "running", "step": "evaluate" }`
 - 캐시 키가 같은 섹션은 LLM을 부르지 않습니다. 한도 `reeval` 1회.
-- 오류: 409 `PLAN_BUSY`, 429 (`details.action = "reeval"`)
+- 다시 평가할 섹션이 없으면 작업을 만들지 않고 현재 `status`·`step`을 그대로 돌려줍니다.
+- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션, `details.section_keys`), 429 (`details.action = "reeval"`)
 
 ### 9-8. `POST /v1/plans/{id}/sections/{key}/rewrite`
-`needs_info` 답을 저장한 뒤(표준 키는 `plan_info`, 공고 전용은 바디 `inputs`) 그 섹션만 개선 → 검증 → 평가 1회를 실행합니다.
-바디 `{ "inputs": { "hiring_plan_in_term": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
+`needs_info` 답을 저장한 뒤 그 섹션만 개선 → 검증 → 평가 1회를 실행합니다.
+바디 `{ "inputs": { "hiring_plan_in_term": "…" }, "profile": { "founder_career": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
+- `inputs`(`scope: plan` 답)는 이 계획서의 `inputs`에, `profile`(`scope: profile` 답)은 API 서버가 기업 `plan_info`에 저장합니다. 웹이 직접 저장하지 않는 이유: 저장하면 기업 `updated_at`이 바뀌어 계획서가 "다시 생성 권장"이 되므로, 서버가 원래 최신이던 계획서의 `company_updated_at`을 함께 맞춥니다.
+- 샘플 기업이면 `plan_info`를 고치지 않고 `profile` 답을 이 계획서의 `inputs`에 넣습니다.
+- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션 → 다시 생성 필요)
 
 ### 9-9. `GET /v1/plans/{id}/export.docx`
 채택 버전으로 DOCX 파일을 만들어 바로 돌려줍니다. 파일은 서버에 저장하지 않습니다. 한도 차감 없음.
@@ -709,8 +716,8 @@ supabase.from('business_plans')
 |---|---|
 | 1 | 안내 문구: "AI 초안 · 제출 전 공고 지정 양식과 원문을 확인하세요" (기본 양식이면 "기본 양식 · 공고 요구와 다를 수 있음" 추가) |
 | 2 | 표지 정보: 공고명, 기업명, 양식(지정 양식 파일명 · variant 또는 기본 양식 이름), 생성일 |
-| 3 | 섹션마다 제목(`sections_def[].title`, 제목 1 스타일) + 채택 버전 본문. 블라인드 섹션은 본문 그대로(이미 검증됨) |
-| 4 | 사업비 섹션: 본문 + 항목·금액 표 (`plan_info.budget` 기준, 합계 행 포함) |
+| 3 | 섹션마다 제목(`sections_def[].title`, 제목 1 스타일) + 채택 버전 본문. 블라인드 섹션은 본문 그대로(이미 검증됨). 본문의 마크다운 표(`| … |`)는 Word 표로 바꿈 |
+| 4 | 사업비 섹션: 본문 + 항목·금액 표 (`plan_info.budget` 기준, 합계 행 포함). 같은 표가 두 번 나오지 않게 본문의 마크다운 표는 뺌 |
 - 평가 점수, 미채택 버전, `needs_info`는 넣지 않습니다.
 - 채택 버전이 없는 섹션(생성 실패 등)은 제목 아래 "(작성되지 않음)"으로 표시합니다.
 

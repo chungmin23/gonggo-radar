@@ -231,7 +231,11 @@ Browser (apps/web)
 apps/api (FastAPI)                   ▼
    ├─ plans/router.py        요청 검증, 소유 확인, 자격 재계산(eligibility/*), 한도
    ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 1, 코드 상수)
+   │                         (임시: B의 큐 전까지 plans/runner.py가 프로세스 안에서 동시 1로 실행.
+   │                          서버 시작 시 running → failed(server_restarted), queued → 다시 실행)
    ├─ plans/graph.py         LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize
+   │                         큐 진입점 run_plan_job · run_reevaluate_job · run_rewrite_job
+   │                         (라우터는 큐에 (plan_id, 작업 함수)를 넣고, 큐는 작업 함수를 실행만 함)
    ├─ plans/facts.py         허용 사실 집합 만들기, 숫자 추출·단위 정규화
    ├─ plans/code_check.py    필수 조건 검증 (누락·분량·예산 합계·블라인드·없는 숫자)
    ├─ plans/evaluate.py      공식 기준·루브릭 평가 (LLM_EVAL, temperature 0, 캐시), 인용 확인
@@ -239,11 +243,15 @@ apps/api (FastAPI)                   ▼
    ├─ plans/rubric/          루브릭 기준 문장 + 고정 예시 18개
    ├─ plans/templates/       분야별 기본 양식 7종 섹션 정의 (Pydantic)
    ├─ plans/export_docx.py   채택 버전 → DOCX (python-docx, 요청 시 생성·저장 안 함)
+   ├─ plans/prompts.py       생성·개선·평가 프롬프트, PROMPT_VERSION (시스템 프롬프트 본문은 plans/prompt_text/)
+   ├─ plans/repo.py          라우터·그래프의 DB 읽기·쓰기 (PlanRepo, PlanStore)
+   ├─ plans/worker.py        섹션 단위 쓰기·검증·평가·저장 (그래프와 다시 평가·섹션 다시 쓰기가 함께 사용)
    └─ llm/client.py          llm_calls 기록 (계획서별 비용 상한은 P1, plan_id)
         │
         └──▶ Supabase DB: business_plans · plan_section_versions · company_profiles · llm_calls · usage_events
 ```
 - 노드마다 결과를 DB에 바로 저장합니다 (LangGraph 체크포인터 대신 DB가 상태 원본). API 서버가 재시작돼도 저장된 버전은 남습니다.
+- 섹션별로 따로 저장·실패 처리합니다. 한 섹션의 생성이 실패하면 그 섹션만 비고(문서·DOCX에 "(작성되지 않음)"), 평가가 실패하면 그 섹션만 미평가로 남습니다. 모든 섹션 생성이 실패할 때만 계획서가 `failed`입니다.
 
 ### 2-8. 사용자 구분 구성
 ```
@@ -705,6 +713,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
+| `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
   - 동시 실행 수 분석 2, 계획서 1 (`analysis/queue.py`): API 서버 1대의 메모리와 OpenAI 속도 제한에 맞춘 값
