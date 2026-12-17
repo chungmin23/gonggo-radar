@@ -11,7 +11,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from plans.templates.psst import PSST
-from schemas.analysis_v1 import AnnouncementAnalysisRow, BlockedReason, TemplateSection
+from schemas.analysis_v1 import (
+    AnnouncementAnalysisRow,
+    BlockedReason,
+    RequiredInput,
+    TemplateSection,
+)
 from schemas.plans import MissingInput
 
 # P1에서 rnd·export·sales·general 추가 (FR-PLN-14)
@@ -73,7 +78,7 @@ def missing_inputs(
     seen: set[str] = set()
     missing: list[MissingInput] = []
     for s in sections:
-        for r in s.required_inputs:
+        for r in required_inputs(s):
             if r.key in seen:
                 continue
             seen.add(r.key)
@@ -82,3 +87,11 @@ def missing_inputs(
             if value in (None, "", [], {}):
                 missing.append(MissingInput(key=r.key, label=r.label, section=s.key, scope=scope))
     return missing
+
+
+def required_inputs(section: TemplateSection) -> list[RequiredInput]:
+    """사업비 섹션은 총액 키를 따로 적지 않았어도 요구한다 (budget_sum 검사에 필요)."""
+    reqs = list(section.required_inputs)
+    if section.budget and all(r.key != section.budget.total_key for r in reqs):
+        reqs.append(RequiredInput(key=section.budget.total_key, label="총 사업비", scope="profile"))
+    return reqs

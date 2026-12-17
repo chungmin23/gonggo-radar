@@ -733,6 +733,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ]
 ```
 
+- `budget`이 있는 섹션은 `required_inputs`에 `total_key`가 없어도 그 키(총 사업비, `scope: profile`)를 필수 입력으로 봅니다 (`budget_sum` 검사에 필요).
+
 ### 6-10. `business_plans.needs_info`
 ```json
 [ { "section_key": "s4", "key": "target_market_size", "label": "목표 시장 규모와 출처", "reason": "성장 전략에 시장 규모 수치가 필요하지만 입력된 정보에 없음", "scope": "profile" } ]

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from plans.templates import DEFAULT_TEMPLATES, missing_inputs, resolve_template
-from schemas.analysis_v1 import AnnouncementAnalysisRow, RequiredInput, TemplateSection
+from schemas.analysis_v1 import AnnouncementAnalysisRow, BudgetRule, RequiredInput, TemplateSection
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -90,3 +90,10 @@ def test_missing_inputs_tc_pln_03():
         )
         == []
     )
+
+
+def test_budget_section_requires_total_key():
+    sections = [
+        TemplateSection(key="s2", title="사업비", budget=BudgetRule(total_key="budget_total"))
+    ]
+    assert [m.key for m in missing_inputs(sections, plan_info={}, inputs={})] == ["budget_total"]
