@@ -14,8 +14,9 @@
 | 운영 배포 (DB → API 서버 → 웹) | Vercel, API 서버 배포처, Supabase | — |
 
 ## 할 일
-**배포 준비**
+**배포 준비** → 세부 항목은 [C-배포.md](C-배포.md)
 - [ ] 운영용 Supabase 클라우드 프로젝트 생성 (서울 리전)
+- [ ] API 서버 배포처 확정 (D1), Dockerfile·CI `db push`·Vercel 연결
 
 **계획서**
 - [ ] 공고 정답 6개, 루브릭 고정 예시 18개
