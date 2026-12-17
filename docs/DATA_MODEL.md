@@ -449,7 +449,7 @@ erDiagram
 | `extra_fields` | jsonb | ❌ | `'{}'` | 정해진 키 custom 값 (6-8). 키가 없으면 모름 |
 | `planned_changes` | jsonb | ❌ | `'[]'` | 보완 계획 `[{field, value, by}]` (6-8) |
 | `answers` | jsonb | ❌ | `'{}'` | 키 없는 custom 답 `{announcement_id: {rule_id: {answer, answered_at}}}` |
-| `plan_info` | jsonb | ❌ | `'{}'` | 계획서용 정보 (아이템, 고객, 기능, 사업비 등). 계획서 단계에서 상세 |
+| `plan_info` | jsonb | ❌ | `'{}'` | 계획서용 정보. 표준 키 `item_name`·`item_summary`·`target_customer`·`problem`·`solution`·`business_model`·`founder_name`·`founder_career`·`team`·`budget_total`(원)·`budget`(`[{item, amount}]`) + 양식이 요구한 profile 키. 형식은 `schemas/plans.py` `PlanInfo` |
 | `created_at` / `updated_at` | timestamptz | ❌ | `now()` | `updated_at`은 LLM 의견 캐시 무효화 기준 |
 - 빈 값은 null(모름)입니다. `false`·`0`을 기본값으로 넣지 않습니다.
 - 샘플(A사·B사)은 마이그레이션 시드로 넣습니다 (`owner_id = null`).
@@ -733,6 +733,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ]
 ```
 
+- `budget`이 있는 섹션은 `required_inputs`에 `total_key`가 없어도 그 키(총 사업비, `scope: profile`)를 필수 입력으로 봅니다 (`budget_sum` 검사에 필요).
+
 ### 6-10. `business_plans.needs_info`
 ```json
 [ { "section_key": "s4", "key": "target_market_size", "label": "목표 시장 규모와 출처", "reason": "성장 전략에 시장 규모 수치가 필요하지만 입력된 정보에 없음", "scope": "profile" } ]
@@ -744,7 +746,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 [
   { "check": "length", "ok": true, "value": 1840, "limit": 2000 },
   { "check": "budget_sum", "ok": false, "value": 48000000, "expected": 50000000 },
-  { "check": "blind", "ok": true },
+  { "check": "missing", "ok": true },
+  { "check": "blind", "ok": false, "found": ["에이랩"] },
   { "check": "unknown_number", "ok": false, "numbers": [ { "text": "연 30% 성장", "normalized": "30%" } ] }
 ]
 // evaluation
@@ -766,6 +769,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 | `consistency` 일관성 | 15 |
 | `feasibility` 실현 가능성 | 15 |
 | `differentiation` 차별성 | 10 |
+- `code_checks`의 `check`: `missing`(본문 비어 있음) · `length`(공백 포함, `max_chars` 있을 때) · `budget_sum`(표·목록 행의 금액 합 = `budget_total`, 합계 행 제외) · `blind`(`blind` 섹션, `found` = 노출된 기업명·대표자명) · `unknown_number`
 - 배점 = 등급(0~5) / 5 × 항목 배점 (코드). `rnd` 양식은 측정 방법 없는 정량 목표면 구체성 등급 상한 2.
 
 ---
