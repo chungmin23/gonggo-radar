@@ -597,7 +597,7 @@ supabase.from('business_plans')
 **응답 200**
 ```json
 {
-  "template": { "source": "designated", "ref": "5122", "label": "서식모음.hwpx", "variant": "예비창업자용", "blocked_reason": null, "default_notice": false },
+  "template": { "source": "designated", "ref": "5122", "label": "서식모음.hwpx", "variant": "예비창업자용", "blocked_reason": null, "default_notice": false, "detail_url": null },
   "decision_steps": [
     { "step": "designated", "result": "used" }, { "step": "guideline", "result": "skipped" },
     { "step": "default", "result": "skipped" }, { "step": "blocked", "result": "not_applicable" }
@@ -614,7 +614,8 @@ supabase.from('business_plans')
 ```
 - `scope: profile`은 웹이 `company_profiles.plan_info`에 저장합니다 (샘플이면 사본 생성 후 그 `company_id` 사용). `scope: plan`은 `POST /v1/plans`의 `inputs`로 보냅니다.
 - `template.default_notice: true`면 "기본 양식 · 공고 요구와 다를 수 있음"을 표시합니다.
-- 차단 공고는 `template.blocked_reason`과 `detail_url`만 의미가 있습니다.
+- 차단 공고는 `template.blocked_reason`과 `template.detail_url`(공고 원문 링크, 차단일 때만 값)만 의미가 있습니다.
+- `eligibility.overall`은 판정할 수 없으면 null입니다.
 
 **오류:** 401, 404, 409 `ANALYSIS_REQUIRED`
 

@@ -21,10 +21,171 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/plans/prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Prepare */
+        get: operations["prepare_v1_plans_prepare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Plan */
+        post: operations["create_plan_v1_plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        /** CreatePlanRequest */
+        CreatePlanRequest: {
+            /** Announcement Id */
+            announcement_id: number;
+            /** Company Id */
+            company_id: number;
+            /** Inputs */
+            inputs?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Confirm Unmet
+             * @default false
+             */
+            confirm_unmet: boolean;
+            /**
+             * Regenerate
+             * @default false
+             */
+            regenerate: boolean;
+        };
+        /** CreatePlanResponse */
+        CreatePlanResponse: {
+            /** Plan Id */
+            plan_id: number;
+            /** Status */
+            status: string;
+            /** Queue Position */
+            queue_position: number;
+        };
+        /** DecisionStep */
+        DecisionStep: {
+            /** Step */
+            step: string;
+            /** Result */
+            result: string;
+        };
+        /** EligibilityOut */
+        EligibilityOut: {
+            /** Overall */
+            overall: string | null;
+        };
+        /** ExistingPlan */
+        ExistingPlan: {
+            /** Plan Id */
+            plan_id: number;
+            /** Status */
+            status: string;
+            /** Stale */
+            stale: boolean;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * MissingInput
+         * @description GET /v1/plans/prepare 의 missing_inputs (API_SPEC 9-1).
+         */
+        MissingInput: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Section */
+            section: string;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "profile" | "plan";
+        };
+        /** PrepareResponse */
+        PrepareResponse: {
+            template: components["schemas"]["TemplateOut"];
+            /** Decision Steps */
+            decision_steps: components["schemas"]["DecisionStep"][];
+            /** Sections */
+            sections: components["schemas"]["SectionOut"][];
+            /** Prefilled */
+            prefilled: {
+                [key: string]: unknown;
+            };
+            /** Missing Inputs */
+            missing_inputs: components["schemas"]["MissingInput"][];
+            eligibility: components["schemas"]["EligibilityOut"];
+            existing_plan: components["schemas"]["ExistingPlan"] | null;
+        };
+        /** SectionOut */
+        SectionOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+        };
+        /** TemplateOut */
+        TemplateOut: {
+            /** Source */
+            source: string;
+            /** Ref */
+            ref: string | null;
+            /** Label */
+            label: string | null;
+            /** Variant */
+            variant: string | null;
+            /** Blocked Reason */
+            blocked_reason: string | null;
+            /** Default Notice */
+            default_notice: boolean;
+            /** Detail Url */
+            detail_url: string | null;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;
@@ -51,6 +212,71 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    prepare_v1_plans_prepare_get: {
+        parameters: {
+            query: {
+                announcement_id: number;
+                company_id: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrepareResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_plan_v1_plans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatePlanResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

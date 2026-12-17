@@ -6,6 +6,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from plans.router import router as plans_router
 from shared.errors import install_error_handlers
 from shared.settings import get_settings
 
@@ -33,7 +34,7 @@ def create_app() -> FastAPI:
     # app.include_router(search.router)       # /v1/search (A)
     # app.include_router(analysis.router)     # /v1/announcements/{id}/analysis (B)
     # app.include_router(eligibility.router)  # /v1/eligibility (B)
-    # app.include_router(plans.router)        # /v1/plans (C)
+    app.include_router(plans_router)  # /v1/plans (C)
 
     return app
 
