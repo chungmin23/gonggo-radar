@@ -258,3 +258,33 @@ def test_rewrite_saves_answers_and_queues(setup):
     assert r.status_code == 202 and r.json()["step"] == "improve"
     assert repo.updates[0]["inputs"] == {"a": 1, "hiring_plan_in_term": "2명"}
     assert len(tasks) == 1
+
+
+# ---- 9-9 DOCX ----
+
+
+def test_export_docx_tc_pln_15(setup):
+    import io
+    from urllib.parse import unquote
+
+    from docx import Document
+
+    repo = FakeRepo(rows=_rows())
+    repo.file_name = lambda _id: "서식모음.hwpx"
+    repo._plan["template_ref"] = "5122"
+    client, _ = setup(repo)
+    r = client.get("/v1/plans/57/export.docx")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("application/vnd.openxmlformats")
+    disposition = unquote(r.headers["content-disposition"])
+    assert "사업계획서_에이랩_128244_" in disposition
+    doc = Document(io.BytesIO(r.content))
+    texts = [p.text for p in doc.paragraphs]
+    assert "양식: 서식모음.hwpx · 예비창업자용" in texts
+
+
+def test_export_docx_busy_and_not_found(setup):
+    client, _ = setup(FakeRepo(status="running", rows=_rows()))
+    r = client.get("/v1/plans/57/export.docx")
+    assert (r.status_code, r.json()["error"]["code"]) == (409, "PLAN_BUSY")
+    assert client.get("/v1/plans/58/export.docx").status_code == 404

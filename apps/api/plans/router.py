@@ -8,14 +8,16 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Awaitable, Callable, Mapping
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Any
+from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, Path, Query, status
+from fastapi import APIRouter, Depends, Path, Query, Response, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth.deps import CurrentUser, CurrentUserDep
 from plans.code_check import run_code_checks
+from plans.export_docx import ExportData, ExportSection, build_docx
 from plans.facts import build_facts
 from plans.graph import run_plan_job, run_reevaluate_job, run_rewrite_job
 from plans.prompts import PROMPT_VERSION
@@ -658,3 +660,58 @@ async def rewrite_section(
     repo.update_plan(plan_id, {"inputs": inputs, "status": "running", "step": "improve"})
     await enqueue(plan_id, lambda: run_rewrite_job(plan_id, key))
     return JobAccepted(plan_id=plan_id, status="running", step="improve")
+
+
+DOCX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+KST = timezone(timedelta(hours=9))
+
+
+def _template_label(repo: PlanRepo, plan: Mapping[str, Any]) -> str:
+    ref = plan.get("template_ref") or ""
+    if plan["template_source"] == "default":
+        return TEMPLATE_LABELS.get(ref, "기본 양식")
+    name = repo.file_name(int(ref)) if ref.isdigit() else None
+    return " · ".join(p for p in (name or "공고 지정 양식", plan.get("variant")) if p)
+
+
+@router.get(
+    "/{plan_id}/export.docx",
+    response_class=Response,
+    responses={200: {"content": {DOCX_MEDIA_TYPE: {}}}},
+)
+async def export_docx(plan_id: PlanIdPath, user: CurrentUserDep, repo: RepoDep) -> Response:
+    """채택 버전만으로 DOCX를 만들어 바로 돌려준다 (FR-PLN-24, TC-PLN-15). 저장하지 않는다."""
+    plan = repo.plan(user, plan_id)
+    _not_busy(plan)
+    job = repo.job(plan_id)
+    adopted = {r["section_key"]: r for r in repo.versions(plan_id) if r["adopted"]}
+    budget = [
+        (b["item"], int(b["amount"]))
+        for b in job.plan_info.get("budget") or []
+        if isinstance(b, Mapping) and "item" in b and "amount" in b
+    ]
+    today = datetime.now(KST).date()
+    data = ExportData(
+        announcement_title=job.announcement.get("title") or "",
+        company_name=job.company.get("name") or "",
+        template_label=_template_label(repo, plan),
+        default_template=plan["template_source"] == "default",
+        created_on=today,
+        sections=[
+            ExportSection(
+                title=s.title,
+                text=(adopted.get(s.key) or {}).get("text"),
+                budget=budget if s.budget and budget else None,
+            )
+            for s in _sections_def(plan)
+        ],
+    )
+    filename = f"사업계획서_{data.company_name}_{plan['announcement_id']}_{today:%Y%m%d}.docx"
+    return Response(
+        content=build_docx(data),
+        media_type=DOCX_MEDIA_TYPE,
+        headers={
+            "Content-Disposition": f'attachment; filename="plan-{plan_id}.docx"; '
+            f"filename*=UTF-8''{quote(filename)}"
+        },
+    )
