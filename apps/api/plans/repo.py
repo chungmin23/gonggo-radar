@@ -30,6 +30,9 @@ class PlanRepo(Protocol):
     def plan(self, user: CurrentUser, plan_id: int) -> dict[str, Any]: ...
     def versions(self, plan_id: int, section_key: str | None = None) -> list[dict[str, Any]]: ...
     def adopt(self, plan_id: int, section_key: str, version: int) -> None: ...
+    def save_plan_info(
+        self, user: CurrentUser, company_id: int, answers: dict[str, Any]
+    ) -> str | None: ...
     def add_version(self, plan_id: int, row: dict[str, Any]) -> None: ...
     def update_plan(self, plan_id: int, fields: dict[str, Any]) -> None: ...
     def freshness(self, company_id: int, announcement_id: int) -> tuple[str | None, str | None]: ...
@@ -104,22 +107,37 @@ class SupabasePlanRepo:
         return q.order("version").execute().data
 
     def adopt(self, plan_id: int, section_key: str, version: int) -> None:
-        """섹션당 채택 1개(부분 unique 인덱스)라 기존 채택을 먼저 내린다."""
-        rows = self.db.table("plan_section_versions")
-        (
-            rows.update({"adopted": False})
-            .eq("plan_id", plan_id)
-            .eq("section_key", section_key)
-            .eq("adopted", True)
+        """기존 채택 내리기 + 새 버전 올리기를 DB 함수 한 번(한 트랜잭션)으로 (DATA_MODEL 7-3)."""
+        self.db.rpc(
+            "adopt_section_version",
+            {"p_plan_id": plan_id, "p_section_key": section_key, "p_version": version},
+        ).execute()
+
+    def save_plan_info(
+        self, user: CurrentUser, company_id: int, answers: dict[str, Any]
+    ) -> str | None:
+        """내 기업이면 plan_info에 합쳐 저장하고 새 updated_at을 돌려준다.
+
+        샘플·남의 기업이면 저장하지 않고 None.
+        """
+        rows = (
+            self.db.table("company_profiles")
+            .select("owner_id,plan_info")
+            .eq("id", company_id)
             .execute()
+            .data
         )
-        (
-            rows.update({"adopted": True})
-            .eq("plan_id", plan_id)
-            .eq("section_key", section_key)
-            .eq("version", version)
+        if not rows or str(rows[0]["owner_id"]) != str(user.id):
+            return None
+        merged = {**(rows[0]["plan_info"] or {}), **answers}
+        updated = (
+            self.db.table("company_profiles")
+            .update({"plan_info": merged})
+            .eq("id", company_id)
             .execute()
+            .data
         )
+        return updated[0]["updated_at"]
 
     def add_version(self, plan_id: int, row: dict[str, Any]) -> None:
         self.db.table("plan_section_versions").insert({**row, "plan_id": plan_id}).execute()
@@ -184,6 +202,7 @@ class PlanStore(Protocol):
     ) -> None: ...
     def cached_evaluation(self, plan_id: int, cache_key: str) -> dict[str, Any] | None: ...
     def section_rows(self, plan_id: int, section_key: str) -> list[dict[str, Any]]: ...
+    def unfinished_plans(self) -> list[dict[str, Any]]: ...
     def finish(self, plan_id: int, needs_info: list[dict[str, Any]]) -> None: ...
     def fail(self, plan_id: int, error_code: str, error: str) -> None: ...
 
@@ -292,6 +311,17 @@ class SupabasePlanStore:
             .data
         )
         return rows[0] if rows else None
+
+    def unfinished_plans(self) -> list[dict[str, Any]]:
+        """시작 복구용: 대기·실행 중으로 남은 계획서 (오래된 것부터)."""
+        return (
+            self._plans()
+            .select("id,status")
+            .in_("status", ["queued", "running"])
+            .order("id")
+            .execute()
+            .data
+        )
 
     def section_rows(self, plan_id: int, section_key: str) -> list[dict[str, Any]]:
         return (

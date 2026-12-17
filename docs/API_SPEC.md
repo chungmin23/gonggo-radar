@@ -691,11 +691,14 @@ supabase.from('business_plans')
 바디 `{ "section_keys": ["s3"] }` (생략 시 미평가·편집된 채택 버전 전부) → 202 `{ "plan_id": 57, "status": "running", "step": "evaluate" }`
 - 캐시 키가 같은 섹션은 LLM을 부르지 않습니다. 한도 `reeval` 1회.
 - 다시 평가할 섹션이 없으면 작업을 만들지 않고 현재 `status`·`step`을 그대로 돌려줍니다.
-- 오류: 409 `PLAN_BUSY`, 429 (`details.action = "reeval"`)
+- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션, `details.section_keys`), 429 (`details.action = "reeval"`)
 
 ### 9-8. `POST /v1/plans/{id}/sections/{key}/rewrite`
-`needs_info` 답을 저장한 뒤(표준 키는 `plan_info`, 공고 전용은 바디 `inputs`) 그 섹션만 개선 → 검증 → 평가 1회를 실행합니다.
-바디 `{ "inputs": { "hiring_plan_in_term": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
+`needs_info` 답을 저장한 뒤 그 섹션만 개선 → 검증 → 평가 1회를 실행합니다.
+바디 `{ "inputs": { "hiring_plan_in_term": "…" }, "profile": { "founder_career": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
+- `inputs`(`scope: plan` 답)는 이 계획서의 `inputs`에, `profile`(`scope: profile` 답)은 API 서버가 기업 `plan_info`에 저장합니다. 웹이 직접 저장하지 않는 이유: 저장하면 기업 `updated_at`이 바뀌어 계획서가 "다시 생성 권장"이 되므로, 서버가 원래 최신이던 계획서의 `company_updated_at`을 함께 맞춥니다.
+- 샘플 기업이면 `plan_info`를 고치지 않고 `profile` 답을 이 계획서의 `inputs`에 넣습니다.
+- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션 → 다시 생성 필요)
 
 ### 9-9. `GET /v1/plans/{id}/export.docx`
 채택 버전으로 DOCX 파일을 만들어 바로 돌려줍니다. 파일은 서버에 저장하지 않습니다. 한도 차감 없음.

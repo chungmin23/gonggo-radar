@@ -249,7 +249,9 @@ async def create_plan(
             "이 공고는 계획서를 생성할 수 없습니다.",
             {"blocked_reason": t.blocked_reason},
         )
-    missing = missing_inputs(t.sections, ctx.plan_info, body.inputs)
+    # 다시 생성: 기존 계획서의 공고 전용 답은 준비 화면이 다시 묻지 않으므로 합쳐서 쓴다
+    inputs = {**((ctx.plan or {}).get("inputs") or {}), **body.inputs}
+    missing = missing_inputs(t.sections, ctx.plan_info, inputs)
     if missing:
         raise ApiError(
             400, "INPUTS_MISSING", "필수 입력이 비어 있습니다.", {"keys": [m.key for m in missing]}
@@ -271,7 +273,7 @@ async def create_plan(
         "template_ref": t.ref,
         "variant": t.variant,
         "sections_def": [s.model_dump(mode="json") for s in t.sections],
-        "inputs": body.inputs,
+        "inputs": inputs,
         "status": "queued",
         "step": None,
         "iteration": 0,
@@ -404,7 +406,8 @@ class ReevaluateRequest(BaseModel):
 class RewriteRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    inputs: dict[str, Any] = Field(default_factory=dict)  # 공고 전용 답 (표준 키는 웹이 저장)
+    inputs: dict[str, Any] = Field(default_factory=dict)  # 공고 전용 답 → 이 계획서 inputs
+    profile: dict[str, Any] = Field(default_factory=dict)  # 표준 키 답 → 기업 plan_info (내 기업만)
 
 
 class JobAccepted(BaseModel):
@@ -431,6 +434,16 @@ def _section_or_404(plan: Mapping[str, Any], key: str) -> TemplateSection:
 def _not_busy(plan: Mapping[str, Any]) -> None:
     if plan["status"] in BUSY:
         raise ApiError(409, "PLAN_BUSY", "계획서를 생성·평가하는 중입니다.")
+
+
+def _require_adopted(repo: PlanRepo, plan_id: int, keys: list[str]) -> None:
+    """다시 평가·다시 쓰기는 채택 버전이 있어야 한다 (생성에 실패한 섹션은 다시 생성으로)."""
+    adopted = {r["section_key"] for r in repo.versions(plan_id) if r["adopted"]}
+    missing = [k for k in keys if k not in adopted]
+    if missing:
+        raise ApiError(
+            409, "CONFLICT", "아직 작성된 버전이 없는 섹션입니다.", {"section_keys": missing}
+        )
 
 
 def _summary(row: Mapping[str, Any] | None) -> VersionSummary | None:
@@ -626,6 +639,7 @@ async def reevaluate(
         keys = body.section_keys
         for key in keys:
             _section_or_404(plan, key)
+        _require_adopted(repo, plan_id, keys)
     else:
         keys = [
             r["section_key"]
@@ -656,8 +670,20 @@ async def rewrite_section(
     plan = repo.plan(user, plan_id)
     _section_or_404(plan, key)
     _not_busy(plan)
+    _require_adopted(repo, plan_id, [key])
     inputs = {**(plan.get("inputs") or {}), **body.inputs}
-    repo.update_plan(plan_id, {"inputs": inputs, "status": "running", "step": "improve"})
+    fields: dict[str, Any] = {"status": "running", "step": "improve"}
+    if body.profile:
+        # 표준 키 답은 기업 정보에 저장해 다른 공고에서 다시 묻지 않는다 (FR-PLN-19).
+        # 저장하면 기업 updated_at이 바뀌므로, 원래 최신이던 계획서는 최신으로 유지한다
+        company_updated_at, _ = repo.freshness(plan["company_id"], plan["announcement_id"])
+        was_fresh = _same_time(plan["company_updated_at"], company_updated_at)
+        saved_at = repo.save_plan_info(user, plan["company_id"], body.profile)
+        if saved_at is None:  # 샘플 기업: 기업 정보는 고치지 않고 이 계획서의 답으로만 쓴다
+            inputs = {**inputs, **body.profile}
+        elif was_fresh:
+            fields["company_updated_at"] = saved_at
+    repo.update_plan(plan_id, {**fields, "inputs": inputs})
     await enqueue(plan_id, lambda: run_rewrite_job(plan_id, key))
     return JobAccepted(plan_id=plan_id, status="running", step="improve")
 

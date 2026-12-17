@@ -21,7 +21,8 @@ from plans.evaluate import StructuredLLM
 from plans.facts import to_needs_info
 from plans.repo import PlanStore
 from plans.worker import SectionState, SectionWorker, dedupe_needs, number_evidence_needed
-from schemas.plans import NeedsInfo
+from schemas.analysis_v1 import TemplateSection
+from schemas.plans import NeedsInfo, WriteOut
 
 logger = logging.getLogger(__name__)
 
@@ -46,16 +47,34 @@ def build_graph(store: PlanStore, llm: StructuredLLM) -> Any:
         worker = SectionWorker(store, llm, job)
         return {"worker": worker, "iteration": 0, "sections": {}, "needs_info": []}
 
+    async def write_and_save(
+        w: SectionWorker, section: TemplateSection, prev: SectionState | None, iteration: int
+    ) -> tuple[SectionState, WriteOut] | None:
+        """섹션 하나를 쓰고 바로 저장. 실패하면 그 섹션만 빠지고 나머지는 계속한다."""
+        try:
+            out = await w.write(section, prev)
+            if prev is None:
+                saved = await w.save_new(section, 1, "generated", None, 0, out.text, adopted=True)
+            else:
+                saved = await w.save_new(
+                    section, prev.version + 1, "improved", prev.version, iteration, out.text
+                )
+            return saved, out
+        except Exception:
+            logger.exception("섹션 작성 실패: plan_id=%s section=%s", w.plan_id, section.key)
+            return None
+
     async def generate(state: PlanState) -> PlanState:
         w = state["worker"]
         await w.set_step("generate", 0)
-        sections = w.job.sections
-        outs = await asyncio.gather(*(w.write(s, None) for s in sections))
-        result: dict[str, SectionState] = {}
+        done = await asyncio.gather(*(write_and_save(w, s, None, 0) for s in w.job.sections))
+        written = [d for d in done if d is not None]
+        if not written:
+            raise RuntimeError("모든 섹션 생성에 실패했습니다")
         needs = list(state["needs_info"])
-        for s, out in zip(sections, outs, strict=True):
-            result[s.key] = await w.save_new(s, 1, "generated", None, 0, out.text, adopted=True)
-            needs += to_needs_info(s.key, out.needs_info)
+        for saved, out in written:
+            needs += to_needs_info(saved.section.key, out.needs_info)
+        result = {saved.section.key: saved for saved, _ in written}
         return {"sections": result, "targets": list(result), "needs_info": needs}
 
     async def code_check(state: PlanState) -> PlanState:
@@ -69,7 +88,18 @@ def build_graph(store: PlanStore, llm: StructuredLLM) -> Any:
         w = state["worker"]
         await w.set_step("evaluate", state["iteration"])
         targets = [state["sections"][k] for k in state["targets"]]
-        found = await asyncio.gather(*(w.evaluate(s) for s in targets))
+
+        async def evaluate_one(sec: SectionState) -> list[NeedsInfo]:
+            # 평가 실패 섹션은 '미평가'로 남기고(다시 평가 가능) 나머지는 계속한다
+            try:
+                return await w.evaluate(sec)
+            except Exception:
+                logger.exception(
+                    "섹션 평가 실패: plan_id=%s section=%s", w.plan_id, sec.section.key
+                )
+                return []
+
+        found = await asyncio.gather(*(evaluate_one(s) for s in targets))
         return {"needs_info": [*state["needs_info"], *(n for ns in found for n in ns)]}
 
     def decide(state: PlanState) -> PlanState:
@@ -88,15 +118,16 @@ def build_graph(store: PlanStore, llm: StructuredLLM) -> Any:
         iteration = state["iteration"] + 1
         await w.set_step("improve", iteration)
         below = [s for s in state["sections"].values() if s.below_bar]
-        outs = await asyncio.gather(*(w.write(s.section, s) for s in below))
+        done = await asyncio.gather(*(write_and_save(w, s.section, s, iteration) for s in below))
         sections = dict(state["sections"])
         previous: dict[str, float] = {}
         needs = list(state["needs_info"])
-        for prev, out in zip(below, outs, strict=True):
+        for prev, result in zip(below, done, strict=True):
+            if result is None:  # 개선 실패: 이전 버전을 그대로 둔다
+                continue
+            saved, out = result
             key = prev.section.key
-            sections[key] = await w.save_new(
-                prev.section, prev.version + 1, "improved", prev.version, iteration, out.text
-            )
+            sections[key] = saved
             previous[key] = prev.rubric_total
             needs += to_needs_info(key, out.needs_info)
         return {

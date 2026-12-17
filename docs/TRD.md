@@ -231,7 +231,8 @@ Browser (apps/web)
 apps/api (FastAPI)                   ▼
    ├─ plans/router.py        요청 검증, 소유 확인, 자격 재계산(eligibility/*), 한도
    ├─ analysis/queue.py      공용 작업 큐 (계획서 동시 1, 코드 상수)
-   │                         (임시: B의 큐 전까지 plans/runner.py가 프로세스 안에서 동시 1로 실행, 재시작 복구 없음)
+   │                         (임시: B의 큐 전까지 plans/runner.py가 프로세스 안에서 동시 1로 실행.
+   │                          서버 시작 시 running → failed(server_restarted), queued → 다시 실행)
    ├─ plans/graph.py         LangGraph: load → generate → code_check → evaluate → decide ⇄ improve → finalize
    │                         큐 진입점 run_plan_job · run_reevaluate_job · run_rewrite_job
    │                         (라우터는 큐에 (plan_id, 작업 함수)를 넣고, 큐는 작업 함수를 실행만 함)
@@ -250,6 +251,7 @@ apps/api (FastAPI)                   ▼
         └──▶ Supabase DB: business_plans · plan_section_versions · company_profiles · llm_calls · usage_events
 ```
 - 노드마다 결과를 DB에 바로 저장합니다 (LangGraph 체크포인터 대신 DB가 상태 원본). API 서버가 재시작돼도 저장된 버전은 남습니다.
+- 섹션별로 따로 저장·실패 처리합니다. 한 섹션의 생성이 실패하면 그 섹션만 비고(문서·DOCX에 "(작성되지 않음)"), 평가가 실패하면 그 섹션만 미평가로 남습니다. 모든 섹션 생성이 실패할 때만 계획서가 `failed`입니다.
 
 ### 2-8. 사용자 구분 구성
 ```

@@ -78,3 +78,31 @@ async def test_demo_llm_runs_whole_plan_without_unknown_numbers():
         assert checks["unknown_number"] and checks.get("budget_sum", True)
         assert row["scores"] is not None
     assert any(n["key"] == "target_market_evidence" for n in store.finished)
+
+
+async def test_recover_marks_running_failed_and_requeues_queued():
+    """재시작 복구 (TRD 9장): running → failed(server_restarted), queued → 다시 실행."""
+    from plans.runner import recover_plans
+
+    class Store:
+        failed: list = []
+
+        def unfinished_plans(self):
+            return [{"id": 1, "status": "running"}, {"id": 2, "status": "queued"}]
+
+        def fail(self, plan_id, code, error):
+            self.failed.append((plan_id, code))
+
+    ran: list[int] = []
+
+    def task_for(pid):
+        async def run():
+            ran.append(pid)
+
+        return run
+
+    store, runner = Store(), LocalPlanRunner()
+    await recover_plans(store, runner, task_for)
+    await runner.drain()
+    assert store.failed == [(1, "server_restarted")]
+    assert ran == [2]

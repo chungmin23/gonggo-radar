@@ -289,3 +289,60 @@ def test_export_docx_busy_and_not_found(setup):
     r = client.get("/v1/plans/57/export.docx")
     assert (r.status_code, r.json()["error"]["code"]) == (409, "PLAN_BUSY")
     assert client.get("/v1/plans/58/export.docx").status_code == 404
+
+
+def test_cors_exposes_docx_filename(setup):
+    """웹(다른 출처)이 한글 파일 이름을 읽을 수 있어야 한다 (API_SPEC 9-9)."""
+    client, _ = setup(FakeRepo(rows=_rows()))
+    r = client.get("/v1/plans/57/export.docx", headers={"Origin": "http://localhost:3000"})
+    assert "content-disposition" in r.headers["access-control-expose-headers"].lower()
+
+
+# ---- 채택 버전이 없는 섹션 ----
+
+
+def test_rewrite_and_reevaluate_need_adopted_version(setup):
+    rows = [_row("s1", 1, "generated", True, scores=_scores(60, 15, 25))]  # s2는 생성 실패
+    client, tasks = setup(FakeRepo(rows=rows))
+    r = client.post("/v1/plans/57/sections/s2/rewrite", json={"inputs": {}})
+    assert (r.status_code, r.json()["error"]["code"]) == (409, "CONFLICT")
+    r = client.post("/v1/plans/57/reevaluate", json={"section_keys": ["s2"]})
+    assert r.status_code == 409 and tasks == []
+
+
+# ---- 다시 쓰기의 표준 키 답 (FR-PLN-19) ----
+
+
+def test_rewrite_profile_answers_keep_fresh_plan_fresh(setup):
+    repo = FakeRepo(rows=_rows())
+    saved: list = []
+    repo.save_plan_info = lambda _u, cid, answers: (
+        saved.append((cid, answers)) or "2026-12-18T00:00:00+00:00"
+    )
+    client, _ = setup(repo)
+    r = client.post(
+        "/v1/plans/57/sections/s2/rewrite",
+        json={"inputs": {"hiring": "2명"}, "profile": {"founder_career": "10년"}},
+    )
+    assert r.status_code == 202
+    assert saved == [(7, {"founder_career": "10년"})]
+    update = repo.updates[0]
+    assert update["company_updated_at"] == "2026-12-18T00:00:00+00:00"  # 원래 최신 → 최신 유지
+    assert update["inputs"] == {"a": 1, "hiring": "2명"}
+
+
+def test_rewrite_profile_answers_on_stale_plan_stay_stale(setup):
+    repo = FakeRepo(rows=_rows())
+    repo.fresh = ("2026-12-17T05:00:00+00:00", "h1")  # 이미 기업 정보가 바뀐 계획서
+    repo.save_plan_info = lambda *_: "2026-12-18T00:00:00+00:00"
+    client, _ = setup(repo)
+    client.post("/v1/plans/57/sections/s2/rewrite", json={"profile": {"founder_career": "10년"}})
+    assert "company_updated_at" not in repo.updates[0]
+
+
+def test_rewrite_profile_answers_for_sample_company_go_to_plan_inputs(setup):
+    repo = FakeRepo(rows=_rows())
+    repo.save_plan_info = lambda *_: None  # 샘플 기업
+    client, _ = setup(repo)
+    client.post("/v1/plans/57/sections/s2/rewrite", json={"profile": {"founder_career": "10년"}})
+    assert repo.updates[0]["inputs"] == {"a": 1, "founder_career": "10년"}

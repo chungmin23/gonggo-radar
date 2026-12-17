@@ -228,11 +228,35 @@ async def test_budget_section_fails_check_and_is_improved_tc_pln_05():
     assert budget["ok"]
 
 
-async def test_failure_marks_plan_failed():
+async def test_all_sections_failing_marks_plan_failed():
+    llm = FakeLLM(default={"plan_generate": RuntimeError("boom")})
+    store = FakeStore()
+    await run_plan(57, store=store, llm=llm)
+    assert store.failed[0] == "internal" and store.finished is None
+
+
+async def test_one_section_failure_keeps_other_sections():
+    """섹션 하나가 실패해도 다른 섹션은 저장되고 계획서는 완료된다 (TRD 2-7)."""
+
+    def gen(messages):
+        if "실현 가능성" in messages[1]["content"]:
+            raise RuntimeError("timeout")
+        return write(GOOD)
+
+    llm = FakeLLM(default={"plan_generate": gen, "plan_evaluate": _eval_for({GOOD: {}})})
+    store = FakeStore()
+    await run_plan(57, store=store, llm=llm)
+    assert store.failed is None and store.finished == []
+    assert ("s1", 1) in store.versions and ("s2", 1) not in store.versions
+
+
+async def test_evaluation_failure_leaves_section_unevaluated():
     llm = FakeLLM(default={"plan_generate": write(GOOD), "plan_evaluate": RuntimeError("boom")})
     store = FakeStore(sections=[SECTIONS[1]])
     await run_plan(57, store=store, llm=llm)
-    assert store.failed[0] == "internal" and store.finished is None
+    assert store.failed is None
+    v1 = store.versions[("s2", 1)]
+    assert v1["code_checks"] and "scores" not in v1  # 미평가 → 다시 평가 가능
 
 
 # ---- 다시 평가·섹션 다시 쓰기 (API_SPEC 9-7·9-8, TC-PLN-11) ----

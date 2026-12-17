@@ -839,6 +839,13 @@ $$;
 ```
 - 필터가 강하면 HNSW가 먼저 고른 후보 중 상당수가 걸러져 50건보다 적게 나올 수 있습니다. 결과가 모자라면 `set local hnsw.ef_search = 200`으로 후보를 늘립니다.
 
+### 7-3. `adopt_section_version` — 섹션 채택 버전 바꾸기
+```sql
+adopt_section_version(p_plan_id bigint, p_section_key text, p_version int) returns void
+```
+- 기존 채택 내리기 → 새 버전 올리기를 한 트랜잭션으로 실행합니다. 없는 버전이면 예외를 내고 내리기까지 되돌립니다 (섹션이 채택 버전 없이 남지 않음).
+- `POST /v1/plans/{id}/sections/{key}/adopt`와 직접 편집(`PATCH`)이 씁니다. 실행 권한은 `service_role`만.
+
 ---
 
 ## 8. 마이그레이션 규칙
