@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any, Literal
 
-from schemas.plans import UnknownNumber
+from schemas.plans import NeedsInfo, NeedsInfoOut, PlanInfo, UnknownNumber
 
 Unit = Literal["won", "percent", "count", "none"]
 
@@ -141,3 +141,23 @@ def find_unknown_numbers(text: str, facts: AllowedFacts) -> list[UnknownNumber]:
         for n in extract_numbers(text)
         if n.value not in facts.number_values
     ]
+
+
+def to_needs_info(section_key: str, items: Iterable[NeedsInfoOut]) -> list[NeedsInfo]:
+    """LLM이 낸 추가 정보 요청 → needs_info (6-10).
+
+    plan_info 표준 키면 profile, 아니면 이 공고 전용(plan).
+    """
+    seen: set[str] = set()
+    result: list[NeedsInfo] = []
+    for n in items:
+        if n.key in seen:
+            continue
+        seen.add(n.key)
+        scope = "profile" if n.key in PlanInfo.model_fields else "plan"
+        result.append(
+            NeedsInfo(
+                section_key=section_key, key=n.key, label=n.label, reason=n.reason, scope=scope
+            )
+        )
+    return result
