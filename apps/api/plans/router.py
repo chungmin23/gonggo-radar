@@ -1,7 +1,7 @@
 """계획서 API (API_SPEC 9-1~9-8, TRD 4-6 준비·생성 요청·결과 화면 이후).
 
-자격 재계산(B의 eligibility 엔진)과 작업 큐(analysis/queue.py)는 아직 없어 의존성으로 받는다.
-연결 전 기본값: 판정 없음(overall = null), 작업은 임시 실행기(plans/runner.py)로 실행.
+자격 재계산(B의 eligibility 엔진)과 작업 큐는 의존성으로 받는다.
+작업은 공용 큐(analysis/queue.py의 plan_queue, 동시 1)로 실행. 판정 연결 전 기본값은 overall = null.
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def get_eligibility_judge() -> EligibilityJudge:
 
 
 def get_plan_enqueuer() -> PlanEnqueuer:
-    # TODO(B): analysis/queue.py(공용 큐)가 생기면 그 큐로 바꾸고 plans/runner.py를 지운다
+    # local_runner = 공용 큐의 plan_queue (plans/runner.py)
     return local_runner.enqueue
 
 

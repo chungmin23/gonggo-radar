@@ -478,7 +478,7 @@ Component → supabase.from('company_profiles').select()
 status = running, started_at
 ① download   announcement_files(kind, seq, source_url) → GET (타임아웃 60초, 50MB 초과 중단)
              403·만료 응답 → 기업마당 API로 그 공고만 재조회 → source_url 갱신 → 1회 재시도
-             → Storage announcement-files/{announcement_id}/{file_id}/{name} 저장, file_hash = sha256
+             → Storage announcement-files/{announcement_id}/{file_id}/file.{ext} 저장, file_hash = sha256
              ZIP → unzip.py로 해제, 안쪽 파일마다 announcement_files 행 (parent_file_id)
 ② parse      file_hash가 이전과 같고 parse_status = done 이면 건너뜀
              형식별 파서를 별도 프로세스로 실행 (60초 제한) → parsed_text (줄 번호 보존), parse_status

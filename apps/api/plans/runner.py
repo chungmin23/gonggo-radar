@@ -1,7 +1,7 @@
 """임시 계획서 실행기: 프로세스 안에서 동시 1개씩 차례로 실행한다.
 
-TODO(B): analysis/queue.py(공용 큐, 분석 2·계획서 1)가 생기면 이 파일을 지우고 router의
-get_plan_enqueuer와 main.py의 시작 복구를 그 큐로 바꾼다.
+계획서 작업은 공용 큐(analysis/queue.py, 분석 2·계획서 1)의 plan_queue에서 실행한다.
+시작 복구(recover_plans)는 계획서 테이블을 보므로 여기 남긴다.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 
+from analysis.queue import plan_queue
 from plans.repo import PlanStore
 
 logger = logging.getLogger(__name__)
@@ -47,7 +48,8 @@ class LocalPlanRunner:
             await asyncio.gather(*list(self._tasks))
 
 
-local_runner = LocalPlanRunner()
+# 실제 실행은 공용 큐(analysis/queue.py, 계획서 동시 1)를 쓴다. 위 클래스는 같은 동작의 테스트용
+local_runner = plan_queue
 
 
 async def recover_plans(
