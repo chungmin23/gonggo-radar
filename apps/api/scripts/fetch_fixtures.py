@@ -29,16 +29,12 @@ API_DIR = Path(__file__).resolve().parent.parent
 FIXTURES = API_DIR / "tests" / "fixtures"
 
 BIZINFO_URL = "https://apis.data.go.kr/1421000/bizinfo/pblancBsnsService"
-KSTARTUP_URL = (
-    "https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02"
-)
+KSTARTUP_URL = "https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02"
 
 CONTACT_FIELDS = {"refrncNm", "prch_cnpl_no"}
 CONTACT_MASK = "[가림: 문의처]"
 # 구분자(-, ., 괄호, 공백)가 있는 번호만 가린다. URL 속 긴 숫자(BC0102030405 등)는 그대로 둔다
-PHONE_RE = re.compile(
-    r"(?<![\w/=])(?:0\d{1,2}[-.)\s]\s?\d{3,4}[-.\s]\d{4}|1\d{3}-\d{4})(?!\d)"
-)
+PHONE_RE = re.compile(r"(?<![\w/=])(?:0\d{1,2}[-.)\s]\s?\d{3,4}[-.\s]\d{4}|1\d{3}-\d{4})(?!\d)")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TOKEN_RE = re.compile(r"(downloadToken=)[^&@\"\s]+")
 
