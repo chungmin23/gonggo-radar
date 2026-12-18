@@ -27,7 +27,16 @@ def get_eligibility_repo() -> EligibilityRepo:
     return SupabaseEligibilityRepo(get_db())
 
 
+def get_opinion_llm() -> tuple[Any, str]:
+    """정성 의견용 LLM과 모델 (LLM_SMALL). 테스트는 가짜로 바꾼다."""
+    from llm.client import get_llm
+    from shared.settings import get_settings
+
+    return get_llm(), get_settings().LLM_SMALL
+
+
 RepoDep = Annotated[EligibilityRepo, Depends(get_eligibility_repo)]
+OpinionLLMDep = Annotated[tuple[Any, str], Depends(get_opinion_llm)]
 
 
 async def _db(fn, *args):  # noqa: ANN001, ANN202
@@ -36,7 +45,7 @@ async def _db(fn, *args):  # noqa: ANN001, ANN202
 
 @router.post("/v1/eligibility", response_model=EligibilityResponse)
 async def judge(
-    body: EligibilityRequest, user: CurrentUserDep, repo: RepoDep
+    body: EligibilityRequest, user: CurrentUserDep, repo: RepoDep, opinion_llm: OpinionLLMDep
 ) -> EligibilityResponse:
     announcement = await _db(resolve_target, repo, body.announcement_id)
     company = await _db(repo.company, user, body.company_id)  # 내 기업 또는 샘플, 아니면 404
@@ -44,7 +53,8 @@ async def judge(
     result = judge_code_only(analysis, announcement, company, body.company_id)
     from eligibility.opinion import attach_opinions
 
-    return await attach_opinions(result, analysis, company, repo, user)
+    llm, model = opinion_llm
+    return await attach_opinions(result, analysis, company, repo, user, llm=llm, model=model)
 
 
 # ---- 미리보기 (8-2): 저장 전 값, 코드만 ----
