@@ -210,10 +210,57 @@ async def _unzip(state: JobState, deps: PipelineDeps, parent: dict[str, Any], da
         state.blobs[row["id"]] = entry.data
 
 
+# ---- ② parse ----
+
+_SKIP_TYPES = {"xlsx", "docx", "pptx", "image"}  # 문서 본문이 아님: 이름만 제출서류 후보
+
+
+async def step_parse(state: JobState, deps: PipelineDeps) -> None:
+    """형식별 파서를 별도 프로세스로 실행해 parsed_text(줄 단위)를 저장한다 (FR-ANA-04·05).
+
+    file_hash가 같아 parse_status가 done으로 남은 파일은 건너뛴다.
+    """
+    from analysis.parsers import PARSEABLE, run_parser
+
+    for f in state.files:
+        if f["parse_status"] != "pending" or not f["storage_path"]:
+            continue
+        data = state.blobs.get(f["id"])
+        if data is None:
+            data = await _db(deps.repo.download, f["storage_path"])
+        kind = sniff(data)
+        if kind in _SKIP_TYPES:
+            await _set_parse(deps, f, "skipped")
+            continue
+        if kind not in PARSEABLE:
+            await _set_parse(deps, f, "failed")
+            state.warn("file_failed", f"{f['name']}: 읽을 수 없는 형식", [f["id"]])
+            continue
+        result = await run_parser(kind, data)
+        if result.ok and result.lines:
+            await _set_parse(deps, f, "done", "\n".join(result.lines))
+        else:
+            await _set_parse(deps, f, "failed")
+            reason = "스캔본이라 글자가 없음" if result.code == "scanned" else result.message
+            state.warn("file_failed", f"{f['name']} 파싱 실패 ({reason})", [f["id"]])
+        await _db(deps.repo.update_job, state.job_id, {"heartbeat_at": now_iso()})
+
+    state.files = await _db(deps.repo.files, state.announcement["id"], with_text=True)
+    if not any(f["parse_status"] == "done" for f in state.files):
+        raise JobFailed("parse_failed_all", "첨부 문서를 하나도 읽지 못했습니다.")
+
+
+async def _set_parse(
+    deps: PipelineDeps, f: dict[str, Any], status: str, text: str | None = None
+) -> None:
+    f["parse_status"] = status
+    await _db(deps.repo.update_file, f["id"], {"parse_status": status, "parsed_text": text})
+
+
 # ---- 실행 ----
 
 # 단계는 순서대로 실행한다. 아직 없는 단계는 다음 커밋에서 추가한다.
-PIPELINE: list[tuple[str, Step]] = [("download", step_download)]
+PIPELINE: list[tuple[str, Step]] = [("download", step_download), ("parse", step_parse)]
 
 
 async def run_job(

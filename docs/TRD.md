@@ -298,8 +298,8 @@ Browser
 | 질문 해석 LLM | OpenAI 작은 모델 + Structured Output (`LLM_SMALL`) | `gpt-6-luna` | 질문 → 키워드·필터 | 빠르고 저렴, 응답 형식 고정 |
 | 추출 LLM | OpenAI + Structured Output (`LLM_MAIN`), 구간 분류 보조는 작은 모델(`LLM_SMALL`) | `gpt-6-luna` | 그룹별 추출, 애매한 구간 분류 | Pydantic 스키마를 그대로 출력 형식으로 사용 |
 | HWPX 파서 | Python 표준 라이브러리 (zipfile + xml) | — | 텍스트·표 추출 | 외부 의존성 없음 (테스트에서 확인) |
-| HWP 파서 | pyhwp(hwp5txt) 계열, 필요 시 HWP→PDF 변환 | 확정 필요 (D3) | 텍스트 추출 | 기업마당 첨부 최다 형식 |
-| PDF 파서 | 확정 필요 (pypdf / pdfplumber 등) | 확정 필요 | 텍스트 + 페이지 번호 | |
+| HWP 파서 | pyhwp XML 모델(`Hwp5File.xmlevents`)을 직접 순회 | 0.1b15 (AGPL-3.0, `six` 필요) | 문단·표 추출 | `hwp5txt`는 표를 `<표>` 한 줄로 바꿔 표 안 조건·배점을 잃음 (실제 공고로 확인). PDF 변환은 불필요 |
+| PDF 파서 | pdfplumber | 0.11 | 텍스트 + 페이지 번호 (`[[page N]]` 줄) | MIT. 글자가 거의 없으면 스캔본으로 실패 처리 |
 | 파일 저장 | Supabase Storage (비공개 버킷) | — | 첨부 원본 보관 | 다운로드 토큰 만료 대비, DB와 같은 곳 |
 | 자격 판정 | 순수 Python (규칙 엔진 직접 구현) | — | 조건 비교·4단계 판정 | 연산자 7종·AND/OR 1단계라 라이브러리 불필요, 결과가 결정적 |
 | 정성 의견 LLM | OpenAI + Structured Output (`LLM_SMALL`) | `gpt-6-luna` | custom 정성 조건 의견 | 근거 필드를 강제하는 출력 형식 |
@@ -859,9 +859,9 @@ finalize    status = done, needs_info 모음 저장
 - [x] 하루 한도: MVP 제외(P1). 만들 때 시작값 분석 5 · 계획서 생성 3 · 다시 평가 10, IP별은 사용자별의 5배. 질문 검색은 한도 대상 아님
 - [ ] 익명 계정 정리 기준 기간(예: 30일)과 "활동" 기준 (`auth.users.last_sign_in_at`이 토큰 갱신 때 바뀌는지 확인 필요 → 안 바뀌면 `usage_events` 최근 시각 사용)
 - [x] CAPTCHA: MVP 제외 (OpenAI 월 예산 한도로 대신)
-- [ ] HWP 파싱 방식: 텍스트 추출로 충분한지, PDF 변환으로 바꿀지 (D3)
+- [x] HWP 파싱 방식: pyhwp XML 모델에서 문단·표를 직접 추출 (표 1행 = 1줄). `hwp5txt`는 표를 잃어 쓰지 않음. pyhwp는 AGPL-3.0이라 서비스 공개 전 라이선스 의무 검토 필요
 - [x] 작업별 비용 상한 `ANALYSIS_COST_CAP_USD`: MVP 제외(P1). MVP는 OpenAI 프로젝트 월 예산 한도로 대신. 만들 때 시작값 0.05
-- [ ] 기업마당 API가 공고 1건 조회(pblancId)를 지원하는지 확인. 안 되면 토큰 만료 시 바로 `download_expired`
+- [x] 기업마당 API 공고 1건 조회: `pblancId={source_id}` 파라미터로 지원 (2026-12-18 확인). 토큰 만료 시 이것으로 새 URL을 받음
 - [ ] "다시 분석" 한도 차감 여부 (현재 안: 차감)
 - [ ] 고정 필드 8개 확정, 정해진 키 custom 8종 확정 (D3)
 - [x] 시작 모델: `LLM_SMALL`·`LLM_MAIN` = `gpt-6-luna`, `LLM_EVAL` = `gpt-6-sol`. 버전 고정 ID는 D1에 콘솔에서 확인
