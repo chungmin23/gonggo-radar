@@ -72,8 +72,25 @@ def test_unknown_key_rejected():
     ],
 )
 def test_source_fixtures_shape(name, path, id_key):
+    """실제 응답 1페이지 (FR-COL-01). 다시 받으면 공고가 바뀌므로 건수·id 형식만 본다."""
     items = _load(name)
     for key in path:
         items = items[key]
-    assert 2 <= len(items) <= 3
-    assert all(id_key in it for it in items)
+    assert 1 <= len(items) <= 100
+    assert all(it.get(id_key) for it in items)
+    assert len({it[id_key] for it in items}) == len(items)
+
+
+def test_source_fixtures_have_no_secrets():
+    """커밋되는 실제 응답에 키·다운로드 토큰·문의처 원문이 없어야 한다."""
+    import re
+
+    sources = (("bizinfo-response.json", "refrncNm"), ("kstartup-response.json", "prch_cnpl_no"))
+    for name, contact in sources:
+        text = (FIXTURES / name).read_text(encoding="utf-8")
+        assert "serviceKey" not in text
+        assert not re.search(r"downloadToken=(?!REDACTED)", text)
+        assert not re.search(r"(?<![\w/=])0\d{1,2}-\d{3,4}-\d{4}", text)
+        data = json.loads(text)
+        items = data["data"] if "data" in data else data["response"]["body"]["items"]["item"]
+        assert all(it.get(contact) in (None, "", "[가림: 문의처]") for it in items)
