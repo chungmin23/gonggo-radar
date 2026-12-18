@@ -1,0 +1,427 @@
+"""⑤ 근거 검증과 자격 조건 정규화 (FR-ANA-08·09, FR-ELG-09, NFR-ANA-02·05, TC-ANA-05·10).
+
+- 근거 quote가 그 파일의 parsed_text에 실제로 있는지 본다 (공백·표 기호를 빼고 비교).
+  찾으면 line을 실제 위치로 바로잡고, PDF는 line 대신 page를 채운다.
+- 근거가 하나도 남지 않은 값은 버린다 (조건은 그 조건만, 칸 전체면 status = not_found).
+- 자격 조건이 허용 필드·연산자·단위·표준값에 맞지 않으면 field = custom으로 내린다
+  (원문 text는 보존).
+"""
+
+from __future__ import annotations
+
+import bisect
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any
+
+from analysis.parsers.pdf import PAGE_MARK
+from analysis.segment import FileDoc
+from shared.ksic import (
+    BUSINESS_STATUS,
+    EXTRA_FIELDS,
+    KSIC_SECTIONS,
+    NATIONWIDE,
+    REGIONS,
+    normalize_region,
+)
+
+_DROP = re.compile(r"[\s|¦]+")
+_UNIFY = str.maketrans(
+    {
+        **dict.fromkeys("ㆍ‧•∙", "·"),
+        **dict.fromkeys("‘’", "'"),
+        **dict.fromkeys("“”", '"'),
+        **dict.fromkeys("∼～〜", "~"),
+        **dict.fromkeys("－–—", "-"),
+    }
+)
+MIN_QUOTE_CHARS = 4
+
+
+def _norm(text: str) -> str:
+    return _DROP.sub("", text.translate(_UNIFY))
+
+
+@dataclass
+class _FileIndex:
+    text: str
+    line_starts: list[int]  # 정규화 글자 위치 → 줄 (bisect)
+    pages: list[int | None]  # 줄(0부터) → 페이지
+    is_pdf: bool
+
+
+class TextIndex:
+    def __init__(self, docs: list[FileDoc]):
+        self.files: dict[int, _FileIndex] = {}
+        for d in docs:
+            parts, starts, pages = [], [], []
+            pos = 0
+            page = None
+            is_pdf = False
+            for line in d.lines:
+                m = PAGE_MARK.match(line)
+                if m:
+                    page = int(m.group(1))
+                    is_pdf = True
+                n = "" if m else _norm(line)
+                starts.append(pos)
+                pages.append(page)
+                parts.append(n)
+                pos += len(n)
+            self.files[d.file_id] = _FileIndex("".join(parts), starts, pages, is_pdf)
+
+    def locate(
+        self, file_id: int, quote: str, hint_line: int | None
+    ) -> tuple[int, int | None] | None:
+        """(줄 번호 1부터, 페이지) 또는 못 찾으면 None."""
+        f = self.files.get(file_id)
+        q = _norm(quote or "")
+        if f is None or len(q) < MIN_QUOTE_CHARS:
+            return None
+        hits = [m.start() for m in re.finditer(re.escape(q), f.text)]
+        if not hits:
+            return None
+        lines = [bisect.bisect_right(f.line_starts, h) for h in hits]  # 1부터
+        best = min(lines, key=lambda ln: abs(ln - hint_line) if hint_line else 0)
+        return best, f.pages[best - 1]
+
+
+@dataclass
+class VerifyReport:
+    invalid: list[str] = field(default_factory=list)  # 다시 추출할 때 알려 줄 근거
+    dropped: list[str] = field(default_factory=list)  # 버린 값 설명
+    downgraded: list[str] = field(default_factory=list)  # custom으로 내린 조건
+
+
+def _check_evidence(
+    evs: list[dict[str, Any]] | None, index: TextIndex, allowed: set[int], report: VerifyReport
+) -> list[dict[str, Any]]:
+    valid = []
+    for ev in evs or []:
+        fid = ev.get("file_id")
+        hit = index.locate(fid, ev.get("quote", ""), ev.get("line")) if fid in allowed else None
+        if hit is None:
+            report.invalid.append(f'- [{fid}:{ev.get("line")}] "{(ev.get("quote") or "")[:80]}"')
+            continue
+        line, page = hit
+        if index.files[fid].is_pdf:
+            valid.append({**ev, "line": None, "page": page})
+        else:
+            valid.append({**ev, "line": line, "page": None})
+    return valid
+
+
+def _field_value(fv: dict[str, Any] | None, index, allowed, report, name: str) -> dict | None:
+    if fv is None:
+        return None
+    fv["evidence"] = _check_evidence(fv.get("evidence"), index, allowed, report)
+    if fv.get("status") == "found" and not fv["evidence"]:
+        report.dropped.append(f"{name}: 근거 확인 실패")
+        fv.update(status="not_found", value=None)
+    return fv
+
+
+# ---- 그룹별 ----
+
+
+def verify_basic(out: dict, index: TextIndex, allowed: set[int], report: VerifyReport) -> dict:
+    out["basic"] = _field_value(out["basic"], index, allowed, report, "기본 정보")
+    return out
+
+
+def verify_evaluation(out: dict, index, allowed, report) -> dict:
+    out["evaluation_criteria"] = _field_value(
+        out["evaluation_criteria"], index, allowed, report, "평가 기준"
+    )
+    return out
+
+
+def verify_documents(out: dict, index, allowed, report) -> dict:
+    out["required_documents"] = _field_value(
+        out["required_documents"], index, allowed, report, "제출서류"
+    )
+    return out
+
+
+def verify_template(out: dict, index, allowed, report) -> dict:
+    ts = out["template_sections"]
+    variants = []
+    for v in ts.get("variants") or []:
+        sections = []
+        for s in v.get("sections") or []:
+            s["evidence"] = _check_evidence(s.get("evidence"), index, allowed, report)
+            if s["evidence"]:
+                sections.append(s)
+            else:
+                report.dropped.append(f"양식 섹션 '{s.get('title')}': 근거 확인 실패")
+        if sections:
+            for i, s in enumerate(sections, start=1):
+                s["key"] = f"s{i}"
+            variants.append({**v, "sections": sections})
+    ts["variants"] = variants
+    if ts.get("status") == "found" and not variants:
+        ts["status"] = "not_found"
+    return out
+
+
+def verify_eligibility(out: dict, index, allowed, report) -> dict:
+    er = out["eligibility_rules"]
+    ref = er.get("reference_date")
+    if ref and ref.get("type") != "not_found":
+        ref["evidence"] = _check_evidence(ref.get("evidence"), index, allowed, report)
+        if not ref["evidence"]:
+            report.dropped.append("판단 기준일: 근거 확인 실패")
+            er["reference_date"] = {"type": "not_found", "value": None, "evidence": []}
+
+    root = er.get("root")
+    if root:
+        items = []
+        for item in root.get("items") or []:
+            if "rules" in item:  # 그룹
+                rules = [r for r in item["rules"] if _keep_rule(r, index, allowed, report)]
+                if rules:
+                    items.append({**item, "rules": rules})
+            elif _keep_rule(item, index, allowed, report):
+                items.append(item)
+        root["items"] = items
+        if not items:
+            er["root"] = None
+    if er.get("status") == "found" and not er.get("root"):
+        er["status"] = "not_found"
+    if er.get("root"):
+        normalize_rules(er["root"], report)
+
+    prefs = out.get("preferences")
+    if prefs:
+        kept = []
+        for p in prefs.get("value") or []:
+            p["evidence"] = _check_evidence(p.get("evidence"), index, allowed, report)
+            if p["evidence"]:
+                kept.append(p)
+            else:
+                report.dropped.append(f"우대 '{p.get('text')}': 근거 확인 실패")
+        prefs["value"] = kept or None
+        prefs["evidence"] = _check_evidence(prefs.get("evidence"), index, allowed, report)
+        if kept and not prefs["evidence"]:
+            prefs["evidence"] = [kept[0]["evidence"][0]]
+        if prefs.get("status") == "found" and not kept:
+            prefs.update(status="not_found", value=None, evidence=[], type=None)
+    return out
+
+
+def _keep_rule(rule: dict, index, allowed, report) -> bool:
+    rule["evidence"] = _check_evidence(rule.get("evidence"), index, allowed, report)
+    if not rule["evidence"]:
+        report.dropped.append(f"조건 '{rule.get('text')}': 근거 확인 실패")
+        return False
+    return True
+
+
+VERIFIERS = {
+    "basic": verify_basic,
+    "eligibility": verify_eligibility,
+    "evaluation": verify_evaluation,
+    "template": verify_template,
+    "documents": verify_documents,
+}
+
+
+# ---- 자격 조건 정규화 (FR-ELG-09) ----
+
+_NUMERIC_UNITS = {
+    "business_age_years": "year",
+    "founder_age": "year",
+    "annual_revenue": "won",
+    "employee_count": "person",
+}
+_SET_OPS = ("eq", "neq", "in", "not_in")
+MIN_WON = 1_000_000  # 이보다 작은 금액은 원 단위로 정규화되지 않은 것으로 본다 (예: "10" = 10억)
+
+
+class _Invalid(Exception):
+    pass
+
+
+def _num(v: Any) -> float:
+    if isinstance(v, bool) or not isinstance(v, int | float):
+        raise _Invalid("숫자가 아님")
+    return v
+
+
+def _check_numeric(rule: dict) -> None:
+    op, v = rule.get("op"), rule.get("value")
+    if op == "between":
+        if not isinstance(v, list) or len(v) != 2:
+            raise _Invalid("between은 [최소, 최대]")
+        lo, hi = sorted(_num(x) for x in v)
+        values = [lo, hi]
+        rule["value"] = values
+    elif op in ("lte", "gte", "eq", "neq"):
+        values = [_num(v)]
+    else:
+        raise _Invalid(f"숫자 조건에 쓸 수 없는 연산자 {op}")
+    if rule["field"] == "annual_revenue" and any(0 < x < MIN_WON for x in values):
+        raise _Invalid("금액이 원 단위가 아님")
+    if any(x < 0 for x in values):
+        raise _Invalid("음수")
+    rule["unit"] = _NUMERIC_UNITS[rule["field"]]
+
+
+def _as_list(v: Any) -> list:
+    return v if isinstance(v, list) else [v]
+
+
+def _check_region(rule: dict) -> None:
+    if rule.get("op") not in _SET_OPS:
+        raise _Invalid("지역 조건 연산자")
+    names = []
+    for raw in _as_list(rule.get("value")):
+        if not isinstance(raw, str):
+            raise _Invalid("지역 값")
+        n = normalize_region(raw)
+        if n is None:
+            raise _Invalid(f"모르는 지역 {raw}")
+        names.extend(REGIONS if n == NATIONWIDE else [n])
+    rule["value"] = list(dict.fromkeys(names))
+    rule["unit"] = None
+
+
+def _check_codes(rule: dict, allowed: set[str], what: str) -> None:
+    if rule.get("op") not in _SET_OPS:
+        raise _Invalid(f"{what} 연산자")
+    values = _as_list(rule.get("value"))
+    if not values or any(not isinstance(x, str) or x not in allowed for x in values):
+        raise _Invalid(f"{what} 값")
+    rule["value"] = values if rule["op"] in ("in", "not_in") else values[0]
+    rule["unit"] = None
+
+
+def _check_bool(rule: dict) -> None:
+    if rule.get("op") not in ("eq", "neq") or not isinstance(rule.get("value"), bool):
+        raise _Invalid("참/거짓 조건")
+    rule["unit"] = None
+
+
+def _check_custom_key(rule: dict) -> None:
+    key = rule["custom_key"]
+    spec = EXTRA_FIELDS[key]
+    t = spec["type"]
+    if key == "prior_support":  # 이력 유무로 비교 (값: true/false)
+        _check_bool(rule)
+    elif t == "boolean":
+        _check_bool(rule)
+    elif t in ("select", "multi"):
+        _check_codes(rule, set(spec["options"]), key)
+    elif t == "number":
+        rule_copy = {**rule, "field": "employee_count"}  # 숫자 규칙 재사용
+        _check_numeric(rule_copy)
+        rule["value"] = rule_copy["value"]
+        rule["unit"] = None
+    else:
+        raise _Invalid(f"정해진 키 형식 {key}")
+
+
+def _validate(rule: dict) -> None:
+    f = rule["field"]
+    if f in _NUMERIC_UNITS:
+        _check_numeric(rule)
+    elif f == "region":
+        _check_region(rule)
+    elif f == "industry":
+        _check_codes(rule, set(KSIC_SECTIONS), "업종")
+    elif f == "business_status":
+        _check_codes(rule, set(BUSINESS_STATUS), "영업 상태")
+    elif f == "is_pre_founder":
+        _check_bool(rule)
+    elif f == "custom":
+        if rule.get("custom_key"):
+            _check_custom_key(rule)
+        else:
+            rule.update(op=None, value=None, unit=None)
+        return
+    rule["custom_key"] = None
+    rule["qualitative"] = False
+
+
+def _downgrade(rule: dict, reason: str, report: VerifyReport) -> None:
+    report.downgraded.append(f"조건 '{rule.get('text')}': {reason} → 직접 확인 조건으로")
+    qualitative = rule["field"] == "industry" or bool(rule.get("qualitative"))
+    rule.update(field="custom", custom_key=None, op=None, value=None, unit=None)
+    rule["qualitative"] = qualitative
+
+
+def _fix_remediation(rule: dict) -> None:
+    rem = rule.get("remediation")
+    if not rule.get("remediable"):
+        rule["remediation"] = None
+        return
+    if rem is None:
+        rule["remediable"] = False
+        return
+    if rem.get("deadline_type") == "date":
+        try:
+            date.fromisoformat(str(rem.get("deadline")))
+        except ValueError:
+            rem.update(deadline_type="text", deadline=None)
+    else:
+        rem["deadline"] = None
+
+
+def normalize_rules(root: dict, report: VerifyReport) -> None:
+    seen_rules: set[str] = set()
+    seen_groups: set[str] = set()
+    counter = {"r": 0, "g": 0}
+
+    def unique(kind: str, current: str | None, seen: set[str]) -> str:
+        if current and current not in seen:
+            seen.add(current)
+            return current
+        while True:
+            counter[kind] += 1
+            candidate = f"{kind}{counter[kind]}"
+            if candidate not in seen:
+                seen.add(candidate)
+                return candidate
+
+    def fix(rule: dict) -> None:
+        rule["id"] = unique("r", rule.get("id"), seen_rules)
+        try:
+            _validate(rule)
+        except (_Invalid, KeyError) as e:
+            _downgrade(rule, str(e), report)
+        _fix_remediation(rule)
+
+    _lift_exclusions(root, report)
+    for item in root.get("items") or []:
+        if "rules" in item:
+            item["id"] = unique("g", item.get("id"), seen_groups)
+            for r in item["rules"]:
+                fix(r)
+        else:
+            fix(item)
+
+
+def _lift_exclusions(root: dict, report: VerifyReport) -> None:
+    """제외 조건은 하나라도 해당하면 탈락이라 OR 묶음에 넣으면 판정이 틀린다.
+
+    LLM이 제외 조건을 그룹으로 묶어도 각각 최상위(AND)로 꺼낸다.
+    남은 그룹이 1개 조건뿐이면 그룹을 푼다.
+    """
+    items: list[dict] = []
+    lifted = 0
+    for item in root.get("items") or []:
+        if "rules" not in item:
+            items.append(item)
+            continue
+        keep = [r for r in item["rules"] if r.get("kind") != "exclusion"]
+        moved = [r for r in item["rules"] if r.get("kind") == "exclusion"]
+        lifted += len(moved)
+        if len(keep) == 1:
+            items.append(keep[0])
+        elif keep:
+            items.append({**item, "rules": keep})
+        items.extend(moved)
+    if lifted:
+        report.downgraded.append(f"그룹 안 제외 조건 {lifted}개를 각각 따로 판정하도록 꺼냄")
+    root["items"] = items

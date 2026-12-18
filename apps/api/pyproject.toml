@@ -46,6 +46,10 @@ extend-exclude = [".venv"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
 
+[tool.ruff.lint.per-file-ignores]
+# 프롬프트는 문장이라 줄을 끊으면 LLM 입력이 어색해진다
+"**/prompts.py" = ["E501"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
