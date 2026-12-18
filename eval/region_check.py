@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "apps" / "api" / "tests" / "fixtures"
 OUT = ROOT / "eval" / "region-check.md"
+MANUAL_MARK = "## pg_trgm 한글 확인"
 
 SIDO = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기",
         "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
@@ -136,7 +137,10 @@ def main() -> None:
 - 제안: `융자ㆍ보증` → `자금`(부록 A의 `융자`가 실제로는 이 표기로 보임), `창업교육` → `경영·컨설팅·교육`.
 - 1페이지 표본이라 K-Startup 분야 전체 값은 전체 수집(`--max-pages`) 후 다시 확인 (A 할 일 "내가 정할 것").
 """
-    OUT.write_text(md, encoding="utf-8")
+    # 손으로 쓴 절(pg_trgm 확인 등)은 다시 만들 때도 남긴다
+    old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    keep = old[old.find(MANUAL_MARK) :] if MANUAL_MARK in old else ""
+    OUT.write_text(md.rstrip("\n") + ("\n\n" + keep if keep else "\n"), encoding="utf-8")
     print(f"저장 → {OUT.relative_to(ROOT)}")
     print(f"기업마당 region 빈칸 엄격 {null_strict} / 완화 {null_loose}, 전국 {nation}")
 
