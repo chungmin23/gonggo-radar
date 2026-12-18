@@ -548,7 +548,8 @@ status = done, finished_at
    eligibility_rules.reference_date: date → 그 날짜 / notice_date → apply_start
    없음 → apply_end → 없으면 오늘(KST).   응답에 { value, source } 표시
 ② 조건별 비교 (트리 순회, AND/OR 1단계)
-   field ∈ 고정 8개      → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0)
+   field ∈ 고정 8개      → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,
+                           예비창업자의 영업 상태는 "개업 전": 휴·폐업 제외엔 해당 안 함, 영업 중 요구는 불충족)
    field = custom
      custom_key 있음    → extra_fields[custom_key]로 코드 비교
      qualitative       → ④로 (상태 판단 불가, reason = qualitative)
