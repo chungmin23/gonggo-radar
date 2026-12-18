@@ -268,13 +268,13 @@
 ### 4-1. 매트릭스
 | US | FR | NFR | TC | 상태 |
 |---|---|---|---|---|
-| US-COL-01 | FR-COL-01, FR-COL-02, FR-COL-08 | NFR-COL-01, NFR-COL-04 | TC-COL-01, TC-COL-03, TC-COL-04 | 미구현 |
+| US-COL-01 | FR-COL-01, FR-COL-02, FR-COL-08 | NFR-COL-01, NFR-COL-04 | TC-COL-01, TC-COL-03, TC-COL-04 | 구현 중 |
 | US-COL-02 | FR-COL-04 | — | TC-COL-05, TC-COL-06 | 미구현 |
 | US-COL-03 | FR-COL-02, FR-COL-06 | NFR-COL-09 | TC-COL-01 | 구현 중 |
 | US-COL-04 | FR-COL-07 | NFR-COL-02, NFR-COL-03, NFR-COL-05, NFR-COL-10 | TC-COL-07, TC-COL-08, TC-COL-12 | 미구현 |
 | US-COL-01 | FR-COL-10, FR-COL-11 | — | TC-COL-11 | 미구현 |
 | — | FR-COL-03 | — | TC-COL-02 | 구현 중 |
-| — | FR-COL-05 | — | TC-COL-04 | 미구현 |
+| — | FR-COL-05 | — | TC-COL-04 | 구현 중 |
 | — | FR-COL-08 | NFR-COL-08 | TC-COL-04, TC-COL-13 | 미구현 |
 | — | FR-COL-09 | — | TC-COL-10 | 미구현 |
 | — | — | NFR-COL-06, NFR-COL-07 | TC-COL-09 | 미구현 |
