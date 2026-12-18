@@ -73,6 +73,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/eligibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Judge */
+        post: operations["judge_v1_eligibility_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/eligibility/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview
+         * @description TC-ELG-10: 저장하지 않고, LLM을 부르지 않고, 의견 캐시도 읽지 않는다.
+         */
+        post: operations["preview_v1_eligibility_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Company Options */
+        get: operations["company_options_v1_companies_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/plans/prepare": {
         parameters: {
             query?: never;
@@ -439,6 +493,63 @@ export interface components {
             /** Numbers */
             numbers?: components["schemas"]["UnknownNumber"][];
         };
+        /** CompanyOptions */
+        CompanyOptions: {
+            /** Industry Ksic */
+            industry_ksic: components["schemas"]["KsicOption"][];
+            /** Region */
+            region: string[];
+            /** Business Status */
+            business_status: components["schemas"]["Option"][];
+            /** Extra Fields */
+            extra_fields: components["schemas"]["ExtraFieldOption"][];
+        };
+        /** Condition */
+        Condition: {
+            /** Rule Id */
+            rule_id: string;
+            /** Group */
+            group?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "eligibility" | "exclusion";
+            /** Text */
+            text: string;
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom";
+            /** Custom Key */
+            custom_key?: ("business_type" | "tax_delinquent" | "participation_restricted" | "prior_support" | "certifications" | "founder_gender" | "is_restart" | "ip_count") | null;
+            /** Company Value */
+            company_value?: unknown;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "met" | "remediable" | "unmet" | "unknown";
+            /** Reason */
+            reason?: ("missing_info" | "ambiguous" | "qualitative") | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+            remediation?: components["schemas"]["ConditionRemediation"] | null;
+            question?: components["schemas"]["Question"] | null;
+            opinion?: components["schemas"]["Opinion"] | null;
+        };
+        /** ConditionRemediation */
+        ConditionRemediation: {
+            /** Text */
+            text: string;
+            plan?: components["schemas"]["RemediationPlan"] | null;
+            /**
+             * Deadline Unclear
+             * @default false
+             */
+            deadline_unclear: boolean;
+        };
         /** CreatePlanRequest */
         CreatePlanRequest: {
             /** Announcement Id */
@@ -510,6 +621,42 @@ export interface components {
             /** Overall */
             overall: string | null;
         };
+        /** EligibilityRequest */
+        EligibilityRequest: {
+            /** Announcement Id */
+            announcement_id: number;
+            /** Company Id */
+            company_id: number;
+        };
+        /** EligibilityResponse */
+        EligibilityResponse: {
+            /** Announcement Id */
+            announcement_id: number;
+            /** Company Id */
+            company_id: number | null;
+            reference_date: components["schemas"]["ReferenceDateOut"];
+            /**
+             * Overall
+             * @enum {string}
+             */
+            overall: "met" | "remediable" | "unmet" | "unknown";
+            /** Conditions */
+            conditions: components["schemas"]["Condition"][];
+            /** Groups */
+            groups?: components["schemas"]["GroupResult"][];
+            /** Questions */
+            questions?: components["schemas"]["QuestionItem"][];
+            /** Preferences */
+            preferences?: components["schemas"]["PreferenceResult"][];
+            template_variant?: components["schemas"]["TemplateVariantRef"] | null;
+            /**
+             * Stale Analysis
+             * @default false
+             */
+            stale_analysis: boolean;
+            /** Warnings */
+            warnings?: string[];
+        };
         /**
          * EligibilityRules
          * @description 못 찾으면 {"status": "not_found"} 만.
@@ -564,6 +711,17 @@ export interface components {
             /** Stale */
             stale: boolean;
         };
+        /** ExtraFieldOption */
+        ExtraFieldOption: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Type */
+            type: string;
+            /** Options */
+            options?: string[] | null;
+        };
         /** FieldValue[BasicInfo] */
         FieldValue_BasicInfo_: {
             /**
@@ -614,6 +772,23 @@ export interface components {
             variant?: string | null;
             duplicate_of?: components["schemas"]["SegmentRef"] | null;
         };
+        /** GroupResult */
+        GroupResult: {
+            /** Id */
+            id: string;
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "AND" | "OR";
+            /** Rule Ids */
+            rule_ids: string[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "met" | "remediable" | "unmet" | "unknown";
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -641,6 +816,13 @@ export interface components {
             parse_status: "pending" | "done" | "failed" | "skipped";
             /** Parent File Id */
             parent_file_id?: number | null;
+        };
+        /** KsicOption */
+        KsicOption: {
+            /** Code */
+            code: string;
+            /** Label */
+            label: string;
         };
         /**
          * MissingInput
@@ -692,6 +874,26 @@ export interface components {
             max: number | null;
             /** Available */
             available: boolean;
+        };
+        /**
+         * Opinion
+         * @description 정성 조건 LLM 의견. 표시용이며 status를 바꾸지 않는다.
+         */
+        Opinion: {
+            /**
+             * Leaning
+             * @enum {string}
+             */
+            leaning: "likely_met" | "likely_unmet" | "unclear";
+            /** Reason */
+            reason: string;
+        };
+        /** Option */
+        Option: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
         };
         /** PlanDetail */
         PlanDetail: {
@@ -755,6 +957,13 @@ export interface components {
             /** Evidence */
             evidence?: components["schemas"]["Evidence"][];
         };
+        /** PreferenceResult */
+        PreferenceResult: {
+            /** Text */
+            text: string;
+            /** Applies */
+            applies: boolean | null;
+        };
         /** Preferences */
         Preferences: {
             /**
@@ -785,6 +994,90 @@ export interface components {
             eligibility: components["schemas"]["EligibilityOut"];
             existing_plan: components["schemas"]["ExistingPlan"] | null;
         };
+        /**
+         * PreviewProfile
+         * @description company_profiles와 같은 형식 (저장 전 값). id·owner_id 등 모르는 키는 버린다.
+         */
+        PreviewProfile: {
+            /** Name */
+            name?: string | null;
+            /** Is Pre Founder */
+            is_pre_founder?: boolean | null;
+            /** Founded At */
+            founded_at?: string | null;
+            /** Founder Birth */
+            founder_birth?: string | null;
+            /** Business Status */
+            business_status?: string | null;
+            /** Is Registered */
+            is_registered?: boolean | null;
+            /** Region */
+            region?: string | null;
+            /** Annual Revenue */
+            annual_revenue?: number | null;
+            /** Employee Count */
+            employee_count?: number | null;
+            /** Industry Ksic */
+            industry_ksic?: string | null;
+            /** Extra Fields */
+            extra_fields?: {
+                [key: string]: unknown;
+            };
+            /** Planned Changes */
+            planned_changes?: {
+                [key: string]: unknown;
+            }[];
+            /** Answers */
+            answers?: {
+                [key: string]: unknown;
+            };
+        };
+        /** PreviewRequest */
+        PreviewRequest: {
+            /** Announcement Id */
+            announcement_id: number;
+            profile: components["schemas"]["PreviewProfile"];
+        };
+        /** Question */
+        Question: {
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "column" | "extra_fields" | "planned_changes" | "answers";
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Input
+             * @enum {string}
+             */
+            input: "boolean" | "number" | "text" | "date" | "select";
+            /** Options */
+            options?: string[] | null;
+        };
+        /** QuestionItem */
+        QuestionItem: {
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "column" | "extra_fields" | "planned_changes" | "answers";
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Input
+             * @enum {string}
+             */
+            input: "boolean" | "number" | "text" | "date" | "select";
+            /** Options */
+            options?: string[] | null;
+            /** Rule Id */
+            rule_id: string;
+        };
         /** ReevaluateRequest */
         ReevaluateRequest: {
             /** Section Keys */
@@ -802,6 +1095,18 @@ export interface components {
             /** Evidence */
             evidence?: components["schemas"]["Evidence"][];
         };
+        /** ReferenceDateOut */
+        ReferenceDateOut: {
+            /** Value */
+            value: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "date" | "notice_date" | "deadline" | "today";
+            /** Label */
+            label: string;
+        };
         /** Remediation */
         Remediation: {
             /** Text */
@@ -813,6 +1118,13 @@ export interface components {
             deadline_type: "date" | "before_deadline" | "before_agreement" | "text";
             /** Deadline */
             deadline?: string | null;
+        };
+        /** RemediationPlan */
+        RemediationPlan: {
+            /** Value */
+            value: unknown;
+            /** By */
+            by?: string | null;
         };
         /** RequiredDocument */
         RequiredDocument: {
@@ -1004,6 +1316,13 @@ export interface components {
             applies_when?: string | null;
             /** Sections */
             sections: components["schemas"]["TemplateSection"][];
+        };
+        /** TemplateVariantRef */
+        TemplateVariantRef: {
+            /** Name */
+            name: string;
+            /** Applies When */
+            applies_when?: string | null;
         };
         /** Totals */
         Totals: {
@@ -1235,6 +1554,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    judge_v1_eligibility_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibilityRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_v1_eligibility_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    company_options_v1_companies_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyOptions"];
                 };
             };
         };

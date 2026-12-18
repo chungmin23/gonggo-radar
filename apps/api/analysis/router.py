@@ -15,7 +15,7 @@ from fastapi import APIRouter, Body, Depends, Path, Query, Response, status
 
 from analysis.pipeline import STEPS
 from analysis.repo import AnalysisRepo, SupabaseAnalysisRepo
-from auth.deps import CurrentUserDep
+from auth.deps import CurrentUser, CurrentUserDep
 from schemas.analysis_v1 import (
     AnalysisFile,
     AnalysisJob,
@@ -35,8 +35,8 @@ STALL_AFTER = timedelta(minutes=10)  # heartbeat가 이만큼 없으면 멈춘 �
 
 # (job_id) → 대기 순번. 기본은 공용 큐에 파이프라인을 넣는다 (테스트는 교체)
 JobStarter = Callable[[int], Awaitable[int]]
-# (분석 행, 공고 id, company_id) → 공고 결과. 판정 엔진 연결 전에는 None
-OverallJudge = Callable[[dict[str, Any], int, int], Awaitable[str | None]]
+# (분석 행, 분석 대상 공고, company_id, 사용자) → 공고 결과 (코드 판정, eligibility/service.py)
+OverallJudge = Callable[[dict[str, Any], dict[str, Any], int, CurrentUser], Awaitable[str | None]]
 
 
 def get_analysis_repo() -> AnalysisRepo:
@@ -49,12 +49,10 @@ def get_job_starter() -> JobStarter:
     return start_job
 
 
-async def _no_overall(_analysis: dict[str, Any], _announcement_id: int, _company: int) -> None:
-    return None
-
-
 def get_overall_judge() -> OverallJudge:
-    return _no_overall
+    from eligibility.service import SupabaseEligibilityRepo, overall_judge_factory
+
+    return overall_judge_factory(SupabaseEligibilityRepo(get_db()))
 
 
 RepoDep = Annotated[AnalysisRepo, Depends(get_analysis_repo)]
@@ -212,7 +210,7 @@ async def get_analysis(
 @router.get("/v1/announcements/{announcement_id}/analysis/state", response_model=AnalysisState)
 async def get_state(
     announcement_id: AnnouncementId,
-    _: CurrentUserDep,
+    user: CurrentUserDep,
     repo: RepoDep,
     judge: JudgeDep,
     company_id: Annotated[int | None, Query(ge=1)] = None,
@@ -241,7 +239,7 @@ async def get_state(
     if analysis is not None:
         overall = None
         if company_id is not None:
-            overall = await judge(analysis, tid, company_id)
+            overall = await judge(analysis, target, company_id, user)
         return AnalysisState(
             **base,
             state="done" if _is_fresh(analysis, target) else "stale",

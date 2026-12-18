@@ -237,14 +237,14 @@ def test_state_includes_company_overall_when_done(api):
     repo.analyses[1] = _analysis_row(1, "h1")
     seen = []
 
-    async def judge(analysis, announcement_id, company_id):
-        seen.append((announcement_id, company_id))
+    async def judge(analysis, announcement, company_id, user):
+        seen.append((announcement["id"], company_id, user.id == ME.id))
         return "remediable"
 
     client, _ = api(repo, judge)
     body = client.get("/v1/announcements/1/analysis/state?company_id=7").json()
     assert body["eligibility_overall"] == "remediable"
-    assert seen == [(1, 7)]
+    assert seen == [(1, 7, True)]
 
 
 def test_stalled_job_is_failed_and_new_request_allowed(api):
