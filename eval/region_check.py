@@ -66,6 +66,13 @@ def main() -> None:
     null_strict = sum(1 for r in strict if not r)
     null_loose = sum(1 for r in loose if not r)
     nation = sum(1 for r in strict if r == ["전국"])
+    # 매핑 코드와 별개로 원본 해시태그만 센다: 시도명(짧은·합친·정식)도 '전국' 글자도 없는 공고
+    region_words = set(SIDO) | set(COMBINED) | set(FULL_NAMES) | {"전국"}
+    raw_tags = [{x.strip() for x in (it.get("hashtags") or "").split(",")} for it in bi]
+    raw_none = sum(1 for tags in raw_tags if not tags & region_words)
+    raw_nation_word = sum(1 for tags in raw_tags if "전국" in tags)
+    sido_count = Counter(len(r) if r != ["전국"] else 17 for r in strict)
+    partial = [(it, r) for it, r in zip(bi, strict, strict=True) if 3 <= len(r) < 17 and r != ["전국"]]
     rescued = [it for it, s, lo in zip(bi, strict, loose, strict=True) if not s and lo]
     full_seen = Counter(
         t.strip() for it in bi for t in (it.get("hashtags") or "").split(",")
@@ -97,13 +104,21 @@ def main() -> None:
 | 기업마당 `region` 빈칸 (부록 B 규칙 그대로) | **{pct(null_strict, len(bi))}** |
 | 기업마당 `region` 빈칸 (정식 명칭 `경상남도` 등도 인정 시) | **{pct(null_loose, len(bi))}** |
 | 기업마당 17개 시도 전부 → `{{전국}}` | {pct(nation, len(bi))} |
+| (검산) 원본 해시태그에 시도명도 `전국`도 없는 공고 | **{pct(raw_none, len(bi))}** |
+| (검산) 원본 해시태그에 `전국` 글자가 있는 공고 | {pct(raw_nation_word, len(bi))} |
+| (검산) 공고별 시도 개수 | {", ".join(f"{k}개 {v}건" for k, v in sorted(sido_count.items()))} |
 | K-Startup `supt_regin` 빈칸 | {pct(ks_region.get('(빈 값)', 0), len(ki))} |
 | K-Startup 표준 시도명이 아닌 값 | {', '.join(f'{k} {v}' for k, v in ks_odd.items()) or '없음'} |
 
 - **기업마당 해시태그에 정식 명칭이 섞여 나옵니다**: {', '.join(f'`{k}` {v}' for k, v in full_seen.most_common())}.
   이번 표본에서는 같은 공고에 짧은 이름도 함께 있어 규칙 그대로여도 빈칸이 {len(rescued)}건입니다.
   짧은 이름 없이 정식 명칭만 오는 공고에 대비해 **정식 명칭→짧은 이름 변환을 부록 B에 추가 제안** (`collect/mapping.py`에 반영).
-- 소관이 지자체인 공고 {local_total}건 중 지역에 그 시도가 빠지거나 `전국`으로 잡힌 공고: {local_bad}건.
+- 빈칸 0%는 채운 값이 아닙니다. 기업마당은 `전국`을 해시태그로 주지 않고 17개 시도를 모두 나열하므로,
+  `{{전국}}`은 17개가 모두 있을 때만 붙고, 시도가 하나도 없으면 null로 둡니다 (`collect/mapping.py`도 같은 규칙).
+""" + "".join(
+        f"- 시도 {len(r)}개 공고(전국 아님, 목록 그대로 저장): `{it['pblancId']}` {it['pblancNm'][:30]}\n"
+        for it, r in partial
+    ) + f"""- 소관이 지자체인 공고 {local_total}건 중 지역에 그 시도가 빠지거나 `전국`으로 잡힌 공고: {local_bad}건.
 - `전남광주통합특별시`(새 행정구역 표기)도 보임 → `전남`·`광주` 둘로 저장 제안 (`전남광주`와 같은 규칙).
 - 지역 빈칸 공고는 사전 확인(FR-SRC-09)에서 '확인 필요'로 보여야 함.
 - K-Startup 지역 분포: {', '.join(f'{k} {v}' for k, v in ks_region.most_common())}
