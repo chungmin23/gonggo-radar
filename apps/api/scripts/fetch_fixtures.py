@@ -1,10 +1,10 @@
 """기업마당·K-Startup 실제 응답 1페이지(100건)를 받아 테스트 fixtures로 저장 (FR-COL-01).
 
 사용법 (apps/api 에서):
-    .venv/Scripts/python scripts/fetch_fixtures.py            # apps/api/.env 의 DATA_GO_KR_KEY
-    .venv/Scripts/python scripts/fetch_fixtures.py --env-file ../../../work/.env
+    .venv/Scripts/python scripts/fetch_fixtures.py   # apps/api/.env 의 DATA_GO_KR_KEY
 
-- 키는 실행할 때 환경변수 또는 .env 파일에서만 읽고, 화면·파일에 쓰지 않는다.
+- 키는 실행할 때 apps/api/.env 의 DATA_GO_KR_KEY에서만 읽고(팀 규칙), 화면·파일에 쓰지 않는다.
+  shared/settings.py와 같게, 같은 이름의 환경변수가 있으면 그 값이 먼저다.
   (응답에 키가 섞여 나와도 `<KEY>`로 가린다)
 - 저장소에 커밋되는 파일이므로 아래 값은 가려서 저장한다 (fixtures/README.md 참고).
   - 문의처 필드(`refrncNm`, `prch_cnpl_no`): 담당자 이름·전화가 들어 있어 통째로 가림
@@ -27,6 +27,7 @@ from pathlib import Path
 
 API_DIR = Path(__file__).resolve().parent.parent
 FIXTURES = API_DIR / "tests" / "fixtures"
+ENV_FILE = API_DIR / ".env"
 
 BIZINFO_URL = "https://apis.data.go.kr/1421000/bizinfo/pblancBsnsService"
 KSTARTUP_URL = "https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02"
@@ -39,7 +40,7 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TOKEN_RE = re.compile(r"(downloadToken=)[^&@\"\s]+")
 
 
-def read_key(env_file: Path) -> str:
+def read_key(env_file: Path = ENV_FILE) -> str:
     """DATA_GO_KR_KEY(없으면 SERVICE_KEY)를 환경변수 → .env 순서로 읽는다. 값은 출력하지 않는다."""
     for name in ("DATA_GO_KR_KEY", "SERVICE_KEY"):
         if os.environ.get(name, "").strip():
@@ -54,7 +55,7 @@ def read_key(env_file: Path) -> str:
         for name in ("DATA_GO_KR_KEY", "SERVICE_KEY"):
             if values.get(name):
                 return urllib.parse.unquote(values[name])
-    sys.exit(f"DATA_GO_KR_KEY가 환경변수와 {env_file.name}에 없습니다.")
+    sys.exit("DATA_GO_KR_KEY가 없습니다. .env.example을 apps/api/.env로 복사해 값을 넣어 주세요.")
 
 
 def call(url: str, params: dict[str, str], key: str) -> tuple[int, str]:
@@ -105,10 +106,8 @@ def fetch(name: str, url: str, params: dict[str, str], key: str, items_path: tup
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--env-file", type=Path, default=API_DIR / ".env")
-    args = ap.parse_args()
-    key = read_key(args.env_file)
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
+    key = read_key()
 
     biz = fetch(
         "bizinfo",
