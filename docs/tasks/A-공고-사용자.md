@@ -16,14 +16,18 @@
 
 ## 할 일
 **준비**
-- [ ] 공고 정답 7개, 검색 Eval 20문항(키워드형 7·문장형 7·질문형 6)
-- [ ] 실제 데이터 `region` null 비율 기록, `pg_trgm` 한글 동작 확인
+- [ ] 공고 정답 7개
+- [x] 검색 Eval 20문항 초안(키워드형 7·문장형 7·질문형 6) — `eval/search-questions.md`, 정답 후보 최종 확인 남음
+- [x] 실제 데이터 `region` null 비율 기록 — `eval/region-check.md`
+- [ ] `pg_trgm` 한글 동작 확인
+- [x] 수집 fixtures를 실제 응답으로 교체 (`scripts/fetch_fixtures.py`)
 
 **기업**
 - [ ] 기업 관리 API와 화면 (기업 입력 필드는 B와 맞춤)
 
 **수집·검색**
-- [ ] 수집 (저장 응답으로 오프라인 테스트 → 실제 API `--max-pages 1`)
+- [x] 수집 정규화·매핑 오프라인 테스트 (TC-COL-01·02) — `collect/normalize.py`, `collect/mapping.py`
+- [ ] 수집 저장·실행 (`runner.py`, 실제 API `--max-pages 1`)
 - [ ] 검색 API (질문 해석·임베딩 동시 실행, RRF, 목록)
 - [ ] 사전 확인 (지역 비교)
 - [ ] 검색 화면과 상태(0건·오류)
