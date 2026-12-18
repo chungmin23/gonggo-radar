@@ -1,0 +1,56 @@
+/* 공고 상세·분석 결과 (docs/prototype.html 공고 상세 · 02 분석 결과 기준) */
+
+.crumb { font-size: 13px; color: var(--muted) }
+.crumb a { color: var(--muted) }
+.grow { flex: 1 }
+
+/* 공고 상세 */
+.dHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px }
+.dCat { font-size: 13px; color: var(--muted) }
+.dPosted { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
+.rows { display: flex; flex-direction: column; border-top: 1px solid var(--line-2) }
+.rows > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 14px }
+.rows dt { color: var(--muted) }
+.rows dd { min-width: 0; overflow-wrap: anywhere }
+.pre { white-space: pre-line }
+@media (max-width: 720px) { .rows > div { grid-template-columns: 1fr; gap: 4px } }
+.src { display: inline-flex; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--chip); color: var(--ink-2); align-self: flex-start }
+.files { display: flex; flex-direction: column; gap: 6px }
+.files li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; color: var(--ink-2) }
+.fine { font-size: 12px; color: var(--muted) }
+
+/* 진행 */
+.steps { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px }
+.steps li { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--chip); color: var(--muted) }
+.steps li.done { background: var(--ok-soft); color: var(--ok) }
+.steps li.now { background: var(--accent); color: #fff; font-weight: 600 }
+.fileList { display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.fileList li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }
+.child { padding-left: 16px; color: var(--ink-2) }
+
+/* 결과 */
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line-2); padding: 0 12px }
+.tabs button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 14px; color: var(--ink-2) }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600 }
+.panel { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px }
+.panelHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
+.tbl { overflow-x: auto }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14px }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line-2) }
+.tbl thead th { font-size: 13px; color: var(--muted); font-weight: 500 }
+.tbl tbody th { font-weight: 600 }
+.num { text-align: right; font-family: var(--mono) }
+.quote { color: var(--ink-2) }
+.ref { display: block; margin-top: 4px; font-size: 12px; color: var(--muted) }
+.groupTag { display: inline-flex; margin-bottom: 4px; padding: 1px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-deep); font-size: 12px; font-weight: 600 }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chips li { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--chip); font-size: 14px }
+.secGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; counter-reset: sec }
+.secGrid li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px }
+.secGrid li span { color: var(--muted); font-size: 13px }
+.fold { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface) }
+.fold summary { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 16px 22px; cursor: pointer }
+.foldBody { display: flex; flex-direction: column; gap: 16px; padding: 0 22px 20px }
+.warnBox { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; background: var(--fix-soft); font-size: 14px; color: var(--ink-2) }
+.warnBox strong { color: var(--fix) }
