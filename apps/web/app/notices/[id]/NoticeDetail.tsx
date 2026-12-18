@@ -224,6 +224,7 @@ function AnalysisCard({ notice }: { notice: Notice }) {
             <ButtonLink variant="primary" href={resultHref}>
               분석 결과 보기
             </ButtonLink>
+            <ButtonLink href={`/eligibility?announcement_id=${state.analysis_target_id ?? notice.id}`}>자격 판정</ButtonLink>
           </div>
         </>
       );

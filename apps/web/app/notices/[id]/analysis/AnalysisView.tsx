@@ -176,6 +176,9 @@ function ResultLoader({ id, stale, onReanalyze, busy }: { id: number; stale: boo
       )}
       <Result result={result} />
       <div className="row">
+        <ButtonLink variant="primary" href={`/eligibility?announcement_id=${id}`}>
+          자격 판정
+        </ButtonLink>
         <ButtonLink href={`/notices/${id}`}>공고 상세로</ButtonLink>
       </div>
     </>
