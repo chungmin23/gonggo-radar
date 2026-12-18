@@ -372,9 +372,13 @@ supabase.from('announcements')
   "step": "extract",
   "analyzed_at": null,
   "eligibility_overall": null,
-  "quota": { "remaining": 3, "limit": 5 }
+  "error_code": null,
+  "error": null,
+  "quota": null
 }
 ```
+- `error_code`·`error`는 `state = failed`일 때 마지막 작업의 실패 사유입니다.
+- `quota`는 하루 한도(P1)를 만들 때 채웁니다. MVP는 `null`.
 | `state` | 화면 |
 |---|---|
 | `none` | "AI 분석 요청" 버튼 + 오늘 남은 횟수 |
@@ -407,6 +411,8 @@ supabase.from('announcements')
 | 202 | 새 작업 생성 | `{ "job_id": 89, "status": "queued", "joined": false, "queue_position": 1 }` | ✅ |
 
 - K-Startup 공고에 `duplicate_of`가 있으면 연결된 기업마당 공고를 분석하고, 응답의 `announcement_id`는 기업마당 공고 id입니다.
+- `queue_position`: `0` = 바로 실행, `n` = n번째로 대기. 동시 실행은 분석 2건(TRD 6-1).
+- `force=true`는 최신 결과가 있어도 마지막 작업이 실패였으면 허용합니다.
 
 **오류**
 | HTTP | code | 상황 |
@@ -819,7 +825,8 @@ supabase.from('business_plans')
 |---|---|
 | 주소 | `announcement_files.source_url` (수집 때 받은 `getImageFile.do?...&downloadToken=...`) |
 | 제한 | 타임아웃 60초, 50MB 초과 시 중단 |
-| 만료 대응 | 403·만료 응답 → 기업마당 API로 그 공고만 재조회해 새 URL로 1회 재시도 (단건 조회 지원 여부 확인 필요) |
+| 만료 대응 | 403·만료 응답 → 기업마당 API로 그 공고만 재조회(`pblancId={source_id}` 단건 조회, 2026-12-18 확인)해 새 URL로 1회 재시도 |
+| 토큰 | URL의 `downloadToken`(JWT)이 없으면 403. URL은 토큰째 저장합니다 |
 
 ### 10-7. OpenAI 정성 조건 의견
 | 항목 | 값 |
