@@ -34,7 +34,7 @@ OPENAI_API_KEY=
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_SERVICE_ROLE_KEY=   # npx supabase start 출력값
 ADMIN_SECRET=                # 수동 수집·수집 기록 API 잠금용 임의 문자열 (openssl rand -hex 32)
-WEB_ORIGIN=http://localhost:3000  # CORS 허용 웹 주소. 운영은 Vercel 주소 (쉼표로 여러 개)
+WEB_ORIGIN=http://127.0.0.1:3000,http://localhost:3000  # CORS 허용 웹 주소. pnpm dev는 127.0.0.1:3000. 운영은 Vercel 주소 (쉼표로 여러 개)
 
 # 웹 (3개, 브라우저에 공개되어도 되는 값만)
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
