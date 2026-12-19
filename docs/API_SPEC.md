@@ -844,6 +844,7 @@ supabase.from('business_plans')
 | 주소 | `announcement_files.source_url` (수집 때 받은 `getImageFile.do?...&downloadToken=...`) |
 | 제한 | 타임아웃 60초, 50MB 초과 시 중단 |
 | 만료 대응 | 403·만료 응답 → 기업마당 API로 그 공고만 재조회(`pblancId={source_id}` 단건 조회, 2026-12-18 확인)해 새 URL로 1회 재시도 |
+| 일시 오류 | 연결 끊김(전송 오류)·5xx → 1초 뒤 같은 URL로 1회 재시도. 시간 초과·4xx는 재시도 안 함 |
 | 토큰 | URL의 `downloadToken`(JWT)이 없으면 403. URL은 토큰째 저장합니다 |
 
 ### 10-7. OpenAI 정성 조건 의견

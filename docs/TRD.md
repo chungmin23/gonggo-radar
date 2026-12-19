@@ -836,6 +836,7 @@ finalize    status = done, needs_info 모음 저장
 | 질문 임베딩 실패 | 의미 검색 생략, 키워드 검색 결과만 | 응답 `warnings`에 `vector_skipped` |
 | 결과 0건 | 빈 목록 + 해석된 키워드·필터를 보여 주고 필터 해제 제안 | 화면 |
 | 다운로드 토큰 만료 | 그 공고만 기업마당 API로 재조회해 새 URL로 1회 재시도 → 실패 시 `error_code = download_expired` | `analysis_jobs.error_code` |
+| 다운로드 일시 오류 (연결 끊김·5xx) | 1초 뒤 같은 URL로 1회 재시도 → 그래도 실패하면 그 파일만 실패 처리 (시간 초과·4xx는 재시도 안 함) | `warnings`(`file_failed`) |
 | 다운로드·파싱 실패 (일부 파일) | 나머지 파일로 진행. 실패 파일에서 나올 칸은 `unavailable`, `warnings`에 실패 파일 | `announcement_files.parse_status` |
 | 다운로드·파싱 실패 (전부) | `status = failed`, 실패 사유와 원문 링크 표시. 기본 양식 자동 적용 안 함 | `error_code` |
 | 근거 검증 실패 | 그 그룹 1회 재추출 → 그래도 실패한 값은 버리고 `warnings` | `warnings` |
