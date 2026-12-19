@@ -37,7 +37,7 @@ cd apps/api
 .venv/Scripts/uvicorn main:app --reload   # http://127.0.0.1:8000 , API 문서 /docs
 
 # 3. 웹
-pnpm dev                     # http://localhost:3000
+pnpm dev                     # http://127.0.0.1:3000
 ```
 
 끌 때: API 서버·웹은 `Ctrl+C`, DB는 `pnpm supabase stop`

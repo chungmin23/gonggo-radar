@@ -1,4 +1,4 @@
-export { Button, ButtonLink } from "./Button";
+export { Button, ButtonAnchor, ButtonLink } from "./Button";
 export { Card } from "./Card";
 export { DDay } from "./DDay";
 export { EmptyState } from "./EmptyState";

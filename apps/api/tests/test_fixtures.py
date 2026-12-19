@@ -94,3 +94,20 @@ def test_source_fixtures_have_no_secrets():
         data = json.loads(text)
         items = data["data"] if "data" in data else data["response"]["body"]["items"]["item"]
         assert all(it.get(contact) in (None, "", "[가림: 문의처]") for it in items)
+
+
+# 파일 앞부분 시그니처: HWP는 OLE 복합 문서, HWPX는 ZIP
+_MAGIC = {
+    ".hwp": bytes.fromhex("D0CF11E0A1B11AE1"),
+    ".hwpx": b"PK\x03\x04",
+    ".pdf": b"%PDF",
+}
+
+
+@pytest.mark.parametrize("ext", sorted(_MAGIC))
+def test_attachment_samples_present(ext):
+    """파서 테스트용 첨부 샘플이 형식마다 2개 이상 있고 실제 그 형식인지 (FR-ANA-04·05)."""
+    files = sorted((FIXTURES / "attachments").glob(f"*{ext}"))
+    assert len(files) >= 2
+    for f in files:
+        assert f.read_bytes().startswith(_MAGIC[ext]), f.name

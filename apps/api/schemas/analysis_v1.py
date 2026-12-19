@@ -196,20 +196,29 @@ class AnalysisWarning(Schema):
     file_ids: list[int] = Field(default_factory=list)
 
 
+SegmentType = Literal[
+    "notice",
+    "application_form",
+    "plan_template",
+    "evaluation_table",
+    "guideline",
+    "faq",
+    "pledge",
+    "consent",
+    "other",
+]
+
+
+class SegmentRef(Schema):
+    file_id: int
+    lines: tuple[int, int]
+
+
 class FileSegment(Schema):
     lines: tuple[int, int]
-    type: Literal[
-        "notice",
-        "application_form",
-        "plan_template",
-        "evaluation_table",
-        "guideline",
-        "faq",
-        "pledge",
-        "consent",
-        "other",
-    ]
+    type: SegmentType
     variant: str | None = None
+    duplicate_of: SegmentRef | None = None  # 같은 내용의 별도 서식 파일 구간 (대표)
 
 
 class AnalysisFile(Schema):
@@ -258,3 +267,114 @@ class AnalysisResponse(AnalysisContent):
     stale: bool
     analyzed_at: datetime
     files: list[AnalysisFile] = Field(default_factory=list)
+
+
+# ---- 추출 LLM 출력 (Structured Output, API_SPEC 10-5) ----
+# 저장 형식을 그대로 감싸고, 파일 사이 값이 다를 때 알리는 conflicts만 더한다 (FR-ANA-13).
+
+
+class Conflict(Schema):
+    message: str  # 예: 지원 금액이 공고문(5천만 원)과 지침(4천만 원)에서 다름. 공고문 값 사용
+    file_ids: list[int]
+
+
+class SegmentGuess(Schema):
+    """애매한 구간 분류 (LLM_SMALL)."""
+
+    type: SegmentType
+    variant: str | None  # 양식이면 대상 (예: 예비창업자용). 없으면 null
+
+
+class ExtractBasic(Schema):
+    basic: FieldValue[BasicInfo]
+    conflicts: list[Conflict]
+
+
+class ExtractEligibility(Schema):
+    eligibility_rules: EligibilityRules
+    preferences: Preferences
+    conflicts: list[Conflict]
+
+
+class ExtractEvaluation(Schema):
+    evaluation_criteria: FieldValue[EvaluationCriteriaValue]
+    conflicts: list[Conflict]
+
+
+class ExtractTemplate(Schema):
+    template_sections: TemplateSections
+    plan_required: bool  # 사업계획서를 제출받는 공고인지
+    conflicts: list[Conflict]
+
+
+class ExtractDocuments(Schema):
+    required_documents: FieldValue[list[RequiredDocument]]
+    conflicts: list[Conflict]
+
+
+# ---- 분석 API 요청·응답 (API_SPEC 5-2, 6-1, 6-2) ----
+
+JobStatus = Literal["queued", "running", "done", "failed"]
+JobStep = Literal["download", "parse", "segment", "extract", "verify", "template", "store"]
+JobErrorCode = Literal[
+    "download_failed",
+    "download_expired",
+    "parse_failed_all",
+    "cost_cap_reached",
+    "server_restarted",
+    "stalled",
+    "internal",
+]
+ParseStatus = Literal["pending", "done", "failed", "skipped"]
+
+
+class AnalysisRequest(Schema):
+    force: bool = False  # "다시 분석". 결과가 오래됐거나 이전 작업이 실패했을 때만 허용
+
+
+class AnalysisRequestResult(Schema):
+    """200: 최신 결과 있음 / 202: 합류 또는 새 작업."""
+
+    status: JobStatus
+    announcement_id: int
+    job_id: int | None = None
+    step: JobStep | None = None
+    joined: bool | None = None
+    queue_position: int | None = None  # 새 작업일 때. 0 = 바로 실행
+
+
+class JobFile(Schema):
+    file_id: int
+    name: str
+    parse_status: ParseStatus
+    parent_file_id: int | None = None  # ZIP 안쪽 파일
+
+
+class AnalysisJob(Schema):
+    job_id: int
+    announcement_id: int
+    status: JobStatus
+    step: JobStep | None
+    steps: list[JobStep]
+    queue_position: int | None
+    files: list[JobFile]
+    error_code: JobErrorCode | None
+    error: str | None
+    detail_url: str | None = None  # failed일 때 원문 링크
+    started_at: datetime | None
+
+
+AnalysisStateValue = Literal["none", "queued", "running", "done", "stale", "failed", "unsupported"]
+
+
+class AnalysisState(Schema):
+    announcement_id: int
+    analysis_target_id: int | None  # K-Startup이면 연결된 기업마당 공고 id
+    state: AnalysisStateValue
+    job_id: int | None = None
+    step: JobStep | None = None
+    error_code: JobErrorCode | None = None
+    error: str | None = None
+    analyzed_at: datetime | None = None
+    eligibility_overall: Literal["met", "remediable", "unmet", "unknown"] | None = None
+    quota: dict[str, int] | None = None  # P1 (하루 한도). MVP는 null
