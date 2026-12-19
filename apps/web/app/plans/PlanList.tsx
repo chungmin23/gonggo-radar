@@ -41,7 +41,7 @@ export function PlanList() {
   const head = (
     <PageHeader
       title="사업계획서"
-      lead="이 브라우저의 익명 계정으로 만든 사업계획서입니다. 기업 · 공고 조합마다 1개씩 만들어지고, 열면 섹션마다 고른 버전으로 된 문서를 봅니다."
+      lead="기업·공고 조합마다 1개씩 만들어지고, 열면 섹션마다 고친 버전을 볼 수 있어요."
     />
   );
   if (error)
@@ -62,16 +62,37 @@ export function PlanList() {
     return (
       <>
         {head}
-        <EmptyState
-          title="아직 생성한 계획서가 없습니다"
-          actions={
+        <Card className={s.emptyHero}>
+          <span className={s.emptyArt} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <b>+</b>
+          </span>
+          <div className={s.emptyText}>
+            <h2>아직 만든 사업계획서가 없어요</h2>
+            <p>공고를 고르고 자격을 확인한 뒤 ‘사업계획서 만들기’를 누르면, 양식을 정하고 부족한 정보만 물어봐요.</p>
             <ButtonLink variant="primary" href="/search">
               공고 찾으러 가기
             </ButtonLink>
-          }
-        >
-          공고를 고르고 자격을 확인한 뒤 “사업계획서 생성”을 누르면 양식을 정하고 부족한 정보만 묻습니다.
-        </EmptyState>
+          </div>
+        </Card>
+        <ol className={s.howSteps}>
+          {(
+            [
+              ["공고 고르기", "공고 검색이나 분석된 공고에서 신청할 공고를 골라요."],
+              ["자격 확인", "고른 기업 기준 판정을 보고, 극복 불가면 연습용으로만 만들 수 있어요."],
+              ["양식 · 정보 입력", "양식을 정하고 빠진 정보만 채우면 약 3분 만에 초안이 나와요."],
+            ] as const
+          ).map(([title, body], i) => (
+            <li key={title}>
+              <span>{i + 1}단계</span>
+              <strong>{title}</strong>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
       </>
     );
 
