@@ -1,7 +1,7 @@
 """계획서 API (API_SPEC 9-1~9-8, TRD 4-6 준비·생성 요청·결과 화면 이후).
 
-자격 재계산(B의 eligibility 엔진)과 작업 큐(analysis/queue.py)는 아직 없어 의존성으로 받는다.
-연결 전 기본값: 판정 없음(overall = null), 작업은 임시 실행기(plans/runner.py)로 실행.
+자격 재계산(B의 eligibility 엔진)과 작업 큐는 의존성으로 받는다 (테스트는 교체).
+작업은 공용 큐(analysis/queue.py의 plan_queue, 동시 1)로 실행.
 """
 
 from __future__ import annotations
@@ -53,17 +53,15 @@ def get_plan_repo() -> PlanRepo:
     return SupabasePlanRepo(get_db())
 
 
-async def _no_judge(_analysis: AnnouncementAnalysisRow, _company: Mapping[str, Any]) -> None:
-    # TODO(B): eligibility 엔진이 생기면 overall·template_variant를 돌려주도록 연결
-    return None
-
-
 def get_eligibility_judge() -> EligibilityJudge:
-    return _no_judge
+    # B의 판정 엔진 (코드만, LLM 의견 없음): overall·template_variant
+    from eligibility.service import SupabaseEligibilityRepo, plan_judge_factory
+
+    return plan_judge_factory(SupabaseEligibilityRepo(get_db()))
 
 
 def get_plan_enqueuer() -> PlanEnqueuer:
-    # TODO(B): analysis/queue.py(공용 큐)가 생기면 그 큐로 바꾸고 plans/runner.py를 지운다
+    # local_runner = 공용 큐의 plan_queue (plans/runner.py)
     return local_runner.enqueue
 
 

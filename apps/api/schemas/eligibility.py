@@ -52,6 +52,14 @@ class Opinion(Schema):
     reason: str
 
 
+class OpinionOut(Schema):
+    """정성 조건 의견 LLM 출력 (API_SPEC 10-7, Structured Output)."""
+
+    leaning: Literal["likely_met", "likely_unmet", "unclear"]
+    reason: str  # 기업 정보의 어떤 점 때문에 그렇게 보는지 (2문장 이내)
+    company_fields: list[str]  # 근거로 쓴 기업 정보 항목 이름
+
+
 class Condition(Schema):
     rule_id: str
     group: str | None = None
@@ -100,4 +108,6 @@ class EligibilityResponse(Schema):
     preferences: list[PreferenceResult] = Field(default_factory=list)
     template_variant: TemplateVariantRef | None = None
     stale_analysis: bool = False
-    warnings: list[str] = Field(default_factory=list)  # opinion_failed / opinion_after_save
+    # opinion_failed / opinion_partial(새 의견 5개 초과분은 다음 요청에)
+    # / opinion_after_save(미리보기)
+    warnings: list[str] = Field(default_factory=list)

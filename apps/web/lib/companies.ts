@@ -61,3 +61,14 @@ async function ensureOwnCopy(sampleId: number): Promise<CompanyRow> {
   if (insertError) throw insertError;
   return copy;
 }
+
+/** 쓸 수 있는 기업 id: 내 기업이면 그대로, 샘플이면 내 사본(없으면 만듦)의 id. 자격 판정 추가 질문 답 저장에 씁니다. */
+export async function writableCompanyId(companyId: number): Promise<number> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("company_profiles")
+    .select("id, owner_id, plan_info")
+    .eq("id", companyId)
+    .single<CompanyRow>();
+  if (error) throw error;
+  return data.owner_id === null ? (await ensureOwnCopy(companyId)).id : data.id;
+}
