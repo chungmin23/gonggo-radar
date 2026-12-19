@@ -33,7 +33,7 @@
 
 /* 준비 */
 .ladder { display: flex; flex-direction: column; gap: 8px }
-.ladder li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid transparent; background: var(--subtle) }
+.ladder li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--subtle) }
 .ladder li.use { border-color: var(--accent); background: var(--surface) }
 .ladder .num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); font-size: 13px; font-weight: 600 }
 .ladder li.use .num { background: var(--accent); color: #fff }

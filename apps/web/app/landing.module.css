@@ -25,12 +25,12 @@
 .previewSrc { font-size: 12px; color: var(--muted) }
 .previewSrc b { color: var(--accent) }
 .dBox { display: grid; place-items: center; min-width: 56px; padding: 8px 6px; border-radius: 12px; background: var(--fix-soft); color: var(--fix); font-weight: 800; font-size: 18px; line-height: 1.1 }
-.dBox small { font-size: 11px; font-weight: 600 }
+.dBox small { font-size: 12px; font-weight: 600 }
 .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap }
 .previewVerdict { margin-left: 28px; display: flex; flex-direction: column; gap: 12px }
 .previewLabel { font-size: 12px; color: var(--muted) }
 .previewTiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
-.previewTile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 10px; font-size: 11px }
+.previewTile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 10px; font-size: 12px }
 .previewTile b { font-size: 20px }
 .previewRule { font-size: 14px }
 .previewQuote { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--subtle); font-size: 13px; color: var(--ink-2) }
