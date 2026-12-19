@@ -10,7 +10,7 @@
 @media (max-width: 720px) { .sm { min-height: 44px } }
 
 /* Card */
-.card { background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-card); border-radius: var(--radius-card); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.card { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); border-radius: var(--radius-card); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
 .hl { border: 1.5px solid var(--accent) }
 .fix { border-color: var(--fix-line) }
 .unk { border-color: var(--unk-line) }

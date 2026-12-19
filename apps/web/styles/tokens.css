@@ -1,6 +1,6 @@
 /* 디자인 기준값 (docs/공고 레이더 · 모던 리디자인 템플릿 5종-selection.pdf). 색·글꼴을 바꿀 때는 그 문서와 함께 바꿉니다. */
 :root {
-  --bg: #F4F6FA; --surface: #FFFFFF; --subtle: #F8FAFC; --chip: #F1F3F7; --line: #E5E8EF; --line-2: #EEF0F4; --line-3: #D5D9E2;
+  --bg: #FFFFFF; --tint: #F4F6FA; --surface: #FFFFFF; --subtle: #F8FAFC; --chip: #F1F3F7; --line: #E5E8EF; --line-2: #EEF0F4; --line-3: #D5D9E2;
   --ink: #111827; --ink-2: #374151; --muted: #6B7280; --faint: #9CA3AF;
   --accent: #2563EB; --accent-deep: #1D4ED8; --accent-soft: #EAF1FF; --accent-mid: #93B4F5;
   --dark: #111827; --on-dark: #FFFFFF;
@@ -13,7 +13,7 @@
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --bg: #111317; --tint: #16191E; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
   --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
   --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
   --dark: #ECEDEF; --on-dark: #17191E;
@@ -22,7 +22,7 @@
   --unk: #B3B8EC; --unk-soft: #262A47; --unk-line: #3C4170;
   --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --bg: #111317; --tint: #16191E; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
   --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
   --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
   --dark: #ECEDEF; --on-dark: #17191E;

@@ -12,7 +12,7 @@
 .topCta:hover { color: var(--on-dark); opacity: .9 }
 @media (max-width: 720px) { .nav { display: none } .topRow { justify-content: space-between } }
 
-.hero { background: var(--bg); padding-block: 72px 80px }
+.hero { background: var(--tint); padding-block: 72px 80px }
 .heroRow { display: flex; flex-wrap: wrap; align-items: center; gap: 48px }
 .heroText { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px }
 .hero h1 { font-size: 46px; line-height: 1.22; letter-spacing: -0.035em }
@@ -47,11 +47,11 @@
 .previewQuote small { color: var(--muted) }
 
 .section { padding-block: 72px }
-.tinted { background: var(--bg) }
+.tinted { background: var(--tint) }
 .sectionTitle { font-size: 30px; letter-spacing: -0.03em }
 .sectionLead { margin-top: 8px; color: var(--muted) }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 28px }
-.steps li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 16px; background: var(--bg) }
+.steps li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 16px; background: var(--tint) }
 .steps h3 { font-size: 17px }
 .steps p, .features p { font-size: 14px; line-height: 1.7; color: var(--ink-2) }
 .stepNum { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; font-weight: 700 }

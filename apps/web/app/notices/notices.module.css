@@ -9,7 +9,7 @@
 .srcPill, .src { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--accent-soft); color: var(--accent-deep); align-self: flex-start }
 .ks { background: var(--fix-soft); color: var(--fix) }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
-.stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-card) }
+.stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card) }
 .stats dt { font-size: 12px; color: var(--muted) }
 .stats dd { font-size: 16px; font-weight: 700; line-height: 1.4 }
 @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
