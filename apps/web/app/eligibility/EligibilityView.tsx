@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
-import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge, useToast } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge, useToast } from "@/components/ui";
 import { ApiError } from "@/lib/api";
-import { analysisApi, evidenceRef } from "@/lib/analysis";
+import { analysisApi, evidenceRef, fetchNotice } from "@/lib/analysis";
 import {
   companyValueText,
   countByStatus,
@@ -65,7 +65,7 @@ export function EligibilityView() {
   const shownResult = result && result.company_id === companyId ? result : null;
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/analyzed">분석된 공고</Link> / <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> / 자격 판정
+      <Link href="/analyzed">분석된 공고</Link> › <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> › 자격 판정
     </nav>
   );
 
@@ -122,7 +122,7 @@ export function EligibilityView() {
   return (
     <>
       {crumb}
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
         <PageHeader title={`${selected?.name ?? "기업"} 자격 판정`} />
         <ButtonLink size="sm" href={`/companies/${companyId}`}>
           기업 정보 수정
@@ -143,36 +143,51 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
       .then((a) => setNames(new Map((a.files ?? []).map((f) => [f.file_id, f.name]))))
       .catch(() => undefined);
   }, [result.announcement_id]);
+  const [title, setTitle] = useState<string | null>(null);
+  useEffect(() => {
+    fetchNotice(result.announcement_id)
+      .then((n) => setTitle(n?.title ?? null))
+      .catch(() => undefined);
+  }, [result.announcement_id]);
+  const [showAll, setShowAll] = useState(false);
   const overall = statusOf("eligibility", result.overall);
+  const total = STATUS_ORDER.reduce((n, k) => n + counts[k], 0) || 1;
   const remediable = result.conditions.filter((c) => c.status === "remediable");
   const human = result.conditions.filter((c) => c.reason === "qualitative" || c.reason === "ambiguous");
   const questions = result.questions ?? [];
   const planHref = `/plans/new?announcement_id=${result.announcement_id}&company_id=${result.company_id}`;
   return (
     <>
-      <div className="row">
-        <Badge tone="gray">판단 기준일 {formatDate(result.reference_date.value)} · {result.reference_date.label}</Badge>
-        <span className="note">나이·업력은 이 날짜로 계산합니다.</span>
-      </div>
+      <p className="lead" style={{ marginTop: -14 }}>
+        {title && `${title} · `}판단 기준일 {formatDate(result.reference_date.value)} ({result.reference_date.label}) — 나이·업력은 이 날짜로 계산해요.
+      </p>
       {result.stale_analysis && <Badge tone="fix">공고가 수정되어 이전 분석으로 판정했습니다 · 다시 분석 권장</Badge>}
 
-      <Card aria-label="판정 요약" className={s.verdict} tone={result.overall === "unmet" ? "no" : "default"}>
-        <div className={s.verdictL}>
-          <span className="note">공고 단위 결과 (가장 나쁜 조건 기준)</span>
-          <div className="row" style={{ gap: 12 }}>
-            <span className={`${s.big} ${s[overall.tone]}`}>{overall.label}</span>
-            <span>{summaryText(result)}</span>
-          </div>
-          <p className="note">판정 순서: 극복 불가 &gt; 판단 불가 &gt; 보완 가능 &gt; 충족</p>
-        </div>
-        <div className={s.tiles}>
-          {STATUS_ORDER.map((k) => (
-            <div key={k} className={`${s.tile} ${s[statusOf("eligibility", k).tone]}`}>
-              <div className={s.tileLabel}>{statusOf("eligibility", k).label}</div>
-              <div className={s.tileNum}>{counts[k]}</div>
+      <Card aria-label="판정 요약" className={s.verdictCard}>
+        <div className={s.verdict}>
+          <div className={s.verdictL}>
+            <span className="note">공고 단위 결과 · 가장 나쁜 조건 기준</span>
+            <div className="row" style={{ gap: 12 }}>
+              <strong className={`${s.big} ${s[`${overall.tone}Text`]}`}>{overall.label}</strong>
+              <span style={{ color: "var(--ink-2)" }}>{summaryText(result)}</span>
             </div>
-          ))}
+          </div>
+          <div className={s.tiles}>
+            {STATUS_ORDER.map((k) => (
+              <div key={k} className={`${s.tile} ${s[statusOf("eligibility", k).tone]}`}>
+                <div className={s.tileNum}>{counts[k]}</div>
+                <div className={s.tileLabel}>{statusOf("eligibility", k).label}</div>
+              </div>
+            ))}
+          </div>
         </div>
+        {/* 조건 수 비율 막대: 충족 · 보완 가능 · 판단 불가 · 극복 불가 */}
+        <div className={s.ratio} aria-hidden="true">
+          {STATUS_ORDER.map((k) =>
+            counts[k] ? <span key={k} className={s[`${statusOf("eligibility", k).tone}Bar`]} style={{ flexGrow: counts[k] / total }} /> : null,
+          )}
+        </div>
+        <p className="note">판정 순서: 극복 불가 › 판단 불가 › 보완 가능 › 충족</p>
       </Card>
 
       {questions.length > 0 && <Questions result={result} questions={questions} onSaved={onSaved} />}
@@ -203,14 +218,13 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
         </div>
       )}
 
+      {human.length > 0 && <h2 className={s.sectionTitle}>사람 확인이 필요한 조건 · {human.length}</h2>}
       {human.length > 0 && (
         <div className={s.grid}>
-          {human.map((c) => (
-            <Card key={c.rule_id} tone="unk">
-              <div className={s.cardHead}>
-                <h2>{c.text}</h2>
-                <Badge tone="unk">판단 불가 · {c.reason === "qualitative" ? "정성 조건" : "조건 모호"}</Badge>
-              </div>
+          {(showAll ? human : human.slice(0, 6)).map((c) => (
+            <Card key={c.rule_id} className={s.humanCard}>
+              <Badge tone="unk">판단 불가 · {c.reason === "qualitative" ? "정성 조건" : "조건 모호"}</Badge>
+              <h3>{c.text}</h3>
               {c.opinion ? (
                 <div className={s.opinion}>
                   <strong>
@@ -227,12 +241,16 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
           ))}
         </div>
       )}
+      {human.length > 6 && !showAll && (
+        <button type="button" className={s.moreBtn} onClick={() => setShowAll(true)}>
+          나머지 {human.length - 6}개 더 보기
+        </button>
+      )}
 
+      <h2 id="h-all" className={s.sectionTitle}>
+        조건별 판정 근거
+      </h2>
       <Card className={s.pad0} aria-labelledby="h-all">
-        <div className={s.cardHead} style={{ padding: "18px 22px" }}>
-          <h2 id="h-all">조건별 판정 근거</h2>
-          <span className="note">고정 필드·정해진 키는 코드로 비교 · 업종은 KSIC 대분류 · 정성 조건은 AI 의견 + 판단 불가</span>
-        </div>
         <div className={s.tbl}>
           <table>
             <thead>
@@ -326,7 +344,9 @@ function Questions({ result, questions, onSaved }: { result: EligibilityResult; 
 
   const submit = async (e: FormEvent<HTMLFormElement>, q: QuestionItem) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    // 예/아니요 질문은 누른 버튼의 값을 씁니다
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const form = new FormData(e.currentTarget, submitter);
     const raw = form.get("value");
     let value: unknown = raw;
     if (q.input === "boolean") value = raw === "true";
@@ -349,10 +369,10 @@ function Questions({ result, questions, onSaved }: { result: EligibilityResult; 
   };
 
   return (
-    <Card tone="unk" aria-labelledby="h-q">
-      <div className={s.cardHead}>
-        <h2 id="h-q">추가 질문 {questions.length}개</h2>
-        <span className="note">비어 있는 값은 “아니오”가 아니라 “모름”으로 봅니다</span>
+    <Card aria-labelledby="h-q">
+      <div className={s.qHead}>
+        <h2 id="h-q">답하면 바로 다시 판정해요 · {questions.length}개</h2>
+        <span className="note">비워 둔 값은 ‘아니오’가 아니라 ‘모름’으로 봐요. 저장하면 다른 공고에서 다시 묻지 않아요.</span>
       </div>
       <div className={s.qList}>
         {questions.map((q) => {
@@ -370,13 +390,13 @@ function Questions({ result, questions, onSaved }: { result: EligibilityResult; 
                     <input id={`${id}-by`} name="by" type="date" className={s.input} />
                   </>
                 )}
-                <Button size="sm" type="submit" disabled={busy !== null}>
-                  저장하고 다시 판정
-                </Button>
+                {q.input !== "boolean" && (
+                  <button type="submit" className={s.darkBtn} disabled={busy !== null}>
+                    저장하고 재판정
+                  </button>
+                )}
               </div>
-              <span className={s.fine}>
-                {q.target === "answers" ? "이 답은 이 공고에만 씁니다." : "기업 정보에 저장해 다른 공고에서 다시 묻지 않습니다."}
-              </span>
+              {q.target === "answers" && <span className={s.fine}>이 답은 이 공고에만 써요.</span>}
             </form>
           );
         })}
@@ -388,13 +408,14 @@ function Questions({ result, questions, onSaved }: { result: EligibilityResult; 
 function QuestionInput({ id, q }: { id: string; q: QuestionItem }) {
   if (q.input === "boolean")
     return (
-      <select id={id} name="value" className={s.input} defaultValue="">
-        <option value="" disabled>
-          고르세요
-        </option>
-        <option value="true">예</option>
-        <option value="false">아니오</option>
-      </select>
+      <div className="row" id={id} role="group" aria-label={q.label}>
+        <button type="submit" name="value" value="false" className={s.choice}>
+          아니요
+        </button>
+        <button type="submit" name="value" value="true" className={s.choice}>
+          예
+        </button>
+      </div>
     );
   if (q.input === "select" && q.options)
     return (
