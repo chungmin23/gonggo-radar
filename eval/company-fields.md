@@ -1,7 +1,7 @@
 # 기업 입력 칸 정리 (12/19 21시 회의 안건)
 
 - 읽은 곳: `supabase/migrations/20261216000900_company_profiles.sql`, `supabase/seed.sql`(A사·B사), `apps/web/lib/companies.ts`, `apps/api/schemas/analysis_v1.py`(`RuleField`·`CustomKey`), `schemas/eligibility.py`, `schemas/plans.py`, DATA_MODEL 3-9·6-7·6-8
-- 판정 엔진 코드(`apps/api/eligibility/`)는 아직 비어 있어서, "판정에서 쓰는 곳"은 **조건 형식(`Rule.field`·`custom_key`)이 이 칸을 가리키는지**를 기준으로 적었습니다.
+- "판정에서 쓰는 곳"은 조건 형식(`Rule.field`·`custom_key`)과, main에 머지된 판정 엔진(`apps/api/eligibility/compare.py`·`derive.py`·`engine.py`·`remedy.py`)이 실제로 읽는 칸을 대조해 적었습니다 (12/19 merge 후 확인, 표와 일치).
 - 빈 값 = null(모름). `false`·`0`을 기본값으로 넣지 않는 것이 규칙입니다.
 
 ## 1. 지금 있는 칸
@@ -13,7 +13,7 @@
 | `founded_at` | date | | null (등록 전) | `field=business_age_years` (기준일로 업력 계산) |
 | `founder_birth` | date | | `1997-03-10` | `field=founder_age` (기준일로 나이 계산) |
 | `business_status` | text: operating/suspended/closed | | null | `field=business_status` |
-| `is_registered` | boolean | | `false` | ❔ 대응하는 `RuleField` 없음 (`is_pre_founder`와 겹침) |
+| `is_registered` | boolean | | `false` | ❗ 미리보기 요청(`eligibility/router.py`)으로 받기만 하고 비교에는 안 씀 (대응하는 `RuleField` 없음, `is_pre_founder`와 겹침) |
 | `region` | text (시도 1개) | | `경기` | `field=region` |
 | `annual_revenue` | bigint (원) | | `0` | `field=annual_revenue` |
 | `employee_count` | int (명) | | `1` | `field=employee_count` |
