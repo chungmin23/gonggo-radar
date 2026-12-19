@@ -15,11 +15,12 @@ import {
   type CompanyOptions,
   EMPTY_COMPANY_FORM,
   parseCompanyForm,
+  profileCompleteness,
   toCompanyForm,
   type CompanyForm as Form,
 } from "@/lib/companies";
 import { useSelectedCompany } from "@/components/CompanyContext";
-import { CompanyShell } from "./CompanyList";
+import { Avatar, CompanyEditLayout } from "./CompanyList";
 import s from "./companies.module.css";
 
 type Target = { id: number; owner_id: string | null; based_on: number | null };
@@ -27,7 +28,7 @@ type Target = { id: number; owner_id: string | null; based_on: number | null };
 export function CompanyForm({ id }: { id: number | null }) {
   const router = useRouter();
   const toast = useToast();
-  const { reload, select } = useSelectedCompany();
+  const { companies, reload, select } = useSelectedCompany();
   const [target, setTarget] = useState<Target | null | undefined>(id === null ? null : undefined);
   const [form, setForm] = useState<Form>(EMPTY_COMPANY_FORM);
   const [options, setOptions] = useState<CompanyOptions | null>(null);
@@ -56,11 +57,11 @@ export function CompanyForm({ id }: { id: number | null }) {
   const kind: CompanyKind | null = target ? companyKind(target) : null;
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/companies">기업 관리</Link> / {id === null ? "새 기업" : form.name || "기업 정보"}
+      <Link href="/companies">기업 관리</Link> › {id === null ? "새 기업" : form.name || "기업 정보"}
     </nav>
   );
-  const shell = (head: ReactNode, body: ReactNode) => (
-    <CompanyShell
+  const shell = (head: ReactNode, body: ReactNode, side?: ReactNode) => (
+    <CompanyEditLayout
       selected={id ?? "new"}
       head={
         <>
@@ -68,9 +69,10 @@ export function CompanyForm({ id }: { id: number | null }) {
           {head}
         </>
       }
+      side={side}
     >
       {body}
-    </CompanyShell>
+    </CompanyEditLayout>
   );
   if (failed) return shell(null, <ErrorState title="기업 정보를 불러오지 못했습니다" onRetry={() => location.reload()} />);
   if (target === undefined || !options) return shell(null, <Loading />);
@@ -124,15 +126,53 @@ export function CompanyForm({ id }: { id: number | null }) {
     </label>
   );
 
+  const index = Math.max(0, companies?.findIndex((c) => c.id === id) ?? 0);
   const head = (
-    <PageHeader
-      title={id === null ? "새 기업 추가" : `${form.name || "기업"} 정보 수정`}
-      lead={
-        kind === "sample"
-          ? "샘플 기업입니다. 고쳐서 저장하면 내 사본이 만들어지고 샘플 원본은 그대로 남습니다."
-          : "자격 판정과 사업계획서는 여기 입력한 정보만 사용합니다. 비워 둔 칸은 “모름”으로 저장되고, 판정에서는 판단 불가가 됩니다."
-      }
-    />
+    <div className={s.formHead}>
+      {id === null ? (
+        <span className={s.avatarNew} aria-hidden="true">
+          +
+        </span>
+      ) : (
+        <Avatar name={form.name || "?"} index={index} size="lg" />
+      )}
+      <PageHeader
+        title={id === null ? "새 기업 추가" : `${form.name || "기업"} 정보 수정`}
+        lead={
+          id === null
+            ? "기업명만 있으면 저장할 수 있어요. 비워 둔 칸은 ‘모름’으로 저장되고 판정에서는 판단 불가가 돼요."
+            : kind === "sample"
+              ? "샘플 기업이에요. 고쳐서 저장하면 내 사본이 만들어지고 샘플 원본은 그대로 남아요."
+              : "비워 둔 칸은 ‘모름’으로 저장되고 판정에서는 판단 불가가 돼요."
+        }
+      />
+    </div>
+  );
+  // 입력 중인 값으로 완성도를 바로 계산합니다
+  const done = profileCompleteness(parseCompanyForm(form).values);
+  const side = (
+    <Card>
+      <span className="note">정보 완성도</span>
+      <p className={s.bigPct}>
+        {done.percent}%{" "}
+        <span>
+          {done.filled} / {done.total} 항목
+        </span>
+      </p>
+      <div className={s.bar} aria-hidden="true">
+        <span style={{ width: `${done.percent}%` }} />
+      </div>
+      {done.missing.length > 0 && (
+        <>
+          <h2 className={s.sideTitle}>{id === null ? "판정에 꼭 필요한 항목" : "채우면 판정이 바뀌는 항목"}</h2>
+          <ul className={s.missing}>
+            {done.missing.slice(0, 6).map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Card>
   );
   return shell(
     head,
@@ -147,7 +187,7 @@ export function CompanyForm({ id }: { id: number | null }) {
         <div className={s.form}>
           <label className={s.field}>
             <span>
-              기업명 <em>· 필수</em>
+              기업명 <em>*</em>
             </span>
             <input value={form.name} onChange={set("name")} aria-invalid={!!errors.name} maxLength={100} placeholder="예: C사" />
             {errors.name && <span className={s.err}>{errors.name}</span>}
@@ -236,19 +276,20 @@ export function CompanyForm({ id }: { id: number | null }) {
         </label>
       </Card>
       <div className={s.actions}>
-        <Button variant="primary" onClick={save} disabled={busy}>
-          {kind === "sample" ? "내 사본으로 저장" : "저장"}
-        </Button>
-        <Button onClick={() => router.push("/companies")} disabled={busy}>
-          취소
-        </Button>
-        <span className={s.grow} />
         {kind && kind !== "sample" && (
           <Button variant="ghost" onClick={remove} disabled={busy}>
             {kind === "copy" ? "샘플로 되돌리기" : "기업 삭제"}
           </Button>
         )}
+        <span className={s.grow} />
+        <Button onClick={() => router.push("/companies")} disabled={busy}>
+          취소
+        </Button>
+        <Button variant="primary" onClick={save} disabled={busy}>
+          {kind === "sample" ? "내 사본으로 저장" : "저장"}
+        </Button>
       </div>
     </>,
+    side,
   );
 }
