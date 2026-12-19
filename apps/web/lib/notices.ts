@@ -37,6 +37,50 @@ export type NoticeFilters = {
 export const DEFAULT_FILTERS: NoticeFilters = { open_only: true, region: null, category_std: null, source: null };
 export const PAGE_SIZE = 20;
 
+// ---- 주소(URL)에 필터·페이지를 둡니다: 뒤로 가기·새로고침·링크 공유 때 같은 목록으로 ----
+// /search?region=서울&category=창업·사업화&source=bizinfo&closed=1&page=3 (closed=1이면 마감 지난 공고도)
+
+export function listStateFromParams(params: URLSearchParams): { filters: NoticeFilters; page: number } {
+  const pick = (key: string, allowed: readonly string[]) => {
+    const v = params.get(key);
+    return v && allowed.includes(v) ? v : null;
+  };
+  const page = Number(params.get("page"));
+  return {
+    filters: {
+      open_only: params.get("closed") !== "1",
+      region: pick("region", REGION_OPTIONS),
+      category_std: pick("category", CATEGORY_OPTIONS),
+      source: pick("source", SOURCE_OPTIONS.map((o) => o.value)) as NoticeFilters["source"],
+    },
+    page: Number.isInteger(page) && page > 1 ? page : 1,
+  };
+}
+
+export function listStateToQuery(filters: NoticeFilters, page = 1): string {
+  const q = new URLSearchParams();
+  if (filters.region) q.set("region", filters.region);
+  if (filters.category_std) q.set("category", filters.category_std);
+  if (filters.source) q.set("source", filters.source);
+  if (!filters.open_only) q.set("closed", "1");
+  if (page > 1) q.set("page", String(page));
+  const s = q.toString();
+  return s ? `?${s}` : "";
+}
+
+/** 페이지 번호 줄: 처음·끝·지금 앞뒤 1개, 사이가 비면 null(…). 예: 1 … 4 5 6 … 59 */
+export function pageNumbers(current: number, last: number): (number | null)[] {
+  const keep = new Set([1, last, current - 1, current, current + 1].filter((n) => n >= 1 && n <= last));
+  const sorted = [...keep].sort((a, b) => a - b);
+  const out: (number | null)[] = [];
+  sorted.forEach((n, i) => {
+    if (i > 0 && n - sorted[i - 1] > 2) out.push(null);
+    else if (i > 0 && n - sorted[i - 1] === 2) out.push(n - 1);
+    out.push(n);
+  });
+  return out;
+}
+
 /**
  * 필터만 적용한 목록, 마감 임박순 (FR-SRC-01·02). 날짜 없는 공고는 뒤로.
  * 지역을 고르면 그 지역 + 전국 + 지역 정보 없는 공고를 보여 줍니다.

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import { NoticeCard, noticeListClass, type CardAnalysis } from "@/components/NoticeCard";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
@@ -12,7 +12,10 @@ import {
   browseNotices,
   CATEGORY_OPTIONS,
   DEFAULT_FILTERS,
+  listStateFromParams,
+  listStateToQuery,
   PAGE_SIZE,
+  pageNumbers,
   REGION_OPTIONS,
   SOURCE_OPTIONS,
   type NoticeFilters,
@@ -23,11 +26,18 @@ import s from "./search.module.css";
 
 /** 공고 목록 — 질문 없이 필터만, 마감 임박순 (FR-SRC-01·02). 질문 검색은 검색 API(4-1)가 생기면 이 위에 붙습니다. */
 export function NoticeList() {
-  const [filters, setFilters] = useState<NoticeFilters>(DEFAULT_FILTERS);
-  const [rows, setRows] = useState<NoticeRow[] | null>(null);
-  const [total, setTotal] = useState(0);
-  const [error, setError] = useState(false);
-  const [more, setMore] = useState(false);
+  // 필터·페이지는 주소에서 읽습니다 (뒤로 가기·새로고침·링크 공유 때 같은 목록)
+  const params = useSearchParams();
+  const { filters, page } = listStateFromParams(params);
+  const key = listStateToQuery(filters, page);
+  const [loaded, setLoaded] = useState<{ key: string; items: NoticeRow[]; total: number } | { key: string; error: true } | null>(null);
+  const [nonce, setNonce] = useState(0);
+  // 다른 필터·페이지로 바꾼 직후에는 이전 목록을 보이지 않습니다
+  const current = loaded?.key === key ? loaded : null;
+  const rows = current && "items" in current ? current.items : null;
+  const total = current && "items" in current ? current.total : 0;
+  const error = !!current && "error" in current;
+  const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const [analysis, setAnalysis] = useState<Record<number, CardAnalysis>>({});
   const [requesting, setRequesting] = useState<number | null>(null);
   const { selected } = useSelectedCompany();
@@ -78,38 +88,17 @@ export function NoticeList() {
 
   useEffect(() => {
     let cancelled = false;
-    browseNotices(filters)
-      .then((r) => {
-        if (cancelled) return;
-        setRows(r.items);
-        setTotal(r.total);
-      })
-      .catch(() => !cancelled && setError(true));
+    const { filters, page } = listStateFromParams(new URLSearchParams(key));
+    browseNotices(filters, (page - 1) * PAGE_SIZE)
+      .then((r) => !cancelled && setLoaded({ key, items: r.items, total: r.total }))
+      .catch(() => !cancelled && setLoaded({ key, error: true }));
     return () => {
       cancelled = true;
     };
-  }, [filters]);
+  }, [key, nonce]);
 
-  const loadMore = useCallback(async () => {
-    if (!rows) return;
-    setMore(true);
-    try {
-      const r = await browseNotices(filters, rows.length);
-      setRows([...rows, ...r.items]);
-      setTotal(r.total);
-    } catch {
-      setError(true);
-    } finally {
-      setMore(false);
-    }
-  }, [filters, rows]);
-
-  // 필터가 바뀌면 목록을 비우고 다시 불러온다 (effect 안에서 상태를 비우지 않게 여기서)
-  const change = (next: NoticeFilters) => {
-    setRows(null);
-    setError(false);
-    setFilters(next);
-  };
+  const go = (next: NoticeFilters, nextPage = 1) => router.push(`/search${listStateToQuery(next, nextPage)}`);
+  const change = (next: NoticeFilters) => go(next);
   const set = <K extends keyof NoticeFilters>(key: K, value: NoticeFilters[K]) => change({ ...filters, [key]: value });
   const changed = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
@@ -162,9 +151,11 @@ export function NoticeList() {
         <section className={s.colMain} aria-label="검색 결과">
           {filters.region && <p className="note">{filters.region} 공고와 함께 전국 공고, 지역 정보가 없는 공고도 보여 줍니다.</p>}
           {error ? (
-            <ErrorState title="공고를 불러오지 못했습니다" onRetry={() => change({ ...filters })} />
+            <ErrorState title="공고를 불러오지 못했습니다" onRetry={() => setNonce((n) => n + 1)} />
           ) : !rows ? (
             <Loading label="공고 불러오는 중" />
+          ) : !rows.length && page > 1 ? (
+            <EmptyState title="이 페이지에는 공고가 없습니다" actions={<Button onClick={() => go(filters)}>1페이지로</Button>} />
           ) : !rows.length ? (
             <EmptyState
               title="조건에 맞는 공고가 없습니다"
@@ -175,7 +166,7 @@ export function NoticeList() {
           ) : (
             <>
               <p className="note" style={{ fontSize: 14 }} aria-live="polite">
-                <strong style={{ color: "var(--ink)" }}>{total.toLocaleString()}건</strong> · 마감 임박순 (날짜 없는 공고는 뒤쪽)
+                <strong style={{ color: "var(--ink)" }}>{total.toLocaleString()}건</strong> · {page} / {lastPage}페이지 · 마감 임박순 (날짜 없는 공고는 뒤쪽)
               </p>
               <ul className={noticeListClass} aria-label="공고 목록">
                 {rows.map((row) => (
@@ -189,11 +180,7 @@ export function NoticeList() {
                   />
                 ))}
               </ul>
-              {rows.length < total && (
-                <button type="button" className={s.more} onClick={loadMore} disabled={more}>
-                  {more ? "불러오는 중…" : `결과 ${Math.min(PAGE_SIZE, total - rows.length)}건 더 보기`}
-                </button>
-              )}
+              {lastPage > 1 && <Pager page={page} last={lastPage} onGo={(n) => go(filters, n)} />}
             </>
           )}
         </section>
@@ -236,5 +223,30 @@ function Select({
         ))}
       </select>
     </label>
+  );
+}
+
+/** 페이지 번호 줄: ‹ 이전 1 … 4 5 6 … 59 다음 › */
+function Pager({ page, last, onGo }: { page: number; last: number; onGo: (page: number) => void }) {
+  return (
+    <nav className={s.pager} aria-label="페이지">
+      <button type="button" onClick={() => onGo(page - 1)} disabled={page <= 1}>
+        ‹ 이전
+      </button>
+      {pageNumbers(page, last).map((n, i) =>
+        n === null ? (
+          <span key={`gap-${i}`} className={s.gap} aria-hidden="true">
+            …
+          </span>
+        ) : (
+          <button key={n} type="button" aria-current={n === page ? "page" : undefined} aria-label={`${n}페이지`} onClick={() => onGo(n)}>
+            {n}
+          </button>
+        ),
+      )}
+      <button type="button" onClick={() => onGo(page + 1)} disabled={page >= last}>
+        다음 ›
+      </button>
+    </nav>
   );
 }
