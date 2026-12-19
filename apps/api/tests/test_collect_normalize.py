@@ -121,7 +121,10 @@ def test_region_mapping_rules():
 def test_category_mapping_unknown_is_etc():
     assert category_std("bizinfo", "기술") == "기술개발"
     assert category_std("kstartup", "시설ㆍ공간ㆍ보육") == "시설·공간"
-    assert category_std("kstartup", "창업교육") == "기타"  # 부록 A에 없음 (eval/region-check.md)
+    assert category_std("kstartup", "창업교육") == "경영·컨설팅·교육"  # 실제 응답 값
+    assert category_std("kstartup", "융자ㆍ보증") == "자금"
+    assert category_std("kstartup", "행사ㆍ네트워크") == "기타"
+    assert category_std("kstartup", "없는 분야") == "기타"
     assert category_std("bizinfo", None) == "기타"
 
 
