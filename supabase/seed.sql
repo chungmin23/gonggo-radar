@@ -10,35 +10,40 @@
 insert into public.company_profiles (
   owner_id, name, is_pre_founder, founded_at, founder_birth, business_status, is_registered,
   region, annual_revenue, employee_count, industry_ksic, industry_text,
-  extra_fields, planned_changes, answers, plan_info
+  extra_fields, planned_changes, answers, plan_info,
+  company_size, region_sigungu, founder_region, founder_sigungu
 ) values
 (
   -- A사: 예비창업자, AI 재고관리 SaaS, 경기 소재 → 서울 이전 예정 (소재지 = 보완 가능)
   -- 사업자 등록 전이라 개업일·영업 상태는 null, 체납 여부(tax_delinquent)는 모름 → 키 없음
+  -- 예비창업자라 기업 규모는 null(해당 없음). 소재지 시군구는 모름, 대표자 거주지는 소재지와 같은 경기 성남시
   null, 'A사', true, null, '1997-03-10', null, false,
   '경기', 0, 1, 'J', '소프트웨어 개발',
   '{}'::jsonb,
   '[{"field": "region", "value": "서울", "by": "2027-02-28"}]'::jsonb,
   '{}'::jsonb,
   '{
-    "item": "AI 기반 소상공인 재고관리 SaaS",
-    "customers": "재고 관리를 수기로 하는 소매 소상공인",
-    "features": "판매 데이터 기반 발주량 추천, 재고 부족 알림",
+    "item_name": "AI 기반 소상공인 재고관리 SaaS",
+    "target_customer": "재고 관리를 수기로 하는 소매 소상공인",
+    "solution": "판매 데이터 기반 발주량 추천, 재고 부족 알림",
     "budget_total": 50000000
-  }'::jsonb
+  }'::jsonb,
+  null, null, '경기', '성남시'
 ),
 (
   -- B사: 센서 제조, 업력 9년(2017-06 개업), 매출 85억 → 초기창업 공고에서 극복 불가
+  -- 기업 규모 소기업, 소재지 서울 금천구(G밸리). 대표자 거주지는 모름
   null, 'B사', false, '2017-06-01', '1974-05-02', 'operating', true,
   '서울', 8500000000, 40, 'C', '제조업 (산업용 센서)',
   '{"business_type": "corporation", "tax_delinquent": false}'::jsonb,
   '[]'::jsonb,
   '{}'::jsonb,
   '{
-    "item": "산업용 센서 제조",
-    "customers": "공장 설비 관리 기업",
-    "features": "정밀 압력·온도 센서"
-  }'::jsonb
+    "item_name": "산업용 센서 제조",
+    "target_customer": "공장 설비 관리 기업",
+    "solution": "정밀 압력·온도 센서"
+  }'::jsonb,
+  'small', '금천구', null, null
 );
 
 -- =========================================================
@@ -76,17 +81,17 @@ insert into public.announcements (
   '{}'::jsonb, 'seed-hash-128301', now(), now()
 ),
 (
-  -- 기업마당, 지역 한정 (전남광주 → 전남, 광주)
-  'bizinfo', 'PBLN_000000000128410',
+  -- 기업마당, 지역 한정 (전남광주 → 전남, 광주). 가짜 공고라 실제 id와 겹치지 않는 PBLN_SEED_0001
+  'bizinfo', 'PBLN_SEED_0001',
   '[전남] 2027년 소상공인 온라인 판로 개척 지원사업 모집',
   '전남○○센터', '전라남도', '내수', '판로·내수', '소상공인',
   '{전남,광주}',
   '2026-12-15', '2027-01-08', '2026-12-15 ~ 2027-01-08',
   '전남·광주 소재 소상공인의 온라인 쇼핑몰 입점, 상세페이지 제작, 라이브커머스를 지원합니다.',
   '방문 또는 우편 접수', '전남○○센터 061-000-0000',
-  'https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128410',
+  'https://example.com/notices/PBLN_SEED_0001',
   null,
-  '{}'::jsonb, 'seed-hash-128410', now(), now()
+  '{}'::jsonb, 'seed-hash-seed-0001', now(), now()
 ),
 (
   -- K-Startup, 지역 정보 없음 (region = null)
@@ -136,9 +141,9 @@ join (values
    'https://example.com/files/PBLN_000000000128244/file-0.hwp'),
   ('PBLN_000000000128301', 'notice', 0, '2027년_공정자동화_구축_지원사업_공고문.pdf',
    'https://example.com/files/PBLN_000000000128301/notice-0.pdf'),
-  ('PBLN_000000000128410', 'notice', 0, '2027년_소상공인_온라인_판로개척_지원_공고문.hwpx',
-   'https://example.com/files/PBLN_000000000128410/notice-0.hwpx'),
-  ('PBLN_000000000128410', 'file', 0, '붙임_신청서류_일체.zip',
-   'https://example.com/files/PBLN_000000000128410/file-0.zip')
+  ('PBLN_SEED_0001', 'notice', 0, '2027년_소상공인_온라인_판로개척_지원_공고문.hwpx',
+   'https://example.com/files/PBLN_SEED_0001/notice-0.hwpx'),
+  ('PBLN_SEED_0001', 'file', 0, '붙임_신청서류_일체.zip',
+   'https://example.com/files/PBLN_SEED_0001/file-0.zip')
 ) as f (source_id, kind, seq, name, source_url)
   on a.source = 'bizinfo' and a.source_id = f.source_id;
