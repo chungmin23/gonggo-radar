@@ -44,24 +44,33 @@ export function Header() {
         </nav>
         <div className={s.coSwitch}>
           <span className="note">기업</span>
-          <div className={s.seg} role="group" aria-label="기준 기업 선택">
+          <label className="sr-only" htmlFor="company-select">
+            기준 기업 선택
+          </label>
+          <select
+            id="company-select"
+            className={s.coSelect}
+            value={selected?.id ?? ""}
+            disabled={!companies?.length}
+            onChange={(e) => {
+              const c = companies?.find((x) => x.id === Number(e.target.value));
+              if (!c) return;
+              select(c.id);
+              toast(`${c.name} 기준으로 바꿨습니다`);
+            }}
+          >
+            {!companies?.length && <option value="">{companies ? "기업 없음" : "불러오는 중…"}</option>}
             {(companies ?? []).map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={c.id === selected?.id && pathname !== "/companies/new"}
-                onClick={() => {
-                  select(c.id);
-                  toast(`${c.name} 기준으로 바꿨습니다`);
-                }}
-              >
+              <option key={c.id} value={c.id}>
                 {companyLabel(c)}
-              </button>
+                {/* 샘플과 그 사본은 이름이 같아 종류를 붙여 구분 */}
+                {c.owner_id === null ? " (샘플)" : c.based_on !== null ? " (내 사본)" : ""}
+              </option>
             ))}
-            <Link href="/companies/new" aria-label="기업 추가" title="기업 추가" aria-current={pathname === "/companies/new" ? "page" : undefined}>
-              + 추가
-            </Link>
-          </div>
+          </select>
+          <Link className={s.coAdd} href="/companies/new" aria-current={pathname === "/companies/new" ? "page" : undefined}>
+            + 추가
+          </Link>
           {auth.status === "ready" && (
             <span className={s.anon} title="익명 사용자 · 이 브라우저에만 저장됩니다">
               <span className={s.dot} aria-hidden="true" />
