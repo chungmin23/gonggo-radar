@@ -13,12 +13,15 @@ export function StepsBar({ step, done = false }: { step: JobStep | null | undefi
   return (
     <ol className={s.steps} aria-label="분석 단계">
       {ORDER.map((k, i) => {
-        const cls = done || i < at ? s.done : i === at ? s.now : undefined;
-        return (
-          <li key={k} className={cls} aria-current={i === at && !done ? "step" : undefined}>
+        const past = done || i < at;
+        const cls = past ? s.done : i === at ? s.now : undefined;
+        // prototype처럼 단계 사이에 잇는 선(완료 구간은 초록)
+        return [
+          i > 0 && <li key={`${k}-bar`} className={`${s.bar} ${past || (i === at && !done) ? s.done : ""}`} aria-hidden="true" />,
+          <li key={k} className={`${s.step} ${cls ?? ""}`} aria-current={i === at && !done ? "step" : undefined}>
             {i + 1} {STEP_LABELS[k]}
-          </li>
-        );
+          </li>,
+        ];
       })}
     </ol>
   );

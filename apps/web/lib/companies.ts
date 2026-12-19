@@ -93,7 +93,8 @@ export type CompanyProfile = {
   industry_ksic: string | null;
   industry_text: string | null;
 };
-export type CompanyListRow = Pick<CompanyProfile, "name" | "is_pre_founder" | "region" | "industry_ksic"> & {
+/** 목록 한 줄: 프로필 전체 (완성도 계산에 씀) + 소유 정보 */
+export type CompanyListRow = CompanyProfile & {
   id: number;
   owner_id: string | null;
   based_on: number | null;
@@ -112,7 +113,7 @@ export const COMPANY_KIND_LABEL: Record<CompanyKind, string> = { sample: "샘플
 export async function listCompanyRows(): Promise<CompanyListRow[]> {
   const { data, error } = await getSupabaseBrowserClient()
     .from("company_profiles")
-    .select("id, name, owner_id, based_on, is_pre_founder, region, industry_ksic, updated_at")
+    .select(`id, owner_id, based_on, updated_at, ${PROFILE_COLUMNS}`)
     .order("id");
   if (error) throw error;
   const rows = (data ?? []) as CompanyListRow[];
@@ -218,4 +219,29 @@ export function parseCompanyForm(f: CompanyForm): { values: CompanyProfile; erro
 export async function deleteCompany(id: number): Promise<void> {
   const { error } = await getSupabaseBrowserClient().from("company_profiles").delete().eq("id", id);
   if (error) throw error;
+}
+
+// ---- 정보 완성도 (리디자인: 검색·기업 관리·기업 수정 화면) ----
+// 판정과 계획서에 쓰는 항목 중 채운 수. 기업명은 필수라 세지 않습니다
+
+export const PROFILE_FIELDS: { key: keyof CompanyProfile; label: string }[] = [
+  { key: "is_pre_founder", label: "예비창업자 여부" },
+  { key: "founded_at", label: "개업일" },
+  { key: "founder_birth", label: "대표자 생년월일" },
+  { key: "business_status", label: "영업 상태" },
+  { key: "is_registered", label: "사업자 등록" },
+  { key: "region", label: "소재지" },
+  { key: "annual_revenue", label: "직전년도 매출" },
+  { key: "employee_count", label: "상시근로자 수" },
+  { key: "industry_ksic", label: "업종 (KSIC 대분류)" },
+  { key: "industry_text", label: "사업 아이템" },
+];
+
+export function profileCompleteness(c: Partial<CompanyProfile>): { filled: number; total: number; percent: number; missing: string[] } {
+  const isSet = (v: unknown) => v !== null && v !== undefined && v !== "";
+  // 예비창업자면 개업일은 해당 없음으로 채운 것으로 봅니다
+  const missing = PROFILE_FIELDS.filter((f) => !(isSet(c[f.key]) || (f.key === "founded_at" && c.is_pre_founder === true))).map((f) => f.label);
+  const total = PROFILE_FIELDS.length;
+  const filled = total - missing.length;
+  return { filled, total, percent: Math.round((filled / total) * 100), missing };
 }

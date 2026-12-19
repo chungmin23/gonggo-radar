@@ -1,37 +1,64 @@
 /* 자격 판정 (docs/prototype.html 03·04 기준) */
-.crumb { font-size: 13px; color: var(--muted) }
 .crumb a { color: var(--muted) }
-.pick { min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line-3); background: var(--surface); font-size: 14px }
-.pick[aria-pressed="true"] { background: var(--dark); color: var(--on-dark); border-color: var(--dark) }
-.verdict { flex-direction: row; flex-wrap: wrap; gap: 20px; align-items: stretch }
-.verdictL { flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px }
-.big { display: inline-flex; padding: 8px 16px; border-radius: var(--radius-pill); font-size: 20px; font-weight: 700 }
-.tiles { flex: 1 1 320px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
-.tile { border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px }
-.tileNum { font-family: var(--mono); font-size: 24px; font-weight: 700 }
 .ok { background: var(--ok-soft); color: var(--ok) }
 .fix { background: var(--fix-soft); color: var(--fix) }
 .unk { background: var(--unk-soft); color: var(--unk) }
 .no { background: var(--no-soft); color: var(--no) }
 .gray, .acc { background: var(--chip); color: var(--ink-2) }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px }
-.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
-.cardHead h2 { font-size: 16px }
 .mini { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 10px; font-size: 14px }
 .mini dt { color: var(--muted) }
 .fixNote { font-size: 13px; color: var(--fix); font-weight: 600 }
 .opinion { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; color: var(--ink-2) }
 .fine { font-size: 12px; color: var(--muted) }
 .pad0 { padding: 0; gap: 0 }
-.tbl { overflow-x: auto; padding: 8px 14px 14px }
+.tbl { overflow-x: auto; padding: 0 14px 14px }
 .tbl table { width: 100%; border-collapse: collapse; font-size: 14px }
 .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line-2) }
-.tbl thead th { font-size: 13px; color: var(--muted); font-weight: 500 }
+.tbl thead th { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap }
 .quote { color: var(--ink-2) }
 .ref { display: block; margin-top: 4px; font-size: 12px; color: var(--muted) }
 .prefs { display: flex; flex-direction: column; gap: 6px; font-size: 14px }
-.qList { display: flex; flex-direction: column; gap: 14px }
-.q { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line-2) }
-.q:last-child { border-bottom: 0 }
-.q label:first-child { font-weight: 600; font-size: 14px }
 .input { min-height: 40px; border: 1px solid var(--line-3); border-radius: 10px; padding: 6px 10px; background: var(--surface); color: var(--ink) }
+.nextRow { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch }
+.nextRow > * { flex: 1 1 420px }
+.darkCard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 22px; border-radius: 14px; background: var(--dark); color: var(--on-dark) }
+.darkCard p { flex: 1 1 240px }
+.onDark { border: 0; font-weight: 600 }
+.onDarkLink { color: var(--on-dark); font-size: 14px }
+.onDarkLink:hover { color: var(--on-dark) }
+
+/* 리디자인 10쪽 */
+.crumb { font-size: 14px; color: var(--muted) }
+.crumb a { color: var(--muted) }
+.verdictCard { gap: 14px }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px }
+.verdictL { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px }
+.big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em }
+.okText { color: var(--ok) } .fixText { color: var(--fix) } .unkText { color: var(--unk) } .noText { color: var(--no) }
+.tiles { flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px; padding: 12px 8px }
+.tileNum { font-size: 24px; font-weight: 800; line-height: 1.2 }
+.tileLabel { font-size: 12px; font-weight: 600 }
+.ratio { display: flex; gap: 3px; height: 8px; border-radius: 999px; overflow: hidden }
+.ratio span { min-width: 6px }
+.okBar { background: var(--ok) } .fixBar { background: #F59E0B } .unkBar { background: #818CF8 } .noBar { background: var(--no) }
+.grayBar, .accBar { background: var(--line-3) }
+.sectionTitle { font-size: 18px; margin-bottom: -10px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px }
+.humanCard { gap: 10px; padding: 18px 20px }
+.humanCard > span:first-child { align-self: flex-start }
+.humanCard h3 { font-size: 15px }
+.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
+.cardHead h2 { font-size: 16px }
+.moreBtn { min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; color: var(--ink-2) }
+.moreBtn:hover { background: var(--subtle) }
+.qHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px }
+.qHead h2 { font-size: 17px }
+.qList { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px }
+.q { border: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 12px; background: var(--subtle) }
+.q label:first-child { font-weight: 700; font-size: 14px }
+.darkBtn { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--dark); color: var(--on-dark); font-size: 13px; font-weight: 700; white-space: nowrap }
+.darkBtn:disabled { opacity: .45; cursor: not-allowed }
+.choice { min-height: 40px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 10px; background: var(--surface); font-size: 14px; font-weight: 600 }
+.choice:hover { border-color: var(--ink) }

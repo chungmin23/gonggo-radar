@@ -1,11 +1,12 @@
 /* 사업계획서 화면 (docs/prototype.html 05~07 기준) */
 
-.crumb { font-size: 13px; color: var(--muted) }
+.crumb { font-size: 14px; color: var(--muted) }
 .crumb a { color: var(--muted) }
 .cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
 .main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px }
 .side { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px }
 .grow { flex: 1 }
+.fine { font-size: 12px; color: var(--muted); line-height: 1.6 }
 .cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
 .warn { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; color: var(--ink-2) }
 .warn strong { color: var(--ink) }
@@ -17,22 +18,25 @@
 .tog { min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line-3); background: var(--surface); font-size: 14px }
 .tog[aria-pressed="true"] { background: var(--dark); color: var(--on-dark); border-color: var(--dark) }
 .list { display: flex; flex-direction: column; gap: 12px }
-.item { position: relative }
+.item { position: relative; gap: 12px }
+.item h2 { font-size: 18px; line-height: 1.45 }
+.foot { padding-top: 12px; border-top: 1px solid var(--line-2) }
 .item:hover { background: var(--subtle) }
 .item h2 a { color: inherit; text-decoration: none }
 .item h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card) }
 .item h2 a:focus-visible { outline: none }
 .item:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
 .onTop { position: relative; z-index: 1 }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; font-weight: 600; color: var(--ink-2) }
+.tagAcc { background: var(--accent-soft); color: var(--accent-deep) }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted) }
 
 /* 준비 */
 .ladder { display: flex; flex-direction: column; gap: 8px }
-.ladder li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2) }
-.ladder li.use { border-color: var(--ok-line); background: var(--ok-bg) }
+.ladder li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--subtle) }
+.ladder li.use { border-color: var(--accent); background: var(--surface) }
 .ladder .num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); font-size: 13px; font-weight: 600 }
-.ladder li.use .num { background: var(--ok); color: #fff }
+.ladder li.use .num { background: var(--accent); color: #fff }
 .ladder .txt { flex: 1; display: flex; flex-direction: column; font-size: 14px }
 .ladder .txt span { color: var(--muted); font-size: 13px }
 .field { display: flex; flex-direction: column; gap: 6px }
@@ -103,3 +107,28 @@
   .budgetRow { grid-template-columns: 1fr 1fr; }
   .tog, .seg button { min-height: 44px }
 }
+
+/* 사업계획서 준비 (리디자인 5쪽) */
+.alert { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--no-line); background: var(--surface) }
+.alertIcon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--no-soft); color: var(--no); font-weight: 800 }
+.alertBody { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2) }
+.alertBody strong { color: var(--no); font-size: 15px }
+.usePill { padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700 }
+.genCard { gap: 10px }
+.genCard > button { width: 100%; min-height: 50px }
+.todo { list-style: disc; padding-left: 18px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px }
+
+/* 사업계획서 목록 빈 화면 (리디자인 13쪽) */
+.emptyHero { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 28px; padding: 40px }
+.emptyArt { position: relative; display: flex; flex-direction: column; gap: 10px; width: 136px; padding: 24px 20px; border-radius: 16px; background: var(--accent-soft) }
+.emptyArt i { height: 8px; border-radius: 999px; background: var(--accent-mid) }
+.emptyArt i:first-child { width: 55% }
+.emptyArt b { position: absolute; right: -16px; bottom: -16px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; font-weight: 400 }
+.emptyText { flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
+.emptyText h2 { font-size: 22px }
+.emptyText p { color: var(--ink-2) }
+.howSteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px }
+.howSteps li { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card) }
+.howSteps span { font-size: 13px; font-weight: 700; color: var(--accent) }
+.howSteps strong { font-size: 16px }
+.howSteps p { font-size: 14px; color: var(--ink-2); line-height: 1.6 }

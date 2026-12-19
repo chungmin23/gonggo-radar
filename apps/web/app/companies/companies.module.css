@@ -1,19 +1,70 @@
-/* 기업 관리 (FR-CO-01~04) */
+/* 기업 관리 (리디자인 7·9·12쪽, FR-CO-01~04) */
 
-.crumb { font-size: 13px; color: var(--muted) }
+.crumb { font-size: 14px; color: var(--muted) }
 .crumb a { color: var(--muted) }
-.list { display: flex; flex-direction: column; gap: 12px }
-.item h2 { font-size: 17px }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
+.headRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px }
+.lockNote { display: flex; gap: 12px; padding: 16px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-2); color: var(--accent) }
+.lockNote svg { flex: none; margin-top: 2px }
+.lockNote p { font-size: 14px; line-height: 1.7; color: var(--ink-2) }
+.lockNote strong { color: var(--ink) }
+.lockNote em { font-style: normal; font-weight: 700; color: var(--no) }
+
+/* 아바타 */
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 800; font-size: 17px }
+.avatarAlt { background: var(--fix-soft); color: var(--fix) }
+.avatarLg { width: 56px; height: 56px; border-radius: 16px; font-size: 22px }
+.avatarNew { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 16px; background: var(--chip); color: var(--muted); font-size: 26px }
+
+/* 기업 카드 그리드 */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px }
+.coCard { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px 24px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow-card) }
+.current { border-color: var(--accent) }
+.coTop { display: flex; align-items: center; gap: 12px }
+.coName { flex: 1; min-width: 0; display: flex; flex-direction: column }
+.coName strong { font-size: 17px }
+.coName span { font-size: 13px; color: var(--muted) }
+.tag { display: inline-flex; align-self: flex-start; padding: 3px 9px; border-radius: 6px; background: var(--chip); font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap }
+.doneRow { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2) }
+.bar { height: 6px; border-radius: 999px; background: var(--chip); overflow: hidden }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent) }
+.coItem { font-size: 14px; color: var(--ink-2); flex: 1 }
+.coFoot { display: flex; justify-content: space-between; align-items: center; font-size: 14px }
+.coFoot a { font-weight: 700; text-decoration: none }
+.selectedMark { color: var(--accent); font-weight: 700 }
+.switchBtn { border: 0; background: transparent; padding: 0; color: var(--ink-2); font-size: 14px }
+.switchBtn:hover { color: var(--ink); text-decoration: underline }
+.addCard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%; min-height: 220px; border-radius: 18px; border: 1.5px dashed var(--line-3); color: var(--ink); text-decoration: none }
+.addCard:hover { background: var(--surface); color: var(--ink) }
+.addCard span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--accent); font-size: 24px; box-shadow: var(--shadow-card) }
+.addCard small { font-size: 13px; color: var(--muted) }
+
+/* 추가·수정 화면 */
+.formHead { display: flex; align-items: center; gap: 16px }
+.cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start }
+.main { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px }
+.side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px }
+.sideTitle { font-size: 15px }
+.bigPct { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1 }
+.bigPct span { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0 }
+.missing { list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2) }
+.otherList { display: flex; flex-direction: column; gap: 8px }
+.otherList a { border: 1px solid var(--line-2); display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--subtle); color: var(--ink); text-decoration: none; font-size: 14px }
+.otherList a:hover { background: var(--chip); color: var(--ink) }
+.otherList .avatar { width: 32px; height: 32px; border-radius: 10px; font-size: 14px }
+.otherList span { color: var(--muted) }
+.addSmall { display: grid; place-items: center; min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--line-3); font-weight: 700; text-decoration: none }
+
+.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px }
+.cardHead h2 { font-size: 18px }
 .grow { flex: 1 }
-.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px }
 .wide { grid-column: 1 / -1 }
 .field { display: flex; flex-direction: column; gap: 6px }
-.field > span { font-size: 14px; font-weight: 600 }
-.field > span em { font-style: normal; font-weight: 400; color: var(--muted) }
-.field input, .field select, .field textarea { width: 100%; min-height: 40px; border: 1px solid var(--line-3); border-radius: 10px; padding: 6px 10px; background: var(--surface); color: var(--ink); font-size: 14px }
-.field textarea { min-height: 80px; line-height: 1.6 }
-.field small { font-size: 12px; color: var(--muted) }
+.field > span:first-child { font-size: 14px; font-weight: 700 }
+.field > span em { font-style: normal; font-weight: 400; color: var(--no) }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--line-3); border-radius: 12px; padding: 10px 14px; background: var(--surface); color: var(--ink); font-size: 15px }
+.field textarea { min-height: 96px; line-height: 1.6; resize: vertical }
+.hint { font-size: 12px; color: var(--muted) }
 .err { font-size: 13px; color: var(--no) }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.actions > button { min-height: 50px; padding: 0 22px }

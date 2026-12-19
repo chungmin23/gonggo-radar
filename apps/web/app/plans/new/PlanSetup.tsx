@@ -107,10 +107,10 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
     };
   }, [announcementId, companyId]);
 
-  const head = <PageHeader title="사업계획서 준비" lead="양식을 정하고, 계획서에 필요한데 아직 없는 정보만 입력합니다." />;
+  const head = <PageHeader title="사업계획서 준비" lead="양식을 정하고, 계획서에 필요한데 아직 없는 정보만 입력해요." />;
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/plans">사업계획서</Link> / 준비
+      <Link href="/plans">사업계획서</Link> › 준비
     </nav>
   );
 
@@ -193,14 +193,19 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
       {crumb}
       {head}
       {unmet && (
-        <Card tone="no">
-          <Badge tone="no">자격 극복 불가 · 생성 전 확인 필요</Badge>
-          <p>이 기업은 공고의 자격 조건을 충족하지 못합니다. 계획서를 만들어도 신청이 어렵습니다.</p>
-          <label className={s.checkLine}>
-            <input type="checkbox" checked={confirmUnmet} onChange={(e) => setConfirmUnmet(e.target.checked)} />
-            알고 있으며 연습용으로 생성합니다
-          </label>
-        </Card>
+        <div className={s.alert} role="note">
+          <span className={s.alertIcon} aria-hidden="true">
+            !
+          </span>
+          <div className={s.alertBody}>
+            <strong>자격 극복 불가 · 만들기 전에 확인이 필요해요</strong>
+            <p>이 기업은 공고의 자격 조건을 충족하지 못해요. 계획서를 만들어도 신청이 어려워요.</p>
+            <label className={s.checkLine}>
+              <input type="checkbox" checked={confirmUnmet} onChange={(e) => setConfirmUnmet(e.target.checked)} />
+              알고 있으며 연습용으로 만들어요
+            </label>
+          </div>
+        </div>
       )}
       {existing && (
         <div className={existing.stale ? `${s.warn} ${s.warnFix}` : s.warn}>
@@ -228,12 +233,12 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 const detail = used && step.step !== "blocked" ? [t.label, t.variant].filter(Boolean).join(" · ") : "";
                 return (
                   <li key={step.step} className={used ? s.use : undefined}>
-                    <span className={s.num}>{i + 1}</span>
+                    <span className={s.num}>{used ? "✓" : i + 1}</span>
                     <div className={s.txt}>
                       <strong>{name}</strong>
                       <span>{detail || desc}</span>
                     </div>
-                    {used ? <Badge tone="ok">사용</Badge> : <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>}
+                    {used ? <span className={s.usePill}>사용</span> : <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>}
                   </li>
                 );
               })}
@@ -252,7 +257,7 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
               )}
             </Card>
           ) : (
-            <Card tone="highlight" aria-labelledby="h-inputs">
+            <Card aria-labelledby="h-inputs">
               <div>
                 <h2 id="h-inputs">2. 추가 입력 {missing.length}개</h2>
                 <p className="note">
@@ -271,26 +276,6 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                   sectionTitle={data.sections.find((x) => x.key === m.section)?.title}
                 />
               ))}
-              <div className="row">
-                <span className="note">생성 · 평가 · 개선까지 약 3분</span>
-                <span className={s.grow} />
-                <Button variant="primary" disabled={!canGenerate} onClick={generate}>
-                  {submitting
-                    ? "요청 중…"
-                    : regenArmed
-                      ? "한 번 더 누르면 기존 계획서를 지우고 다시 생성"
-                      : existing
-                        ? "다시 생성"
-                        : "사업계획서 생성"}
-                </Button>
-              </div>
-              {unmet && !confirmUnmet && <p className="note">자격 극복 불가 확인에 체크해야 생성할 수 있습니다.</p>}
-              {!allFilled && <p className="note">추가 입력을 모두 채우면 생성할 수 있습니다.</p>}
-              {submitError && (
-                <p role="alert" className={s.bad}>
-                  {submitError}
-                </p>
-              )}
             </Card>
           )}
         </div>
@@ -313,12 +298,36 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
           </Card>
           {!blocked && (
             <Card>
-              <h2>작성할 섹션</h2>
+              <h2>작성할 섹션 {data.sections.length}</h2>
               <ol className={s.plain}>
                 {data.sections.map((sec) => (
                   <li key={sec.key}>{sec.title}</li>
                 ))}
               </ol>
+            </Card>
+          )}
+          {!blocked && (
+            <Card className={s.genCard}>
+              <Button variant="primary" disabled={!canGenerate} onClick={generate}>
+                {submitting
+                  ? "요청 중…"
+                  : regenArmed
+                    ? "한 번 더 누르면 기존 계획서를 지우고 다시 생성"
+                    : `${existing ? "다시 생성" : "사업계획서 생성"} · 약 3분`}
+              </Button>
+              {(unmet && !confirmUnmet) || !allFilled ? (
+                <ul className={s.todo}>
+                  {unmet && !confirmUnmet && <li>자격 극복 불가 확인에 체크해 주세요.</li>}
+                  {!allFilled && <li>추가 입력 {missing.length}개를 모두 채워 주세요.</li>}
+                </ul>
+              ) : (
+                <p className="note">생성 · 평가 · 개선까지 약 3분 걸려요.</p>
+              )}
+              {submitError && (
+                <p role="alert" className={s.bad}>
+                  {submitError}
+                </p>
+              )}
             </Card>
           )}
         </aside>
@@ -346,7 +355,9 @@ function InputField({
   const label = (
     <label htmlFor={id}>
       {m.label} {sectionTitle && <span>· {sectionTitle}</span>}
-      <span className={s.tag}>{m.scope === "profile" ? "기업 정보에 저장 · 다른 공고에서도 사용" : "이 공고 계획서에만 저장"}</span>
+      <span className={`${s.tag} ${m.scope === "profile" ? s.tagAcc : ""}`}>
+        {m.scope === "profile" ? "기업 정보에 저장 · 다른 공고에서도 사용" : "이 공고 계획서에만 저장"}
+      </span>
     </label>
   );
   if (m.key === "budget") {

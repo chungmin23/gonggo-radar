@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AuthGate, AuthProvider } from "@/components/AuthGate";
-import { Header } from "@/components/Header";
+import { AppChrome } from "@/components/AppChrome";
+import { AuthProvider } from "@/components/AuthGate";
+import { CompanyProvider } from "@/components/CompanyContext";
 import { ToastProvider } from "@/components/ui";
 import "@/styles/globals.css";
 
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- App Router 루트 레이아웃이라 모든 화면에 적용됨 */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
         />
       </head>
       <body>
@@ -28,10 +29,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <ToastProvider>
           <AuthProvider>
-            <Header />
-            <main className="wrap" id="main" tabIndex={-1}>
-              <AuthGate>{children}</AuthGate>
-            </main>
+            <CompanyProvider>
+              <AppChrome>{children}</AppChrome>
+            </CompanyProvider>
           </AuthProvider>
         </ToastProvider>
       </body>

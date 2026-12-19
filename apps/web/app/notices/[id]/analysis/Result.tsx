@@ -231,7 +231,7 @@ export function Result({ result }: { result: AnalysisResult }) {
 
   return (
     <>
-      <Card className="pad0" aria-label="분석 항목" style={{ padding: 0, gap: 0 }}>
+      <section aria-label="분석 항목" className={s.tabArea}>
         <div className={s.tabs} role="tablist" aria-label="분석 항목">
           {tabs.map(([k, label], i) => (
             <button
@@ -252,10 +252,10 @@ export function Result({ result }: { result: AnalysisResult }) {
             </button>
           ))}
         </div>
-        <div className={s.panel} role="tabpanel" id={`panel-${cur}`} aria-labelledby={`tab-${cur}`} tabIndex={0}>
+        <Card className={s.panel} role="tabpanel" id={`panel-${cur}`} aria-labelledby={`tab-${cur}`} tabIndex={0}>
           {panels[cur]}
-        </div>
-      </Card>
+        </Card>
+      </section>
       <Details result={result} />
     </>
   );

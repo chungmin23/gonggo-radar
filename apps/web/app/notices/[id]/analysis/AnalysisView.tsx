@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
+import { useSelectedCompany } from "@/components/CompanyContext";
+import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/format";
+import { statusOf } from "@/lib/status";
 import {
   analysisApi,
   fetchNotice,
@@ -34,26 +37,32 @@ export function AnalysisView({ id }: { id: number }) {
 
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/search">공고 검색</Link> / <Link href={`/notices/${id}`}>공고 상세</Link> / 분석 결과
+      <Link href="/analyzed">분석된 공고</Link> › <Link href={`/notices/${id}`}>공고 상세</Link> › 분석 결과
     </nav>
   );
   const head = notice ? (
     <div className="head">
-      <div className="row">
-        <span className={s.src}>{SOURCE_LABEL[notice.source]}</span>
-        <span className="note">{notice.category_std}</span>
-        {state && <StatusBadge kind="analysis" value={state.state} />}
-      </div>
-      <PageHeader title={notice.title} />
-      <div className="row note">
+      <div className={s.kicker}>
+        <span className={`${s.src} ${notice.source === "kstartup" ? s.ks : ""}`}>{SOURCE_LABEL[notice.source]}</span>
+        {state && (state.state === "done" ? <Badge tone="ok">✓ 분석 완료</Badge> : <StatusBadge kind="analysis" value={state.state} />)}
         <span>
-          신청 마감 <DDay applyEnd={notice.apply_end} noDateText={notice.apply_period_text ?? "원문 확인"} />
+          {[
+            notice.category_std,
+            `신청 ${
+              notice.apply_start || notice.apply_end
+                ? `${formatDate(notice.apply_start, "").slice(5)} ~ ${formatDate(notice.apply_end, "").slice(5)}`
+                : (notice.apply_period_text ?? "원문 확인")
+            }`,
+            notice.ministry,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
-        <span>{[notice.ministry, notice.organization].filter(Boolean).join(" · ")}</span>
         <a href={notice.detail_url} target="_blank" rel="noopener noreferrer">
           원문 보기
         </a>
       </div>
+      <PageHeader title={notice.title} />
     </div>
   ) : (
     <PageHeader title="공고 분석 결과" />
@@ -113,10 +122,13 @@ function Progress({ jobId, step }: { jobId: number | null; step: AnalysisJob["st
   const current = job?.step ?? step;
   return (
     <>
-      <Card aria-label="분석 진행 상태" aria-live="polite">
-        <div className="row">
-          <strong>{current ? `${STEP_LABELS[current]} 중` : job?.queue_position ? `대기 ${job.queue_position}번째` : "차례를 기다리는 중"}</strong>
-          <span className="note">약 1~2분 · 이 화면을 떠나도 분석은 계속됩니다</span>
+      <Card className={s.status} aria-label="분석 진행 상태" aria-live="polite">
+        <div className={s.statusMain}>
+          <span className={`${s.checkDot} ${s.run}`} aria-hidden="true" />
+          <div>
+            <strong>{current ? `${STEP_LABELS[current]} 중` : job?.queue_position ? `대기 ${job.queue_position}번째` : "차례를 기다리는 중"}</strong>
+            <div className="note">약 1~2분 · 이 화면을 떠나도 분석은 계속됩니다</div>
+          </div>
         </div>
         <StepsBar step={current} />
       </Card>
@@ -174,13 +186,62 @@ function ResultLoader({ id, stale, onReanalyze, busy }: { id: number; stale: boo
           </div>
         </Card>
       )}
+      <VerdictCard id={id} />
       <Result result={result} />
-      <div className="row">
-        <ButtonLink variant="primary" href={`/eligibility?announcement_id=${id}`}>
-          자격 판정
-        </ButtonLink>
-        <ButtonLink href={`/notices/${id}`}>공고 상세로</ButtonLink>
-      </div>
     </>
+  );
+}
+
+/** 판정 요약: 헤더에서 고른 기업 기준 공고 결과 (코드 판정, API_SPEC 5-2 eligibility_overall). 근거는 자격 판정 화면에서. */
+function VerdictCard({ id }: { id: number }) {
+  const { selected } = useSelectedCompany();
+  const [verdict, setVerdict] = useState<{ companyId: number; overall: string | null } | null>(null);
+  useEffect(() => {
+    if (!selected) return;
+    let cancelled = false;
+    const companyId = selected.id;
+    analysisApi
+      .state(id, companyId)
+      .then((st) => !cancelled && setVerdict({ companyId, overall: st.eligibility_overall ?? null }))
+      .catch(() => !cancelled && setVerdict({ companyId, overall: null }));
+    return () => {
+      cancelled = true;
+    };
+  }, [id, selected]);
+
+  const name = selected?.name ?? "기업";
+  const overall = verdict && verdict.companyId === selected?.id ? verdict.overall : undefined;
+  const st = overall ? statusOf("eligibility", overall as "met") : null;
+  const text: Record<string, string> = {
+    met: "모든 조건을 충족해요. 계획서를 만들어 신청을 준비해 보세요.",
+    remediable: "보완할 조건이 있어요. 기한 안에 준비하면 신청할 수 있어요.",
+    unknown: "정보가 부족하거나 사람이 확인할 조건이 있어요. 판정 근거에서 확인해 보세요.",
+    unmet: "극복할 수 없는 조건이 있어요. 계획서는 확인 후 연습용으로만 만들 수 있어요.",
+  };
+  return (
+    <Card className={s.verdict} aria-label={`${name} 기준 판정 요약`}>
+      <span className={`${s.verdictIcon} ${st ? s[st.tone] : s.gray}`} aria-hidden="true">
+        {overall === "unmet" ? "✕" : overall === "met" ? "✓" : overall === "remediable" ? "!" : "?"}
+      </span>
+      <div className={s.verdictL}>
+        <span className="note">{name} 기준 판정 · 가장 나쁜 조건 기준</span>
+        {overall === undefined ? (
+          <span className="note">판정 확인 중…</span>
+        ) : st ? (
+          <strong className={`${s.verdictText} ${s[`${st.tone}Text`]}`}>{st.label}</strong>
+        ) : (
+          <strong className={s.verdictText}>판정 없음</strong>
+        )}
+        <span className={s.verdictDesc}>{overall ? text[overall] : "자격 판정 화면에서 기업을 골라 다시 확인해 보세요."}</span>
+      </div>
+      <div className={s.verdictBtns}>
+        <ButtonLink href={`/eligibility?announcement_id=${id}`}>판정 근거 자세히</ButtonLink>
+        {selected && (
+          <ButtonLink variant="primary" href={`/plans/new?announcement_id=${id}&company_id=${selected.id}`}>
+            사업계획서 만들기
+          </ButtonLink>
+        )}
+      </div>
+    </Card>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CompanyList } from "./CompanyList";
+import { CompanyGrid } from "./CompanyList";
 
-export const metadata: Metadata = { title: "기업" };
+export const metadata: Metadata = { title: "기업 관리" };
 
 export default function CompaniesPage() {
-  return <CompanyList />;
+  return <CompanyGrid />;
 }

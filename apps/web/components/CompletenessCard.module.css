@@ -1,0 +1,9 @@
+/* 정보 완성도 카드 */
+
+.big { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1 }
+.big span { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0 }
+.bar { height: 8px; border-radius: 999px; background: var(--chip); overflow: hidden }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent) }
+.text { font-size: 14px; color: var(--ink-2); line-height: 1.6 }
+.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-deep); font-weight: 700 }
+.soft:hover { background: var(--accent-soft); color: var(--accent-deep); filter: brightness(.97) }

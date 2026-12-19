@@ -1,39 +1,75 @@
-/* 공고 상세·분석 결과 (docs/prototype.html 공고 상세 · 02 분석 결과 기준) */
+/* 공고 상세·분석 결과 (리디자인 6·8쪽) */
 
-.crumb { font-size: 13px; color: var(--muted) }
+.crumb { font-size: 14px; color: var(--muted) }
 .crumb a { color: var(--muted) }
 .grow { flex: 1 }
 
-/* 공고 상세 */
-.dHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px }
-.dCat { font-size: 13px; color: var(--muted) }
-.dPosted { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
-.rows { display: flex; flex-direction: column; border-top: 1px solid var(--line-2) }
-.rows > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 14px }
-.rows dt { color: var(--muted) }
-.rows dd { min-width: 0; overflow-wrap: anywhere }
-.pre { white-space: pre-line }
-@media (max-width: 720px) { .rows > div { grid-template-columns: 1fr; gap: 4px } }
-.src { display: inline-flex; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--chip); color: var(--ink-2); align-self: flex-start }
-.files { display: flex; flex-direction: column; gap: 6px }
-.files li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; color: var(--ink-2) }
-.fine { font-size: 12px; color: var(--muted) }
+/* 공고 상세 (리디자인 6쪽) */
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted) }
+.srcPill, .src { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--accent-soft); color: var(--accent-deep); align-self: flex-start }
+.ks { background: var(--fix-soft); color: var(--fix) }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card) }
+.stats dt { font-size: 12px; color: var(--muted) }
+.stats dd { font-size: 16px; font-weight: 700; line-height: 1.4 }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.ddayPill { padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--ink-2); font-size: 12px; font-weight: 700 }
+.hot { background: var(--fix-soft); color: var(--fix) }
+.cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start }
+.main { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px }
+.side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+.overview { color: var(--ink-2); line-height: 1.75 }
+.facts { display: flex; flex-direction: column; gap: 12px; font-size: 14px }
+.facts > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px }
+.facts dt { font-size: 13px; font-weight: 700; color: var(--ink-2) }
+.facts dd { color: var(--ink-2); line-height: 1.7 }
+.twoCol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+.twoCol section { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; color: var(--ink-2); line-height: 1.7 }
+.twoCol h2 { color: var(--ink) }
+@media (max-width: 720px) { .twoCol { grid-template-columns: 1fr } }
+.pre { white-space: pre-line; overflow-wrap: anywhere }
+.files { display: flex; flex-direction: column; gap: 8px }
+.files li { border: 1px solid var(--line-2); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--subtle); font-size: 14px; color: var(--muted) }
+.fname { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--ink) }
+.files a { font-size: 13px; font-weight: 700; white-space: nowrap }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap }
+.tagAcc { background: var(--accent-soft); color: var(--accent-deep) }
+.aiCard { gap: 12px }
+.aiCard > span { align-self: flex-start }
+.aiCard > a, .aiCard > button { width: 100% }
+.cardText { font-size: 14px; color: var(--ink-2); line-height: 1.6 }
+.darkBtn { min-height: 44px; border: 0; border-radius: 10px; background: var(--dark); color: var(--on-dark); font-weight: 700 }
+.darkBtn:disabled { opacity: .45; cursor: not-allowed }
+.verdictBox { border: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--chip) }
+.verdictBox strong { font-size: 20px; font-weight: 800 }
+.verdictLabel { font-size: 12px; opacity: .85 }
+.fine { font-size: 12px; color: var(--muted); line-height: 1.6 }
 
 /* 진행 */
-.steps { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px }
-.steps li { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--chip); color: var(--muted) }
-.steps li.done { background: var(--ok-soft); color: var(--ok) }
-.steps li.now { background: var(--accent); color: #fff; font-weight: 600 }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 520px }
+.steps li.step { padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap }
+.steps li.step.done { background: var(--ok-soft); color: var(--ok) }
+.steps li.step.now { background: var(--accent-soft); color: var(--accent-deep) }
+.steps li.bar { width: 16px; height: 2px; background: var(--line) }
+.steps li.bar.done { background: var(--ok-line) }
+.status { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 24px }
+.statusMain { display: flex; align-items: center; gap: 12px }
+.checkDot { width: 32px; height: 32px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; flex: none }
+.checkDot.run { background: var(--accent-soft); border: 3px solid var(--accent); border-top-color: transparent; animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .checkDot.run { animation: none } }
+.bigBadge { display: inline-flex; padding: 6px 16px; border-radius: 999px; font-size: 20px; font-weight: 700 }
+.ok { background: var(--ok-soft); color: var(--ok) }
+.fix { background: var(--fix-soft); color: var(--fix) }
+.unk { background: var(--unk-soft); color: var(--unk) }
+.no { background: var(--no-soft); color: var(--no) }
+.gray, .acc { background: var(--chip); color: var(--ink-2) }
+.outlineDark { border-color: var(--ink); font-weight: 600 }
 .fileList { display: flex; flex-direction: column; gap: 6px; font-size: 14px }
 .fileList li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }
 .child { padding-left: 16px; color: var(--ink-2) }
 
 /* 결과 */
-.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line-2); padding: 0 12px }
-.tabs button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 14px; color: var(--ink-2) }
-.tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600 }
-.panel { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px }
 .panelHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
 .tbl { overflow-x: auto }
 .tbl table { width: 100%; border-collapse: collapse; font-size: 14px }
@@ -54,3 +90,20 @@
 .foldBody { display: flex; flex-direction: column; gap: 16px; padding: 0 22px 20px }
 .warnBox { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; background: var(--fix-soft); font-size: 14px; color: var(--ink-2) }
 .warnBox strong { color: var(--fix) }
+
+/* 분석 결과 판정 띠 (리디자인 8쪽) */
+.verdict { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 24px }
+.verdictIcon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; font-size: 22px; font-weight: 800; flex: none }
+.verdictL { flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.verdictText { font-size: 24px; font-weight: 800; letter-spacing: -0.02em }
+.okText { color: var(--ok) } .fixText { color: var(--fix) } .unkText { color: var(--unk) } .noText { color: var(--no) }
+.verdictDesc { font-size: 14px; color: var(--ink-2) }
+.verdictBtns { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* 분석 결과 탭 (리디자인 8쪽: 알약 탭 + 아래 표 카드) */
+.tabArea { display: flex; flex-direction: column; gap: 12px }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px }
+.tabs button { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; color: var(--ink-2) }
+.tabs button:hover { background: var(--subtle) }
+.tabs button[aria-selected="true"] { background: var(--dark); border-color: var(--dark); color: var(--on-dark); font-weight: 700 }
+.panel { gap: 14px }

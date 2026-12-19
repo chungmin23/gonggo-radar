@@ -1,18 +1,19 @@
-/* docs/prototype.html 디자인 기준값 (색·글꼴). 바꿀 때는 prototype과 함께 바꿉니다. */
+/* 디자인 기준값 (가독성 보정: 글자 4.5:1 · 입력창 테두리 3:1 이상) (docs/공고 레이더 · 모던 리디자인 템플릿 5종-selection.pdf). 색·글꼴을 바꿀 때는 그 문서와 함께 바꿉니다. */
 :root {
-  --bg: #F6F6F3; --surface: #FFFFFF; --subtle: #FAFAF8; --chip: #F0F0EC; --line: #E3E3DE; --line-2: #EEEEEA; --line-3: #C9C9C2;
-  --ink: #17191E; --ink-2: #3D414A; --muted: #5B5F68; --faint: #6B6F78;
-  --accent: #2445C8; --accent-deep: #18318F; --accent-soft: #EAEEFC; --accent-mid: #9DAFEB;
-  --dark: #17191E; --on-dark: #FFFFFF;
-  --ok: #146C3A; --ok-soft: #E6F4EB; --ok-line: #B9D9C4; --ok-bg: #F3FAF5;
-  --fix: #7A4300; --fix-soft: #FDF0DC; --fix-line: #F1D7AE;
-  --unk: #3F4372; --unk-soft: #ECEDF5; --unk-line: #CDD0E3;
-  --no: #B3261E; --no-deep: #8F1D17; --no-soft: #FCE8E6; --no-line: #E8B4AF;
-  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --bg: #FFFFFF; --tint: #EEF1F6; --surface: #FFFFFF; --subtle: #F2F4F8; --chip: #E9ECF2; --line: #D8DDE6; --line-2: #E6E9EF; --line-3: #8A919E;
+  --ink: #111827; --ink-2: #374151; --muted: #596170; --faint: #6B7280;
+  --accent: #2563EB; --accent-deep: #1D4ED8; --accent-soft: #E3ECFF; --accent-mid: #93B4F5;
+  --dark: #111827; --on-dark: #FFFFFF;
+  --ok: #04704F; --ok-soft: #E0F5EA; --ok-line: #A7E3C4; --ok-bg: #F2FBF6;
+  --fix: #A14A06; --fix-soft: #FDF1DA; --fix-line: #F5D9A6;
+  --unk: #3730A3; --unk-soft: #E8EBFC; --unk-line: #C9CDF5;
+  --no: #B91C1C; --no-deep: #991B1B; --no-soft: #FCE6E6; --no-line: #F2B8B8;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .04);
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --bg: #111317; --tint: #16191E; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
   --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
   --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
   --dark: #ECEDEF; --on-dark: #17191E;
@@ -21,7 +22,7 @@
   --unk: #B3B8EC; --unk-soft: #262A47; --unk-line: #3C4170;
   --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #111317; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
+  --bg: #111317; --tint: #16191E; --surface: #1A1D23; --subtle: #16191E; --chip: #262A31; --line: #2D323A; --line-2: #262A31; --line-3: #3C424B;
   --ink: #ECEDEF; --ink-2: #C3C7CE; --muted: #9A9FA8; --faint: #868B94;
   --accent: #7F9BFF; --accent-deep: #B4C4FF; --accent-soft: #1F2A52; --accent-mid: #3D4F8F;
   --dark: #ECEDEF; --on-dark: #17191E;
@@ -31,6 +32,6 @@
   --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark }
 
 :root {
-  --radius-card: 14px; --radius-btn: 10px; --radius-pill: 999px;
+  --radius-card: 16px; --radius-btn: 10px; --radius-pill: 999px;
   --max-width: 1280px;
 }
