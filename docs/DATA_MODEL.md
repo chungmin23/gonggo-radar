@@ -665,7 +665,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ### 6-6. Storage
 | 버킷 | 공개 | 경로 | 설명 |
 |---|---|---|---|
-| `announcement-files` | 비공개 | `{announcement_id}/{file_id}/{원본 파일명}` | 첨부 원본. API 서버만 접근. ZIP 내부 파일도 각자 경로 |
+| `announcement-files` | 비공개 | `{announcement_id}/{file_id}/file.{확장자}` | 첨부 원본. API 서버만 접근. ZIP 내부 파일도 각자 경로. Storage가 한글 등 ASCII가 아닌 키를 거부하므로(InvalidKey) 원본 파일명은 `announcement_files.name`에만 둡니다 |
 
 ---
 

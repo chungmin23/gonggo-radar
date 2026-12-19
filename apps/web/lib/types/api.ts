@@ -21,6 +21,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/announcements/{announcement_id}/analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Analysis */
+        get: operations["get_analysis_v1_announcements__announcement_id__analysis_get"];
+        put?: never;
+        /** Request Analysis */
+        post: operations["request_analysis_v1_announcements__announcement_id__analysis_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analysis-jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Job */
+        get: operations["get_job_v1_analysis_jobs__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/announcements/{announcement_id}/analysis/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get State */
+        get: operations["get_state_v1_announcements__announcement_id__analysis_state_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/plans/prepare": {
         parameters: {
             query?: never;
@@ -203,6 +255,170 @@ export interface components {
             /** Adopted Version */
             adopted_version: number;
         };
+        /** AnalysisFile */
+        AnalysisFile: {
+            /** File Id */
+            file_id: number;
+            /** Name */
+            name: string;
+            /** Segments */
+            segments?: components["schemas"]["FileSegment"][];
+        };
+        /** AnalysisJob */
+        AnalysisJob: {
+            /** Job Id */
+            job_id: number;
+            /** Announcement Id */
+            announcement_id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "failed";
+            /** Step */
+            step: ("download" | "parse" | "segment" | "extract" | "verify" | "template" | "store") | null;
+            /** Steps */
+            steps: ("download" | "parse" | "segment" | "extract" | "verify" | "template" | "store")[];
+            /** Queue Position */
+            queue_position: number | null;
+            /** Files */
+            files: components["schemas"]["JobFile"][];
+            /** Error Code */
+            error_code: ("download_failed" | "download_expired" | "parse_failed_all" | "cost_cap_reached" | "server_restarted" | "stalled" | "internal") | null;
+            /** Error */
+            error: string | null;
+            /** Detail Url */
+            detail_url?: string | null;
+            /** Started At */
+            started_at: string | null;
+        };
+        /** AnalysisRequest */
+        AnalysisRequest: {
+            /**
+             * Force
+             * @default false
+             */
+            force: boolean;
+        };
+        /**
+         * AnalysisRequestResult
+         * @description 200: 최신 결과 있음 / 202: 합류 또는 새 작업.
+         */
+        AnalysisRequestResult: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "failed";
+            /** Announcement Id */
+            announcement_id: number;
+            /** Job Id */
+            job_id?: number | null;
+            /** Step */
+            step?: ("download" | "parse" | "segment" | "extract" | "verify" | "template" | "store") | null;
+            /** Joined */
+            joined?: boolean | null;
+            /** Queue Position */
+            queue_position?: number | null;
+        };
+        /**
+         * AnalysisResponse
+         * @description GET /v1/announcements/{id}/analysis 응답 (API_SPEC 6-3).
+         */
+        AnalysisResponse: {
+            /**
+             * Schema Version
+             * @default v1
+             * @constant
+             */
+            schema_version: "v1";
+            basic?: components["schemas"]["FieldValue_BasicInfo_"] | null;
+            eligibility_rules: components["schemas"]["EligibilityRules"];
+            preferences?: components["schemas"]["Preferences"] | null;
+            evaluation_criteria: components["schemas"]["FieldValue_EvaluationCriteriaValue_"];
+            template_sections: components["schemas"]["TemplateSections"];
+            /**
+             * Template Source
+             * @enum {string}
+             */
+            template_source: "designated" | "guideline" | "default" | "blocked";
+            /** Template Ref */
+            template_ref?: string | null;
+            /** Blocked Reason */
+            blocked_reason?: ("parse_failed" | "no_plan_required") | null;
+            required_documents?: components["schemas"]["FieldValue_list_RequiredDocument__"] | null;
+            /** Warnings */
+            warnings?: components["schemas"]["AnalysisWarning"][];
+            /** Announcement Id */
+            announcement_id: number;
+            /** Stale */
+            stale: boolean;
+            /**
+             * Analyzed At
+             * Format: date-time
+             */
+            analyzed_at: string;
+            /** Files */
+            files?: components["schemas"]["AnalysisFile"][];
+        };
+        /** AnalysisState */
+        AnalysisState: {
+            /** Announcement Id */
+            announcement_id: number;
+            /** Analysis Target Id */
+            analysis_target_id: number | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "none" | "queued" | "running" | "done" | "stale" | "failed" | "unsupported";
+            /** Job Id */
+            job_id?: number | null;
+            /** Step */
+            step?: ("download" | "parse" | "segment" | "extract" | "verify" | "template" | "store") | null;
+            /** Error Code */
+            error_code?: ("download_failed" | "download_expired" | "parse_failed_all" | "cost_cap_reached" | "server_restarted" | "stalled" | "internal") | null;
+            /** Error */
+            error?: string | null;
+            /** Analyzed At */
+            analyzed_at?: string | null;
+            /** Eligibility Overall */
+            eligibility_overall?: ("met" | "remediable" | "unmet" | "unknown") | null;
+            /** Quota */
+            quota?: {
+                [key: string]: number;
+            } | null;
+        };
+        /** AnalysisWarning */
+        AnalysisWarning: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+            /** File Ids */
+            file_ids?: number[];
+        };
+        /** BasicInfo */
+        BasicInfo: {
+            /** Amount */
+            amount?: string | null;
+            /** Support Content */
+            support_content?: string | null;
+            /** Apply Method */
+            apply_method?: string | null;
+            /** Schedule */
+            schedule?: string[];
+        };
+        /** BudgetRule */
+        BudgetRule: {
+            /** Total Key */
+            total_key: string;
+            /**
+             * Items Required
+             * @default true
+             */
+            items_required: boolean;
+        };
         /** CodeCheck */
         CodeCheck: {
             /**
@@ -253,6 +469,17 @@ export interface components {
             /** Queue Position */
             queue_position: number;
         };
+        /** CriterionItem */
+        CriterionItem: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Points */
+            points?: number | null;
+            /** Description */
+            description?: string | null;
+        };
         /** DecisionStep */
         DecisionStep: {
             /** Step */
@@ -283,6 +510,51 @@ export interface components {
             /** Overall */
             overall: string | null;
         };
+        /**
+         * EligibilityRules
+         * @description 못 찾으면 {"status": "not_found"} 만.
+         */
+        EligibilityRules: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            reference_date?: components["schemas"]["ReferenceDate"] | null;
+            root?: components["schemas"]["RootGroup"] | null;
+        };
+        /** EvaluationCriteriaValue */
+        EvaluationCriteriaValue: {
+            /** Stages */
+            stages: components["schemas"]["EvaluationStage"][];
+        };
+        /** EvaluationStage */
+        EvaluationStage: {
+            /** Name */
+            name: string;
+            /** Order */
+            order: number;
+            /** Method */
+            method?: string | null;
+            /** Pass Rule */
+            pass_rule?: string | null;
+            /** Items */
+            items?: components["schemas"]["CriterionItem"][];
+        };
+        /**
+         * Evidence
+         * @description 근거. quote는 parsed_text에 실제로 있는 원문. PDF는 line 대신 page.
+         */
+        Evidence: {
+            /** File Id */
+            file_id: number;
+            /** Line */
+            line?: number | null;
+            /** Page */
+            page?: number | null;
+            /** Quote */
+            quote: string;
+        };
         /** ExistingPlan */
         ExistingPlan: {
             /** Plan Id */
@@ -291,6 +563,56 @@ export interface components {
             status: string;
             /** Stale */
             stale: boolean;
+        };
+        /** FieldValue[BasicInfo] */
+        FieldValue_BasicInfo_: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            value?: components["schemas"]["BasicInfo"] | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** FieldValue[EvaluationCriteriaValue] */
+        FieldValue_EvaluationCriteriaValue_: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            value?: components["schemas"]["EvaluationCriteriaValue"] | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** FieldValue[list[RequiredDocument]] */
+        FieldValue_list_RequiredDocument__: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            /** Value */
+            value?: components["schemas"]["RequiredDocument"][] | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** FileSegment */
+        FileSegment: {
+            /** Lines */
+            lines: [
+                number,
+                number
+            ];
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "notice" | "application_form" | "plan_template" | "evaluation_table" | "guideline" | "faq" | "pledge" | "consent" | "other";
+            /** Variant */
+            variant?: string | null;
+            duplicate_of?: components["schemas"]["SegmentRef"] | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -305,6 +627,20 @@ export interface components {
             status: string;
             /** Step */
             step: string | null;
+        };
+        /** JobFile */
+        JobFile: {
+            /** File Id */
+            file_id: number;
+            /** Name */
+            name: string;
+            /**
+             * Parse Status
+             * @enum {string}
+             */
+            parse_status: "pending" | "done" | "failed" | "skipped";
+            /** Parent File Id */
+            parent_file_id?: number | null;
         };
         /**
          * MissingInput
@@ -338,6 +674,15 @@ export interface components {
              * @enum {string}
              */
             scope: "profile" | "plan";
+        };
+        /** OfficialCriterionRef */
+        OfficialCriterionRef: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Points */
+            points?: number | null;
         };
         /** OfficialTotals */
         OfficialTotals: {
@@ -397,6 +742,33 @@ export interface components {
             /** Default Notice */
             default_notice: boolean;
         };
+        /** PreferenceItem */
+        PreferenceItem: {
+            /** Text */
+            text: string;
+            /** Points */
+            points?: number | null;
+            /** Field */
+            field?: ("business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom") | null;
+            /** Custom Key */
+            custom_key?: ("business_type" | "tax_delinquent" | "participation_restricted" | "prior_support" | "certifications" | "founder_gender" | "is_restart" | "ip_count") | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** Preferences */
+        Preferences: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            /** Value */
+            value?: components["schemas"]["PreferenceItem"][] | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+            /** Type */
+            type?: ("bonus_points" | "priority_rank") | null;
+        };
         /** PrepareResponse */
         PrepareResponse: {
             template: components["schemas"]["TemplateOut"];
@@ -418,6 +790,51 @@ export interface components {
             /** Section Keys */
             section_keys?: string[] | null;
         };
+        /** ReferenceDate */
+        ReferenceDate: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "date" | "notice_date" | "deadline" | "agreement_date" | "not_found";
+            /** Value */
+            value?: string | null;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** Remediation */
+        Remediation: {
+            /** Text */
+            text: string;
+            /**
+             * Deadline Type
+             * @enum {string}
+             */
+            deadline_type: "date" | "before_deadline" | "before_agreement" | "text";
+            /** Deadline */
+            deadline?: string | null;
+        };
+        /** RequiredDocument */
+        RequiredDocument: {
+            /** Name */
+            name: string;
+            /** Required */
+            required: boolean;
+            /** Note */
+            note?: string | null;
+        };
+        /** RequiredInput */
+        RequiredInput: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "profile" | "announcement";
+        };
         /** RewriteRequest */
         RewriteRequest: {
             /** Inputs */
@@ -429,12 +846,75 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** RootGroup */
+        RootGroup: {
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "AND" | "OR";
+            /** Items */
+            items: (components["schemas"]["Rule"] | components["schemas"]["RuleGroup"])[];
+        };
         /** RubricTotals */
         RubricTotals: {
             /** Before */
             before: number | null;
             /** After */
             after: number | null;
+        };
+        /** Rule */
+        Rule: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "eligibility" | "exclusion";
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom";
+            /** Op */
+            op?: ("eq" | "neq" | "lte" | "gte" | "between" | "in" | "not_in") | null;
+            /** Value */
+            value?: boolean | number | string | string[] | (number)[] | null;
+            /** Unit */
+            unit?: ("won" | "person" | "year") | null;
+            /** Custom Key */
+            custom_key?: ("business_type" | "tax_delinquent" | "participation_restricted" | "prior_support" | "certifications" | "founder_gender" | "is_restart" | "ip_count") | null;
+            /**
+             * Qualitative
+             * @default false
+             */
+            qualitative: boolean;
+            /**
+             * Remediable
+             * @default false
+             */
+            remediable: boolean;
+            remediation?: components["schemas"]["Remediation"] | null;
+            /** Text */
+            text: string;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /**
+         * RuleGroup
+         * @description root 아래 1단계 중첩 그룹.
+         */
+        RuleGroup: {
+            /** Id */
+            id?: string | null;
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "AND" | "OR";
+            /** Rules */
+            rules: components["schemas"]["Rule"][];
         };
         /** SectionOut */
         SectionOut: {
@@ -454,6 +934,16 @@ export interface components {
             /** Official Max */
             official_max?: number | null;
         };
+        /** SegmentRef */
+        SegmentRef: {
+            /** File Id */
+            file_id: number;
+            /** Lines */
+            lines: [
+                number,
+                number
+            ];
+        };
         /** TemplateOut */
         TemplateOut: {
             /** Source */
@@ -470,6 +960,50 @@ export interface components {
             default_notice: boolean;
             /** Detail Url */
             detail_url: string | null;
+        };
+        /** TemplateSection */
+        TemplateSection: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Guidance */
+            guidance?: string | null;
+            /** Max Chars */
+            max_chars?: number | null;
+            /**
+             * Blind
+             * @default false
+             */
+            blind: boolean;
+            budget?: components["schemas"]["BudgetRule"] | null;
+            /** Required Inputs */
+            required_inputs?: components["schemas"]["RequiredInput"][];
+            /** Official Criteria */
+            official_criteria?: components["schemas"]["OfficialCriterionRef"][];
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+        };
+        /** TemplateSections */
+        TemplateSections: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "found" | "not_found" | "not_applicable" | "unavailable";
+            /** Variants */
+            variants?: components["schemas"]["TemplateVariant"][];
+            /** Required Inputs */
+            required_inputs?: components["schemas"]["RequiredInput"][];
+        };
+        /** TemplateVariant */
+        TemplateVariant: {
+            /** Name */
+            name: string;
+            /** Applies When */
+            applies_when?: string | null;
+            /** Sections */
+            sections: components["schemas"]["TemplateSection"][];
         };
         /** Totals */
         Totals: {
@@ -562,6 +1096,145 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    get_analysis_v1_announcements__announcement_id__analysis_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                announcement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_analysis_v1_announcements__announcement_id__analysis_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                announcement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AnalysisRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisRequestResult"];
+                };
+            };
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisRequestResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_job_v1_analysis_jobs__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisJob"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_state_v1_announcements__announcement_id__analysis_state_get: {
+        parameters: {
+            query?: {
+                company_id?: number | null;
+            };
+            header?: never;
+            path: {
+                announcement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
