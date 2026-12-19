@@ -20,11 +20,9 @@
       "kind": "eligibility",
       "text": "창업 3년 이내 기업",
       "field": "business_age_years",
-      "company_value": null,
-      "status": "unknown",
-      "reason": "missing_info",
-      "evidence": [ { "file_id": 5121, "line": 42, "quote": "또는 창업 3년 이내 기업(개업일 기준)" } ],
-      "question": { "target": "column", "key": "founded_at", "label": "개업일이 언제인가요?", "input": "date" }
+      "company_value": 0,
+      "status": "met",
+      "evidence": [ { "file_id": 5121, "line": 42, "quote": "또는 창업 3년 이내 기업(개업일 기준)" } ]
     },
     {
       "rule_id": "r3",

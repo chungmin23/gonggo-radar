@@ -9,16 +9,20 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from analysis.recovery import recover_on_startup as recover_analysis
+from analysis.router import router as analysis_router
+from eligibility.router import router as eligibility_router
 from plans.router import router as plans_router
-from plans.runner import recover_on_startup
+from plans.runner import recover_on_startup as recover_plans
 from shared.errors import install_error_handlers
 from shared.settings import get_settings
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    # 재시작으로 멈춘 작업 정리 (TRD 9장). TODO(B): 공용 큐가 생기면 그 큐의 복구로 바꾼다
-    await recover_on_startup()
+    # 재시작으로 멈춘 작업 정리 (TRD 9장): running → failed, queued → 공용 큐에 다시
+    await recover_analysis()
+    await recover_plans()
     yield
 
 
@@ -45,8 +49,8 @@ def create_app() -> FastAPI:
     # 라우터는 각 담당이 기능 모듈에 만들고 여기서 등록한다
     # app.include_router(collect.router)      # /internal/collect (A)
     # app.include_router(search.router)       # /v1/search (A)
-    # app.include_router(analysis.router)     # /v1/announcements/{id}/analysis (B)
-    # app.include_router(eligibility.router)  # /v1/eligibility (B)
+    app.include_router(analysis_router)  # /v1/announcements/{id}/analysis (B)
+    app.include_router(eligibility_router)  # /v1/eligibility, /v1/companies/options (B)
     app.include_router(plans_router)  # /v1/plans (C)
 
     return app

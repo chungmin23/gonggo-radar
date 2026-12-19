@@ -1,0 +1,222 @@
+"""자격 판정 엔진 (FR-ELG-01~06·08~12·14·15, TRD 4-5 ①②③⑤).
+
+순수 함수: 분석 결과 + 공고 날짜 + 기업 값 → 판정. DB·LLM을 쓰지 않으므로 같은 입력이면
+항상 같은 결과가 나온다 (NFR-ELG-02). 정성 조건 의견(④)은 service.py가 결과에 덧붙인다.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from eligibility.aggregate import best, preferences, template_variant, worst
+from eligibility.compare import company_value, matches
+from eligibility.refdate import LABELS, reference_date
+from eligibility.remedy import plan_key, remedy
+from schemas.analysis_v1 import AnnouncementAnalysisRow, Rule, RuleGroup
+from schemas.eligibility import (
+    Condition,
+    EligibilityResponse,
+    EligibilityStatus,
+    GroupResult,
+    Question,
+    QuestionItem,
+    ReferenceDateOut,
+)
+from shared.ksic import BUSINESS_STATUS, EXTRA_FIELDS, KSIC_SECTIONS, REGIONS
+
+# 고정 필드 → (company_profiles 컬럼, 질문, 입력 형식, 선택지)
+_COLUMN_QUESTIONS: dict[str, tuple[str, str, str, list[str] | None]] = {
+    "business_age_years": ("founded_at", "개업일(사업 개시일)은 언제인가요?", "date", None),
+    "founder_age": ("founder_birth", "대표자 생년월일은 언제인가요?", "date", None),
+    "region": ("region", "사업장 소재지(시도)는 어디인가요?", "select", list(REGIONS)),
+    "annual_revenue": ("annual_revenue", "최근 연매출은 얼마인가요? (원)", "number", None),
+    "employee_count": ("employee_count", "상시 근로자 수는 몇 명인가요?", "number", None),
+    "industry": (
+        "industry_ksic",
+        "주 업종(한국표준산업분류 대분류)은 무엇인가요?",
+        "select",
+        list(KSIC_SECTIONS),
+    ),
+    "business_status": (
+        "business_status",
+        "영업 상태는 어떤가요?",
+        "select",
+        list(BUSINESS_STATUS),
+    ),
+    "is_pre_founder": ("is_pre_founder", "예비창업자(사업자 등록 전)인가요?", "boolean", None),
+}
+_EXTRA_INPUT = {
+    "boolean": "boolean",
+    "select": "select",
+    "multi": "select",
+    "number": "number",
+    "tags": "text",
+}
+
+
+def question_for(rule: Rule) -> Question:
+    """정보가 없을 때 무엇을 어디에 물을지 (FR-ELG-06, TRD 4-5 추가 질문 표)."""
+    if rule.field in _COLUMN_QUESTIONS:
+        col, label, kind, options = _COLUMN_QUESTIONS[rule.field]
+        return Question(target="column", key=col, label=label, input=kind, options=options)  # type: ignore[arg-type]
+    if rule.custom_key:
+        spec = EXTRA_FIELDS[rule.custom_key]
+        return Question(
+            target="extra_fields",
+            key=rule.custom_key,
+            label=spec["question"],
+            input=_EXTRA_INPUT[spec["type"]],  # type: ignore[arg-type]
+            options=spec.get("options"),
+        )
+    return Question(
+        target="answers", key=rule.id, label=f"'{rule.text}'에 해당하나요?", input="boolean"
+    )
+
+
+def plan_question(rule: Rule) -> Question:
+    text = rule.remediation.text if rule.remediation else rule.text
+    return Question(
+        target="planned_changes",
+        key=plan_key(rule),
+        label=f"보완 계획이 있나요? ({text}) — 바꿀 값과 날짜",
+        input="text",
+    )
+
+
+def _answer(company: dict[str, Any], announcement_id: int, rule_id: str) -> Any:
+    answers = (company.get("answers") or {}).get(str(announcement_id)) or {}
+    item = answers.get(rule_id)
+    return item.get("answer") if isinstance(item, dict) else item
+
+
+def evaluate_rule(
+    rule: Rule,
+    company: dict[str, Any],
+    announcement: dict[str, Any],
+    on: date,
+    group: str | None,
+) -> Condition:
+    base = {
+        "rule_id": rule.id,
+        "group": group,
+        "kind": rule.kind,
+        "text": rule.text,
+        "field": rule.field,
+        "custom_key": rule.custom_key,
+        "evidence": rule.evidence,
+    }
+    if rule.field == "custom" and not rule.custom_key:
+        if rule.qualitative:  # 정성 조건: 코드로 판단하지 않는다 (FR-ELG-07)
+            return Condition(**base, status="unknown", reason="qualitative")
+        answer = _answer(company, announcement["id"], rule.id)  # 자기 신고 (이 공고에만)
+        if not isinstance(answer, bool):
+            return Condition(
+                **base, status="unknown", reason="missing_info", question=question_for(rule)
+            )
+        applies: bool | None = answer
+        value: Any = answer
+    elif rule.field == "industry" and not _ksic_list(rule.value):
+        return Condition(**base, status="unknown", reason="ambiguous")  # TC-ELG-05
+    else:
+        value = company_value(rule, company, on)
+        applies = matches(rule.op, value, rule.value)
+        if applies is None:  # 모르면 판단 불가 + 질문 (NFR-ELG-03)
+            return Condition(
+                **base,
+                company_value=value,
+                status="unknown",
+                reason="missing_info",
+                question=question_for(rule),
+            )
+
+    ok = applies if rule.kind == "eligibility" else not applies  # 제외 조건은 해당하면 불충족
+    display = round(value, 1) if isinstance(value, float) else value
+    if ok:
+        return Condition(**base, company_value=display, status="met")
+    result = remedy(rule, company, announcement)
+    if result.outcome == "need_plan":
+        return Condition(
+            **base,
+            company_value=display,
+            status="unknown",
+            reason="missing_info",
+            remediation=result.remediation,
+            question=plan_question(rule),
+        )
+    return Condition(
+        **base, company_value=display, status=result.outcome, remediation=result.remediation
+    )
+
+
+def _ksic_list(value: Any) -> bool:
+    values = value if isinstance(value, list) else [value]
+    return bool(values) and all(isinstance(v, str) and v in KSIC_SECTIONS for v in values)
+
+
+def evaluate(
+    analysis: AnnouncementAnalysisRow,
+    announcement: dict[str, Any],
+    company: dict[str, Any],
+    *,
+    company_id: int | None,
+    today: date | None = None,
+    stale: bool = False,
+) -> EligibilityResponse:
+    rules = analysis.eligibility_rules
+    on, source = reference_date(rules.reference_date, announcement, today)
+
+    conditions: list[Condition] = []
+    groups: list[GroupResult] = []
+    item_statuses: list[EligibilityStatus] = []
+    for item in rules.root.items if rules.root else []:
+        if isinstance(item, RuleGroup):
+            gid = item.id or f"g{len(groups) + 1}"
+            conds = [evaluate_rule(r, company, announcement, on, gid) for r in item.rules]
+            conditions.extend(conds)
+            statuses = [c.status for c in conds]
+            status = best(statuses) if item.op == "OR" else worst(statuses)
+            groups.append(
+                GroupResult(id=gid, op=item.op, rule_ids=[r.id for r in item.rules], status=status)
+            )
+            item_statuses.append(status)
+        else:
+            cond = evaluate_rule(item, company, announcement, on, None)
+            conditions.append(cond)
+            item_statuses.append(cond.status)
+    if rules.root and rules.root.op == "OR":
+        overall = best(item_statuses)
+    else:
+        overall = worst(item_statuses)
+    if not item_statuses:  # 자격 조건을 찾지 못함 → 조건 없음이 아니라 판단 불가 (FR-ANA-09)
+        overall = "unknown"
+
+    # 같은 저장 위치를 묻는 질문은 한 번만 (OR 묶음이 이미 충족이면 그 안의 질문은 뺀다)
+    satisfied_groups = {g.id for g in groups if g.op == "OR" and g.status == "met"}
+    questions: list[QuestionItem] = []
+    seen: set[tuple[str, str]] = set()
+    for c in conditions:
+        if c.question is None or c.group in satisfied_groups:
+            continue
+        key = (c.question.target, c.question.key)
+        if key in seen:
+            continue
+        seen.add(key)
+        questions.append(QuestionItem(rule_id=c.rule_id, **c.question.model_dump()))
+
+    prefs = (
+        analysis.preferences.value if analysis.preferences and analysis.preferences.value else []
+    )
+    return EligibilityResponse(
+        announcement_id=analysis.announcement_id,
+        company_id=company_id,
+        reference_date=ReferenceDateOut(value=on, source=source, label=LABELS[source]),
+        overall=overall,
+        conditions=conditions,
+        groups=groups,
+        questions=questions,
+        preferences=preferences(prefs, company),
+        template_variant=template_variant(analysis.template_sections.variants, company),
+        stale_analysis=stale,
+        warnings=[],
+    )
