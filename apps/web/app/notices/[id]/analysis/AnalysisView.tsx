@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import {
   analysisApi,
   fetchNotice,
@@ -40,14 +41,20 @@ export function AnalysisView({ id }: { id: number }) {
   const head = notice ? (
     <div className="head">
       <div className="row">
-        <span className={s.src}>{SOURCE_LABEL[notice.source]}</span>
+        <span className={`${s.src} ${notice.source === "kstartup" ? s.ks : ""}`}>{SOURCE_LABEL[notice.source]}</span>
         <span className="note">{notice.category_std}</span>
         {state && <StatusBadge kind="analysis" value={state.state} />}
       </div>
       <PageHeader title={notice.title} />
-      <div className="row note">
+      <div className={`row ${s.headInfo}`}>
         <span>
-          신청 마감 <DDay applyEnd={notice.apply_end} noDateText={notice.apply_period_text ?? "원문 확인"} />
+          신청{" "}
+          <strong>
+            {notice.apply_start || notice.apply_end
+              ? `${formatDate(notice.apply_start, "")} ~ ${formatDate(notice.apply_end, "")}`.trim()
+              : (notice.apply_period_text ?? "원문 확인")}
+          </strong>{" "}
+          <DDay applyEnd={notice.apply_end} noDateText="" />
         </span>
         <span>{[notice.ministry, notice.organization].filter(Boolean).join(" · ")}</span>
         <a href={notice.detail_url} target="_blank" rel="noopener noreferrer">
@@ -113,10 +120,13 @@ function Progress({ jobId, step }: { jobId: number | null; step: AnalysisJob["st
   const current = job?.step ?? step;
   return (
     <>
-      <Card aria-label="분석 진행 상태" aria-live="polite">
-        <div className="row">
-          <strong>{current ? `${STEP_LABELS[current]} 중` : job?.queue_position ? `대기 ${job.queue_position}번째` : "차례를 기다리는 중"}</strong>
-          <span className="note">약 1~2분 · 이 화면을 떠나도 분석은 계속됩니다</span>
+      <Card className={s.status} aria-label="분석 진행 상태" aria-live="polite">
+        <div className={s.statusMain}>
+          <span className={`${s.checkDot} ${s.run}`} aria-hidden="true" />
+          <div>
+            <strong>{current ? `${STEP_LABELS[current]} 중` : job?.queue_position ? `대기 ${job.queue_position}번째` : "차례를 기다리는 중"}</strong>
+            <div className="note">약 1~2분 · 이 화면을 떠나도 분석은 계속됩니다</div>
+          </div>
         </div>
         <StepsBar step={current} />
       </Card>
@@ -174,13 +184,20 @@ function ResultLoader({ id, stale, onReanalyze, busy }: { id: number; stale: boo
           </div>
         </Card>
       )}
+      {/* prototype의 판정 요약 자리. 기업별 판정은 자격 판정 화면에서 기업을 골라 봅니다 */}
+      <Card className={s.verdict} aria-label="자격 판정 안내">
+        <div className={s.verdictL}>
+          <span className="note">기업 기준 판정</span>
+          <span style={{ color: "var(--ink-2)" }}>기업을 고르면 아래 자격 · 제외 조건과 하나씩 비교해 신청 가능 여부를 보여 줍니다.</span>
+          <div className="row">
+            <ButtonLink variant="primary" href={`/eligibility?announcement_id=${id}`}>
+              자격 판정 하기
+            </ButtonLink>
+            <ButtonLink href={`/notices/${id}`}>공고 상세로</ButtonLink>
+          </div>
+        </div>
+      </Card>
       <Result result={result} />
-      <div className="row">
-        <ButtonLink variant="primary" href={`/eligibility?announcement_id=${id}`}>
-          자격 판정
-        </ButtonLink>
-        <ButtonLink href={`/notices/${id}`}>공고 상세로</ButtonLink>
-      </div>
     </>
   );
 }
