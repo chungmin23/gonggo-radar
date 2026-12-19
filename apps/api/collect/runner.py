@@ -1,11 +1,14 @@
 """수집 실행 1건 (TRD 4-1, FR-COL-01·07, NFR-COL-03·04·05). 수집 시작은 이 run_collect() 하나로만.
 
 지금 범위: 원본 가져오기(fetcher) → 정규화 → 저장 → collect_runs 기록.
-- 실제 API 페이지 순회(collect/sources/)·중복 연결(dedup)·임베딩(embed)은 아직 없음 → embedded = 0.
+- 실제 API 페이지 순회는 collect/sources/.
+- 중복 연결(dedup)·임베딩(embed)은 아직 없음 → embedded = 0.
 - fetcher를 바꿔 끼울 수 있어서, 오프라인에서는 저장된 fixtures로 돌린다.
 
-로컬 DB에 fixtures로 한 번 돌려 보기 (apps/api 에서, 로컬 Supabase가 켜져 있을 때):
-    .venv/Scripts/python -m collect.runner --fixtures
+로컬 DB에 한 번 돌려 보기 (apps/api 에서, 로컬 Supabase가 켜져 있을 때):
+    .venv/Scripts/python -m collect.runner                  # 실제 API 전체 (.env 의 DATA_GO_KR_KEY)
+    .venv/Scripts/python -m collect.runner --max-pages 1    # 실제 API 출처별 1페이지(100건)만
+    .venv/Scripts/python -m collect.runner --fixtures       # 저장된 응답 (오프라인)
 """
 
 import json
@@ -97,15 +100,29 @@ def run_collect(
 def _main() -> None:
     import argparse
 
+    from collect.sources import live_fetchers, new_client
     from collect.store import SupabaseRepo
     from shared.db import get_db
+    from shared.settings import get_settings
 
-    ap = argparse.ArgumentParser(description="수집 실행 (지금은 fixtures만)")
-    ap.add_argument("--fixtures", action="store_true", required=True, help="저장된 응답으로 실행")
-    ap.parse_args()
+    ap = argparse.ArgumentParser(description="수집 실행 (실제 API 또는 저장된 응답)")
+    ap.add_argument("--fixtures", action="store_true", help="저장된 응답으로 실행 (오프라인)")
+    ap.add_argument(
+        "--max-pages",
+        type=int,
+        default=None,
+        help="실제 API 출처별 최대 페이지 수 (1페이지 = 100건)",
+    )
+    args = ap.parse_args()
     logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # 요청 주소에 serviceKey가 찍히지 않게
     try:
-        out = run_collect(SupabaseRepo(get_db()), fixture_fetchers(), trigger="manual")
+        if args.fixtures:
+            out = run_collect(SupabaseRepo(get_db()), fixture_fetchers(), trigger="manual")
+        else:
+            with new_client() as http:
+                fetchers = live_fetchers(http, get_settings().DATA_GO_KR_KEY, args.max_pages)
+                out = run_collect(SupabaseRepo(get_db()), fetchers, trigger="manual")
     except RunAlreadyRunning:
         raise SystemExit("이미 실행 중인 수집이 있습니다 (collect_runs status=running).") from None
     print(json.dumps(out["source_counts"], ensure_ascii=False), out["status"])
