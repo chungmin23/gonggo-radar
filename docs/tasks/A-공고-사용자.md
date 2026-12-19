@@ -16,10 +16,10 @@
 
 ## 할 일
 **준비**
-- [ ] 공고 정답 7개
+- [ ] 공고 정답 7개 — 초안 7건 eval/gold/, 값 확인·형식 합의 남음
 - [x] 검색 Eval 20문항 초안(키워드형 7·문장형 7·질문형 6) — `eval/search-questions.md`, 정답 후보 최종 확인 남음
 - [x] 실제 데이터 `region` null 비율 기록 — `eval/region-check.md`
-- [ ] `pg_trgm` 한글 동작 확인
+- [x] `pg_trgm` 한글 동작 확인 — eval/region-check.md
 - [x] 수집 fixtures를 실제 응답으로 교체 (`scripts/fetch_fixtures.py`)
 
 **기업**
