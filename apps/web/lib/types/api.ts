@@ -499,6 +499,12 @@ export interface components {
             industry_ksic: components["schemas"]["KsicOption"][];
             /** Region */
             region: string[];
+            /** Sigungu */
+            sigungu: {
+                [key: string]: string[];
+            };
+            /** Company Size */
+            company_size: components["schemas"]["Option"][];
             /** Business Status */
             business_status: components["schemas"]["Option"][];
             /** Extra Fields */
@@ -521,7 +527,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom";
+            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "company_size" | "founder_region" | "custom";
             /** Custom Key */
             custom_key?: ("business_type" | "tax_delinquent" | "participation_restricted" | "prior_support" | "certifications" | "founder_gender" | "is_restart" | "ip_count") | null;
             /** Company Value */
@@ -951,7 +957,7 @@ export interface components {
             /** Points */
             points?: number | null;
             /** Field */
-            field?: ("business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom") | null;
+            field?: ("business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "company_size" | "founder_region" | "custom") | null;
             /** Custom Key */
             custom_key?: ("business_type" | "tax_delinquent" | "participation_restricted" | "prior_support" | "certifications" | "founder_gender" | "is_restart" | "ip_count") | null;
             /** Evidence */
@@ -1013,6 +1019,14 @@ export interface components {
             is_registered?: boolean | null;
             /** Region */
             region?: string | null;
+            /** Region Sigungu */
+            region_sigungu?: string | null;
+            /** Founder Region */
+            founder_region?: string | null;
+            /** Founder Sigungu */
+            founder_sigungu?: string | null;
+            /** Company Size */
+            company_size?: string | null;
             /** Annual Revenue */
             annual_revenue?: number | null;
             /** Employee Count */
@@ -1188,7 +1202,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "custom";
+            field: "business_age_years" | "region" | "annual_revenue" | "employee_count" | "founder_age" | "industry" | "business_status" | "is_pre_founder" | "company_size" | "founder_region" | "custom";
             /** Op */
             op?: ("eq" | "neq" | "lte" | "gte" | "between" | "in" | "not_in") | null;
             /** Value */

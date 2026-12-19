@@ -1,5 +1,6 @@
 // 자격 판정: API 호출(API_SPEC 8장)과 추가 질문 답 저장(API_SPEC 7-1, Supabase 직접). 화면은 여기만 부릅니다.
 import { apiFetch } from "@/lib/api";
+import { valueLabel } from "@/lib/analysis";
 import { writableCompanyId } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -62,6 +63,7 @@ export function companyValueText(field: string, value: unknown): string {
   if (field === "founder_age" && typeof value === "number") return `만 ${value}세`;
   if (field === "employee_count" && typeof value === "number") return `${value}명`;
   if (value === "not_started") return "개업 전";
+  if (field === "company_size" && typeof value === "string") return valueLabel(value);
   if (typeof value === "boolean") return value ? "예" : "아니오";
   if (Array.isArray(value)) return value.length ? value.join(", ") : "없음";
   return String(value);

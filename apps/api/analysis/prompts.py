@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "analysis-v1.1"
+PROMPT_VERSION = "analysis-v1.2"
 
 COMMON = """너는 한국 정부지원사업 공고 첨부 문서에서 정보를 뽑아 정해진 JSON 형식으로만 답하는 도구다.
 
@@ -34,12 +34,21 @@ eligibility_rules에 신청 자격을 코드가 비교할 수 있게 정규화�
 - field는 아래 중 하나:
   business_age_years(업력, 년) / region(소재지) / annual_revenue(연매출, 원) /
   employee_count(상시근로자 수, 명) / founder_age(대표자 만 나이, 년) / industry(업종) /
-  business_status(영업 상태) / is_pre_founder(예비창업자 여부) / custom
+  business_status(영업 상태) / is_pre_founder(예비창업자 여부) / company_size(기업 규모) /
+  founder_region(대표자 주민등록상 주소) / custom
 - op: eq, neq, lte(이하), gte(이상), between([최소, 최대]), in, not_in
 - 값 정규화: 금액은 원 단위 숫자(10억 → 1000000000, 5천만 원 → 50000000), 업력·나이는 년, 인원은 명.
   unit 칸에 won / year / person. "3년 이내" → lte 3, "만 39세 이하" → founder_age lte 39.
 - region 값은 시도 표준명 배열: 서울 부산 대구 인천 광주 대전 울산 세종 경기 강원 충북 충남 전북 전남
-  경북 경남 제주 (전국이면 "전국").
+  경북 경남 제주 (전국이면 "전국"). 시군구까지 정한 조건은 "시도 시군구"로 적는다
+  (예: "경주시 소재" → ["경북 경주시"], "대구 동구 관내" → ["대구 동구"]). 시·군·자치구 이름 그대로.
+- 사업장이 아니라 대표자 주소("주민등록상 주소지가 경주시")는 field=founder_region, 값 형식은 region과 같다.
+- 한 문장·표 칸에 비교할 수 있는 조건이 여러 개면 조건마다 나눈다. custom으로 뭉치지 않는다.
+  예) "19세 이상 ~ 39세 이하 청년, 주민등록상 주소지가 경주시" → founder_age between [19, 39]와
+  founder_region in ["경북 경주시"] 두 조건.
+- company_size 값 배열 (해당하는 범주 모두): micro(소상공인) small(소기업) medium(중기업)
+  midsize(중견기업) large(대기업). "중소기업" → ["micro","small","medium"], "소상공인" → ["micro"],
+  "중소·중견기업" → ["micro","small","medium","midsize"]. op는 in 또는 not_in.
 - industry 값은 한국표준산업분류 대분류 코드 배열 (A 농림어업, C 제조업, F 건설업, G 도소매업,
   I 숙박음식점업, J 정보통신업, M 전문과학기술서비스업 …). 대분류로 바꿀 수 없으면 field=custom,
   qualitative=true.

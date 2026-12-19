@@ -151,6 +151,8 @@ const FIELD_LABEL: Record<string, string> = {
   industry: "업종",
   business_status: "영업 상태",
   is_pre_founder: "예비창업자",
+  company_size: "기업 규모",
+  founder_region: "대표자 주소",
   custom: "기타",
 };
 
@@ -178,7 +180,17 @@ const VALUE_LABEL: Record<string, string> = {
   social: "사회적기업",
   female: "여성",
   male: "남성",
+  micro: "소상공인",
+  small: "소기업",
+  medium: "중기업",
+  midsize: "중견기업",
+  large: "대기업",
 };
+
+/** 저장 코드의 사람용 이름 (영업 상태·기업 규모·인증 등). 모르는 값은 그대로 */
+export function valueLabel(v: string): string {
+  return VALUE_LABEL[v] ?? v;
+}
 
 const OP_TEXT: Record<string, string> = { lte: "이하", gte: "이상", eq: "", neq: "아님", in: "", not_in: "제외" };
 
@@ -191,7 +203,7 @@ function valueText(field: string, v: unknown, unit: string | null | undefined): 
     if (unit === "person" || field === "employee_count") return `${v}명`;
     return `${v}`;
   }
-  if (typeof v === "string") return VALUE_LABEL[v] ?? v;
+  if (typeof v === "string") return valueLabel(v);
   return "";
 }
 

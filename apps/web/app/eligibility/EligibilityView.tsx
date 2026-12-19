@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import { Badge, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge, useToast } from "@/components/ui";
 import { ApiError } from "@/lib/api";
-import { analysisApi, evidenceRef, fetchNotice } from "@/lib/analysis";
+import { analysisApi, evidenceRef, fetchNotice, valueLabel } from "@/lib/analysis";
 import {
   companyValueText,
   countByStatus,
@@ -425,7 +425,7 @@ function QuestionInput({ id, q }: { id: string; q: QuestionItem }) {
         </option>
         {q.options.map((o) => (
           <option key={o} value={o}>
-            {o}
+            {valueLabel(o)}
           </option>
         ))}
       </select>

@@ -10,7 +10,7 @@ from datetime import date
 from typing import Any
 
 from eligibility.aggregate import best, preferences, template_variant, worst
-from eligibility.compare import company_value, matches
+from eligibility.compare import AREA_FIELDS, company_value, rule_applies
 from eligibility.refdate import LABELS, reference_date
 from eligibility.remedy import plan_key, remedy
 from schemas.analysis_v1 import AnnouncementAnalysisRow, Rule, RuleGroup
@@ -23,7 +23,14 @@ from schemas.eligibility import (
     QuestionItem,
     ReferenceDateOut,
 )
-from shared.ksic import BUSINESS_STATUS, EXTRA_FIELDS, KSIC_SECTIONS, REGIONS
+from shared.ksic import (
+    BUSINESS_STATUS,
+    COMPANY_SIZES,
+    EXTRA_FIELDS,
+    KSIC_SECTIONS,
+    REGIONS,
+)
+from shared.sigungu import SIGUNGU
 
 # 고정 필드 → (company_profiles 컬럼, 질문, 입력 형식, 선택지)
 _COLUMN_QUESTIONS: dict[str, tuple[str, str, str, list[str] | None]] = {
@@ -45,6 +52,22 @@ _COLUMN_QUESTIONS: dict[str, tuple[str, str, str, list[str] | None]] = {
         list(BUSINESS_STATUS),
     ),
     "is_pre_founder": ("is_pre_founder", "예비창업자(사업자 등록 전)인가요?", "boolean", None),
+    "company_size": (
+        "company_size",
+        "기업 규모는 어떻게 되나요? (해당하는 가장 작은 범주)",
+        "select",
+        list(COMPANY_SIZES),
+    ),
+    "founder_region": (
+        "founder_region",
+        "대표자 주민등록상 주소(시도)는 어디인가요?",
+        "select",
+        list(REGIONS),
+    ),
+}
+_SIGUNGU_QUESTIONS = {
+    "region": ("region_sigungu", "사업장 소재지 시군구는 어디인가요?"),
+    "founder_region": ("founder_sigungu", "대표자 주민등록상 주소 시군구는 어디인가요?"),
 }
 _EXTRA_INPUT = {
     "boolean": "boolean",
@@ -55,8 +78,18 @@ _EXTRA_INPUT = {
 }
 
 
-def question_for(rule: Rule) -> Question:
-    """정보가 없을 때 무엇을 어디에 물을지 (FR-ELG-06, TRD 4-5 추가 질문 표)."""
+def question_for(rule: Rule, company: dict[str, Any] | None = None) -> Question:
+    """정보가 없을 때 무엇을 어디에 물을지 (FR-ELG-06, TRD 4-5 추가 질문 표).
+
+    지역은 시도를 알고 시군구만 모를 때 그 시도의 시군구 목록으로 묻는다.
+    """
+    if rule.field in AREA_FIELDS:
+        sido = (company or {}).get(AREA_FIELDS[rule.field][0])
+        if sido and SIGUNGU.get(sido):
+            col, label = _SIGUNGU_QUESTIONS[rule.field]
+            return Question(
+                target="column", key=col, label=label, input="select", options=list(SIGUNGU[sido])
+            )
     if rule.field in _COLUMN_QUESTIONS:
         col, label, kind, options = _COLUMN_QUESTIONS[rule.field]
         return Question(target="column", key=col, label=label, input=kind, options=options)  # type: ignore[arg-type]
@@ -120,14 +153,14 @@ def evaluate_rule(
         return Condition(**base, status="unknown", reason="ambiguous")  # TC-ELG-05
     else:
         value = company_value(rule, company, on)
-        applies = matches(rule.op, value, rule.value)
+        applies = rule_applies(rule, value)
         if applies is None:  # 모르면 판단 불가 + 질문 (NFR-ELG-03)
             return Condition(
                 **base,
                 company_value=value,
                 status="unknown",
                 reason="missing_info",
-                question=question_for(rule),
+                question=question_for(rule, company),
             )
 
     ok = applies if rule.kind == "eligibility" else not applies  # 제외 조건은 해당하면 불충족

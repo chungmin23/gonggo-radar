@@ -6,7 +6,7 @@ import asyncio
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from auth.deps import CurrentUserDep
 from eligibility.service import (
@@ -18,7 +18,15 @@ from eligibility.service import (
 )
 from schemas.eligibility import EligibilityRequest, EligibilityResponse
 from shared.db import get_db
-from shared.ksic import BUSINESS_STATUS, EXTRA_FIELDS, KSIC_SECTIONS, REGIONS
+from shared.ksic import (
+    BUSINESS_STATUS,
+    COMPANY_SIZES,
+    EXTRA_FIELDS,
+    KSIC_SECTIONS,
+    REGIONS,
+    valid_sigungu,
+)
+from shared.sigungu import SIGUNGU
 
 router = APIRouter(tags=["eligibility"])
 
@@ -72,6 +80,10 @@ class PreviewProfile(BaseModel):
     business_status: str | None = None
     is_registered: bool | None = None
     region: str | None = None
+    region_sigungu: str | None = None
+    founder_region: str | None = None
+    founder_sigungu: str | None = None
+    company_size: str | None = None
     annual_revenue: int | None = Field(default=None, ge=0)
     employee_count: int | None = Field(default=None, ge=0)
     industry_ksic: str | None = None
@@ -80,7 +92,7 @@ class PreviewProfile(BaseModel):
     answers: dict[str, Any] = Field(default_factory=dict)
 
     # DB check 제약과 같은 검사 (API_SPEC 8-2: check 제약에 걸리는 값은 400)
-    @field_validator("region")
+    @field_validator("region", "founder_region")
     @classmethod
     def _region(cls, v: str | None) -> str | None:
         if v is not None and v not in REGIONS:
@@ -100,6 +112,21 @@ class PreviewProfile(BaseModel):
         if v is not None and v not in BUSINESS_STATUS:
             raise ValueError("영업 상태 값이 올바르지 않습니다")
         return v
+
+    @field_validator("company_size")
+    @classmethod
+    def _size(cls, v: str | None) -> str | None:
+        if v is not None and v not in COMPANY_SIZES:
+            raise ValueError("기업 규모 값이 올바르지 않습니다")
+        return v
+
+    @model_validator(mode="after")
+    def _sigungu(self) -> PreviewProfile:
+        if not valid_sigungu(self.region, self.region_sigungu):
+            raise ValueError("소재지 시군구가 시도와 맞지 않습니다")
+        if not valid_sigungu(self.founder_region, self.founder_sigungu):
+            raise ValueError("대표자 주소 시군구가 시도와 맞지 않습니다")
+        return self
 
 
 class PreviewRequest(BaseModel):
@@ -143,6 +170,8 @@ class ExtraFieldOption(BaseModel):
 class CompanyOptions(BaseModel):
     industry_ksic: list[KsicOption]
     region: list[str]
+    sigungu: dict[str, list[str]]  # 시도 → 시군구 (region_sigungu·founder_sigungu 선택지)
+    company_size: list[Option]
     business_status: list[Option]
     extra_fields: list[ExtraFieldOption]
 
@@ -152,6 +181,8 @@ async def company_options(_: CurrentUserDep) -> CompanyOptions:
     return CompanyOptions(
         industry_ksic=[KsicOption(code=c, label=label) for c, label in KSIC_SECTIONS.items()],
         region=list(REGIONS),
+        sigungu={sido: list(names) for sido, names in SIGUNGU.items()},
+        company_size=[Option(value=k, label=v) for k, v in COMPANY_SIZES.items()],
         business_status=[Option(value=k, label=v) for k, v in BUSINESS_STATUS.items()],
         extra_fields=[
             ExtraFieldOption(key=k, label=s["label"], type=s["type"], options=s.get("options"))

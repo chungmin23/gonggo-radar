@@ -550,8 +550,10 @@ status = done, finished_at
    eligibility_rules.reference_date: date → 그 날짜 / notice_date → apply_start
    없음 → apply_end → 없으면 오늘(KST).   응답에 { value, source } 표시
 ② 조건별 비교 (트리 순회, AND/OR 1단계)
-   field ∈ 고정 8개      → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,
+   field ∈ 고정 10개     → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,
                            예비창업자의 영업 상태는 "개업 전": 휴·폐업 제외엔 해당 안 함, 영업 중 요구는 불충족)
+   region·founder_region → "시도" 또는 "시도 시군구" 비교. 시도 다르면 불충족,
+                           조건이 시군구까지인데 기업 시군구 모름 → 판단 불가 (질문은 그 시도의 시군구 목록)
    field = custom
      custom_key 있음    → extra_fields[custom_key]로 코드 비교
      qualitative       → ④로 (상태 판단 불가, reason = qualitative)
@@ -583,7 +585,7 @@ status = done, finished_at
 **추가 질문 답변 저장 (웹 → Supabase 직접)**
 | 질문 대상 | 저장 위치 | 다른 공고 재사용 |
 |---|---|---|
-| 고정 필드 (매출 등) | 해당 컬럼 | ✅ |
+| 고정 필드 (매출·기업 규모·시군구 등) | 해당 컬럼 | ✅ |
 | 정해진 키 custom (체납 등) | `extra_fields[key]` | ✅ |
 | 보완 계획 (이전 예정 등) | `planned_changes[]` | ✅ |
 | 키 없는 custom | `answers[announcement_id][rule_id]` | ❌ (그 공고만) |

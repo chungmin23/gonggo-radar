@@ -76,7 +76,7 @@
 | GET | `/v1/announcements/{id}/analysis/state` | 공고 상세의 AI 분석 칸 상태 | 사용자 토큰 | 웹 | FR-ANA-01, 02, 12, 19 |
 | POST | `/v1/eligibility` | 자격 판정 (저장된 기업) | 사용자 토큰 | 웹 | FR-ELG-01~13 |
 | POST | `/v1/eligibility/preview` | 저장 전 값으로 예상 판정 (코드만) | 사용자 토큰 | 웹 (기업 입력 화면) | FR-ELG-14 |
-| GET | `/v1/companies/options` | 기업 입력 선택지 (KSIC 대분류, 지역, 정해진 키) | 사용자 토큰 | 웹 | FR-CO-02 |
+| GET | `/v1/companies/options` | 기업 입력 선택지 (KSIC 대분류, 지역·시군구, 기업 규모, 정해진 키) | 사용자 토큰 | 웹 | FR-CO-02 |
 | GET | `/v1/search/filters` | 필터 선택지 (분야·지역·출처) | 사용자 토큰 | 웹 | FR-SRC-04 |
 | GET | `/v1/plans/prepare` | 계획서 준비 정보 (양식·빠진 입력·자격 결과) | 사용자 토큰 | 웹 | FR-PLN-01, 02, 19, 20 |
 | POST | `/v1/plans` | 계획서 생성 요청 | 사용자 토큰 | 웹 | FR-PLN-03~09, 16, 21 |
@@ -516,6 +516,8 @@ supabase.from('announcement_analysis')
 {
   "industry_ksic": [ { "code": "A", "label": "농업, 임업 및 어업" }, { "code": "C", "label": "제조업" }, { "code": "J", "label": "정보통신업" } ],
   "region": ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"],
+  "sigungu": { "서울": ["종로구", "중구", "…"], "경북": ["포항시", "경주시", "…"], "세종": [] },
+  "company_size": [ { "value": "micro", "label": "소상공인" }, { "value": "small", "label": "소기업" }, { "value": "medium", "label": "중기업" }, { "value": "midsize", "label": "중견기업" }, { "value": "large", "label": "대기업" } ],
   "business_status": [ { "value": "operating", "label": "영업 중" }, { "value": "suspended", "label": "휴업" }, { "value": "closed", "label": "폐업" } ],
   "extra_fields": [
     { "key": "tax_delinquent", "label": "국세·지방세 체납 여부", "type": "boolean" },
@@ -523,7 +525,8 @@ supabase.from('announcement_analysis')
   ]
 }
 ```
-(예시는 일부만 표시. 전체 목록은 DATA_MODEL 부록 C, 6-8)
+(예시는 일부만 표시. 전체 목록은 DATA_MODEL 부록 B-1·C, 3-9, 6-8)
+- `sigungu`는 `region_sigungu`(소재지)·`founder_sigungu`(대표자 주소) 선택지입니다. 시도를 먼저 고른 뒤 그 시도의 목록을 보여 줍니다.
 
 ## 8. 자격 판정
 
@@ -587,7 +590,7 @@ supabase.from('announcement_analysis')
 | 필드 | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | `announcement_id` | bigint | ✅ | 현재 보고 있는 공고 |
-| `profile` | object | ✅ | `company_profiles`와 같은 형식 (저장 전 값). `id`·`owner_id` 무시 |
+| `profile` | object | ✅ | `company_profiles`와 같은 형식 (저장 전 값). `id`·`owner_id` 무시. 시군구는 같은 행의 시도에 속해야 함 (아니면 400) |
 
 **응답 200:** 8-1과 같은 형식. 정성 조건은 `opinion: null`, `warnings: ["opinion_after_save"]`.
 

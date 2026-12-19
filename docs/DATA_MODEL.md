@@ -442,6 +442,10 @@ erDiagram
 | `business_status` | text | ✅ | | `operating` / `suspended` / `closed` |
 | `is_registered` | boolean | ✅ | | 사업자 등록 여부 |
 | `region` | text | ✅ | | 소재지 표준 시도명 (부록 B) |
+| `region_sigungu` | text | ✅ | | 소재지 시군구 (부록 B-1, `region`의 시군구여야 함). 세종은 없음 ⏳ |
+| `founder_region` | text | ✅ | | 대표자 주민등록상 주소 시도 (부록 B). 개인정보라 시군구까지만 받음 ⏳ |
+| `founder_sigungu` | text | ✅ | | 대표자 주소 시군구 (부록 B-1) ⏳ |
+| `company_size` | text | ✅ | | 기업 규모 `micro`(소상공인) / `small`(소기업) / `medium`(중기업) / `midsize`(중견기업) / `large`(대기업). 해당하는 가장 작은 범주 하나 ⏳ |
 | `annual_revenue` | bigint | ✅ | | 연매출 (원) |
 | `employee_count` | int | ✅ | | 직원 수 (명) |
 | `industry_ksic` | text | ✅ | | KSIC 대분류 코드 `A`~`U` (부록 C) |
@@ -453,6 +457,7 @@ erDiagram
 | `created_at` / `updated_at` | timestamptz | ❌ | `now()` | `updated_at`은 LLM 의견 캐시 무효화 기준 |
 - 빈 값은 null(모름)입니다. `false`·`0`을 기본값으로 넣지 않습니다.
 - 샘플(A사·B사)은 마이그레이션 시드로 넣습니다 (`owner_id = null`).
+- ⏳ 표시 컬럼은 2026-12-19 판정·선택지 API에 먼저 반영했고, 마이그레이션(check 제약 포함)·시드·기업 관리 화면은 A가 추가합니다. 컬럼이 생기기 전에는 값이 없어 해당 조건은 "판단 불가"로 나옵니다 (근거: `eval/company-fields.md`).
 
 ### 3-9-1. `eligibility_opinions` — 정성 조건 LLM 의견 캐시 (기업·공고·조건당 1행)
 | 컬럼 | 타입 | NULL | 설명 |
@@ -699,7 +704,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ```
 | 항목 | 값 |
 |---|---|
-| `field` | `business_age_years` / `region` / `annual_revenue` / `employee_count` / `founder_age` / `industry` / `business_status` / `is_pre_founder` / `custom` |
+| `field` | `business_age_years` / `region` / `annual_revenue` / `employee_count` / `founder_age` / `industry` / `business_status` / `is_pre_founder` / `company_size` / `founder_region` / `custom` |
 | `op` | `eq` / `neq` / `lte` / `gte` / `between` / `in` / `not_in` |
 | `unit` | `won` / `person` / `year` (값은 이 단위로 정규화된 숫자) |
 | `kind` | `eligibility`(만족해야 함) / `exclusion`(해당하면 불충족) |
@@ -708,6 +713,8 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 | `remediation.deadline_type` | `date` / `before_deadline` / `before_agreement` / `text` |
 | `reference_date.type` | `date` / `notice_date` / `deadline` / `agreement_date` / `not_found` |
 - `industry` 조건의 `value`는 KSIC 대분류 코드 배열. 대분류로 바꾸지 못하면 `field = custom`, `qualitative = true`.
+- `region`·`founder_region` 조건의 `value`는 `"시도"` 또는 `"시도 시군구"` 배열 (예: `["경북 경주시"]`, 부록 B-1). 시군구까지 정한 조건은 기업 시군구를 모르면 판단 불가, 시도가 다르면 불충족. `founder_region`은 사업장이 아닌 대표자 주민등록상 주소.
+- `company_size` 조건의 `value`는 해당 범주 배열 (`in`/`not_in`): 중소기업 = `["micro","small","medium"]`, 소상공인 = `["micro"]`, 중소·중견 = `+ "midsize"`.
 - 중첩은 `root` 아래 1단계까지 (`items` 안의 `{id, op, rules}`). 그룹 `id`(예: `g1`)는 판정 응답(API_SPEC 8-1)의 `groups[].id`·`conditions[].group`과 연결됩니다.
 
 ### 6-8. `company_profiles.extra_fields`·`planned_changes`
@@ -726,6 +733,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 // planned_changes — 보완 계획
 [ { "field": "region", "value": "서울", "by": "2027-02-28" } ]
 ```
+- 지역 계획(`region`·`founder_region`)의 `value`는 `"서울"` 또는 `"경북 경주시"`처럼 시도·시군구를 함께 적습니다.
 
 ---
 
@@ -896,6 +904,13 @@ adopt_section_version(p_plan_id bigint, p_section_key text, p_version int) retur
 | 기업마당 `hashtags` | 쉼표로 나눈 값 중 시도명만 남김. `전남광주`·`전남광주통합특별시` → `전남`, `광주`. 정식 명칭(`경상남도`, `강원특별자치도`, `대구광역시` 등)도 짧은 이름으로 바꿔 인정 (2026-12-19 실제 응답에서 확인, `eval/region-check.md`) |
 | K-Startup `supt_regin` | 그대로 사용 (`전국` 포함) |
 | 공통 | 17개 시도(서울·부산·대구·인천·광주·대전·울산·세종·경기·강원·충북·충남·전북·전남·경북·경남·제주)가 모두 있으면 `{전국}` 하나로 저장 |
+
+### 부록 B-1. 시군구 (`region_sigungu`·`founder_sigungu`, 조건 값의 시군구)
+- 표: `apps/api/shared/sigungu.py` (17개 시도별 시·군·자치구 229개). 손으로 고치지 않고 `apps/api/scripts/gen_sigungu.py`로 다시 만듭니다.
+- 출처: 행정표준코드관리시스템 법정동코드 전체자료 (2026-11-25 기준, 폐지 행 제외).
+- 일반구(예: 수원시 장안구)는 상위 시(수원시)로 봅니다. 세종은 시군구가 없습니다.
+- 원자료에는 광주·전남이 `전남광주통합특별시` 하나로 되어 있습니다. 17개 시도 표준을 유지하려고 하위 시군구를 옛 광주광역시(5개 구)·전라남도(22개 시군) 소속으로 나눴습니다.
+- 원문 표기 정규화: `경상북도 경주시` → `경북 경주시`, `경주시`·`경주` → `경북 경주시`(전국에서 하나일 때만), `중구`처럼 여러 시도에 있으면 모름 (`shared/ksic.py` `normalize_area`).
 
 ## 부록 C. KSIC 대분류 (`industry_ksic`)
 

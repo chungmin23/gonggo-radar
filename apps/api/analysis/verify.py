@@ -19,11 +19,12 @@ from analysis.parsers.pdf import PAGE_MARK
 from analysis.segment import FileDoc
 from shared.ksic import (
     BUSINESS_STATUS,
+    COMPANY_SIZES,
     EXTRA_FIELDS,
     KSIC_SECTIONS,
     NATIONWIDE,
     REGIONS,
-    normalize_region,
+    normalize_area,
 )
 
 _DROP = re.compile(r"[\s|¦]+")
@@ -279,7 +280,7 @@ def _check_region(rule: dict) -> None:
     for raw in _as_list(rule.get("value")):
         if not isinstance(raw, str):
             raise _Invalid("지역 값")
-        n = normalize_region(raw)
+        n = normalize_area(raw)  # '시도' 또는 '시도 시군구'
         if n is None:
             raise _Invalid(f"모르는 지역 {raw}")
         names.extend(REGIONS if n == NATIONWIDE else [n])
@@ -326,8 +327,10 @@ def _validate(rule: dict) -> None:
     f = rule["field"]
     if f in _NUMERIC_UNITS:
         _check_numeric(rule)
-    elif f == "region":
+    elif f in ("region", "founder_region"):
         _check_region(rule)
+    elif f == "company_size":
+        _check_codes(rule, set(COMPANY_SIZES), "기업 규모")
     elif f == "industry":
         _check_codes(rule, set(KSIC_SECTIONS), "업종")
     elif f == "business_status":

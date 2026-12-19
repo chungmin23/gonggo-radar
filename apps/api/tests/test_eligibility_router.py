@@ -175,6 +175,10 @@ def test_preview_uses_unsaved_values_without_writes(api):
         {"industry_ksic": "Z"},
         {"annual_revenue": -1},
         {"business_status": "open"},
+        {"company_size": "small_business"},
+        {"region": "대구", "region_sigungu": "경주시"},  # 시도와 맞지 않는 시군구
+        {"region_sigungu": "동구"},  # 시도 없이 시군구
+        {"founder_region": "Seoul"},
     ],
 )
 def test_preview_rejects_values_db_would_reject(api, bad):
@@ -187,6 +191,17 @@ def test_company_options(api):
     assert {"code": "J", "label": "정보통신업"} in body["industry_ksic"]
     assert len(body["region"]) == 17
     assert {e["key"] for e in body["extra_fields"]} >= {"tax_delinquent", "certifications"}
+    assert body["sigungu"]["경북"][:2] == ["포항시", "경주시"] and body["sigungu"]["세종"] == []
+    assert {"value": "micro", "label": "소상공인"} in body["company_size"]
+
+
+def test_preview_accepts_new_company_fields(api):
+    profile = {**A_SA, "region": "대구", "region_sigungu": "동구", "company_size": "micro"}
+    profile |= {"founder_region": "경북", "founder_sigungu": "경주시"}
+    r = api(FakeRepo()).post(
+        "/v1/eligibility/preview", json={"announcement_id": 1, "profile": profile}
+    )
+    assert r.status_code == 200
 
 
 def test_requires_token():
