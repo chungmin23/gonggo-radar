@@ -18,3 +18,8 @@ export function Button({ variant, size, className, type = "button", ...props }: 
 export function ButtonLink({ variant, size, className, ...props }: Common & ComponentProps<typeof Link>) {
   return <Link className={cls({ variant, size }, className)} {...props} />;
 }
+
+/** 버튼 모양의 외부 링크 (원문 보기 등). 새 탭으로 열고 opener를 끊습니다. */
+export function ButtonAnchor({ variant, size, className, ...props }: Common & Omit<ComponentProps<"a">, "target" | "rel">) {
+  return <a className={cls({ variant, size }, className)} target="_blank" rel="noopener noreferrer" {...props} />;
+}
