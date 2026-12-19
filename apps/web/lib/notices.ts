@@ -5,10 +5,18 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export type NoticeRow = Pick<
   Notice,
-  "id" | "source" | "title" | "category_std" | "organization" | "region" | "apply_end" | "apply_period_text" | "first_seen_at"
+  "id" | "source" | "title" | "category_std" | "organization" | "region" | "apply_start" | "apply_end" | "apply_period_text" | "first_seen_at"
 >;
 
-const ROW_COLUMNS = "id, source, title, category_std, organization, region, apply_end, apply_period_text, first_seen_at";
+const ROW_COLUMNS = "id, source, title, category_std, organization, region, apply_start, apply_end, apply_period_text, first_seen_at";
+
+/** 목록에 보인 공고 중 분석이 끝난 공고 id (announcement_analysis 공개 읽기). 카드에 "분석 완료"·"AI 분석 요청"을 나눠 보여 줍니다. */
+export async function analyzedIds(ids: number[]): Promise<Set<number>> {
+  if (!ids.length) return new Set();
+  const { data, error } = await getSupabaseBrowserClient().from("announcement_analysis").select("announcement_id").in("announcement_id", ids);
+  if (error) throw error;
+  return new Set((data ?? []).map((r: { announcement_id: number }) => r.announcement_id));
+}
 
 // ---- 목록 모드 필터 (API_SPEC 4-1 filters, 4-2 선택지) ----
 // GET /v1/search/filters가 생기면 그 값으로 바꿉니다. 지금은 4-2 응답 예시와 같은 값

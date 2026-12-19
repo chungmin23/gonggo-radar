@@ -1,9 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { NoticeCard, noticeListClass } from "@/components/NoticeCard";
+import { useSelectedCompany } from "@/components/CompanyContext";
+import { NoticeCard, noticeListClass, type CardAnalysis } from "@/components/NoticeCard";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
+import { ApiError } from "@/lib/api";
+import { analysisApi } from "@/lib/analysis";
 import {
+  analyzedIds,
   browseNotices,
   CATEGORY_OPTIONS,
   DEFAULT_FILTERS,
@@ -13,6 +18,7 @@ import {
   type NoticeFilters,
   type NoticeRow,
 } from "@/lib/notices";
+import { useRequestToast } from "../notices/AnalysisParts";
 import s from "./search.module.css";
 
 /** 공고 목록 — 질문 없이 필터만, 마감 임박순 (FR-SRC-01·02). 질문 검색은 검색 API(4-1)가 생기면 이 위에 붙습니다. */
@@ -22,6 +28,53 @@ export function NoticeList() {
   const [total, setTotal] = useState(0);
   const [error, setError] = useState(false);
   const [more, setMore] = useState(false);
+  const [analysis, setAnalysis] = useState<Record<number, CardAnalysis>>({});
+  const [requesting, setRequesting] = useState<number | null>(null);
+  const { selected } = useSelectedCompany();
+  const notify = useRequestToast();
+  const router = useRouter();
+
+  // 보이는 기업마당 공고 중 분석이 끝난 공고를 찾고, 그 공고만 고른 기업 판정(코드 판정)을 붙입니다
+  useEffect(() => {
+    if (!rows) return;
+    let cancelled = false;
+    const ids = rows.filter((r) => r.source === "bizinfo").map((r) => r.id);
+    const companyId = selected?.id;
+    analyzedIds(ids)
+      .then(async (done) => {
+        const overall = await Promise.all(
+          [...done].map((id) =>
+            companyId
+              ? analysisApi
+                  .state(id, companyId)
+                  .then((st) => [id, st.eligibility_overall ?? null] as const)
+                  .catch(() => [id, null] as const)
+              : ([id, null] as const),
+          ),
+        );
+        const byId = Object.fromEntries(overall);
+        if (!cancelled)
+          setAnalysis(Object.fromEntries(ids.map((id) => [id, { done: done.has(id), overall: byId[id] as CardAnalysis["overall"] }])));
+      })
+      .catch(() => !cancelled && setAnalysis(Object.fromEntries(ids.map((id) => [id, { done: false }]))));
+    return () => {
+      cancelled = true;
+    };
+  }, [rows, selected?.id]);
+
+  const request = async (id: number) => {
+    setRequesting(id);
+    let result: { joined: boolean } | ApiError;
+    try {
+      result = { joined: !!(await analysisApi.request(id)).joined };
+    } catch (e) {
+      result = e instanceof ApiError ? e : new ApiError(0, "NETWORK", "네트워크를 확인해 주세요.");
+    }
+    notify(result);
+    setRequesting(null);
+    // 요청하면 진행 상황을 볼 수 있게 분석 화면으로 (prototype과 같게)
+    if (!(result instanceof ApiError)) router.push(`/notices/${id}/analysis`);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -126,7 +179,14 @@ export function NoticeList() {
               </p>
               <ul className={noticeListClass} aria-label="공고 목록">
                 {rows.map((row) => (
-                  <NoticeCard key={row.id} row={row} />
+                  <NoticeCard
+                    key={row.id}
+                    row={row}
+                    analysis={analysis[row.id]}
+                    companyName={selected?.name}
+                    onRequest={() => request(row.id)}
+                    requesting={requesting === row.id}
+                  />
                 ))}
               </ul>
               {rows.length < total && (

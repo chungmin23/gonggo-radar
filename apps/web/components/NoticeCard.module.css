@@ -14,3 +14,7 @@
 .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted) }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line-2) }
 .grow { flex: 1 }
+.onTop { position: relative; z-index: 1 }
+.dark { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--dark); background: var(--dark); color: var(--on-dark); font-size: 13px; font-weight: 600; white-space: nowrap }
+.dark:hover { opacity: .9 }
+.dark:disabled { opacity: .45; cursor: not-allowed }
