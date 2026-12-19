@@ -5,11 +5,14 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/AuthGate";
 import s from "./Header.module.css";
 
+// prototype 메뉴 순서·이름. 공고 상세·분석·자격 판정은 "공고 검색" 아래 화면으로 봅니다
 const MENU = [
-  { href: "/search", label: "검색" },
-  { href: "/companies", label: "기업" },
-  { href: "/plans", label: "계획서" },
+  { href: "/search", label: "공고 검색", also: ["/notices", "/eligibility"] },
+  { href: "/plans", label: "사업계획서", also: [] },
+  { href: "/companies", label: "기업 관리", also: [] },
 ];
+
+const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 export function Header() {
   const pathname = usePathname();
@@ -18,7 +21,7 @@ export function Header() {
   return (
     <header className={s.top}>
       <div className={`wrap ${s.row}`}>
-        <Link className={s.brand} href="/">
+        <Link className={s.brand} href="/search">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <circle cx="14" cy="14" r="12" stroke="var(--accent)" strokeWidth="2" />
             <circle cx="14" cy="14" r="7" stroke="var(--accent)" strokeWidth="1.5" opacity=".5" />
@@ -29,7 +32,7 @@ export function Header() {
         </Link>
         <nav className={s.menu} aria-label="주요 메뉴">
           {MENU.map((m) => {
-            const current = pathname === m.href || pathname.startsWith(`${m.href}/`);
+            const current = [m.href, ...m.also].some((h) => under(pathname, h));
             return (
               <Link key={m.href} href={m.href} aria-current={current ? "page" : undefined}>
                 {m.label}

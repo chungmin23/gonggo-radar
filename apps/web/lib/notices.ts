@@ -10,19 +10,6 @@ export type NoticeRow = Pick<
 
 const ROW_COLUMNS = "id, source, title, category_std, organization, region, apply_end, apply_period_text, first_seen_at";
 
-/** 최근 수집된 공고부터. 다른 출처와 연결된 중복 공고(duplicate_of)는 원본 하나만 보여 줍니다. */
-export async function fetchRecentNotices(limit = 30): Promise<NoticeRow[]> {
-  const { data, error } = await getSupabaseBrowserClient()
-    .from("announcements")
-    .select(ROW_COLUMNS)
-    .is("duplicate_of", null)
-    .order("first_seen_at", { ascending: false })
-    .order("id", { ascending: false })
-    .limit(limit);
-  if (error) throw error;
-  return (data ?? []) as NoticeRow[];
-}
-
 // ---- 목록 모드 필터 (API_SPEC 4-1 filters, 4-2 선택지) ----
 // GET /v1/search/filters가 생기면 그 값으로 바꿉니다. 지금은 4-2 응답 예시와 같은 값
 
