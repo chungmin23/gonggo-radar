@@ -12,7 +12,14 @@ from analysis.pipeline import PipelineDeps, run_job
 from analysis.prompts import PROMPT_VERSION
 from analysis.segment import FileDoc, segment_files, split_by_rules
 from analysis.template import decide
-from analysis.verify import TextIndex, VerifyReport, normalize_rules, verify_eligibility
+from analysis.verify import (
+    TextIndex,
+    VerifyReport,
+    count_exclusions,
+    exclusion_cues,
+    normalize_rules,
+    verify_eligibility,
+)
 from schemas.analysis_v1 import (
     AnnouncementAnalysisRow,
     ExtractBasic,
@@ -335,13 +342,20 @@ def test_failed_template_file_blocks_instead_of_default():
 Q_TITLE = "○ (지원금액) 개별 예비 창업자당 최대 10,000천원 이내"
 Q_PRE = "공고일 기준 신청자 명의의 사업자등록 및 법인 설립등기를 하지 않은 자(개인 또는 팀)"
 Q_REGION = "창업 후 최소 1년 이상 서천군 관내 사업장 소재지 유지가 가능한 자"
+Q_EXCL = "국가연구개발사업 참여제한에 해당하는 자"
 
 
 def _ev(fid, quote, line=1):
     return [{"file_id": fid, "line": line, "page": None, "quote": quote}]
 
 
-def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool = False):
+def _responses(
+    fid: int,
+    *,
+    bad_first_eligibility: bool = False,
+    injected: bool = False,
+    no_exclusion_first: bool = False,
+):
     basic = ExtractBasic.model_validate(
         {
             "basic": {
@@ -385,6 +399,14 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
                             **_rule("r2", "서천군 사업장 유지", Q_REGION),
                             "evidence": _ev(fid, Q_REGION),
                         },
+                        {
+                            **_rule("r3", "국가R&D 참여제한", Q_EXCL),
+                            "kind": "exclusion",
+                            "custom_key": "participation_restricted",
+                            "op": "eq",
+                            "value": True,
+                            "evidence": _ev(fid, Q_EXCL),
+                        },
                     ],
                 },
             },
@@ -392,6 +414,8 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
             "conflicts": [],
         }
     )
+    no_exclusion = ExtractEligibility.model_validate(good.model_dump())
+    no_exclusion.eligibility_rules.root.items.pop()  # 제외 조건만 빠진 답
     hallucinated = ExtractEligibility.model_validate(
         {
             **good.model_dump(),
@@ -430,6 +454,8 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
         }
     )
     eligibility = [hallucinated, good] if (bad_first_eligibility or injected) else [good]
+    if no_exclusion_first:
+        eligibility = [no_exclusion, good]
     return {
         "basic": basic,
         "eligibility": eligibility,
@@ -504,7 +530,7 @@ async def test_full_pipeline_stores_verified_analysis():
     assert {c["purpose"] for c in llm.calls} <= {"analysis_extract", "analysis_segment"}
 
     rules = row.eligibility_rules.root.items
-    assert [r.id for r in rules] == ["r1", "r2"]
+    assert [r.id for r in rules] == ["r1", "r2", "r3"]
     assert rules[0].evidence[0].line > 1  # 실제 줄 번호로 바로잡힘
     assert row.basic.value.amount == "최대 10,000천원"
     assert (row.template_source, row.template_ref) == ("default", "psst")
@@ -522,7 +548,46 @@ async def test_invalid_quote_triggers_one_reextract():
     reextract = next(c for c in llm.calls if c["purpose"] == "analysis_reextract")
     assert "자격 조건은 없음" in reextract["messages"][-1]["content"]
     rules = repo.analyses[1]["eligibility_rules"]["root"]["items"]
-    assert [r["text"] for r in rules] == ["예비창업자", "서천군 사업장 유지"]
+    assert [r["text"] for r in rules] == ["예비창업자", "서천군 사업장 유지", "국가R&D 참여제한"]
+
+
+async def test_missing_exclusions_trigger_one_reextract():
+    """N1: 원문에 '신청 제외 대상'이 있는데 제외 조건이 0개 → 그 줄을 알려 주고 1회 다시 뽑는다."""
+    repo, notice, job, handler = _setup()
+    llm = GroupLLM(_responses(notice["id"], no_exclusion_first=True))
+    await run_job(job["id"], _deps(repo, handler, llm))
+    assert llm.count("analysis_reextract") == 1
+    msg = next(c for c in llm.calls if c["purpose"] == "analysis_reextract")["messages"][-1]
+    assert "kind=exclusion" in msg["content"] and "신청 제외 대상" in msg["content"]
+    row = repo.analyses[1]
+    kinds = [r["kind"] for r in row["eligibility_rules"]["root"]["items"]]
+    assert kinds.count("exclusion") == 1 and kinds.count("eligibility") == 2
+    assert "exclusions_missing" not in [w["code"] for w in row["warnings"]]
+
+
+async def test_still_no_exclusions_keeps_first_answer_with_warning():
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"], no_exclusion_first=True)
+    groups["eligibility"] = [groups["eligibility"][0]]  # 다시 뽑아도 제외 조건 없음
+    llm = GroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+    assert llm.count("analysis_reextract") == 1  # 1회만
+    row = repo.analyses[1]
+    assert [r["id"] for r in row["eligibility_rules"]["root"]["items"]] == ["r1", "r2"]
+    assert "exclusions_missing" in [w["code"] for w in row["warnings"]]
+
+
+def test_exclusion_cues_and_count():
+    text = "[5:1] 1. 신청 자격\n[5:2] 누구나\n[5:3] ○ 신청 제외 대상\n[5:4] 휴·폐업 기업"
+    assert exclusion_cues(text) == ["- [5:3] ○ 신청 제외 대상"]
+    assert exclusion_cues("[5:1] 창업보육센터 지정 요건\n[5:2] 전문인력 2명") == []
+    out = {"eligibility_rules": {"root": {"items": [
+        {"kind": "eligibility"},
+        {"id": "g1", "rules": [{"kind": "exclusion"}, {"kind": "eligibility"}]},
+        {"kind": "exclusion"},
+    ]}}}  # fmt: skip
+    assert count_exclusions(out) == 2
+    assert count_exclusions({"eligibility_rules": {"root": None}}) == 0
 
 
 async def test_still_invalid_after_retry_is_dropped_with_warning():

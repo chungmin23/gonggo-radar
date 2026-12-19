@@ -126,6 +126,7 @@ export const WARNING_LABEL: Record<string, string> = {
   evidence_invalid: "근거 확인 실패로 뺀 값",
   rule_normalized: "직접 확인 조건으로 바꾼 조건",
   extract_failed: "추출 실패",
+  exclusions_missing: "제외 조건을 찾지 못함 · 원문 확인",
 };
 
 export const TEMPLATE_SOURCE_LABEL: Record<string, string> = {

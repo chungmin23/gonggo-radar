@@ -34,7 +34,7 @@ from analysis.segment import FileDoc, Segment, segment_files
 from analysis.store import build_row
 from analysis.template import TemplateDecision, decide
 from analysis.unzip import UnsafeZip, safe_unzip
-from analysis.verify import VERIFIERS, TextIndex, VerifyReport
+from analysis.verify import VERIFIERS, TextIndex, VerifyReport, count_exclusions, exclusion_cues
 from llm.client import CallContext
 from schemas.analysis_v1 import AnalysisWarning
 
@@ -371,6 +371,7 @@ async def _extract(
     *,
     extra: str | None = None,
     feedback: str | None = None,
+    note: str | None = None,
 ) -> dict[str, Any] | None:
     inp = state.inputs[group]
     if inp.empty:
@@ -384,6 +385,7 @@ async def _extract(
             state.ctx(PROMPT_VERSION),
             extra=extra,
             feedback=feedback,
+            note=note,
         )
     except Exception as e:  # 형식 오류·호출 실패: 검증 단계에서 1회 다시 추출
         logger.warning("추출 실패 job=%s group=%s: %s", state.job_id, group, e)
@@ -404,7 +406,8 @@ async def step_verify(state: JobState, deps: PipelineDeps) -> None:
         out = state.outputs.get(group)
         report = VerifyReport()
         checked = VERIFIERS[group](out, index, inp.file_ids, report) if out else None
-        if checked is None or report.invalid:
+        retried = checked is None or bool(report.invalid)
+        if retried:
             feedback = "\n".join(report.invalid[:30]) or "- (이전 답의 형식이 맞지 않았다)"
             extra = _criteria_extra(state) if group == "template" else None
             retry = await _extract(state, deps, group, extra=extra, feedback=feedback)
@@ -414,6 +417,8 @@ async def step_verify(state: JobState, deps: PipelineDeps) -> None:
             state.outputs[group] = None
             state.warn("extract_failed", f"{group} 추출 실패 (형식 오류)")
             continue
+        if group == "eligibility" and not retried:  # 재추출은 그룹당 1회까지
+            checked, report = await _recheck_exclusions(state, deps, index, checked, report)
         state.outputs[group] = OUTPUT_MODELS[group].model_validate(checked).model_dump(mode="json")
         if report.dropped:
             state.warn(
@@ -424,6 +429,37 @@ async def step_verify(state: JobState, deps: PipelineDeps) -> None:
         for c in checked.get("conflicts") or []:
             state.warn("file_conflict", c["message"], c.get("file_ids") or [])
         await _db(deps.repo.update_job, state.job_id, {"heartbeat_at": now_iso()})
+
+
+async def _recheck_exclusions(
+    state: JobState, deps: PipelineDeps, index: TextIndex, checked: dict, report: VerifyReport
+) -> tuple[dict, VerifyReport]:
+    """원문에 제외·제한 대상이 있는데 제외 조건이 0개면 1회 다시 뽑는다 (E2E 12/20 N1).
+
+    같은 공고가 실행마다 제외 조건 11개 → 0개로 달라진 일이 있었다. 다시 뽑은 결과에 제외 조건이
+    있을 때만 바꾸고, 그래도 없으면 원래 결과를 두고 경고를 남긴다.
+    """
+    if count_exclusions(checked) > 0:
+        return checked, report
+    inp = state.inputs["eligibility"]
+    cues = exclusion_cues(inp.text)
+    if not cues:
+        return checked, report
+    note = (
+        "원문에 신청 제외·제한 대상이 있는데 이전 답에 kind=exclusion 조건이 하나도 없었다. "
+        "아래 줄을 포함해 제외·제한 대상을 빠짐없이 kind=exclusion 조건으로 넣고, "
+        "신청 자격 조건(kind=eligibility)도 그대로 유지하라.\n" + "\n".join(cues)
+    )
+    retry = await _extract(state, deps, "eligibility", note=note)
+    retry_report = VerifyReport()
+    retried = VERIFIERS["eligibility"](retry, index, inp.file_ids, retry_report) if retry else None
+    if retried is not None and count_exclusions(retried) > 0:
+        return retried, retry_report
+    state.warn(
+        "exclusions_missing",
+        "원문에 신청 제외·제한 대상 표현이 있지만 제외 조건을 찾지 못했습니다. 원문을 확인하세요.",
+    )
+    return checked, report
 
 
 # ---- ⑥ template · ⑦ store ----

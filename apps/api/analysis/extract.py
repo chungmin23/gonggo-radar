@@ -108,7 +108,11 @@ def build_input(group: str, docs: list[FileDoc], include_guideline: bool) -> Gro
 
 
 def messages(
-    group: str, inp: GroupInput, extra: str | None = None, feedback: str | None = None
+    group: str,
+    inp: GroupInput,
+    extra: str | None = None,
+    feedback: str | None = None,
+    note: str | None = None,
 ) -> list[dict[str, Any]]:
     user = f"<document>\n{inp.text}\n</document>"
     if extra:
@@ -118,6 +122,8 @@ def messages(
             "\n\n[다시 추출] 이전 답의 다음 근거가 문서에서 그대로 찾아지지 않았다. "
             "문서에 실제로 있는 줄만 근거로 쓰고, 근거를 찾을 수 없는 값은 빼라.\n" + feedback
         )
+    if note:  # 근거 말고 빠진 내용을 다시 뽑게 할 때 (예: 제외 조건 누락)
+        user += "\n\n[다시 추출] " + note
     return [
         {"role": "system", "content": COMMON + "\n" + GROUP_PROMPTS[group]},
         {"role": "user", "content": user},
@@ -133,11 +139,12 @@ async def extract_group(
     *,
     extra: str | None = None,
     feedback: str | None = None,
+    note: str | None = None,
 ) -> BaseModel:
     return await llm.chat_structured(
-        purpose="analysis_reextract" if feedback else "analysis_extract",
+        purpose="analysis_reextract" if (feedback or note) else "analysis_extract",
         model=model,
-        messages=messages(group, inp, extra, feedback),
+        messages=messages(group, inp, extra, feedback, note),
         response_model=OUTPUT_MODELS[group],
         ctx=ctx,
     )

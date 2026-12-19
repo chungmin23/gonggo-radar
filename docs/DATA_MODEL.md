@@ -666,12 +666,14 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   { "code": "cost_cap_reached", "message": "비용 상한 도달로 제출서류 추출 생략" },
   { "code": "evidence_invalid", "message": "근거를 확인하지 못해 뺀 값: 조건 '…': 근거 확인 실패" },
   { "code": "rule_normalized", "message": "조건 '매출 10억 이하': 금액이 원 단위가 아님 → 직접 확인 조건으로" },
-  { "code": "extract_failed", "message": "template 추출 실패 (형식 오류)" }
+  { "code": "extract_failed", "message": "template 추출 실패 (형식 오류)" },
+  { "code": "exclusions_missing", "message": "원문에 신청 제외·제한 대상 표현이 있지만 제외 조건을 찾지 못했습니다. 원문을 확인하세요." }
 ]
 ```
 - `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값 (FR-ANA-08)
 - `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 또는 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것) (FR-ELG-09)
 - `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
+- `exclusions_missing`: 원문에 "지원 제외·신청 불가·참여 제한" 같은 표현이 있는데 제외 조건이 0개라 1회 다시 뽑았지만 여전히 0개 (처음 결과를 둠)
 
 ### 6-6. Storage
 | 버킷 | 공개 | 경로 | 설명 |

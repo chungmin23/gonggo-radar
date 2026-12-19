@@ -219,6 +219,36 @@ def _keep_rule(rule: dict, index, allowed, report) -> bool:
     return True
 
 
+# ---- 제외 조건 누락 감지 (E2E 12/20 N1) ----
+
+_EXCLUSION_CUE = re.compile(
+    r"(지원|신청|참여|선정)\s*[·ㆍ]?\s*(제외|제한|불가)|제외\s*대상|결격\s*사유|참여\s*제한"
+)
+_LINE_PREFIX = re.compile(r"^\[\d+:\d+\]\s*")
+MAX_CUES = 8
+
+
+def exclusion_cues(text: str) -> list[str]:
+    """추출 입력에서 제외·제한 대상을 말하는 줄 (재추출 안내에 그대로 보여 준다)."""
+    cues = []
+    for line in text.splitlines():
+        body = _LINE_PREFIX.sub("", line).strip()
+        if body and _EXCLUSION_CUE.search(body):
+            cues.append(f"- {line.strip()[:120]}")
+            if len(cues) >= MAX_CUES:
+                break
+    return cues
+
+
+def count_exclusions(out: dict) -> int:
+    root = (out.get("eligibility_rules") or {}).get("root") or {}
+    n = 0
+    for item in root.get("items") or []:
+        for r in item.get("rules", [item]):
+            n += r.get("kind") == "exclusion"
+    return n
+
+
 VERIFIERS = {
     "basic": verify_basic,
     "eligibility": verify_eligibility,

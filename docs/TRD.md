@@ -496,6 +496,8 @@ status = running, started_at
              뒤집힌 조건 바로잡기: 휴·폐업 제외 조건이 휴·폐업을 제외하지 않으면(예: not_in [휴업, 폐업]) in으로,
              체납·참여 제한은 제외 조건 = '참이면 제외', 자격 조건 = '거짓이어야 함'으로 맞춤 (그 밖의 필드는 그대로)
              실패 그룹만 1회 재추출 → 그래도 실패한 값은 버리고 warnings
+             자격 그룹: 원문에 제외·제한 대상 표현이 있는데 제외 조건이 0개면 그 줄을 알려 주고 1회 재추출
+             (재추출은 그룹당 1회까지. 다시 뽑은 결과에 제외 조건이 있을 때만 바꾸고, 없으면 exclusions_missing)
 ⑥ template   designated → guideline → default → blocked
              양식 파일 파싱 실패 → blocked(parse_failed), 기본 양식 자동 적용 안 함
 ⑦ store      announcement_analysis UPSERT (공고당 1행, 덮어쓰기)
