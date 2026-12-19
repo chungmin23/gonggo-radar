@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
-import { Button, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
+import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { statusOf } from "@/lib/status";
@@ -37,32 +37,32 @@ export function AnalysisView({ id }: { id: number }) {
 
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/search">공고 검색</Link> / <Link href={`/notices/${id}`}>공고 상세</Link> / 분석 결과
+      <Link href="/analyzed">분석된 공고</Link> › <Link href={`/notices/${id}`}>공고 상세</Link> › 분석 결과
     </nav>
   );
   const head = notice ? (
     <div className="head">
-      <div className="row">
+      <div className={s.kicker}>
         <span className={`${s.src} ${notice.source === "kstartup" ? s.ks : ""}`}>{SOURCE_LABEL[notice.source]}</span>
-        <span className="note">{notice.category_std}</span>
-        {state && <StatusBadge kind="analysis" value={state.state} />}
-      </div>
-      <PageHeader title={notice.title} />
-      <div className={`row ${s.headInfo}`}>
+        {state && (state.state === "done" ? <Badge tone="ok">✓ 분석 완료</Badge> : <StatusBadge kind="analysis" value={state.state} />)}
         <span>
-          신청{" "}
-          <strong>
-            {notice.apply_start || notice.apply_end
-              ? `${formatDate(notice.apply_start, "")} ~ ${formatDate(notice.apply_end, "")}`.trim()
-              : (notice.apply_period_text ?? "원문 확인")}
-          </strong>{" "}
-          <DDay applyEnd={notice.apply_end} noDateText="" />
+          {[
+            notice.category_std,
+            `신청 ${
+              notice.apply_start || notice.apply_end
+                ? `${formatDate(notice.apply_start, "").slice(5)} ~ ${formatDate(notice.apply_end, "").slice(5)}`
+                : (notice.apply_period_text ?? "원문 확인")
+            }`,
+            notice.ministry,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
-        <span>{[notice.ministry, notice.organization].filter(Boolean).join(" · ")}</span>
         <a href={notice.detail_url} target="_blank" rel="noopener noreferrer">
           원문 보기
         </a>
       </div>
+      <PageHeader title={notice.title} />
     </div>
   ) : (
     <PageHeader title="공고 분석 결과" />
@@ -212,30 +212,35 @@ function VerdictCard({ id }: { id: number }) {
   const name = selected?.name ?? "기업";
   const overall = verdict && verdict.companyId === selected?.id ? verdict.overall : undefined;
   const st = overall ? statusOf("eligibility", overall as "met") : null;
+  const text: Record<string, string> = {
+    met: "모든 조건을 충족해요. 계획서를 만들어 신청을 준비해 보세요.",
+    remediable: "보완할 조건이 있어요. 기한 안에 준비하면 신청할 수 있어요.",
+    unknown: "정보가 부족하거나 사람이 확인할 조건이 있어요. 판정 근거에서 확인해 보세요.",
+    unmet: "극복할 수 없는 조건이 있어요. 계획서는 확인 후 연습용으로만 만들 수 있어요.",
+  };
   return (
-    <Card className={s.verdict} tone={overall === "unmet" ? "no" : "default"} aria-label={`${name} 기준 판정 요약`}>
+    <Card className={s.verdict} aria-label={`${name} 기준 판정 요약`}>
+      <span className={`${s.verdictIcon} ${st ? s[st.tone] : s.gray}`} aria-hidden="true">
+        {overall === "unmet" ? "✕" : overall === "met" ? "✓" : overall === "remediable" ? "!" : "?"}
+      </span>
       <div className={s.verdictL}>
-        <span className="note">{name} 기준 판정 (가장 나쁜 조건 기준)</span>
-        <div className="row" style={{ gap: 12 }}>
-          {overall === undefined ? (
-            <span className="note">판정 확인 중…</span>
-          ) : st ? (
-            <span className={`${s.bigBadge} ${s[st.tone]}`}>{st.label}</span>
-          ) : (
-            <span style={{ color: "var(--ink-2)" }}>판정하지 못했습니다. 자격 판정 화면에서 다시 확인하세요.</span>
-          )}
-        </div>
-        <div className="row">
-          <ButtonLink className={s.outlineDark} href={`/eligibility?announcement_id=${id}`}>
-            판정 근거 자세히
+        <span className="note">{name} 기준 판정 · 가장 나쁜 조건 기준</span>
+        {overall === undefined ? (
+          <span className="note">판정 확인 중…</span>
+        ) : st ? (
+          <strong className={`${s.verdictText} ${s[`${st.tone}Text`]}`}>{st.label}</strong>
+        ) : (
+          <strong className={s.verdictText}>판정 없음</strong>
+        )}
+        <span className={s.verdictDesc}>{overall ? text[overall] : "자격 판정 화면에서 기업을 골라 다시 확인해 보세요."}</span>
+      </div>
+      <div className={s.verdictBtns}>
+        <ButtonLink href={`/eligibility?announcement_id=${id}`}>판정 근거 자세히</ButtonLink>
+        {selected && (
+          <ButtonLink variant="primary" href={`/plans/new?announcement_id=${id}&company_id=${selected.id}`}>
+            사업계획서 만들기
           </ButtonLink>
-          {selected && (
-            <ButtonLink variant="primary" href={`/plans/new?announcement_id=${id}&company_id=${selected.id}`}>
-              사업계획서 만들기
-            </ButtonLink>
-          )}
-        </div>
-        {overall === "unmet" && <p className="note">극복 불가 조건이 있습니다. 계획서는 확인 후 연습용으로만 만들 수 있습니다.</p>}
+        )}
       </div>
     </Card>
   );
