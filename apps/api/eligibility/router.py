@@ -24,6 +24,7 @@ from shared.ksic import (
     EXTRA_FIELDS,
     KSIC_SECTIONS,
     REGIONS,
+    drop_invalid_sigungu,
     valid_sigungu,
 )
 from shared.sigungu import SIGUNGU
@@ -61,6 +62,7 @@ async def judge(
 ) -> EligibilityResponse:
     announcement = await _db(resolve_target, repo, body.announcement_id)
     company = await _db(repo.company, user, body.company_id)  # 내 기업 또는 샘플, 아니면 404
+    company = drop_invalid_sigungu(company)
     analysis = await _db(load_analysis, repo, announcement)
     result = judge_code_only(analysis, announcement, company, body.company_id)
     from eligibility.opinion import attach_opinions
@@ -151,6 +153,19 @@ async def preview(body: PreviewRequest, _: CurrentUserDep, repo: RepoDep) -> Eli
     if any(c.reason == "qualitative" for c in result.conditions):
         result.warnings.append("opinion_after_save")
     return result
+
+
+# ---- 기업 저장 전 검사 (7-3) ----
+
+
+class ValidateResult(BaseModel):
+    ok: bool
+
+
+@router.post("/v1/companies/validate", response_model=ValidateResult)
+async def validate_company(body: PreviewProfile, _: CurrentUserDep) -> ValidateResult:
+    """웹이 Supabase에 저장하기 전에 부른다. DB check가 없는 시군구의 시도 짝도 검사 (400)."""
+    return ValidateResult(ok=True)
 
 
 # ---- 기업 입력 선택지 (7-2) ----
