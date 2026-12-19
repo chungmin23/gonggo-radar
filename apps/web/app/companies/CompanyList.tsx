@@ -1,99 +1,90 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
-import { COMPANY_KIND_LABEL, companyKind, companyOptions, listCompanyRows, type CompanyListRow } from "@/lib/companies";
-import { formatDate } from "@/lib/format";
+import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
+import { ButtonLink, Card, ErrorState, Loading } from "@/components/ui";
+import { COMPANY_KIND_LABEL, companyKind, listCompanyRows, type CompanyListRow } from "@/lib/companies";
 import s from "./companies.module.css";
 
+/**
+ * 기업 관리 화면 틀 (prototype 기업 관리): 제목 · 저장 위치 안내 · 왼쪽 기업 목록 · 오른쪽 내용.
+ * selected는 목록에서 강조할 기업 id, 새 기업 추가 중이면 "new".
+ */
+export function CompanyShell({ selected, head, children }: { selected: number | "new" | null; head: ReactNode; children: ReactNode }) {
+  return (
+    <>
+      {head}
+      <div className={s.warnbox} role="note">
+        <strong>이 브라우저의 익명 계정에 저장됩니다</strong>
+        <span>
+          로그인 없이 발급된 익명 계정 소유로 저장되어 다른 사람에게는 보이지 않습니다. 다른 브라우저나 시크릿 창, 브라우저 데이터를 지운 뒤에는 보이지
+          않습니다.
+        </span>
+        <span>
+          <strong>시연 서비스이므로 실제 개인정보(실명, 실제 매출 등)는 입력하지 마세요.</strong>
+        </span>
+      </div>
+      <div className={s.cols}>
+        <aside className={s.side} aria-label="기업 목록">
+          <CompanyList selected={selected} />
+        </aside>
+        <div className={s.main}>{children}</div>
+      </div>
+    </>
+  );
+}
+
 /** 기업 목록 — 샘플 / 내 사본 / 직접 추가 구분 (FR-CO-01, API_SPEC 7-1). */
-export function CompanyList() {
+function CompanyList({ selected }: { selected: number | "new" | null }) {
   const [rows, setRows] = useState<CompanyListRow[] | null>(null);
   const [error, setError] = useState(false);
-  const [ksic, setKsic] = useState<Record<string, string>>({});
-
-  const load = useCallback(async () => {
-    setError(false);
-    try {
-      setRows(await listCompanyRows());
-    } catch {
-      setError(true);
-    }
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
     listCompanyRows()
       .then((r) => !cancelled && setRows(r))
       .catch(() => !cancelled && setError(true));
-    // 업종 이름은 표시용이라 실패해도 코드만 보여 준다
-    companyOptions()
-      .then((o) => !cancelled && setKsic(Object.fromEntries(o.industry_ksic.map((k) => [k.code, k.label]))))
-      .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const head = (
-    <PageHeader
-      title="기업"
-      lead="자격 판정과 사업계획서에 쓰는 기업 정보입니다. 샘플을 고쳐 저장하면 내 사본이 만들어지고 샘플 원본은 그대로 남습니다."
-    />
-  );
-  if (error)
-    return (
-      <>
-        {head}
-        <ErrorState title="기업 목록을 불러오지 못했습니다" onRetry={load} />
-      </>
-    );
-  if (!rows)
-    return (
-      <>
-        {head}
-        <Loading />
-      </>
-    );
-
-  const copied = new Set(rows.map((r) => r.based_on).filter((v) => v !== null));
+  const copied = new Set(rows?.map((r) => r.based_on).filter((v) => v !== null));
   return (
-    <>
-      {head}
-      <div className={s.actions}>
-        <ButtonLink variant="primary" href="/companies/new">
-          새 기업 추가
-        </ButtonLink>
-        <span className="note">기업명만 있으면 저장할 수 있습니다. 모르는 값은 비워 두세요.</span>
+    <Card>
+      <div className={s.cardHead}>
+        <h2 style={{ fontSize: 16 }}>기업 목록</h2>
+        {rows && <span className="note">{rows.length}곳</span>}
       </div>
-      {rows.length ? (
-        <ul className={s.list} aria-label="기업 목록">
+      {error ? (
+        <ErrorState title="기업 목록을 불러오지 못했습니다" onRetry={() => location.reload()} />
+      ) : !rows ? (
+        <Loading />
+      ) : (
+        <ul className={s.colist}>
           {rows.map((row) => {
             const kind = companyKind(row);
             return (
-              <Card as="li" key={row.id} className={s.item}>
-                <div className="row">
-                  <span className={s.tag}>{COMPANY_KIND_LABEL[kind]}</span>
-                  {kind === "sample" && copied.has(row.id) && <span className="note">내 사본 있음</span>}
-                  <span className={s.grow} />
-                  <ButtonLink size="sm" href={`/companies/${row.id}`}>
-                    {kind === "sample" ? "보기 · 사본으로 수정" : "수정"}
-                  </ButtonLink>
-                </div>
-                <h2>{row.name}</h2>
-                <div className={s.meta}>
-                  <span>{row.is_pre_founder ? "예비창업자" : row.is_pre_founder === false ? "기창업" : "창업 여부 모름"}</span>
-                  <span>소재지 {row.region ?? "모름"}</span>
-                  <span>업종 {row.industry_ksic ? (ksic[row.industry_ksic] ?? row.industry_ksic) : "모름"}</span>
-                  {kind !== "sample" && <span>수정 {formatDate(row.updated_at)}</span>}
-                </div>
-              </Card>
+              <li key={row.id}>
+                <Link href={`/companies/${row.id}`} aria-current={row.id === selected ? "page" : undefined}>
+                  <span className="row" style={{ justifyContent: "space-between", width: "100%" }}>
+                    <strong>{row.name}</strong>
+                    <span className={s.tag}>{COMPANY_KIND_LABEL[kind]}</span>
+                  </span>
+                  <span className="note">
+                    {row.is_pre_founder ? "예비창업자" : row.is_pre_founder === false ? "기창업" : "창업 여부 모름"} · 소재지 {row.region ?? "모름"}
+                    {kind === "sample" && copied.has(row.id) && " · 내 사본 있음"}
+                  </span>
+                </Link>
+              </li>
             );
           })}
         </ul>
-      ) : (
-        <EmptyState title="기업이 없습니다">새 기업을 추가해 주세요.</EmptyState>
       )}
-    </>
+      <ButtonLink variant={selected === "new" ? "primary" : "secondary"} href="/companies/new">
+        + 새 기업 추가
+      </ButtonLink>
+      <p className={s.fine}>샘플은 모두가 함께 보는 공용 데이터입니다. 고치면 내 사본으로 저장되고 원본 샘플은 그대로 남습니다.</p>
+    </Card>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import {
   COMPANY_KIND_LABEL,
@@ -18,6 +18,7 @@ import {
   toCompanyForm,
   type CompanyForm as Form,
 } from "@/lib/companies";
+import { CompanyShell } from "./CompanyList";
 import s from "./companies.module.css";
 
 type Target = { id: number; owner_id: string | null; based_on: number | null };
@@ -53,30 +54,25 @@ export function CompanyForm({ id }: { id: number | null }) {
   const kind: CompanyKind | null = target ? companyKind(target) : null;
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/companies">기업</Link> / {id === null ? "새 기업" : "기업 정보"}
+      <Link href="/companies">기업 관리</Link> / {id === null ? "새 기업" : form.name || "기업 정보"}
     </nav>
   );
-  if (failed)
-    return (
-      <>
-        {crumb}
-        <ErrorState title="기업 정보를 불러오지 못했습니다" onRetry={() => location.reload()} />
-      </>
-    );
-  if (target === undefined || !options)
-    return (
-      <>
-        {crumb}
-        <Loading />
-      </>
-    );
-  if (id !== null && target === null)
-    return (
-      <>
-        {crumb}
-        <EmptyState title="없는 기업입니다">삭제되었거나 볼 수 없는 기업입니다.</EmptyState>
-      </>
-    );
+  const shell = (head: ReactNode, body: ReactNode) => (
+    <CompanyShell
+      selected={id ?? "new"}
+      head={
+        <>
+          {crumb}
+          {head}
+        </>
+      }
+    >
+      {body}
+    </CompanyShell>
+  );
+  if (failed) return shell(null, <ErrorState title="기업 정보를 불러오지 못했습니다" onRetry={() => location.reload()} />);
+  if (target === undefined || !options) return shell(null, <Loading />);
+  if (id !== null && target === null) return shell(null, <EmptyState title="없는 기업입니다">삭제되었거나 볼 수 없는 기업입니다.</EmptyState>);
 
   const set = (key: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -122,40 +118,44 @@ export function CompanyForm({ id }: { id: number | null }) {
     </label>
   );
 
-  return (
+  const head = (
+    <PageHeader
+      title={id === null ? "새 기업 추가" : `${form.name || "기업"} 정보 수정`}
+      lead={
+        kind === "sample"
+          ? "샘플 기업입니다. 고쳐서 저장하면 내 사본이 만들어지고 샘플 원본은 그대로 남습니다."
+          : "자격 판정과 사업계획서는 여기 입력한 정보만 사용합니다. 비워 둔 칸은 “모름”으로 저장되고, 판정에서는 판단 불가가 됩니다."
+      }
+    />
+  );
+  return shell(
+    head,
     <>
-      {crumb}
-      <PageHeader
-        title={id === null ? "새 기업 추가" : form.name || "기업 정보"}
-        lead={
-          kind === "sample"
-            ? "샘플 기업입니다. 고쳐서 저장하면 내 사본이 만들어지고 샘플 원본은 그대로 남습니다."
-            : "모르는 값은 비워 두세요. 비운 값은 판정에서 '판단 불가'로 나오고 추가 질문으로 다시 묻습니다."
-        }
-      />
-      {kind && (
-        <p className="note">
-          <span className={s.tag}>{COMPANY_KIND_LABEL[kind]}</span> 업력·나이는 저장하지 않고 공고의 판단 기준일로 계산합니다.
-        </p>
-      )}
-      <Card>
+      <Card aria-labelledby="h-c1">
+        <div className={s.cardHead}>
+          <h2 id="h-c1">기본 정보</h2>
+          <span className="note">
+            {kind && <span className={s.tag}>{COMPANY_KIND_LABEL[kind]}</span>} 자격 판정 · 코드 비교
+          </span>
+        </div>
         <div className={s.form}>
-          <label className={`${s.field} ${s.wide}`}>
+          <label className={s.field}>
             <span>
-              기업명 <em>(필수)</em>
+              기업명 <em>· 필수</em>
             </span>
-            <input value={form.name} onChange={set("name")} aria-invalid={!!errors.name} maxLength={100} />
+            <input value={form.name} onChange={set("name")} aria-invalid={!!errors.name} maxLength={100} placeholder="예: C사" />
             {errors.name && <span className={s.err}>{errors.name}</span>}
           </label>
-          {tri("is_pre_founder", "예비창업자인가요?")}
-          {tri("is_registered", "사업자 등록을 했나요?")}
+          {tri("is_pre_founder", "예비창업자 여부")}
           <label className={s.field}>
             <span>개업일</span>
             <input type="date" value={form.founded_at} onChange={set("founded_at")} />
+            <span className={s.hint}>업력은 공고 기준일로 계산합니다</span>
           </label>
           <label className={s.field}>
             <span>대표자 생년월일</span>
             <input type="date" value={form.founder_birth} onChange={set("founder_birth")} />
+            <span className={s.hint}>나이는 기준일로 계산합니다</span>
           </label>
           <label className={s.field}>
             <span>영업 상태</span>
@@ -168,8 +168,16 @@ export function CompanyForm({ id }: { id: number | null }) {
               ))}
             </select>
           </label>
+          {tri("is_registered", "사업자 등록")}
+        </div>
+      </Card>
+      <Card aria-labelledby="h-c2">
+        <div className={s.cardHead}>
+          <h2 id="h-c2">규모 · 소재지</h2>
+        </div>
+        <div className={s.form}>
           <label className={s.field}>
-            <span>소재지 (시도)</span>
+            <span>소재지 (본점)</span>
             <select value={form.region} onChange={set("region")}>
               <option value="">모름</option>
               {options.region.map((r) => (
@@ -181,20 +189,24 @@ export function CompanyForm({ id }: { id: number | null }) {
           </label>
           <label className={s.field}>
             <span>
-              연매출 <em>(원)</em>
+              직전년도 매출 <em>· 원</em>
             </span>
-            <input inputMode="numeric" value={form.annual_revenue} onChange={set("annual_revenue")} aria-invalid={!!errors.annual_revenue} placeholder="예: 300000000" />
+            <input
+              inputMode="numeric"
+              value={form.annual_revenue}
+              onChange={set("annual_revenue")}
+              aria-invalid={!!errors.annual_revenue}
+              placeholder="모름 · 매출 없으면 0"
+            />
             {errors.annual_revenue && <span className={s.err}>{errors.annual_revenue}</span>}
           </label>
           <label className={s.field}>
-            <span>
-              직원 수 <em>(명)</em>
-            </span>
-            <input inputMode="numeric" value={form.employee_count} onChange={set("employee_count")} aria-invalid={!!errors.employee_count} />
+            <span>상시근로자 수</span>
+            <input inputMode="numeric" value={form.employee_count} onChange={set("employee_count")} aria-invalid={!!errors.employee_count} placeholder="모름" />
             {errors.employee_count && <span className={s.err}>{errors.employee_count}</span>}
           </label>
           <label className={`${s.field} ${s.wide}`}>
-            <span>업종 (한국표준산업분류 대분류)</span>
+            <span>업종 (KSIC 대분류)</span>
             <select value={form.industry_ksic} onChange={set("industry_ksic")}>
               <option value="">모름</option>
               {options.industry_ksic.map((o) => (
@@ -203,14 +215,19 @@ export function CompanyForm({ id }: { id: number | null }) {
                 </option>
               ))}
             </select>
-          </label>
-          <label className={`${s.field} ${s.wide}`}>
-            <span>
-              사업 아이템 · 업종 설명 <em>(사업계획서에 씀, 판정에는 안 씀)</em>
-            </span>
-            <textarea value={form.industry_text} onChange={set("industry_text")} maxLength={1000} />
+            <span className={s.hint}>자격 판정은 대분류 코드로 비교합니다</span>
           </label>
         </div>
+      </Card>
+      <Card aria-labelledby="h-c3">
+        <div className={s.cardHead}>
+          <h2 id="h-c3">사업 아이템</h2>
+          <span className="note">사업계획서에 씀 · 판정에는 안 씀</span>
+        </div>
+        <label className={s.field}>
+          <span>사업 아이템 · 업종 설명</span>
+          <textarea value={form.industry_text} onChange={set("industry_text")} maxLength={1000} />
+        </label>
       </Card>
       <div className={s.actions}>
         <Button variant="primary" onClick={save} disabled={busy}>
@@ -226,6 +243,6 @@ export function CompanyForm({ id }: { id: number | null }) {
           </Button>
         )}
       </div>
-    </>
+    </>,
   );
 }
