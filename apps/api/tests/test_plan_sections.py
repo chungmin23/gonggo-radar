@@ -331,6 +331,30 @@ def test_rewrite_profile_answers_keep_fresh_plan_fresh(setup):
     assert update["inputs"] == {"a": 1, "hiring": "2명"}
 
 
+def test_rewrite_profile_answers_are_saved_as_plan_info_types(setup):
+    """웹은 답을 글자로 보낸다. budget_total(원, int)은 숫자로 저장해야 예산 합계 검사가 돈다."""
+    repo = FakeRepo(rows=_rows())
+    saved: list = []
+    repo.save_plan_info = lambda _u, _cid, answers: saved.append(answers) or None
+    client, _ = setup(repo)
+    r = client.post(
+        "/v1/plans/57/sections/s2/rewrite",
+        json={"profile": {"budget_total": "50,000,000", "founder_career": "10년"}},
+    )
+    assert r.status_code == 202
+    assert saved == [{"budget_total": 50_000_000, "founder_career": "10년"}]
+
+
+def test_rewrite_profile_answer_with_wrong_type_is_rejected(setup):
+    repo = FakeRepo(rows=_rows())
+    client, _ = setup(repo)
+    r = client.post(
+        "/v1/plans/57/sections/s2/rewrite", json={"profile": {"budget_total": "오천만 원"}}
+    )
+    assert r.status_code == 422
+    assert repo.updates == []
+
+
 def test_rewrite_profile_answers_on_stale_plan_stay_stale(setup):
     repo = FakeRepo(rows=_rows())
     repo.fresh = ("2026-12-17T05:00:00+00:00", "h1")  # 이미 기업 정보가 바뀐 계획서
