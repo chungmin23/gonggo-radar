@@ -196,6 +196,19 @@ class AnalysisWarning(Schema):
     file_ids: list[int] = Field(default_factory=list)
 
 
+SegmentType = Literal[
+    "notice",
+    "application_form",
+    "plan_template",
+    "evaluation_table",
+    "guideline",
+    "faq",
+    "pledge",
+    "consent",
+    "other",
+]
+
+
 class SegmentRef(Schema):
     file_id: int
     lines: tuple[int, int]
@@ -203,17 +216,7 @@ class SegmentRef(Schema):
 
 class FileSegment(Schema):
     lines: tuple[int, int]
-    type: Literal[
-        "notice",
-        "application_form",
-        "plan_template",
-        "evaluation_table",
-        "guideline",
-        "faq",
-        "pledge",
-        "consent",
-        "other",
-    ]
+    type: SegmentType
     variant: str | None = None
     duplicate_of: SegmentRef | None = None  # 같은 내용의 별도 서식 파일 구간 (대표)
 
@@ -264,6 +267,49 @@ class AnalysisResponse(AnalysisContent):
     stale: bool
     analyzed_at: datetime
     files: list[AnalysisFile] = Field(default_factory=list)
+
+
+# ---- 추출 LLM 출력 (Structured Output, API_SPEC 10-5) ----
+# 저장 형식을 그대로 감싸고, 파일 사이 값이 다를 때 알리는 conflicts만 더한다 (FR-ANA-13).
+
+
+class Conflict(Schema):
+    message: str  # 예: 지원 금액이 공고문(5천만 원)과 지침(4천만 원)에서 다름. 공고문 값 사용
+    file_ids: list[int]
+
+
+class SegmentGuess(Schema):
+    """애매한 구간 분류 (LLM_SMALL)."""
+
+    type: SegmentType
+    variant: str | None  # 양식이면 대상 (예: 예비창업자용). 없으면 null
+
+
+class ExtractBasic(Schema):
+    basic: FieldValue[BasicInfo]
+    conflicts: list[Conflict]
+
+
+class ExtractEligibility(Schema):
+    eligibility_rules: EligibilityRules
+    preferences: Preferences
+    conflicts: list[Conflict]
+
+
+class ExtractEvaluation(Schema):
+    evaluation_criteria: FieldValue[EvaluationCriteriaValue]
+    conflicts: list[Conflict]
+
+
+class ExtractTemplate(Schema):
+    template_sections: TemplateSections
+    plan_required: bool  # 사업계획서를 제출받는 공고인지
+    conflicts: list[Conflict]
+
+
+class ExtractDocuments(Schema):
+    required_documents: FieldValue[list[RequiredDocument]]
+    conflicts: list[Conflict]
 
 
 # ---- 분석 API 요청·응답 (API_SPEC 5-2, 6-1, 6-2) ----

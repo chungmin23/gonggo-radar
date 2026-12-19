@@ -17,9 +17,25 @@ from typing import Any
 import httpx
 
 from analysis.download import DownloadError, SourceFile, fetch
+from analysis.extract import (
+    GROUPS,
+    OUTPUT_MODELS,
+    GroupInput,
+    build_input,
+    classify_segment,
+    criteria_hint,
+    extract_group,
+    guideline_referenced,
+)
 from analysis.filetype import sniff
+from analysis.prompts import PROMPT_VERSION
 from analysis.repo import AnalysisRepo
+from analysis.segment import FileDoc, Segment, segment_files
+from analysis.store import build_row
+from analysis.template import TemplateDecision, decide
 from analysis.unzip import UnsafeZip, safe_unzip
+from analysis.verify import VERIFIERS, TextIndex, VerifyReport
+from llm.client import CallContext
 from schemas.analysis_v1 import AnalysisWarning
 
 logger = logging.getLogger(__name__)
@@ -51,6 +67,17 @@ class JobState:
     blobs: dict[int, bytes] = field(default_factory=dict)  # file_id → 원본 (이번 실행에서 받은 것)
     warnings: list[AnalysisWarning] = field(default_factory=list)
     fresh_urls: dict[tuple[str, int], str] | None = None  # 기업마당 재조회 결과 (공고당 1회)
+    docs: list[FileDoc] = field(default_factory=list)  # 파싱된 파일 + 구간
+    inputs: dict[str, GroupInput] = field(default_factory=dict)
+    outputs: dict[str, dict[str, Any] | None] = field(default_factory=dict)
+    template: TemplateDecision | None = None
+
+    def ctx(self, prompt_version: str) -> CallContext:
+        return CallContext(
+            prompt_version=prompt_version,
+            announcement_id=self.announcement["id"],
+            job_id=self.job_id,
+        )
 
     def warn(self, code: str, message: str, file_ids: list[int] | None = None) -> None:
         self.warnings.append(AnalysisWarning(code=code, message=message, file_ids=file_ids or []))
@@ -61,6 +88,9 @@ class PipelineDeps:
     repo: AnalysisRepo
     http: httpx.AsyncClient
     refetch: Refetcher  # source_id → 새 첨부 URL 목록 (기업마당 단건 재조회)
+    llm: Any = None  # llm/client.py의 LLMClient (테스트는 가짜)
+    model_small: str = "gpt-6-luna"  # 구간 분류 보조 (LLM_SMALL)
+    model_main: str = "gpt-6-luna"  # 추출 (LLM_MAIN)
 
 
 Step = Callable[[JobState, PipelineDeps], Awaitable[None]]
@@ -257,10 +287,205 @@ async def _set_parse(
     await _db(deps.repo.update_file, f["id"], {"parse_status": status, "parsed_text": text})
 
 
+# ---- ③ segment ----
+
+
+async def step_segment(state: JobState, deps: PipelineDeps) -> None:
+    """규칙으로 나누고 애매한 구간만 LLM_SMALL (FR-ANA-06). 이전 결과(doc_types)가 있으면 재사용."""
+    ctx = state.ctx(PROMPT_VERSION)
+
+    async def classify(name: str, head: list[str]):
+        return await classify_segment(deps.llm, deps.model_small, ctx, name, head)
+
+    fresh: list[FileDoc] = []
+    for f in state.files:
+        if f["parse_status"] != "done" or not f.get("parsed_text"):
+            continue
+        doc = FileDoc(f["id"], f["name"], f["kind"], f["parsed_text"].split("\n"))
+        if f.get("doc_types"):
+            doc.segments = [
+                Segment(
+                    f["id"],
+                    s["lines"][0],
+                    s["lines"][1],
+                    s["type"],
+                    s.get("variant"),
+                    s.get("duplicate_of"),
+                )
+                for s in f["doc_types"]
+            ]
+        else:
+            fresh.append(doc)
+        state.docs.append(doc)
+    if fresh:
+        await segment_files(fresh, classify if deps.llm else None)
+        # 새로 나눈 파일과 이전 파일 사이 중복도 다시 본다
+        from analysis.segment import mark_duplicates
+
+        mark_duplicates(state.docs)
+    for d in state.docs:
+        await _db(
+            deps.repo.update_file, d.file_id, {"doc_types": [s.to_json() for s in d.segments]}
+        )
+
+
+# ---- ④ extract ----
+
+
+async def step_extract(state: JobState, deps: PipelineDeps) -> None:
+    include_guideline = guideline_referenced(state.docs)
+    if include_guideline and any(s.type == "guideline" for d in state.docs for s in d.segments):
+        state.warn(
+            "guideline_referenced", "공고문에 '시행지침 참조' 문구가 있어 지침 파일을 포함했습니다."
+        )
+    for g in GROUPS:
+        inp = build_input(g, state.docs, include_guideline)
+        state.inputs[g] = inp
+        if inp.truncated:
+            state.warn(
+                "input_truncated", f"분량이 많아 {g} 추출에서 우선순위가 낮은 구간 일부를 뺐습니다."
+            )
+
+    async def run(group: str, extra: str | None = None) -> None:
+        state.outputs[group] = await _extract(state, deps, group, extra=extra)
+
+    async def evaluation_then_template() -> None:
+        await run("evaluation")
+        await run("template", extra=_criteria_extra(state))
+
+    await asyncio.gather(
+        run("basic"), run("eligibility"), run("documents"), evaluation_then_template()
+    )
+
+
+def _criteria_extra(state: JobState) -> str:
+    ev = state.outputs.get("evaluation")
+    model = OUTPUT_MODELS["evaluation"].model_validate(ev) if ev else None
+    return criteria_hint(model)  # type: ignore[arg-type]
+
+
+async def _extract(
+    state: JobState,
+    deps: PipelineDeps,
+    group: str,
+    *,
+    extra: str | None = None,
+    feedback: str | None = None,
+) -> dict[str, Any] | None:
+    inp = state.inputs[group]
+    if inp.empty:
+        return None
+    try:
+        out = await extract_group(
+            deps.llm,
+            deps.model_main,
+            group,
+            inp,
+            state.ctx(PROMPT_VERSION),
+            extra=extra,
+            feedback=feedback,
+        )
+    except Exception as e:  # 형식 오류·호출 실패: 검증 단계에서 1회 다시 추출
+        logger.warning("추출 실패 job=%s group=%s: %s", state.job_id, group, e)
+        return None
+    return out.model_dump(mode="json")
+
+
+# ---- ⑤ verify ----
+
+
+async def step_verify(state: JobState, deps: PipelineDeps) -> None:
+    """근거 검증 → 실패 그룹만 1회 재추출 → 그래도 실패한 값은 버리고 warnings (FR-ANA-08)."""
+    index = TextIndex(state.docs)
+    for group in GROUPS:
+        inp = state.inputs[group]
+        if inp.empty:
+            continue
+        out = state.outputs.get(group)
+        report = VerifyReport()
+        checked = VERIFIERS[group](out, index, inp.file_ids, report) if out else None
+        if checked is None or report.invalid:
+            feedback = "\n".join(report.invalid[:30]) or "- (이전 답의 형식이 맞지 않았다)"
+            extra = _criteria_extra(state) if group == "template" else None
+            retry = await _extract(state, deps, group, extra=extra, feedback=feedback)
+            report = VerifyReport()
+            checked = VERIFIERS[group](retry, index, inp.file_ids, report) if retry else None
+        if checked is None:
+            state.outputs[group] = None
+            state.warn("extract_failed", f"{group} 추출 실패 (형식 오류)")
+            continue
+        state.outputs[group] = OUTPUT_MODELS[group].model_validate(checked).model_dump(mode="json")
+        if report.dropped:
+            state.warn(
+                "evidence_invalid", f"근거를 확인하지 못해 뺀 값: {'; '.join(report.dropped[:5])}"
+            )
+        if report.downgraded:
+            state.warn("rule_normalized", "; ".join(report.downgraded[:5]))
+        for c in checked.get("conflicts") or []:
+            state.warn("file_conflict", c["message"], c.get("file_ids") or [])
+        await _db(deps.repo.update_job, state.job_id, {"heartbeat_at": now_iso()})
+
+
+# ---- ⑥ template · ⑦ store ----
+
+
+async def step_template(state: JobState, deps: PipelineDeps) -> None:
+    from schemas.analysis_v1 import TemplateSections
+
+    out = state.outputs.get("template")
+    extracted = TemplateSections.model_validate(out["template_sections"]) if out else None
+    failed = [f for f in state.files if f["parse_status"] == "failed"]
+    state.template = decide(extracted, out["plan_required"] if out else None, state.docs, failed)
+
+
+def _missing(state: JobState) -> str:
+    """입력이 없던 칸: 읽지 못한 파일이 있으면 unavailable(확인 불가), 아니면 not_found."""
+    failed = any(f["parse_status"] == "failed" for f in state.files)
+    return "unavailable" if failed else "not_found"
+
+
+async def step_store(state: JobState, deps: PipelineDeps) -> None:
+    missing = {"status": _missing(state), "value": None, "evidence": []}
+    o = state.outputs
+    t = state.template
+    assert t is not None
+    content = {
+        "basic": (o.get("basic") or {}).get("basic") or missing,
+        "eligibility_rules": (o.get("eligibility") or {}).get("eligibility_rules")
+        or {"status": missing["status"]},
+        "preferences": (o.get("eligibility") or {}).get("preferences"),
+        "evaluation_criteria": (o.get("evaluation") or {}).get("evaluation_criteria") or missing,
+        "template_sections": t.sections.model_dump(mode="json"),
+        "template_source": t.source,
+        "template_ref": t.ref,
+        "blocked_reason": t.blocked_reason,
+        "required_documents": (o.get("documents") or {}).get("required_documents") or missing,
+    }
+    used = [fid for inp in state.inputs.values() for fid in inp.file_ids]
+    row = build_row(
+        announcement=state.announcement,
+        job_id=state.job_id,
+        content=content,
+        source_file_ids=used,
+        models={"classify": deps.model_small, "extract": deps.model_main},
+        prompt_version=PROMPT_VERSION,
+        warnings=state.warnings,
+    )
+    await _db(deps.repo.save_analysis, row)
+
+
 # ---- 실행 ----
 
-# 단계는 순서대로 실행한다. 아직 없는 단계는 다음 커밋에서 추가한다.
-PIPELINE: list[tuple[str, Step]] = [("download", step_download), ("parse", step_parse)]
+# 단계는 순서대로 실행한다 (TRD 4-4 ①~⑦)
+PIPELINE: list[tuple[str, Step]] = [
+    ("download", step_download),
+    ("parse", step_parse),
+    ("segment", step_segment),
+    ("extract", step_extract),
+    ("verify", step_verify),
+    ("template", step_template),
+    ("store", step_store),
+]
 
 
 async def run_job(
@@ -284,8 +509,6 @@ async def run_job(
         for name, step in steps or PIPELINE:
             await _set_step(state, deps, name)
             await step(state, deps)
-        if (steps or PIPELINE)[-1][0] != "store":
-            raise JobFailed("internal", "분석 단계가 아직 모두 준비되지 않았습니다.")
     except JobFailed as e:
         await _finish(repo, job_id, "failed", e.code, e.message)
         return
@@ -314,16 +537,26 @@ async def run_job_default(job_id: int) -> None:
     """실제 의존성으로 작업 1건 실행 (큐가 부른다)."""
     from analysis.download import refetch_bizinfo_files
     from analysis.repo import SupabaseAnalysisRepo
+    from llm.client import get_llm
     from shared.db import get_db
     from shared.settings import get_settings
 
-    key = get_settings().DATA_GO_KR_KEY
+    settings = get_settings()
+    key = settings.DATA_GO_KR_KEY
     async with httpx.AsyncClient() as http:
 
         async def refetch(source_id: str) -> list[SourceFile]:
             return await refetch_bizinfo_files(http, key, source_id)
 
-        await run_job(job_id, PipelineDeps(SupabaseAnalysisRepo(get_db()), http, refetch))
+        deps = PipelineDeps(
+            SupabaseAnalysisRepo(get_db()),
+            http,
+            refetch,
+            llm=get_llm(),
+            model_small=settings.LLM_SMALL,
+            model_main=settings.LLM_MAIN,
+        )
+        await run_job(job_id, deps)
 
 
 async def start_job(job_id: int) -> int:

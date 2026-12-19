@@ -658,9 +658,15 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   { "code": "file_failed", "message": "평가표.hwp 파싱 실패", "file_ids": [5124] },
   { "code": "guideline_referenced", "message": "공고문에 '시행지침 참조' 문구. 지침 파일 포함" },
   { "code": "input_truncated", "message": "분량 초과로 FAQ 일부 제외" },
-  { "code": "cost_cap_reached", "message": "비용 상한 도달로 제출서류 추출 생략" }
+  { "code": "cost_cap_reached", "message": "비용 상한 도달로 제출서류 추출 생략" },
+  { "code": "evidence_invalid", "message": "근거를 확인하지 못해 뺀 값: 조건 '…': 근거 확인 실패" },
+  { "code": "rule_normalized", "message": "조건 '매출 10억 이하': 금액이 원 단위가 아님 → 직접 확인 조건으로" },
+  { "code": "extract_failed", "message": "template 추출 실패 (형식 오류)" }
 ]
 ```
+- `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값 (FR-ANA-08)
+- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, 또는 OR 묶음에서 꺼낸 제외 조건 (FR-ELG-09)
+- `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
 
 ### 6-6. Storage
 | 버킷 | 공개 | 경로 | 설명 |
