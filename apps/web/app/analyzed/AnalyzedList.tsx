@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import c from "@/components/NoticeCard.module.css";
+import { Pager } from "@/components/Pager";
 import { Badge, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { analysisApi, SOURCE_LABEL } from "@/lib/analysis";
 import { formatDate } from "@/lib/format";
-import { listAnalyzed, type AnalyzedRow, type TemplateSource } from "@/lib/notices";
+import { listAnalyzed, PAGE_SIZE, type AnalyzedRow, type TemplateSource } from "@/lib/notices";
 import type { Tone } from "@/lib/status";
 import s from "./analyzed.module.css";
 
@@ -37,8 +39,26 @@ export function AnalyzedList() {
   const [rows, setRows] = useState<AnalyzedRow[] | null>(null);
   const [error, setError] = useState(false);
   const [verdicts, setVerdicts] = useState<{ companyId: number; map: Record<number, Overall | null> } | null>(null);
-  const [group, setGroup] = useState<Group>("all");
-  const [query, setQuery] = useState("");
+  // 거르기·찾기·페이지는 주소에 둡니다: /analyzed?group=can&q=창업&page=2 (뒤로 가기·새로고침 때 그대로)
+  const params = useSearchParams();
+  const router = useRouter();
+  const groupParam = params.get("group");
+  const group: Group = GROUPS.some(([k]) => k === groupParam) ? (groupParam as Group) : "all";
+  const query = params.get("q") ?? "";
+  const pageParam = Number(params.get("page"));
+  const page = Number.isInteger(pageParam) && pageParam > 1 ? pageParam : 1;
+  const go = (next: { group?: Group; q?: string; page?: number }, replace = false) => {
+    const g = next.group ?? group;
+    const q = next.q ?? query;
+    const n = next.page ?? 1;
+    const sp = new URLSearchParams();
+    if (g !== "all") sp.set("group", g);
+    if (q) sp.set("q", q);
+    if (n > 1) sp.set("page", String(n));
+    const url = `/analyzed${sp.size ? `?${sp}` : ""}`;
+    if (replace) router.replace(url, { scroll: false });
+    else router.push(url);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -97,7 +117,11 @@ export function AnalyzedList() {
   const map = verdicts && verdicts.companyId === selected?.id ? verdicts.map : null;
   const verdictOf = (r: AnalyzedRow) => map?.[r.announcement_id];
   const q = query.trim();
-  const shown = rows.filter((r) => inGroup(group, verdictOf(r))).filter((r) => !q || r.announcement.title.includes(q));
+  const filtered = rows.filter((r) => inGroup(group, verdictOf(r))).filter((r) => !q || r.announcement.title.includes(q));
+  // 판정별 개수가 맞도록 전체를 받은 뒤 화면에서 20건씩 나눕니다 (판정이 오기 전에는 1페이지만)
+  const lastPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const shownPage = Math.min(page, lastPage);
+  const shown = filtered.slice((shownPage - 1) * PAGE_SIZE, shownPage * PAGE_SIZE);
   const count = (g: Group) => rows.filter((r) => inGroup(g, verdictOf(r))).length;
   const tplCount = (t: TemplateSource) => rows.filter((r) => r.template_source === t).length;
 
@@ -113,11 +137,11 @@ export function AnalyzedList() {
           <label htmlFor="alq" className="sr-only">
             분석된 공고에서 찾기
           </label>
-          <input id="alq" type="search" placeholder="분석된 공고에서 공고명으로 찾기" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input id="alq" type="search" placeholder="분석된 공고에서 공고명으로 찾기" value={query} onChange={(e) => go({ q: e.target.value }, true)} />
         </div>
         <div className="row" role="group" aria-label="판정으로 거르기">
           {GROUPS.map(([k, label]) => (
-            <button key={k} type="button" className={s.tog} aria-pressed={group === k} onClick={() => setGroup(k)}>
+            <button key={k} type="button" className={s.tog} aria-pressed={group === k} onClick={() => go({ group: k })}>
               {label} <span className="mono">{map ? count(k) : "·"}</span>
             </button>
           ))}
@@ -127,7 +151,8 @@ export function AnalyzedList() {
       <div className={s.cols}>
         <section className={s.main} aria-label="분석된 공고 목록">
           <p className="note" style={{ fontSize: 14 }} aria-live="polite">
-            <strong style={{ color: "var(--ink)" }}>{shown.length}건</strong> · 마감 임박순 · 날짜 없는 공고는 뒤쪽에
+            <strong style={{ color: "var(--ink)" }}>{filtered.length}건</strong>
+            {lastPage > 1 && ` · ${shownPage} / ${lastPage}페이지`} · 마감 임박순 · 날짜 없는 공고는 뒤쪽에
           </p>
           {shown.length ? (
             <ul className={c.list}>
@@ -135,7 +160,9 @@ export function AnalyzedList() {
                 <AnalyzedCard key={r.announcement_id} row={r} name={name} overall={map ? (verdictOf(r) ?? null) : undefined} />
               ))}
             </ul>
-          ) : (
+          ) : null}
+          {shown.length > 0 && lastPage > 1 && <Pager page={shownPage} last={lastPage} onGo={(n) => go({ page: n })} />}
+          {shown.length ? null : (
             <EmptyState title={rows.length ? "조건에 맞는 공고가 없습니다" : "아직 분석된 공고가 없습니다"}>
               {rows.length ? "다른 판정으로 거르거나 검색어를 지워 보세요." : "공고 상세에서 AI 분석을 요청하면 이곳에 쌓입니다."}
             </EmptyState>

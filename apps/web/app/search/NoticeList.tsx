@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import { CompanyProfileCard } from "@/components/CompanyProfileCard";
+import { Pager } from "@/components/Pager";
 import { NoticeCard, noticeListClass, type CardAnalysis } from "@/components/NoticeCard";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
 import { ApiError } from "@/lib/api";
@@ -16,7 +17,6 @@ import {
   listStateFromParams,
   listStateToQuery,
   PAGE_SIZE,
-  pageNumbers,
   REGION_OPTIONS,
   SOURCE_OPTIONS,
   type NoticeFilters,
@@ -225,30 +225,5 @@ function Select({
         ))}
       </select>
     </label>
-  );
-}
-
-/** 페이지 번호 줄: ‹ 이전 1 … 4 5 6 … 59 다음 › */
-function Pager({ page, last, onGo }: { page: number; last: number; onGo: (page: number) => void }) {
-  return (
-    <nav className={s.pager} aria-label="페이지">
-      <button type="button" onClick={() => onGo(page - 1)} disabled={page <= 1}>
-        ‹ 이전
-      </button>
-      {pageNumbers(page, last).map((n, i) =>
-        n === null ? (
-          <span key={`gap-${i}`} className={s.gap} aria-hidden="true">
-            …
-          </span>
-        ) : (
-          <button key={n} type="button" aria-current={n === page ? "page" : undefined} aria-label={`${n}페이지`} onClick={() => onGo(n)}>
-            {n}
-          </button>
-        ),
-      )}
-      <button type="button" onClick={() => onGo(page + 1)} disabled={page >= last}>
-        다음 ›
-      </button>
-    </nav>
   );
 }

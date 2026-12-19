@@ -1,0 +1,8 @@
+/* 페이지 번호 줄 */
+
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding-top: 8px }
+.pager button { min-width: 40px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 14px; color: var(--ink-2) }
+.pager button:hover:not(:disabled) { background: var(--chip) }
+.pager button[aria-current="page"] { background: var(--dark); border-color: var(--dark); color: var(--on-dark); font-weight: 600 }
+.pager button:disabled { opacity: .45; cursor: not-allowed }
+.gap { min-width: 24px; text-align: center; color: var(--muted) }
