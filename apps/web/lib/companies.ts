@@ -1,6 +1,7 @@
 // 기업 정보 쓰기 (API_SPEC 7-1: Supabase 직접, RLS로 내 기업만).
-// TODO(A): 기업 관리(FR-CO)가 생기면 샘플 사본 만들기는 그쪽 함수로 바꿉니다. 지금은 계획서 준비 화면에 필요한 만큼만.
+import { apiFetch } from "@/lib/api";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import type { components } from "@/lib/types/api";
 
 const COPY_COLUMNS =
   "name, is_pre_founder, founded_at, founder_birth, business_status, is_registered, region, annual_revenue, employee_count, industry_ksic, industry_text, extra_fields, planned_changes, answers, plan_info";
@@ -71,4 +72,150 @@ export async function writableCompanyId(companyId: number): Promise<number> {
     .single<CompanyRow>();
   if (error) throw error;
   return data.owner_id === null ? (await ensureOwnCopy(companyId)).id : data.id;
+}
+
+// ---- 기업 관리 화면 (FR-CO-01~04·07, API_SPEC 7-1·7-2) ----
+
+export type CompanyOptions = components["schemas"]["CompanyOptions"];
+export const companyOptions = () => apiFetch<CompanyOptions>("/v1/companies/options");
+
+/** 화면에서 고치는 기본 정보. 빈 값은 null(모름)로 저장합니다 (FR-CO-04). */
+export type CompanyProfile = {
+  name: string;
+  is_pre_founder: boolean | null;
+  founded_at: string | null;
+  founder_birth: string | null;
+  business_status: string | null;
+  is_registered: boolean | null;
+  region: string | null;
+  annual_revenue: number | null;
+  employee_count: number | null;
+  industry_ksic: string | null;
+  industry_text: string | null;
+};
+export type CompanyListRow = Pick<CompanyProfile, "name" | "is_pre_founder" | "region" | "industry_ksic"> & {
+  id: number;
+  owner_id: string | null;
+  based_on: number | null;
+  updated_at: string;
+};
+export type CompanyKind = "sample" | "copy" | "own";
+
+const PROFILE_COLUMNS =
+  "name, is_pre_founder, founded_at, founder_birth, business_status, is_registered, region, annual_revenue, employee_count, industry_ksic, industry_text";
+
+export const companyKind = (c: { owner_id: string | null; based_on: number | null }): CompanyKind =>
+  c.owner_id === null ? "sample" : c.based_on !== null ? "copy" : "own";
+export const COMPANY_KIND_LABEL: Record<CompanyKind, string> = { sample: "샘플", copy: "내 사본", own: "직접 추가" };
+
+/** 샘플 + 내 기업 (RLS). 사본이 있는 샘플은 사본 바로 앞에 둡니다 (FR-CO-01). */
+export async function listCompanyRows(): Promise<CompanyListRow[]> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("company_profiles")
+    .select("id, name, owner_id, based_on, is_pre_founder, region, industry_ksic, updated_at")
+    .order("id");
+  if (error) throw error;
+  const rows = (data ?? []) as CompanyListRow[];
+  return [...rows.filter((c) => c.owner_id === null), ...rows.filter((c) => c.owner_id !== null)];
+}
+
+export async function getCompany(id: number): Promise<(CompanyProfile & { id: number; owner_id: string | null; based_on: number | null }) | null> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("company_profiles")
+    .select(`id, owner_id, based_on, ${PROFILE_COLUMNS}`)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data as (CompanyProfile & { id: number; owner_id: string | null; based_on: number | null }) | null;
+}
+
+/**
+ * 저장 후 기업 id. 새 기업은 insert, 내 기업은 update,
+ * 샘플은 내 사본으로 저장(원본 유지). 사본이 이미 있으면(23505) 그 사본을 update (FR-CO-03·08, TC-CO-03).
+ */
+export async function saveCompany(target: { id: number; owner_id: string | null } | null, values: CompanyProfile): Promise<number> {
+  const supabase = getSupabaseBrowserClient();
+  if (target && target.owner_id !== null) {
+    const { error } = await supabase.from("company_profiles").update(values).eq("id", target.id);
+    if (error) throw error;
+    return target.id;
+  }
+  if (!target) {
+    const { data, error } = await supabase.from("company_profiles").insert(values).select("id").single<{ id: number }>();
+    if (error) throw error;
+    return data.id;
+  }
+  // 샘플: 원본의 판정용 값(extra_fields·answers·plan_info 등)도 사본에 가져간다
+  const { data: sample, error } = await supabase.from("company_profiles").select(COPY_COLUMNS).eq("id", target.id).single();
+  if (error) throw error;
+  const { data, error: insertError } = await supabase
+    .from("company_profiles")
+    .insert({ ...sample, ...values, based_on: target.id })
+    .select("id")
+    .single<{ id: number }>();
+  if (!insertError) return data.id;
+  if (insertError.code !== "23505") throw insertError;
+  const existing = await findOwnCopy(target.id);
+  if (!existing) throw insertError;
+  const { error: updateError } = await supabase.from("company_profiles").update(values).eq("id", existing.id);
+  if (updateError) throw updateError;
+  return existing.id;
+}
+
+/** 화면 입력 상태 (모두 문자열). 빈 문자열 = 모름 */
+export type CompanyForm = Record<keyof CompanyProfile, string>;
+
+export const EMPTY_COMPANY_FORM: CompanyForm = {
+  name: "",
+  is_pre_founder: "",
+  founded_at: "",
+  founder_birth: "",
+  business_status: "",
+  is_registered: "",
+  region: "",
+  annual_revenue: "",
+  employee_count: "",
+  industry_ksic: "",
+  industry_text: "",
+};
+
+export const toCompanyForm = (c: CompanyProfile): CompanyForm =>
+  Object.fromEntries(Object.entries(EMPTY_COMPANY_FORM).map(([k]) => [k, c[k as keyof CompanyProfile] == null ? "" : String(c[k as keyof CompanyProfile])])) as CompanyForm;
+
+const bool = (v: string) => (v === "" ? null : v === "true");
+const text = (v: string) => v.trim() || null;
+
+/** 폼 → 저장 값. 빈 값은 null(모름) (FR-CO-04). 숫자 오류는 필드별 메시지 */
+export function parseCompanyForm(f: CompanyForm): { values: CompanyProfile; errors: Partial<Record<keyof CompanyForm, string>> } {
+  const errors: Partial<Record<keyof CompanyForm, string>> = {};
+  const num = (key: "annual_revenue" | "employee_count") => {
+    const raw = f[key].replaceAll(",", "").trim();
+    if (!raw) return null;
+    if (!/^\d+$/.test(raw)) {
+      errors[key] = "0 이상의 숫자만 입력해 주세요";
+      return null;
+    }
+    return Number(raw);
+  };
+  if (!f.name.trim()) errors.name = "기업명을 입력해 주세요";
+  const values: CompanyProfile = {
+    name: f.name.trim(),
+    is_pre_founder: bool(f.is_pre_founder),
+    founded_at: text(f.founded_at),
+    founder_birth: text(f.founder_birth),
+    business_status: text(f.business_status),
+    is_registered: bool(f.is_registered),
+    region: text(f.region),
+    annual_revenue: num("annual_revenue"),
+    employee_count: num("employee_count"),
+    industry_ksic: text(f.industry_ksic),
+    industry_text: text(f.industry_text),
+  };
+  return { values, errors };
+}
+
+/** 내 기업 삭제 · 내 사본이면 "샘플로 되돌리기" (FR-CO-03·07). RLS로 내 것만 지워집니다. */
+export async function deleteCompany(id: number): Promise<void> {
+  const { error } = await getSupabaseBrowserClient().from("company_profiles").delete().eq("id", id);
+  if (error) throw error;
 }
