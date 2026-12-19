@@ -1,4 +1,4 @@
-/* 첫 화면 최근 공고 목록 (plans.module.css 목록 카드와 같은 모양) */
+/* 공고 목록 카드 (plans.module.css 목록 카드와 같은 모양) */
 
 .list { display: flex; flex-direction: column; gap: 12px }
 .item { position: relative }
