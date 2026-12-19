@@ -1,0 +1,13 @@
+/* 첫 화면 최근 공고 목록 (plans.module.css 목록 카드와 같은 모양) */
+
+.list { display: flex; flex-direction: column; gap: 12px }
+.item { position: relative }
+.item:hover { background: var(--subtle) }
+.item h2 { font-size: 17px }
+.item h2 a { color: inherit; text-decoration: none }
+.item h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card) }
+.item h2 a:focus-visible { outline: none }
+.item:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
+.grow { flex: 1 }
