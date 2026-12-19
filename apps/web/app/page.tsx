@@ -34,26 +34,10 @@ const FAQ = [
   ["공고 정보의 출처는 어디인가요?", "기업마당(공공누리 제3유형 · 출처 표시, 변경 금지)과 K-Startup 공개 API예요. 원문은 각 기관 사이트 링크로 제공해요."],
 ] as const;
 
-/** 랜딩 — "공고 레이더"를 누르면 오는 첫 화면 (리디자인 1~2쪽). 앱 헤더 대신 자체 헤더를 씁니다. */
+/** 랜딩 — "공고 레이더"를 누르면 오는 첫 화면 (리디자인 1~2쪽). 위에는 앱 헤더가 그대로 나옵니다. */
 export default function LandingPage() {
   return (
     <div className={s.page}>
-      <header className={s.top}>
-        <div className={`wrap ${s.topRow}`}>
-          <Link className={s.brand} href="/">
-            <Logo />
-            공고 레이더
-          </Link>
-          <nav className={s.nav} aria-label="소개">
-            <a href="#how">작동 방식</a>
-            <a href="#features">기능</a>
-            <a href="#faq">자주 묻는 질문</a>
-          </nav>
-          <Link className={s.topCta} href="/search">
-            공고 검색 시작
-          </Link>
-        </div>
-      </header>
 
       <section className={s.hero}>
         <div className={`wrap ${s.heroRow}`}>
@@ -198,16 +182,6 @@ export default function LandingPage() {
         </div>
       </footer>
     </div>
-  );
-}
-
-function Logo() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <circle cx="14" cy="14" r="12" stroke="var(--accent)" strokeWidth="2.4" />
-      <circle cx="14" cy="14" r="6.5" stroke="var(--accent)" strokeWidth="2.4" />
-      <path d="M14 14L22 6" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
   );
 }
 

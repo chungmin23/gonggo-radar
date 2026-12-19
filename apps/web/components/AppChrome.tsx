@@ -5,14 +5,17 @@ import type { ReactNode } from "react";
 import { AuthGate } from "@/components/AuthGate";
 import { Header } from "@/components/Header";
 
-/** 랜딩(/)은 자체 헤더·전체 폭 구성을 쓰고, 나머지 화면은 앱 헤더 + 본문 폭 + 익명 로그인 확인을 씁니다. */
+/** 모든 화면이 앱 헤더를 씁니다. 랜딩(/)은 전체 폭 구성이라 본문 폭·익명 로그인 확인 없이 그대로 그립니다. */
 export function AppChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   if (pathname === "/")
     return (
-      <main id="main" tabIndex={-1}>
-        {children}
-      </main>
+      <>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+      </>
     );
   return (
     <>

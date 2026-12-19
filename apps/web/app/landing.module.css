@@ -1,16 +1,6 @@
 /* 랜딩 (리디자인 1~2쪽) */
 
 .page { background: var(--surface) }
-.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line-2) }
-.topRow { display: flex; align-items: center; gap: 12px 32px; padding-block: 14px }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none }
-.brand:hover { color: var(--ink) }
-.nav { display: flex; gap: 24px; flex: 1 }
-.nav a { color: var(--ink-2); font-size: 15px; text-decoration: none }
-.nav a:hover { color: var(--ink) }
-.topCta { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--dark); color: var(--on-dark); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap }
-.topCta:hover { color: var(--on-dark); opacity: .9 }
-@media (max-width: 720px) { .nav { display: none } .topRow { justify-content: space-between } }
 
 .hero { background: var(--tint); padding-block: 72px 80px }
 .heroRow { display: flex; flex-wrap: wrap; align-items: center; gap: 48px }
