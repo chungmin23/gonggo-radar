@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSelectedCompany } from "@/components/CompanyContext";
 import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge, useToast } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 import { analysisApi, evidenceRef } from "@/lib/analysis";
@@ -11,12 +12,10 @@ import {
   countByStatus,
   eligibilityApi,
   LEANING_LABEL,
-  listCompanies,
   REASON_LABEL,
   saveAnswer,
   STATUS_ORDER,
   summaryText,
-  type CompanyItem,
   type Condition,
   type EligibilityResult,
   type QuestionItem,
@@ -30,19 +29,21 @@ const toId = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
 /** 자격 판정 화면 (FR-ELG-01·05·06·08, prototype 03·04). /eligibility?announcement_id=…&company_id=… */
 export function EligibilityView() {
   const params = useSearchParams();
-  const router = useRouter();
   const announcementId = toId(params.get("announcement_id"));
-  const companyId = toId(params.get("company_id"));
-  const [companies, setCompanies] = useState<CompanyItem[] | null>(null);
+  const queryCompanyId = toId(params.get("company_id"));
+  // 판정 기업은 헤더에서 고른 기업. 링크에 company_id가 있으면 처음 한 번 그 기업으로 맞춥니다
+  const { selected, select, reload } = useSelectedCompany();
+  const companyId = selected?.id ?? null;
   const [result, setResult] = useState<EligibilityResult | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [nonce, setNonce] = useState(0);
+  const synced = useRef(false);
 
   useEffect(() => {
-    listCompanies()
-      .then(setCompanies)
-      .catch(() => setCompanies([]));
-  }, [nonce]);
+    if (synced.current || !queryCompanyId) return;
+    synced.current = true;
+    select(queryCompanyId);
+  }, [queryCompanyId, select]);
 
   useEffect(() => {
     if (!announcementId || !companyId) return;
@@ -60,14 +61,11 @@ export function EligibilityView() {
     };
   }, [announcementId, companyId, nonce]);
 
-  const go = (cid: number) => {
-    setResult(null);
-    router.replace(`/eligibility?announcement_id=${announcementId}&company_id=${cid}`);
-  };
-  const company = companies?.find((c) => c.id === companyId);
+  // 다른 기업으로 바꾼 직후에는 이전 기업 결과를 보이지 않습니다
+  const shownResult = result && result.company_id === companyId ? result : null;
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href="/search">공고 검색</Link> / <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> / 자격 판정
+      <Link href="/analyzed">분석된 공고</Link> / <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> / 자격 판정
     </nav>
   );
 
@@ -76,31 +74,16 @@ export function EligibilityView() {
       <>
         {crumb}
         <PageHeader title="자격 판정" />
-        <EmptyState title="공고를 먼저 고르세요" actions={<ButtonLink href="/search">공고 검색으로</ButtonLink>} />
+        <EmptyState title="공고를 먼저 고르세요" actions={<ButtonLink href="/analyzed">분석된 공고로</ButtonLink>} />
       </>
     );
-
-  const picker = (
-    <div className="row" role="group" aria-label="판정할 기업">
-      <span className="note">판정할 기업</span>
-      {(companies ?? []).map((c) => (
-        <button key={c.id} type="button" className={s.pick} aria-pressed={c.id === companyId} onClick={() => go(c.id)}>
-          {c.name}
-          {c.owner_id === null ? " (샘플)" : c.based_on ? " (내 사본)" : ""}
-        </button>
-      ))}
-      <Link className="note" href="/companies/new">
-        + 기업 추가
-      </Link>
-    </div>
-  );
 
   if (!companyId)
     return (
       <>
         {crumb}
-        <PageHeader title="자격 판정" lead="어느 기업으로 판정할지 고르세요." />
-        {companies ? picker : <Loading />}
+        <PageHeader title="자격 판정" lead="헤더에서 판정할 기업을 고르세요." />
+        <Loading />
       </>
     );
 
@@ -120,16 +103,18 @@ export function EligibilityView() {
         {msg[error.code] ?? error.message}
       </ErrorState>
     );
-  } else if (!result) body = <Loading label="판정 중 (정성 조건 의견은 몇 초 걸릴 수 있습니다)" />;
+  } else if (!shownResult) body = <Loading label="판정 중 (정성 조건 의견은 몇 초 걸릴 수 있습니다)" />;
   else
     body = (
       <Verdict
-        result={result}
-        onSaved={(newId) => {
+        result={shownResult}
+        onSaved={async (newId) => {
+          // 샘플에 답하면 내 사본이 생기므로 목록을 다시 읽고 사본을 고릅니다
           if (newId !== companyId) {
-            setNonce((n) => n + 1);
-            go(newId);
-          } else setNonce((n) => n + 1);
+            await reload();
+            select(newId);
+          }
+          setNonce((n) => n + 1);
         }}
       />
     );
@@ -138,12 +123,11 @@ export function EligibilityView() {
     <>
       {crumb}
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <PageHeader title={`${company?.name ?? "기업"} 자격 판정`} />
+        <PageHeader title={`${selected?.name ?? "기업"} 자격 판정`} />
         <ButtonLink size="sm" href={`/companies/${companyId}`}>
           기업 정보 수정
         </ButtonLink>
       </div>
-      {picker}
       {body}
     </>
   );

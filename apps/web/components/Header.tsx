@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/AuthGate";
+import { companyLabel, useSelectedCompany } from "@/components/CompanyContext";
+import { useToast } from "@/components/ui";
 import s from "./Header.module.css";
 
-// prototype 메뉴 순서·이름. 공고 상세·분석·자격 판정은 "공고 검색" 아래 화면으로 봅니다
+// prototype 메뉴 순서·이름. 공고 상세는 "공고 검색", 분석 결과·자격 판정은 "분석된 공고" 아래 화면으로 봅니다
 const MENU = [
-  { href: "/search", label: "공고 검색", also: ["/notices", "/eligibility"] },
-  { href: "/plans", label: "사업계획서", also: [] },
-  { href: "/companies", label: "기업 관리", also: [] },
+  { href: "/search", label: "공고 검색", match: (p: string) => under(p, "/search") || (under(p, "/notices") && !p.endsWith("/analysis")) },
+  { href: "/analyzed", label: "분석된 공고", match: (p: string) => under(p, "/analyzed") || p.endsWith("/analysis") || under(p, "/eligibility") },
+  { href: "/plans", label: "사업계획서", match: (p: string) => under(p, "/plans") },
+  { href: "/companies", label: "기업 관리", match: (p: string) => under(p, "/companies") },
 ];
 
 const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -17,6 +20,8 @@ const under = (pathname: string, href: string) => pathname === href || pathname.
 export function Header() {
   const pathname = usePathname();
   const auth = useAuth();
+  const { companies, selected, select } = useSelectedCompany();
+  const toast = useToast();
 
   return (
     <header className={s.top}>
@@ -31,21 +36,39 @@ export function Header() {
           공고 레이더
         </Link>
         <nav className={s.menu} aria-label="주요 메뉴">
-          {MENU.map((m) => {
-            const current = [m.href, ...m.also].some((h) => under(pathname, h));
-            return (
-              <Link key={m.href} href={m.href} aria-current={current ? "page" : undefined}>
-                {m.label}
-              </Link>
-            );
-          })}
+          {MENU.map((m) => (
+            <Link key={m.href} href={m.href} aria-current={m.match(pathname) ? "page" : undefined}>
+              {m.label}
+            </Link>
+          ))}
         </nav>
-        {auth.status === "ready" && (
-          <span className={s.anon} title="익명 사용자 · 이 브라우저에만 저장됩니다">
-            <span className={s.dot} aria-hidden="true" />
-            익명 · {auth.user.id.replaceAll("-", "").slice(0, 6)}
-          </span>
-        )}
+        <div className={s.coSwitch}>
+          <span className="note">기업</span>
+          <div className={s.seg} role="group" aria-label="기준 기업 선택">
+            {(companies ?? []).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={c.id === selected?.id && pathname !== "/companies/new"}
+                onClick={() => {
+                  select(c.id);
+                  toast(`${c.name} 기준으로 바꿨습니다`);
+                }}
+              >
+                {companyLabel(c)}
+              </button>
+            ))}
+            <Link href="/companies/new" aria-label="기업 추가" title="기업 추가" aria-current={pathname === "/companies/new" ? "page" : undefined}>
+              + 추가
+            </Link>
+          </div>
+          {auth.status === "ready" && (
+            <span className={s.anon} title="익명 사용자 · 이 브라우저에만 저장됩니다">
+              <span className={s.dot} aria-hidden="true" />
+              익명 · {auth.user.id.replaceAll("-", "").slice(0, 6)}
+            </span>
+          )}
+        </div>
       </div>
     </header>
   );

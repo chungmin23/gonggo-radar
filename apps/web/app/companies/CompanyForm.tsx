@@ -18,6 +18,7 @@ import {
   toCompanyForm,
   type CompanyForm as Form,
 } from "@/lib/companies";
+import { useSelectedCompany } from "@/components/CompanyContext";
 import { CompanyShell } from "./CompanyList";
 import s from "./companies.module.css";
 
@@ -26,6 +27,7 @@ type Target = { id: number; owner_id: string | null; based_on: number | null };
 export function CompanyForm({ id }: { id: number | null }) {
   const router = useRouter();
   const toast = useToast();
+  const { reload, select } = useSelectedCompany();
   const [target, setTarget] = useState<Target | null | undefined>(id === null ? null : undefined);
   const [form, setForm] = useState<Form>(EMPTY_COMPANY_FORM);
   const [options, setOptions] = useState<CompanyOptions | null>(null);
@@ -82,7 +84,10 @@ export function CompanyForm({ id }: { id: number | null }) {
     if (Object.keys(errors).length) return;
     setBusy(true);
     try {
-      await saveCompany(target, values);
+      const savedId = await saveCompany(target, values);
+      // 헤더 기업 목록을 새로 읽고, 저장한 기업(샘플이면 내 사본)을 기준 기업으로
+      await reload();
+      select(savedId);
       toast(kind === "sample" ? "내 사본으로 저장했습니다. 샘플 원본은 그대로입니다" : "저장했습니다");
       router.push("/companies");
     } catch (e) {
@@ -99,6 +104,7 @@ export function CompanyForm({ id }: { id: number | null }) {
     setBusy(true);
     try {
       await deleteCompany(target.id);
+      await reload();
       toast(kind === "copy" ? "샘플로 되돌렸습니다" : "삭제했습니다");
       router.push("/companies");
     } catch {

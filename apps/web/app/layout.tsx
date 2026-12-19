@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AuthGate, AuthProvider } from "@/components/AuthGate";
+import { CompanyProvider } from "@/components/CompanyContext";
 import { Header } from "@/components/Header";
 import { ToastProvider } from "@/components/ui";
 import "@/styles/globals.css";
@@ -28,10 +29,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <ToastProvider>
           <AuthProvider>
-            <Header />
-            <main className="wrap" id="main" tabIndex={-1}>
-              <AuthGate>{children}</AuthGate>
-            </main>
+            <CompanyProvider>
+              <Header />
+              <main className="wrap" id="main" tabIndex={-1}>
+                <AuthGate>{children}</AuthGate>
+              </main>
+            </CompanyProvider>
           </AuthProvider>
         </ToastProvider>
       </body>

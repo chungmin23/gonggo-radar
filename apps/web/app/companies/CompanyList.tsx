@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
-import { ButtonLink, Card, ErrorState, Loading } from "@/components/ui";
-import { COMPANY_KIND_LABEL, companyKind, listCompanyRows, type CompanyListRow } from "@/lib/companies";
+import type { ReactNode } from "react";
+import { useSelectedCompany } from "@/components/CompanyContext";
+import { ButtonLink, Card, Loading } from "@/components/ui";
+import { COMPANY_KIND_LABEL, companyKind } from "@/lib/companies";
 import s from "./companies.module.css";
 
 /**
@@ -36,18 +37,7 @@ export function CompanyShell({ selected, head, children }: { selected: number | 
 
 /** 기업 목록 — 샘플 / 내 사본 / 직접 추가 구분 (FR-CO-01, API_SPEC 7-1). */
 function CompanyList({ selected }: { selected: number | "new" | null }) {
-  const [rows, setRows] = useState<CompanyListRow[] | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    listCompanyRows()
-      .then((r) => !cancelled && setRows(r))
-      .catch(() => !cancelled && setError(true));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { companies: rows } = useSelectedCompany();
 
   const copied = new Set(rows?.map((r) => r.based_on).filter((v) => v !== null));
   return (
@@ -56,9 +46,7 @@ function CompanyList({ selected }: { selected: number | "new" | null }) {
         <h2 style={{ fontSize: 16 }}>기업 목록</h2>
         {rows && <span className="note">{rows.length}곳</span>}
       </div>
-      {error ? (
-        <ErrorState title="기업 목록을 불러오지 못했습니다" onRetry={() => location.reload()} />
-      ) : !rows ? (
+      {!rows ? (
         <Loading />
       ) : (
         <ul className={s.colist}>

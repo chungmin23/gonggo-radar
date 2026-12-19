@@ -16,16 +16,6 @@ export const eligibilityApi = {
     apiFetch<EligibilityResult>("/v1/eligibility", { method: "POST", json: { announcement_id: announcementId, company_id: companyId } }),
 };
 
-export type CompanyItem = { id: number; name: string; owner_id: string | null; based_on: number | null };
-
-/** 고를 수 있는 기업: 샘플 + 내 것 (RLS). 샘플을 먼저. */
-export async function listCompanies(): Promise<CompanyItem[]> {
-  const { data, error } = await getSupabaseBrowserClient().from("company_profiles").select("id, name, owner_id, based_on").order("id");
-  if (error) throw error;
-  const rows = (data ?? []) as CompanyItem[];
-  return [...rows.filter((c) => c.owner_id === null), ...rows.filter((c) => c.owner_id !== null)];
-}
-
 export const REASON_LABEL: Record<string, string> = {
   missing_info: "정보 없음",
   ambiguous: "조건 모호 · 사람 확인 필요",

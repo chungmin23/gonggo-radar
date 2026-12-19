@@ -93,7 +93,7 @@ export type CompanyProfile = {
   industry_ksic: string | null;
   industry_text: string | null;
 };
-export type CompanyListRow = Pick<CompanyProfile, "name" | "is_pre_founder" | "region" | "industry_ksic"> & {
+export type CompanyListRow = Pick<CompanyProfile, "name" | "is_pre_founder" | "founded_at" | "region" | "industry_ksic"> & {
   id: number;
   owner_id: string | null;
   based_on: number | null;
@@ -112,7 +112,7 @@ export const COMPANY_KIND_LABEL: Record<CompanyKind, string> = { sample: "샘플
 export async function listCompanyRows(): Promise<CompanyListRow[]> {
   const { data, error } = await getSupabaseBrowserClient()
     .from("company_profiles")
-    .select("id, name, owner_id, based_on, is_pre_founder, region, industry_ksic, updated_at")
+    .select("id, name, owner_id, based_on, is_pre_founder, founded_at, region, industry_ksic, updated_at")
     .order("id");
   if (error) throw error;
   const rows = (data ?? []) as CompanyListRow[];
