@@ -557,6 +557,7 @@ supabase.from('announcements')
 | `question.target` | `column`(고정 필드) / `extra_fields` / `planned_changes` / `answers` — 답을 저장할 위치 |
 | `preferences[].applies` | `true` / `false` / `null`(모름). 자격에는 영향 없음 |
 | `template_variant` | 기업에 맞는 양식 (계획서 단계에서 사용). 맞는 variant가 없으면 null |
+| `warnings` | `opinion_failed`(정성 의견 생성 실패, 상태는 그대로) / `opinion_partial`(새 의견은 요청당 5개까지, 나머지는 다음 요청에 생성) / `opinion_after_save`(미리보기) |
 
 **오류**
 | HTTP | code | 상황 |
