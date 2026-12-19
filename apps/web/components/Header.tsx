@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useAuth } from "@/components/AuthGate";
-import { companyLabel, useSelectedCompany } from "@/components/CompanyContext";
+import { usePathname, useRouter } from "next/navigation";
+import { companyMeta, useSelectedCompany } from "@/components/CompanyContext";
 import { useToast } from "@/components/ui";
 import s from "./Header.module.css";
 
@@ -19,14 +18,14 @@ const under = (pathname: string, href: string) => pathname === href || pathname.
 
 export function Header() {
   const pathname = usePathname();
-  const auth = useAuth();
+  const router = useRouter();
   const { companies, selected, select } = useSelectedCompany();
   const toast = useToast();
 
   return (
     <header className={s.top}>
       <div className={`wrap ${s.row}`}>
-        <Link className={s.brand} href="/search">
+        <Link className={s.brand} href="/">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <circle cx="14" cy="14" r="12" stroke="var(--accent)" strokeWidth="2" />
             <circle cx="14" cy="14" r="7" stroke="var(--accent)" strokeWidth="1.5" opacity=".5" />
@@ -42,8 +41,16 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className={s.coSwitch}>
-          <span className="note">기업</span>
+        {/* 기업 칩: 겉모양은 칩, 실제 선택은 위에 겹친 select (키보드 위아래·스크린리더 그대로) */}
+        <div className={s.coChip}>
+          <span className={s.avatar} aria-hidden="true">
+            {selected?.name.slice(0, 1) ?? "?"}
+          </span>
+          <span className={s.coName}>{selected?.name ?? (companies ? "기업 없음" : "불러오는 중")}</span>
+          {selected && <span className={s.coMeta}>{companyMeta(selected)}</span>}
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 4.5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          </svg>
           <label className="sr-only" htmlFor="company-select">
             기준 기업 선택
           </label>
@@ -51,8 +58,8 @@ export function Header() {
             id="company-select"
             className={s.coSelect}
             value={selected?.id ?? ""}
-            disabled={!companies?.length}
             onChange={(e) => {
+              if (e.target.value === "new") return router.push("/companies/new");
               const c = companies?.find((x) => x.id === Number(e.target.value));
               if (!c) return;
               select(c.id);
@@ -62,21 +69,13 @@ export function Header() {
             {!companies?.length && <option value="">{companies ? "기업 없음" : "불러오는 중…"}</option>}
             {(companies ?? []).map((c) => (
               <option key={c.id} value={c.id}>
-                {companyLabel(c)}
+                {c.name} · {companyMeta(c)}
                 {/* 샘플과 그 사본은 이름이 같아 종류를 붙여 구분 */}
                 {c.owner_id === null ? " (샘플)" : c.based_on !== null ? " (내 사본)" : ""}
               </option>
             ))}
+            <option value="new">+ 새 기업 추가</option>
           </select>
-          <Link className={s.coAdd} href="/companies/new" aria-current={pathname === "/companies/new" ? "page" : undefined}>
-            + 추가
-          </Link>
-          {auth.status === "ready" && (
-            <span className={s.anon} title="익명 사용자 · 이 브라우저에만 저장됩니다">
-              <span className={s.dot} aria-hidden="true" />
-              익명 · {auth.user.id.replaceAll("-", "").slice(0, 6)}
-            </span>
-          )}
         </div>
       </div>
     </header>

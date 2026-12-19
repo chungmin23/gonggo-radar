@@ -1,5 +1,5 @@
 /* Button */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-btn); border: 1px solid var(--line-3); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-btn); border: 1px solid var(--line-3); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap }
 .btn:hover { color: var(--ink); background: var(--chip) }
 .btn:disabled { opacity: .45; cursor: not-allowed }
 .primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600 }
@@ -10,7 +10,7 @@
 @media (max-width: 720px) { .sm { min-height: 44px } }
 
 /* Card */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.card { background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-card); border-radius: var(--radius-card); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
 .hl { border: 1.5px solid var(--accent) }
 .fix { border-color: var(--fix-line) }
 .unk { border-color: var(--unk-line) }
@@ -33,7 +33,7 @@
 .none { font-family: var(--sans); font-size: 13px; color: var(--muted) }
 
 /* Empty / Error */
-.empty { border: 1px dashed var(--line-3); background: transparent; align-items: flex-start }
+.empty { align-items: flex-start }
 .empty p, .error p { font-size: 14px; color: var(--ink-2) }
 .error { border: 1.5px solid var(--no-line); background: var(--no-soft); align-items: flex-start }
 .error h2 { color: var(--no-deep) }

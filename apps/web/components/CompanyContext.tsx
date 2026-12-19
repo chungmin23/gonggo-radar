@@ -86,3 +86,9 @@ export function companyLabel(c: Pick<CompanyListRow, "name" | "is_pre_founder" |
   if (!c.founded_at) return c.name;
   return `${c.name} · 업력 ${fullYears(c.founded_at, today)}년`;
 }
+
+/** 헤더 칩 보조 글: "예비창업자 · 경기" / "업력 9년 · 서울" */
+export function companyMeta(c: Pick<CompanyListRow, "is_pre_founder" | "founded_at" | "region">, today = new Date()): string {
+  const stage = c.is_pre_founder ? "예비창업자" : c.founded_at ? `업력 ${fullYears(c.founded_at, today)}년` : c.is_pre_founder === false ? "기창업" : "창업 여부 모름";
+  return c.region ? `${stage} · ${c.region}` : stage;
+}

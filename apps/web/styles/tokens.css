@@ -1,14 +1,15 @@
-/* docs/prototype.html 디자인 기준값 (색·글꼴). 바꿀 때는 prototype과 함께 바꿉니다. */
+/* 디자인 기준값 (docs/공고 레이더 · 모던 리디자인 템플릿 5종-selection.pdf). 색·글꼴을 바꿀 때는 그 문서와 함께 바꿉니다. */
 :root {
-  --bg: #F6F6F3; --surface: #FFFFFF; --subtle: #FAFAF8; --chip: #F0F0EC; --line: #E3E3DE; --line-2: #EEEEEA; --line-3: #C9C9C2;
-  --ink: #17191E; --ink-2: #3D414A; --muted: #5B5F68; --faint: #6B6F78;
-  --accent: #2445C8; --accent-deep: #18318F; --accent-soft: #EAEEFC; --accent-mid: #9DAFEB;
-  --dark: #17191E; --on-dark: #FFFFFF;
-  --ok: #146C3A; --ok-soft: #E6F4EB; --ok-line: #B9D9C4; --ok-bg: #F3FAF5;
-  --fix: #7A4300; --fix-soft: #FDF0DC; --fix-line: #F1D7AE;
-  --unk: #3F4372; --unk-soft: #ECEDF5; --unk-line: #CDD0E3;
-  --no: #B3261E; --no-deep: #8F1D17; --no-soft: #FCE8E6; --no-line: #E8B4AF;
-  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --bg: #F4F6FA; --surface: #FFFFFF; --subtle: #F8FAFC; --chip: #F1F3F7; --line: #E5E8EF; --line-2: #EEF0F4; --line-3: #D5D9E2;
+  --ink: #111827; --ink-2: #374151; --muted: #6B7280; --faint: #9CA3AF;
+  --accent: #2563EB; --accent-deep: #1D4ED8; --accent-soft: #EAF1FF; --accent-mid: #93B4F5;
+  --dark: #111827; --on-dark: #FFFFFF;
+  --ok: #047857; --ok-soft: #E7F8EF; --ok-line: #A7E3C4; --ok-bg: #F2FBF6;
+  --fix: #B45309; --fix-soft: #FEF5E3; --fix-line: #F5D9A6;
+  --unk: #3730A3; --unk-soft: #EEF0FD; --unk-line: #C9CDF5;
+  --no: #B91C1C; --no-deep: #991B1B; --no-soft: #FDEDED; --no-line: #F2B8B8;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .04);
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -31,6 +32,6 @@
   --no: #FF8A80; --no-deep: #FFB0A8; --no-soft: #3D1C1A; --no-line: #6A2E2A; color-scheme: dark }
 
 :root {
-  --radius-card: 14px; --radius-btn: 10px; --radius-pill: 999px;
+  --radius-card: 16px; --radius-btn: 10px; --radius-pill: 999px;
   --max-width: 1280px;
 }

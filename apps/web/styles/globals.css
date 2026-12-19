@@ -4,9 +4,9 @@
 html { -webkit-text-size-adjust: 100% }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55 }
 h1, h2, h3 { margin: 0; text-wrap: balance }
-h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3 }
-h2 { font-size: 17px; font-weight: 600 }
-h3 { font-size: 14px; font-weight: 600 }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.3 }
+h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em }
+h3 { font-size: 14px; font-weight: 700 }
 p, ul, ol, dl, dd { margin: 0 }
 ul, ol { padding: 0; list-style: none }
 button, input, textarea, select { font: inherit; color: inherit }
@@ -19,10 +19,10 @@ h1[tabindex="-1"]:focus, main:focus { outline: none }
 
 .wrap { max-width: var(--max-width); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 @media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)) } }
-main.wrap { padding-block: 32px 64px; display: flex; flex-direction: column; gap: 24px }
+main.wrap { padding-block: 40px 72px; display: flex; flex-direction: column; gap: 24px }
 
 .head { display: flex; flex-direction: column; gap: 6px }
-.lead { color: var(--muted) }
+.lead { color: var(--muted); font-size: 15px }
 .note { font-size: 13px; color: var(--muted) }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
