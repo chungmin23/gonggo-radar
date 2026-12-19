@@ -1,20 +1,24 @@
-/* 분석된 공고 (prototype 02-0) */
+/* 분석된 공고 (리디자인 4쪽) */
 
-.searchBox { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 0 16px; background: var(--surface); border: 1px solid var(--line-3); border-radius: 12px }
-.searchBox input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 16px }
-.tog { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px }
+.searchBox { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; background: var(--surface); border-radius: 14px; box-shadow: 0 2px 8px rgba(16, 24, 40, .06); color: var(--muted) }
+.searchBox input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 16px; color: var(--ink) }
+.searchBox:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+.tog { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600 }
 .tog[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: var(--on-dark) }
-.cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
-.main { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px }
-.side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px }
+.cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start }
+.main { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 10px }
+.side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
-.tile { border-radius: 12px; padding: 12px 14px }
+.tile { border-radius: 14px; padding: 14px 16px }
 .tileLabel { font-size: 13px; font-weight: 600 }
-.tileNum { font-size: 20px; font-weight: 600; font-family: var(--mono); line-height: 1.2 }
+.tileNum { font-size: 28px; font-weight: 800; line-height: 1.2 }
 .ok { background: var(--ok-soft); color: var(--ok) }
 .unk { background: var(--unk-soft); color: var(--unk) }
 .no { background: var(--no-soft); color: var(--no) }
-.gray { background: var(--subtle); color: var(--ink-2) }
-.tplList { display: flex; flex-direction: column; gap: 8px; font-size: 14px }
+.gray { background: var(--chip); color: var(--ink-2) }
+.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-deep); font-weight: 700 }
+.soft:hover { background: var(--accent-soft); color: var(--accent-deep); filter: brightness(.97) }
+.tplList { display: flex; flex-direction: column; gap: 10px; font-size: 14px }
 .tplList li { display: flex; justify-content: space-between; align-items: center }
 .fine { font-size: 12px; color: var(--muted); line-height: 1.6 }

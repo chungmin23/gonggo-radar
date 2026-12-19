@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import c from "@/components/NoticeCard.module.css";
 import { Pager } from "@/components/Pager";
-import { Badge, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
+import { Badge, ButtonLink, Card, DDayBox, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { analysisApi, SOURCE_LABEL } from "@/lib/analysis";
 import { formatDate } from "@/lib/format";
 import { listAnalyzed, PAGE_SIZE, type AnalyzedRow, type TemplateSource } from "@/lib/notices";
@@ -93,7 +93,7 @@ export function AnalyzedList() {
       title="분석된 공고"
       lead={
         <>
-          AI가 첨부파일까지 읽고 정리한 공고입니다. 한 번 분석한 공고는 모든 사용자가 다시 씁니다. 판정은 지금 선택한 <strong>{name}</strong> 기준입니다.
+          AI가 첨부파일까지 읽고 정리한 공고예요. 판정은 지금 선택한 <strong>{name}</strong> 기준이에요.
         </>
       }
     />
@@ -151,13 +151,13 @@ export function AnalyzedList() {
       <div className={s.cols}>
         <section className={s.main} aria-label="분석된 공고 목록">
           <p className="note" style={{ fontSize: 14 }} aria-live="polite">
-            <strong style={{ color: "var(--ink)" }}>{filtered.length}건</strong>
-            {lastPage > 1 && ` · ${shownPage} / ${lastPage}페이지`} · 마감 임박순 · 날짜 없는 공고는 뒤쪽에
+            {filtered.length}건
+            {lastPage > 1 && ` · ${shownPage} / ${lastPage}페이지`} · 마감 임박순 · 날짜 없는 공고는 뒤로
           </p>
           {shown.length ? (
             <ul className={c.list}>
               {shown.map((r) => (
-                <AnalyzedCard key={r.announcement_id} row={r} name={name} overall={map ? (verdictOf(r) ?? null) : undefined} />
+                <AnalyzedCard key={r.announcement_id} row={r} overall={map ? (verdictOf(r) ?? null) : undefined} />
               ))}
             </ul>
           ) : null}
@@ -178,10 +178,10 @@ export function AnalyzedList() {
               <Tile tone="gray" label="전체" value={rows.length} />
             </div>
             <p className="note" style={{ fontSize: 14 }}>
-              극복 불가 공고는 지원이 어렵습니다. 판단 불가는 기업 정보를 채우거나 사람이 확인하면 바뀔 수 있습니다.
+              판단 불가 공고는 기업 정보를 채우거나 수행기관에 확인하면 바뀔 수 있어요.
             </p>
             {selected && (
-              <ButtonLink size="sm" href={`/companies/${selected.id}`}>
+              <ButtonLink className={s.soft} href={`/companies/${selected.id}`}>
                 기업 정보 수정
               </ButtonLink>
             )}
@@ -204,39 +204,40 @@ export function AnalyzedList() {
   );
 }
 
-function AnalyzedCard({ row, name, overall }: { row: AnalyzedRow; name: string; overall: Overall | null | undefined }) {
+function AnalyzedCard({ row, overall }: { row: AnalyzedRow; overall: Overall | null | undefined }) {
   const n = row.announcement;
   const [tone, label] = TEMPLATE[row.template_source];
+  const href = `/notices/${n.id}/analysis`;
   return (
     <li className={c.item}>
-      <div className="row">
-        <span className={`${c.src} ${n.source === "kstartup" ? c.ks : c.biz}`}>{SOURCE_LABEL[n.source]}</span>
-        {n.category_std && <span className="note">{[n.category_std, n.region?.join(" · ")].filter(Boolean).join(" · ")}</span>}
-        <span className={c.grow} />
-        <DDay applyEnd={n.apply_end} noDateText={n.apply_period_text ?? undefined} />
+      <DDayBox applyEnd={n.apply_end} periodText={n.apply_period_text} />
+      <div className={c.body}>
+        <div className={c.kicker}>
+          <span className={n.source === "kstartup" ? c.ks : c.biz}>{SOURCE_LABEL[n.source]}</span>
+          {[n.category_std, n.region?.join(" · ")].filter(Boolean).map((v) => (
+            <span key={v}> · {v}</span>
+          ))}
+        </div>
+        <h2>
+          <Link href={href}>{n.title}</Link>
+        </h2>
+        <div className={`${c.meta} ${s.meta}`}>
+          <span>분석 {formatDate(row.analyzed_at).slice(5)}</span>
+          <span>파일 {row.source_file_ids.length}개</span>
+          <Badge tone={tone}>{label}</Badge>
+        </div>
       </div>
-      <h2>
-        <Link href={`/notices/${n.id}/analysis`}>{n.title}</Link>
-      </h2>
-      <div className={c.meta}>
-        <span>분석 {formatDate(row.analyzed_at)}</span>
-        <span>파일 {row.source_file_ids.length}개</span>
-        <span>
-          양식: <Badge tone={tone}>{label}</Badge>
-        </span>
-      </div>
-      <div className={c.foot}>
+      <div className={c.side}>
         {overall === undefined ? (
-          <span className="note">{name} 판정 확인 중…</span>
+          <span className="note">확인 중…</span>
         ) : overall === null ? (
-          <Badge tone="gray">{name} · 판정 없음</Badge>
+          <Badge tone="gray">판정 없음</Badge>
         ) : (
-          <StatusBadge kind="eligibility" value={overall} prefix={name} />
+          <StatusBadge kind="eligibility" value={overall} />
         )}
-        <span className={c.grow} />
-        <span className="note" aria-hidden="true">
-          상세 보기 →
-        </span>
+        <ButtonLink size="sm" href={href} className={c.onTop}>
+          상세 보기
+        </ButtonLink>
       </div>
     </li>
   );
