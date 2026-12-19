@@ -23,7 +23,7 @@
 - [x] 수집 fixtures를 실제 응답으로 교체 (`scripts/fetch_fixtures.py`)
 
 **기업**
-- [ ] 기업 관리 API와 화면 (기업 입력 필드는 B와 맞춤)
+- [x] 기업 관리 API와 화면 (기업 입력 필드는 B와 맞춤) — 12/19 C 진행: 목록·추가·수정·샘플 사본·되돌리기 (Supabase 직접, API_SPEC 7-1)
 
 **수집·검색**
 - [x] 수집 정규화·매핑 오프라인 테스트 (TC-COL-01·02) — `collect/normalize.py`, `collect/mapping.py`
