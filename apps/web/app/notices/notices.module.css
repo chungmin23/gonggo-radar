@@ -47,6 +47,13 @@
 @media (prefers-reduced-motion: reduce) { .checkDot.run { animation: none } }
 .verdict { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px; border-radius: 16px }
 .verdictL { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px }
+.bigBadge { display: inline-flex; padding: 6px 16px; border-radius: 999px; font-size: 20px; font-weight: 700 }
+.ok { background: var(--ok-soft); color: var(--ok) }
+.fix { background: var(--fix-soft); color: var(--fix) }
+.unk { background: var(--unk-soft); color: var(--unk) }
+.no { background: var(--no-soft); color: var(--no) }
+.gray, .acc { background: var(--chip); color: var(--ink-2) }
+.outlineDark { border-color: var(--ink); font-weight: 600 }
 .headInfo { gap: 6px 20px; font-size: 14px; color: var(--ink-2) }
 .fileList { display: flex; flex-direction: column; gap: 6px; font-size: 14px }
 .fileList li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }

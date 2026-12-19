@@ -361,6 +361,17 @@ supabase.from('announcements')
 |---|---|
 | 0행 (`PGRST116`) | 404 화면 |
 
+### 5-1a. 분석된 공고 목록 (Supabase 직접, API 서버 아님)
+"분석된 공고" 메뉴 첫 화면. `announcement_analysis`는 공개 읽기입니다.
+```ts
+supabase.from('announcement_analysis')
+  .select(`announcement_id, template_source, analyzed_at, source_file_ids,
+           announcement:announcements!inner ( id, source, title, category_std, region, apply_end, apply_period_text )`)
+  .order('analyzed_at', { ascending: false })
+```
+- 화면은 마감 임박순(날짜 없는 공고는 뒤)으로 다시 정렬합니다.
+- 헤더에서 고른 기업의 판정 배지는 공고마다 5-2를 `company_id`와 함께 불러 `eligibility_overall`로 표시합니다 (코드 판정, LLM 없음). `null`이면 "판정 없음"이고 "판단 불가" 묶음에 셉니다.
+
 ### 5-2. `GET /v1/announcements/{id}/analysis/state`
 공고 상세 아래 AI 분석 칸에 무엇을 보여 줄지 정합니다.
 

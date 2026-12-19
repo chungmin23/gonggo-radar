@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useSelectedCompany } from "@/components/CompanyContext";
 import { Button, ButtonLink, Card, DDay, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
+import { statusOf } from "@/lib/status";
 import {
   analysisApi,
   fetchNotice,
@@ -184,20 +186,57 @@ function ResultLoader({ id, stale, onReanalyze, busy }: { id: number; stale: boo
           </div>
         </Card>
       )}
-      {/* prototype의 판정 요약 자리. 기업별 판정은 자격 판정 화면에서 기업을 골라 봅니다 */}
-      <Card className={s.verdict} aria-label="자격 판정 안내">
-        <div className={s.verdictL}>
-          <span className="note">기업 기준 판정</span>
-          <span style={{ color: "var(--ink-2)" }}>기업을 고르면 아래 자격 · 제외 조건과 하나씩 비교해 신청 가능 여부를 보여 줍니다.</span>
-          <div className="row">
-            <ButtonLink variant="primary" href={`/eligibility?announcement_id=${id}`}>
-              자격 판정 하기
-            </ButtonLink>
-            <ButtonLink href={`/notices/${id}`}>공고 상세로</ButtonLink>
-          </div>
-        </div>
-      </Card>
+      <VerdictCard id={id} />
       <Result result={result} />
     </>
+  );
+}
+
+/** 판정 요약: 헤더에서 고른 기업 기준 공고 결과 (코드 판정, API_SPEC 5-2 eligibility_overall). 근거는 자격 판정 화면에서. */
+function VerdictCard({ id }: { id: number }) {
+  const { selected } = useSelectedCompany();
+  const [verdict, setVerdict] = useState<{ companyId: number; overall: string | null } | null>(null);
+  useEffect(() => {
+    if (!selected) return;
+    let cancelled = false;
+    const companyId = selected.id;
+    analysisApi
+      .state(id, companyId)
+      .then((st) => !cancelled && setVerdict({ companyId, overall: st.eligibility_overall ?? null }))
+      .catch(() => !cancelled && setVerdict({ companyId, overall: null }));
+    return () => {
+      cancelled = true;
+    };
+  }, [id, selected]);
+
+  const name = selected?.name ?? "기업";
+  const overall = verdict && verdict.companyId === selected?.id ? verdict.overall : undefined;
+  const st = overall ? statusOf("eligibility", overall as "met") : null;
+  return (
+    <Card className={s.verdict} tone={overall === "unmet" ? "no" : "default"} aria-label={`${name} 기준 판정 요약`}>
+      <div className={s.verdictL}>
+        <span className="note">{name} 기준 판정 (가장 나쁜 조건 기준)</span>
+        <div className="row" style={{ gap: 12 }}>
+          {overall === undefined ? (
+            <span className="note">판정 확인 중…</span>
+          ) : st ? (
+            <span className={`${s.bigBadge} ${s[st.tone]}`}>{st.label}</span>
+          ) : (
+            <span style={{ color: "var(--ink-2)" }}>판정하지 못했습니다. 자격 판정 화면에서 다시 확인하세요.</span>
+          )}
+        </div>
+        <div className="row">
+          <ButtonLink className={s.outlineDark} href={`/eligibility?announcement_id=${id}`}>
+            판정 근거 자세히
+          </ButtonLink>
+          {selected && (
+            <ButtonLink variant="primary" href={`/plans/new?announcement_id=${id}&company_id=${selected.id}`}>
+              사업계획서 만들기
+            </ButtonLink>
+          )}
+        </div>
+        {overall === "unmet" && <p className="note">극복 불가 조건이 있습니다. 계획서는 확인 후 연습용으로만 만들 수 있습니다.</p>}
+      </div>
+    </Card>
   );
 }

@@ -46,3 +46,26 @@ export async function browseNotices(filters: NoticeFilters, offset = 0, now = ne
   if (error) throw error;
   return { items: (data ?? []) as NoticeRow[], total: count ?? 0 };
 }
+
+// ---- 분석된 공고 (Supabase 직접, announcement_analysis 공개 읽기 — prototype 02-0) ----
+
+export type TemplateSource = "designated" | "guideline" | "default" | "blocked";
+export type AnalyzedRow = {
+  announcement_id: number;
+  template_source: TemplateSource;
+  analyzed_at: string;
+  source_file_ids: number[];
+  announcement: Pick<Notice, "id" | "source" | "title" | "category_std" | "region" | "apply_end" | "apply_period_text">;
+};
+
+/** 분석이 끝난 공고. 마감 임박순, 날짜 없는 공고는 뒤로. */
+export async function listAnalyzed(): Promise<AnalyzedRow[]> {
+  const { data, error } = await getSupabaseBrowserClient()
+    .from("announcement_analysis")
+    .select("announcement_id, template_source, analyzed_at, source_file_ids, announcement:announcements!inner(id, source, title, category_std, region, apply_end, apply_period_text)")
+    .order("analyzed_at", { ascending: false });
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as AnalyzedRow[];
+  const end = (r: AnalyzedRow) => r.announcement.apply_end ?? "9999-12-31";
+  return [...rows].sort((a, b) => end(a).localeCompare(end(b)));
+}

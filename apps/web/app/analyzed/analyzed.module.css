@@ -1,0 +1,20 @@
+/* 분석된 공고 (prototype 02-0) */
+
+.searchBox { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 0 16px; background: var(--surface); border: 1px solid var(--line-3); border-radius: 12px }
+.searchBox input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 16px }
+.tog { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px }
+.tog[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: var(--on-dark) }
+.cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
+.main { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+.side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.tile { border-radius: 12px; padding: 12px 14px }
+.tileLabel { font-size: 13px; font-weight: 600 }
+.tileNum { font-size: 20px; font-weight: 600; font-family: var(--mono); line-height: 1.2 }
+.ok { background: var(--ok-soft); color: var(--ok) }
+.unk { background: var(--unk-soft); color: var(--unk) }
+.no { background: var(--no-soft); color: var(--no) }
+.gray { background: var(--subtle); color: var(--ink-2) }
+.tplList { display: flex; flex-direction: column; gap: 8px; font-size: 14px }
+.tplList li { display: flex; justify-content: space-between; align-items: center }
+.fine { font-size: 12px; color: var(--muted); line-height: 1.6 }
