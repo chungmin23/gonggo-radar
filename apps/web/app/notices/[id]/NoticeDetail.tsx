@@ -66,13 +66,13 @@ export function NoticeDetail({ id }: { id: number }) {
   return (
     <>
       {crumb}
-      <Card as="article" aria-labelledby="notice-title">
+      <Card as="article" className={s.detail} aria-labelledby="notice-title">
         <div className={s.dHead}>
-          <div className="head">
+          <div className="head" style={{ minWidth: 0 }}>
             <span className={s.dCat}>{[notice.category, notice.category_std].filter(Boolean).join(" · ")}</span>
             <PageHeaderInline title={notice.title} />
           </div>
-          <span className={s.src}>{SOURCE_LABEL[notice.source]}</span>
+          <span className={`${s.src} ${notice.source === "kstartup" ? s.ks : ""}`}>{SOURCE_LABEL[notice.source]}</span>
         </div>
         <div className={s.dPosted}>
           <span>등록 {formatDate(notice.first_seen_at.slice(0, 10))}</span>
@@ -90,7 +90,7 @@ export function NoticeDetail({ id }: { id: number }) {
           <Row label="사업신청 방법">{notice.apply_method ?? "—"}</Row>
           {notice.apply_url && (
             <Row label="사업신청 사이트">
-              <ButtonAnchor size="sm" href={notice.apply_url}>
+              <ButtonAnchor className={s.apply} href={notice.apply_url}>
                 온라인신청 바로가기
               </ButtonAnchor>
             </Row>
@@ -102,7 +102,7 @@ export function NoticeDetail({ id }: { id: number }) {
                 {notice.announcement_files.map((f) => (
                   <li key={f.id}>
                     <span className={s.tag}>{f.kind === "notice" ? "공고문" : "첨부"}</span>
-                    <span>{f.name}</span>
+                    <span className={s.fname}>{f.name}</span>
                     <a href={notice.detail_url} target="_blank" rel="noopener noreferrer">
                       원문에서 보기
                     </a>

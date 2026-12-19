@@ -1,24 +1,36 @@
 /* 공고 상세·분석 결과 (docs/prototype.html 공고 상세 · 02 분석 결과 기준) */
 
-.crumb { font-size: 13px; color: var(--muted) }
+.crumb { font-size: 14px; color: var(--muted) }
 .crumb a { color: var(--muted) }
 .grow { flex: 1 }
 
 /* 공고 상세 */
-.dHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px }
-.dCat { font-size: 13px; color: var(--muted) }
-.dPosted { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
-.rows { display: flex; flex-direction: column; border-top: 1px solid var(--line-2) }
-.rows > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 14px }
-.rows dt { color: var(--muted) }
-.rows dd { min-width: 0; overflow-wrap: anywhere }
+.detail { padding: 36px 40px; gap: 0 }
+.dHead { display: flex; justify-content: space-between; gap: 16px }
+.dHead h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em }
+.dCat { color: var(--accent); font-weight: 700; font-size: 14px }
+.dPosted { display: flex; gap: 12px; font-size: 14px; color: var(--muted); padding: 28px 0 24px; border-bottom: 1px solid var(--line) }
+.dPosted span + span { padding-left: 12px; border-left: 1px solid var(--line) }
+.rows { display: flex; flex-direction: column }
+.rows > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); border-bottom: 1px solid var(--line-2); padding: 16px 0 }
+.rows dt { font-weight: 700; font-size: 16px }
+.rows dd { padding-left: 36px; border-left: 1px solid var(--line); color: var(--ink-2); font-size: 16px; line-height: 1.75; min-width: 0; overflow-wrap: anywhere }
 .pre { white-space: pre-line }
-@media (max-width: 720px) { .rows > div { grid-template-columns: 1fr; gap: 4px } }
-.src { display: inline-flex; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--chip); color: var(--ink-2); align-self: flex-start }
-.files { display: flex; flex-direction: column; gap: 6px }
-.files li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; color: var(--ink-2) }
-.fine { font-size: 12px; color: var(--muted) }
+@media (max-width: 720px) {
+  .detail { padding: 24px 20px }
+  .rows > div { grid-template-columns: 1fr; gap: 4px }
+  .rows dd { padding-left: 0; border-left: 0 }
+}
+.src { display: inline-flex; padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--accent-soft); color: var(--accent-deep); align-self: flex-start }
+.ks { background: var(--fix-soft); color: var(--fix) }
+.apply { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; font-size: 14px; min-height: 42px }
+.apply:hover { color: #fff; background: var(--accent); filter: brightness(1.08) }
+.files { display: flex; flex-direction: column }
+.files li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 4px 0; font-size: 15px }
+.fname { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere }
+.files a { font-size: 14px; white-space: nowrap }
+.tag { display: inline-flex; padding: 3px 9px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2); white-space: nowrap }
+.fine { font-size: 12px; color: var(--muted); line-height: 1.6 }
 
 /* 진행 */
 .steps { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px }
