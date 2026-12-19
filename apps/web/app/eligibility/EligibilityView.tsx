@@ -67,7 +67,7 @@ export function EligibilityView() {
   const company = companies?.find((c) => c.id === companyId);
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
-      <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> / 자격 판정
+      <Link href="/search">공고 검색</Link> / <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> / 자격 판정
     </nav>
   );
 
@@ -89,8 +89,8 @@ export function EligibilityView() {
           {c.owner_id === null ? " (샘플)" : c.based_on ? " (내 사본)" : ""}
         </button>
       ))}
-      <Link className="note" href="/companies">
-        기업 정보 수정
+      <Link className="note" href="/companies/new">
+        + 기업 추가
       </Link>
     </div>
   );
@@ -137,7 +137,12 @@ export function EligibilityView() {
   return (
     <>
       {crumb}
-      <PageHeader title={`${company?.name ?? "기업"} 자격 판정`} />
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <PageHeader title={`${company?.name ?? "기업"} 자격 판정`} />
+        <ButtonLink size="sm" href={`/companies/${companyId}`}>
+          기업 정보 수정
+        </ButtonLink>
+      </div>
       {picker}
       {body}
     </>
@@ -167,7 +172,7 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
       </div>
       {result.stale_analysis && <Badge tone="fix">공고가 수정되어 이전 분석으로 판정했습니다 · 다시 분석 권장</Badge>}
 
-      <Card aria-label="판정 요약" className={s.verdict}>
+      <Card aria-label="판정 요약" className={s.verdict} tone={result.overall === "unmet" ? "no" : "default"}>
         <div className={s.verdictL}>
           <span className="note">공고 단위 결과 (가장 나쁜 조건 기준)</span>
           <div className="row" style={{ gap: 12 }}>
@@ -179,7 +184,7 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
         <div className={s.tiles}>
           {STATUS_ORDER.map((k) => (
             <div key={k} className={`${s.tile} ${s[statusOf("eligibility", k).tone]}`}>
-              <div className="note">{statusOf("eligibility", k).label}</div>
+              <div className={s.tileLabel}>{statusOf("eligibility", k).label}</div>
               <div className={s.tileNum}>{counts[k]}</div>
             </div>
           ))}
@@ -240,7 +245,7 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
       )}
 
       <Card className={s.pad0} aria-labelledby="h-all">
-        <div className={s.cardHead} style={{ padding: "18px 22px 0" }}>
+        <div className={s.cardHead} style={{ padding: "18px 22px" }}>
           <h2 id="h-all">조건별 판정 근거</h2>
           <span className="note">고정 필드·정해진 키는 코드로 비교 · 업종은 KSIC 대분류 · 정성 조건은 AI 의견 + 판단 불가</span>
         </div>
@@ -265,7 +270,7 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
         </div>
       </Card>
 
-      <div className={s.grid}>
+      <section className={s.nextRow} aria-label="우대와 다음 단계">
         <Card>
           <h2>우대 · 가점</h2>
           {result.preferences?.length ? (
@@ -281,23 +286,23 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
           )}
           <p className={s.fine}>자격 판정에는 영향이 없고, 사업계획서 평가에 반영됩니다.</p>
         </Card>
-        <Card tone={result.overall === "unmet" ? "no" : "highlight"}>
-          <h2>다음 단계</h2>
-          {result.overall === "unmet" ? (
-            <p className="note">극복 불가 조건이 있습니다. 계획서는 확인 후 연습용으로만 만들 수 있습니다.</p>
-          ) : (
-            <p className="note">
-              {result.template_variant ? `양식: ${result.template_variant.name}. ` : ""}보완할 항목이 있다면 계획서를 먼저 준비해 보세요.
-            </p>
-          )}
+        {/* prototype의 어두운 다음 단계 카드 */}
+        <div className={s.darkCard}>
+          <p>
+            {result.overall === "unmet"
+              ? "극복 불가 조건이 있습니다. 계획서는 확인 후 연습용으로만 만들 수 있습니다."
+              : `${result.template_variant ? `양식: ${result.template_variant.name}. ` : ""}보완 가능 항목을 처리할 계획이라면 계획서를 먼저 준비해 보세요.`}
+          </p>
           <div className="row">
-            <ButtonLink variant="primary" href={planHref}>
-              사업계획서 만들기
+            <ButtonLink href={planHref} className={s.onDark}>
+              사업계획서 생성
             </ButtonLink>
-            <ButtonLink href={`/notices/${result.announcement_id}/analysis`}>분석 결과 보기</ButtonLink>
+            <Link className={s.onDarkLink} href={`/notices/${result.announcement_id}/analysis`}>
+              분석 결과 보기
+            </Link>
           </div>
-        </Card>
-      </div>
+        </div>
+      </section>
     </>
   );
 }
