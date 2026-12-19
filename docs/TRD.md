@@ -493,6 +493,8 @@ status = running, started_at
 ⑤ verify     Pydantic 검증 + quote가 parsed_text에 있는지 (공백 정규화 후 포함 여부)
              자격 조건 정규화 검증: field 허용 목록, 단위(원·명·년), 지역 표준명, 업종 KSIC 대분류, custom_key 허용 목록
              → 실패한 조건은 field = custom 으로 내림 (원문 보존)
+             뒤집힌 조건 바로잡기: 휴·폐업 제외 조건이 휴·폐업을 제외하지 않으면(예: not_in [휴업, 폐업]) in으로,
+             체납·참여 제한은 제외 조건 = '참이면 제외', 자격 조건 = '거짓이어야 함'으로 맞춤 (그 밖의 필드는 그대로)
              실패 그룹만 1회 재추출 → 그래도 실패한 값은 버리고 warnings
 ⑥ template   designated → guideline → default → blocked
              양식 파일 파싱 실패 → blocked(parse_failed), 기본 양식 자동 적용 안 함

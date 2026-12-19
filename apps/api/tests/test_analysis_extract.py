@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 
 import httpx
+import pytest
 
 from analysis.extract import build_input
 from analysis.pipeline import PipelineDeps, run_job
@@ -581,3 +582,97 @@ async def test_reanalysis_reuses_parse_and_segments():
     assert repo.file_rows[notice["id"]]["parsed_text"] == text_before
     assert repo.file_rows[notice["id"]]["file_hash"] == hashlib.sha256(SEOCHEON).hexdigest()
     assert llm.count("analysis_segment") == 0
+
+
+# ---- 뒤집힌 조건 바로잡기 (E2E 2026-12-19 E2) ----
+
+
+def _norm_one(**kw) -> tuple[dict, VerifyReport]:
+    rule = {**_rule("r1", kw.pop("text"), "q"), **kw}
+    root = {"op": "AND", "items": [rule]}
+    report = VerifyReport()
+    normalize_rules(root, report)
+    return root["items"][0], report
+
+
+SC = ["suspended", "closed"]
+CASE_128365 = (
+    "접수 마감일 현재 휴업·폐업 중이면 신청 불가"  # 실제 사례: 영업 중 기업이 모두 탈락하던 것
+)
+
+
+@pytest.mark.parametrize(
+    ("op", "value", "text", "expected"),
+    [
+        ("not_in", SC, CASE_128365, ("in", SC)),
+        ("neq", "closed", "폐업한 기업은 지원 제외", ("in", ["closed"])),
+        ("not_in", ["operating"], "휴·폐업 기업 제외", ("not_in", ["operating"])),  # 이미 맞음
+        ("in", SC, "휴·폐업 기업 제외", ("in", SC)),
+        ("eq", "suspended", "휴업 중인 기업은 지원 제외", ("eq", "suspended")),
+        ("in", ["operating"], "현재 사업 운영 중인 자 제외", ("in", ["operating"])),  # 재기 지원
+    ],
+)
+def test_inverted_business_status_exclusion(op, value, text, expected):
+    rule, report = _norm_one(
+        kind="exclusion", field="business_status", op=op, value=value, text=text
+    )
+    assert (rule["op"], rule["value"]) == expected
+    assert bool(report.downgraded) == ((op, value) != expected)
+
+
+def test_eligibility_business_status_is_not_touched():
+    """'폐업한 소상공인' 대상 재기 지원 같은 자격 조건은 그대로 둔다."""
+    rule, report = _norm_one(
+        kind="eligibility", field="business_status", op="in", value=["closed"], text="폐업 소상공인"
+    )
+    assert (rule["op"], rule["value"], report.downgraded) == ("in", ["closed"], [])
+
+
+@pytest.mark.parametrize(
+    ("kind", "op", "value", "expected"),
+    [
+        ("exclusion", "eq", False, ("eq", True)),  # "체납 없으면 제외" → 체납 있으면 제외
+        ("exclusion", "neq", True, ("eq", True)),
+        ("exclusion", "eq", True, ("eq", True)),
+        ("exclusion", "neq", False, ("neq", False)),  # 뜻이 같아 그대로
+        ("eligibility", "eq", True, ("eq", False)),  # "체납 기업만 지원" → 체납 없어야 함
+        ("eligibility", "eq", False, ("eq", False)),
+    ],
+)
+def test_inverted_bad_flags(kind, op, value, expected):
+    for key in ("tax_delinquent", "participation_restricted"):
+        rule, _ = _norm_one(
+            kind=kind, field="custom", custom_key=key, op=op, value=value, text="체납"
+        )
+        assert (rule["op"], rule["value"]) == expected
+
+
+def test_prior_support_is_not_touched():
+    """이전 수혜 기업만 대상인 후속 지원도 있으므로 prior_support는 고치지 않는다."""
+    rule, _ = _norm_one(
+        kind="eligibility",
+        field="custom",
+        custom_key="prior_support",
+        op="eq",
+        value=True,
+        text="기존 수혜기업",
+    )
+    assert (rule["op"], rule["value"]) == ("eq", True)
+
+
+def test_fixed_exclusion_judges_operating_company_as_met():
+    """판정까지: 바로잡으면 영업 중 B사·예비창업 A사 모두 충족 (개업 전은 휴·폐업 아님)."""
+    from tests.test_eligibility_engine import A_SA, B_SA, analysis, cond, judge
+
+    rule, _ = _norm_one(
+        kind="exclusion",
+        field="business_status",
+        op="not_in",
+        value=["suspended", "closed"],
+        text="접수 마감일 현재 휴업·폐업 중이면 신청 불가",
+    )
+    rule = {**rule, "id": "r30", "evidence": []}
+    a = analysis(lambda raw: raw["eligibility_rules"]["root"]["items"].append(rule))
+    assert cond(judge(B_SA, a), "r30").status == "met"
+    assert cond(judge(A_SA, a), "r30").status == "met"
+    assert cond(judge({**B_SA, "business_status": "closed"}, a), "r30").status == "unmet"

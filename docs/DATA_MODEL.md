@@ -665,7 +665,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ]
 ```
 - `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값 (FR-ANA-08)
-- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, 또는 OR 묶음에서 꺼낸 제외 조건 (FR-ELG-09)
+- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 또는 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것) (FR-ELG-09)
 - `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
 
 ### 6-6. Storage

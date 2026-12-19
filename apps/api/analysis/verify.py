@@ -390,6 +390,8 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
             _validate(rule)
         except (_Invalid, KeyError) as e:
             _downgrade(rule, str(e), report)
+        else:
+            _fix_inverted(rule, report)
         _fix_remediation(rule)
 
     _lift_exclusions(root, report)
@@ -400,6 +402,61 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
                 fix(r)
         else:
             fix(item)
+
+
+# ---- 뒤집힌 조건 바로잡기 (E2E 2026-12-19 E2) ----
+# LLM이 "휴·폐업이면 불가"를 exclusion + not_in [휴업, 폐업]처럼 부정을 두 번 써서 뽑으면
+# 영업 중·개업 전 기업이 모두 탈락한다. 뜻이 분명한 경우만 고친다.
+
+_SUSPENDED_WORDS = re.compile(r"휴업|휴[·ㆍ‧∙・.,/ ]?폐업|휴폐업")
+_CLOSED_WORDS = re.compile(r"폐업")
+# 참이면 나쁜 상태인 정해진 키: 이 값이 참인 기업만 지원하는 공고는 없다
+_BAD_WHEN_TRUE = ("tax_delinquent", "participation_restricted")
+
+
+def _fix_inverted(rule: dict, report: VerifyReport) -> None:
+    before = (rule.get("op"), rule.get("value"))
+    if rule["field"] == "business_status" and rule["kind"] == "exclusion":
+        _fix_status_exclusion(rule)
+    elif rule["field"] == "custom" and rule.get("custom_key") in _BAD_WHEN_TRUE:
+        _fix_bad_flag(rule)
+    if (rule.get("op"), rule.get("value")) != before:
+        report.downgraded.append(
+            f"조건 '{rule.get('text')}': 뒤집힌 비교({before[0]} {before[1]})를 "
+            f"{rule['op']} {rule['value']}로 바로잡음"
+        )
+
+
+def _fix_status_exclusion(rule: dict) -> None:
+    """제외 조건이 말하는 휴업·폐업이 실제로 제외되도록. '영업 중 제외'처럼 뜻이 다른 건 그대로."""
+    text = rule.get("text") or ""
+    named = []
+    if _SUSPENDED_WORDS.search(text):
+        named.append("suspended")
+    if _CLOSED_WORDS.search(text):
+        named.append("closed")
+    if not named:
+        return
+    values = _as_list(rule.get("value"))
+    op = rule.get("op")
+    if op in ("in", "eq"):
+        excluded = set(values)
+    else:  # not_in / neq: 나열하지 않은 상태가 제외됨
+        excluded = set(BUSINESS_STATUS) - set(values)
+    if excluded & set(named):
+        return  # 이미 휴·폐업을 제외하고 있음
+    rule["op"], rule["value"] = "in", named
+
+
+def _fix_bad_flag(rule: dict) -> None:
+    """체납·참여 제한: 제외 조건은 '참이면 제외', 자격 조건은 '거짓이어야 함'."""
+    op, value = rule.get("op"), rule.get("value")
+    if op not in ("eq", "neq") or not isinstance(value, bool):
+        return
+    means_true = (op == "eq") == value  # 이 조건이 가리키는 상태가 '참'인가
+    wanted = rule["kind"] == "exclusion"
+    if means_true != wanted:
+        rule["op"], rule["value"] = "eq", wanted
 
 
 def _lift_exclusions(root: dict, report: VerifyReport) -> None:
