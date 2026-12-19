@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, BackgroundTasks, Depends
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from auth.deps import CurrentUserDep
@@ -53,7 +53,11 @@ async def _db(fn, *args):  # noqa: ANN001, ANN202
 
 @router.post("/v1/eligibility", response_model=EligibilityResponse)
 async def judge(
-    body: EligibilityRequest, user: CurrentUserDep, repo: RepoDep, opinion_llm: OpinionLLMDep
+    body: EligibilityRequest,
+    user: CurrentUserDep,
+    repo: RepoDep,
+    opinion_llm: OpinionLLMDep,
+    background: BackgroundTasks,
 ) -> EligibilityResponse:
     announcement = await _db(resolve_target, repo, body.announcement_id)
     company = await _db(repo.company, user, body.company_id)  # 내 기업 또는 샘플, 아니면 404
@@ -62,7 +66,9 @@ async def judge(
     from eligibility.opinion import attach_opinions
 
     llm, model = opinion_llm
-    return await attach_opinions(result, analysis, company, repo, user, llm=llm, model=model)
+    return await attach_opinions(
+        result, analysis, company, repo, user, llm=llm, model=model, background=background
+    )
 
 
 # ---- 미리보기 (8-2): 저장 전 값, 코드만 ----

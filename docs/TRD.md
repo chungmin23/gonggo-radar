@@ -573,7 +573,8 @@ status = done, finished_at
      기한이 날짜 아님 (협약 전 등)              → 보완 가능 + deadline_unclear
 ④ 정성 조건 의견
    eligibility_opinions (company_id, announcement_id, rule_id) 조회
-   company_updated_at·analyzed_hash가 같으면 재사용, 아니면 LLM_SMALL 호출 (요청당 새 의견 최대 5개)
+   company_updated_at·analyzed_hash가 같으면 재사용, 아니면 LLM_SMALL 호출 (응답 안 새 의견 최대 5개,
+   나머지는 응답 뒤 BackgroundTasks로 동시 5개씩 채움, 만드는 중인 의견은 다른 요청에서 건너뜀 → opinion_partial)
    → llm_calls 기록, eligibility_opinions UPSERT. 상태는 계속 판단 불가
 ⑤ 집계
    공고 결과 = 가장 나쁜 상태 (극복 불가 > 판단 불가 > 보완 가능 > 충족)
