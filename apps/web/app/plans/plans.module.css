@@ -27,15 +27,16 @@
 .item h2 a:focus-visible { outline: none }
 .item:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
 .onTop { position: relative; z-index: 1 }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; font-weight: 600; color: var(--ink-2) }
+.tagAcc { background: var(--accent-soft); color: var(--accent-deep) }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted) }
 
 /* 준비 */
 .ladder { display: flex; flex-direction: column; gap: 8px }
-.ladder li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2) }
-.ladder li.use { border-color: var(--ok-line); background: var(--ok-bg) }
+.ladder li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid transparent; background: var(--subtle) }
+.ladder li.use { border-color: var(--accent); background: var(--surface) }
 .ladder .num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); font-size: 13px; font-weight: 600 }
-.ladder li.use .num { background: var(--ok); color: #fff }
+.ladder li.use .num { background: var(--accent); color: #fff }
 .ladder .txt { flex: 1; display: flex; flex-direction: column; font-size: 14px }
 .ladder .txt span { color: var(--muted); font-size: 13px }
 .field { display: flex; flex-direction: column; gap: 6px }
@@ -106,3 +107,13 @@
   .budgetRow { grid-template-columns: 1fr 1fr; }
   .tog, .seg button { min-height: 44px }
 }
+
+/* 사업계획서 준비 (리디자인 5쪽) */
+.alert { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--no-line); background: var(--surface) }
+.alertIcon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--no-soft); color: var(--no); font-weight: 800 }
+.alertBody { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2) }
+.alertBody strong { color: var(--no); font-size: 15px }
+.usePill { padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700 }
+.genCard { gap: 10px }
+.genCard > button { width: 100%; min-height: 50px }
+.todo { list-style: disc; padding-left: 18px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px }
