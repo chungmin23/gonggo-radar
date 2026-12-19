@@ -16,3 +16,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# 공고 정답 작성용 첨부 원본 (커밋 금지)
+eval/gold/_downloads/
