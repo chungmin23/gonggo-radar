@@ -265,3 +265,87 @@ def test_split_group_is_judged_strictly():
     company = {**A_SA, "founder_region": "경기"}
     assert cond(judge(company, a), "r40").status == "met"
     assert cond(judge(company, a), "r41").status == "unmet"
+
+
+# ---- 협약일 기준 조건 (E2E 12/20 N9) ----
+
+
+def _normalized(*rules, agreement_ref=False):
+    root = {"op": "AND", "items": list(rules)}
+    report = VerifyReport()
+    normalize_rules(root, report, agreement_ref=agreement_ref)
+    return {x["id"]: x for x in root["items"]}, report
+
+
+def _area_rule(rid, field, value, quote, **kw):
+    return {
+        **_rule(rid, kw.pop("text", rid), quote),
+        "field": field,
+        "op": "in",
+        "value": value,
+        **kw,
+    }
+
+
+def test_agreement_date_quote_makes_changeable_rule_remediable():
+    """실제 사례 128437 (v1.3): 근거에 협약일 기준이 있는데 remediable=false.
+    전입 계획이 있어도 불충족으로 나옴."""
+    r = _area_rule("r2", "founder_region", ["경주시"], "주민등록상 주소지가 경주시")
+    r["evidence"].append(
+        {"file_id": 1, "page": 2, "line": None, "quote": "(최종 합격자 협약일 기준)"}
+    )
+    rules, report = _normalized(r)
+    assert rules["r2"]["remediable"] is True
+    assert rules["r2"]["remediation"]["deadline_type"] == "before_agreement"
+    assert rules["r2"]["remediation"]["deadline"] is None
+    assert any("협약일 기준" in d for d in report.downgraded)
+
+
+@pytest.mark.parametrize("text", ["협약 체결 전까지 서울 소재", "협약일 현재 서울에 사업장 소재"])
+def test_agreement_wording_in_text(text):
+    rules, _ = _normalized(_area_rule("r1", "region", ["서울"], "서울", text=text))
+    assert rules["r1"]["remediable"] is True
+
+
+def test_announcement_reference_date_agreement_applies_to_changeable_rules():
+    rules, _ = _normalized(
+        _area_rule("r1", "region", ["서울"], "서울 소재 기업"),
+        {
+            **_rule("r2", "대표자 19~39세", "19~39세"),
+            "field": "founder_age",
+            "op": "between",
+            "value": [19, 39],
+            "unit": "year",
+        },
+        agreement_ref=True,
+    )
+    assert rules["r1"]["remediable"] is True
+    assert rules["r2"]["remediable"] is False  # 나이는 바꿀 수 없음
+
+
+def test_no_agreement_wording_stays_unremediable():
+    rules, report = _normalized(_area_rule("r1", "region", ["서울"], "공고일 현재 서울 소재 기업"))
+    assert rules["r1"]["remediable"] is False and rules["r1"]["remediation"] is None
+    assert not report.downgraded
+
+
+def test_existing_remediation_is_kept():
+    rem = {"text": "2027-01-31까지 이전", "deadline_type": "date", "deadline": "2027-01-31"}
+    r = _area_rule("r1", "region", ["서울"], "협약일 기준 서울", remediable=True, remediation=rem)
+    rules, report = _normalized(r)
+    assert rules["r1"]["remediation"]["deadline_type"] == "date"
+    assert not report.downgraded
+
+
+def test_agreement_fix_then_judged_remediable_with_plan():
+    """판정까지: 경기 거주 + 경주 전입 계획 → 보완 가능 (4차 E2E에선 불충족)."""
+    r = _area_rule("r50", "founder_region", ["경주시"], "주민등록상 주소지가 경주시(협약일 기준)")
+    rules, _ = _normalized(r)
+    a = analysis(_add({**rules["r50"], "evidence": []}))
+    company = {
+        **A_SA,
+        "founder_region": "경기",
+        "planned_changes": [{"field": "founder_region", "value": "경상북도 경주시", "by": None}],
+    }
+    assert cond(judge(company, a), "r50").status == "remediable"
+    assert cond(judge({**company, "planned_changes": []}, a), "r50").status == "unknown"

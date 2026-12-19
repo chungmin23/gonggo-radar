@@ -191,7 +191,8 @@ def verify_eligibility(out: dict, index, allowed, report) -> dict:
     if er.get("status") == "found" and not er.get("root"):
         er["status"] = "not_found"
     if er.get("root"):
-        normalize_rules(er["root"], report)
+        ref_type = (er.get("reference_date") or {}).get("type")
+        normalize_rules(er["root"], report, agreement_ref=ref_type == "agreement_date")
 
     prefs = out.get("preferences")
     if prefs:
@@ -401,7 +402,36 @@ def _fix_remediation(rule: dict) -> None:
         rem["deadline"] = None
 
 
-def normalize_rules(root: dict, report: VerifyReport) -> None:
+# ---- 협약일 기준 조건 (E2E 12/20 N9) ----
+# "주민등록상 주소지가 경주시 (최종 합격자 협약일 기준)"처럼 협약일에 갖추면 되는 조건을 LLM이
+# remediable=false로 내면, 전입 계획이 있어도 극복 불가가 된다. 옮기거나 바꿀 수 있는 필드만
+# 보완 가능(기한: 협약 전)으로 바로잡는다. 나이·업력 등은 바꿀 수 없으므로 그대로 둔다.
+
+_CHANGEABLE_FIELDS = {"region", "founder_region", "business_status"}
+_AGREEMENT_RE = re.compile(r"협약[^.\n]{0,10}?(기준|현재|전까지|이전까지|까지|시점)")
+
+
+def _mentions_agreement(rule: dict) -> bool:
+    texts = [rule.get("text") or ""] + [ev.get("quote") or "" for ev in rule.get("evidence") or []]
+    return any(_AGREEMENT_RE.search(t) for t in texts)
+
+
+def _fix_agreement_remediable(rule: dict, agreement_ref: bool, report: VerifyReport) -> None:
+    if rule.get("remediable") or rule.get("field") not in _CHANGEABLE_FIELDS:
+        return
+    if not (agreement_ref or _mentions_agreement(rule)):
+        return
+    rule["remediable"] = True
+    rule["remediation"] = {
+        "text": f"협약일 전까지 갖추면 인정 ({rule.get('text')})",
+        "deadline_type": "before_agreement",
+        "deadline": None,
+    }
+    report.downgraded.append(f"조건 '{rule.get('text')}': 협약일 기준이라 보완 가능으로 바꿈")
+
+
+def normalize_rules(root: dict, report: VerifyReport, *, agreement_ref: bool = False) -> None:
+    """agreement_ref: 공고의 판단 기준일이 협약일이면 True (모든 조건을 협약일에 본다)."""
     seen_rules: set[str] = set()
     seen_groups: set[str] = set()
     counter = {"r": 0, "g": 0}
@@ -425,6 +455,7 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
             _downgrade(rule, str(e), report)
         else:
             _fix_inverted(rule, report)
+        _fix_agreement_remediable(rule, agreement_ref, report)
         _fix_remediation(rule)
 
     _lift_exclusions(root, report)

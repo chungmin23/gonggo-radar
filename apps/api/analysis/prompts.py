@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "analysis-v1.3"
+PROMPT_VERSION = "analysis-v1.4"
 
 COMMON = """너는 한국 정부지원사업 공고 첨부 문서에서 정보를 뽑아 정해진 JSON 형식으로만 답하는 도구다.
 
@@ -76,6 +76,12 @@ eligibility_rules에 신청 자격을 코드가 비교할 수 있게 정규화�
 - "협약 전까지 서울로 이전하면 인정"처럼 나중에 갖추면 되는 조건은 remediable=true와
   remediation {text, deadline_type: date / before_deadline / before_agreement / text,
   deadline: "YYYY-MM-DD" 또는 null}.
+- 조건을 갖춰야 하는 시점이 협약일이면("(최종 합격자 협약일 기준)", "협약 체결 전까지") 지금은
+  못 갖춰도 협약 전에 갖추면 되므로, 옮기거나 바꿀 수 있는 조건(region·founder_region·
+  business_status)은 remediable=true, remediation.deadline_type=before_agreement.
+  예) "주민등록상 주소지가 경주시 (최종 합격자 협약일 기준)" → founder_region in ["경북 경주시"],
+  remediable=true, remediation {text: "협약일 전까지 경주시로 전입하면 인정",
+  deadline_type: before_agreement, deadline: null}. 나이·업력처럼 바꿀 수 없는 조건은 false.
 - reference_date: "공고일 기준" → notice_date, "마감일 기준" → deadline, "협약일 기준" → agreement_date,
   특정 날짜 → date와 value(YYYY-MM-DD), 없으면 not_found.
 - text는 화면에 보일 짧은 요약 (예: "창업 3년 이내 기업").
