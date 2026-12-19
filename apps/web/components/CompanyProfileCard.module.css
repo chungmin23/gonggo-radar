@@ -1,0 +1,9 @@
+/* 고른 기업 프로필 카드 (prototype 01 오른쪽) */
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px }
+.head h2 { font-size: 16px }
+.tag { padding: 3px 9px; border-radius: 6px; background: var(--chip); color: var(--ink-2); font-size: 12px; white-space: nowrap }
+.kv { display: flex; flex-direction: column; gap: 10px; font-size: 14px }
+.kv > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px }
+.kv dt { color: var(--muted) }
+.kv dd { min-width: 0; overflow-wrap: anywhere }

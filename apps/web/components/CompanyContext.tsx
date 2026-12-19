@@ -72,12 +72,17 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
   return <CompanyContext.Provider value={{ companies, selected, select, reload }}>{children}</CompanyContext.Provider>;
 }
 
+/** 만 나이·업력처럼 날짜부터 오늘까지 꽉 찬 햇수 */
+export function fullYears(from: string, today = new Date()): number {
+  const f = new Date(from);
+  let years = today.getFullYear() - f.getFullYear();
+  if (today.getMonth() < f.getMonth() || (today.getMonth() === f.getMonth() && today.getDate() < f.getDate())) years--;
+  return Math.max(years, 0);
+}
+
 /** 헤더 버튼 이름: "A사 · 예비창업자" / "B사 · 업력 9년" */
 export function companyLabel(c: Pick<CompanyListRow, "name" | "is_pre_founder" | "founded_at">, today = new Date()): string {
   if (c.is_pre_founder) return `${c.name} · 예비창업자`;
   if (!c.founded_at) return c.name;
-  const f = new Date(c.founded_at);
-  let years = today.getFullYear() - f.getFullYear();
-  if (today.getMonth() < f.getMonth() || (today.getMonth() === f.getMonth() && today.getDate() < f.getDate())) years--;
-  return `${c.name} · 업력 ${Math.max(years, 0)}년`;
+  return `${c.name} · 업력 ${fullYears(c.founded_at, today)}년`;
 }

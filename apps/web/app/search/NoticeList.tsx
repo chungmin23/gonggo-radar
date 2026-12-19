@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
+import { CompanyProfileCard } from "@/components/CompanyProfileCard";
 import { NoticeCard, noticeListClass, type CardAnalysis } from "@/components/NoticeCard";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
 import { ApiError } from "@/lib/api";
@@ -184,7 +185,8 @@ export function NoticeList() {
             </>
           )}
         </section>
-        <aside className={s.colSide} aria-label="안내">
+        <aside className={s.colSide} aria-label="선택한 기업">
+          <CompanyProfileCard />
           <Card>
             <h2 style={{ fontSize: 16 }}>사전 확인(참고)</h2>
             <p className="note" style={{ fontSize: 14 }}>
