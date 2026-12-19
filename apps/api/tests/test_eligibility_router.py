@@ -219,6 +219,12 @@ def test_validate_rejects_bad_company_fields(api, bad):
     assert (r.status_code, r.json()["error"]["code"]) == (400, "INVALID_REQUEST")
 
 
+def test_validate_reports_sigungu_field(api):
+    bad = {"founder_region": "경북", "founder_sigungu": "강남구"}
+    errors = api(FakeRepo()).post("/v1/companies/validate", json=bad).json()["error"]["details"]
+    assert [e["loc"] for e in errors["errors"]] == [["body", "founder_sigungu"]]
+
+
 def test_validate_accepts_standard_values(api):
     ok = {"name": "B사", "region": "서울", "region_sigungu": "금천구", "company_size": "small"}
     ok |= {"founder_region": "경기", "founder_sigungu": "성남시", "id": 3}

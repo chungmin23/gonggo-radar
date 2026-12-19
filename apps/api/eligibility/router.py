@@ -6,7 +6,7 @@ import asyncio
 from typing import Annotated, Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from auth.deps import CurrentUserDep
 from eligibility.service import (
@@ -24,6 +24,7 @@ from shared.ksic import (
     EXTRA_FIELDS,
     KSIC_SECTIONS,
     REGIONS,
+    SIGUNGU_COLUMNS,
     drop_invalid_sigungu,
     valid_sigungu,
 )
@@ -128,13 +129,14 @@ class PreviewProfile(BaseModel):
             raise ValueError("기업 규모 값이 올바르지 않습니다")
         return v
 
-    @model_validator(mode="after")
-    def _sigungu(self) -> PreviewProfile:
-        if not valid_sigungu(self.region, self.region_sigungu):
-            raise ValueError("소재지 시군구가 시도와 맞지 않습니다")
-        if not valid_sigungu(self.founder_region, self.founder_sigungu):
-            raise ValueError("대표자 주소 시군구가 시도와 맞지 않습니다")
-        return self
+    # 시군구 오류는 그 필드 이름으로 돌려준다 (웹이 칸 옆에 표시). 시도 필드가 먼저 선언돼 있어야 함
+    @field_validator("region_sigungu", "founder_sigungu")
+    @classmethod
+    def _sigungu(cls, v: str | None, info: ValidationInfo) -> str | None:
+        sido = info.data.get(SIGUNGU_COLUMNS[info.field_name])
+        if not valid_sigungu(sido, v):
+            raise ValueError("시군구가 고른 시도에 속하지 않습니다")
+        return v
 
 
 class PreviewRequest(BaseModel):
