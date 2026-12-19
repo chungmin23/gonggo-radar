@@ -193,3 +193,75 @@ def test_normalize_new_fields():
     assert r["r4"]["field"] == "custom"  # 코드가 아닌 값 → 직접 확인 조건
     assert r["r5"]["field"] == "custom"  # 시도를 알 수 없는 시군구
     assert len(report.downgraded) == 2
+
+
+# ---- OR 묶음 오용 (E2E 12/20 N6) ----
+
+
+def _or_group(*rules):
+    def r(rid, field, value, kw=None):
+        return {**_rule(rid, rid, "q"), "field": field, "op": "in", "value": value, **(kw or {})}
+
+    root = {"op": "AND", "items": [{"id": "g1", "op": "OR", "rules": [r(*x) for x in rules]}]}
+    report = VerifyReport()
+    normalize_rules(root, report)
+    return root, report
+
+
+def test_or_of_different_requirements_is_split():
+    """실제 사례 128437: '19~39세 그리고 경주 주민'을 '나이 OR 주소'로 뽑아 주소가 무시되던 것."""
+    root, report = _or_group(
+        ("r1", "founder_age", [19, 39], {"op": "between"}),
+        ("r2", "founder_region", ["경상북도 경주시"]),
+    )
+    assert [x.get("rules") is None for x in root["items"]] == [True, True]  # 둘 다 최상위
+    assert [x["field"] for x in root["items"]] == ["founder_age", "founder_region"]
+    assert any("각각 따로 판정" in d for d in report.downgraded)
+
+
+@pytest.mark.parametrize(
+    "rules",
+    [
+        [("r1", "region", ["서울"]), ("r2", "region", ["경기"])],  # 같은 필드
+        [  # 창업 단계끼리
+            ("r1", "is_pre_founder", True, {"op": "eq"}),
+            ("r2", "business_age_years", 3, {"op": "lte", "unit": "year"}),
+        ],
+    ],
+)
+def test_true_alternatives_stay_or(rules):
+    root, report = _or_group(*rules)
+    assert root["items"][0]["op"] == "OR" and len(root["items"][0]["rules"]) == 2
+    assert not any("따로 판정" in d for d in report.downgraded)
+
+
+def test_or_with_keyless_custom_stays_or():
+    """팀 구성처럼 코드가 판단 못 하는 조건이 섞이면 그대로 (어차피 판단 불가)."""
+    root, _ = _or_group(
+        ("r1", "founder_age", [19, 39], {"op": "between"}),
+        ("r2", "custom", None, {"op": None, "qualitative": True}),
+    )
+    assert root["items"][0]["op"] == "OR"
+
+
+def test_stage_mixed_with_other_stays_or_with_warning():
+    """'예비창업자 또는 3년 이내 소상공인'은 진짜 대안일 수 있어 OR로 두고 확인 경고만."""
+    root, report = _or_group(
+        ("r1", "is_pre_founder", True, {"op": "eq"}),
+        ("r2", "company_size", ["micro"]),
+    )
+    assert root["items"][0]["op"] == "OR"
+    assert any("원문 확인 필요" in d for d in report.downgraded)
+
+
+def test_split_group_is_judged_strictly():
+    """판정까지: 나이만 맞고 주소가 다르면 불충족 (예전엔 OR라 충족)."""
+    root, _ = _or_group(
+        ("r40", "founder_age", [19, 39], {"op": "between"}),
+        ("r41", "founder_region", ["경북 경주시"]),
+    )
+    rules = [{**x, "evidence": []} for x in root["items"]]
+    a = analysis(_add(*rules))
+    company = {**A_SA, "founder_region": "경기"}
+    assert cond(judge(company, a), "r40").status == "met"
+    assert cond(judge(company, a), "r41").status == "unmet"

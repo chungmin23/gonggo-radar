@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "analysis-v1.2"
+PROMPT_VERSION = "analysis-v1.3"
 
 COMMON = """너는 한국 정부지원사업 공고 첨부 문서에서 정보를 뽑아 정해진 JSON 형식으로만 답하는 도구다.
 
@@ -30,6 +30,13 @@ basic.value에 다음을 원문 표현 그대로 짧게 담는다.
 eligibility_rules에 신청 자격을 코드가 비교할 수 있게 정규화한다.
 - root.op는 보통 AND. "A 또는 B"는 items 안에 그룹 {"id":"g1","op":"OR","rules":[...]}로 넣는다.
   그룹 안에 그룹은 넣지 않는다 (1단계까지). 조건 id는 r1, r2 … 공고 안에서 유일하게.
+- OR 그룹에는 "하나만 맞으면 되는 대안"만 넣는다 (예: 예비창업자 또는 업력 3년 이내, 서울 또는 경기).
+  한 갈래 안에서 함께 갖춰야 하는 조건들(나이 그리고 주소)을 OR로 묶지 않는다.
+  개인/팀처럼 갈래가 나뉘면 모든 갈래에 공통인 조건은 최상위에 따로 두고, 갈래마다 다른 조건만
+  field=custom(직접 확인)으로 적는다.
+  예) "개인: 19~39세, 주민등록상 주소지 경주시 / 팀: 대표자 청년 + 팀원 50% 이상 청년"
+  → founder_age between [19, 39], founder_region in ["경북 경주시"] (각각 최상위),
+  "팀이면 팀원 50% 이상 청년" (custom)
 - kind: 지원 대상 조건(만족해야 함)은 eligibility, 신청 제외·제한 대상(해당하면 탈락)은 exclusion.
 - field는 아래 중 하나:
   business_age_years(업력, 년) / region(소재지) / annual_revenue(연매출, 원) /

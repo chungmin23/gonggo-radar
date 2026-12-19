@@ -579,6 +579,7 @@ status = done, finished_at
 ⑤ 집계
    공고 결과 = 가장 나쁜 상태 (극복 불가 > 판단 불가 > 보완 가능 > 충족)
    OR 묶음 = 가장 좋은 상태, AND 묶음 = 가장 나쁜 상태
+   (OR 묶음은 정규화에서 진짜 대안만 남김: 서로 다른 필수 조건이 섞이면 최상위 AND로 꺼냄, DATA_MODEL 6-7)
    추가 질문 목록 (missing_info), 우대 해당 여부, 기업에 맞는 양식 variant (applies_when)
 ```
 

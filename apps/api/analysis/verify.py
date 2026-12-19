@@ -435,6 +435,52 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
                 fix(r)
         else:
             fix(item)
+    _split_mixed_or(root, report)
+
+
+# ---- OR 묶음 오용 (E2E 12/20 N6) ----
+# 형식이 1단계라 "(개인: 19~39세 그리고 경주 주민) 또는 (팀: …)"를 못 담는다. LLM이 한 갈래의
+# 필수 조건들을 "나이 OR 주소"로 묶으면 나이만 맞아도 통과해 주소 조건이 무시된다.
+# 진짜 대안인 경우만 OR로 둔다: 같은 필드끼리, 창업 단계(예비창업자·업력·영업 상태)끼리,
+# 직접 확인 조건이 섞인 경우(코드가 판단 못 함). 그 밖에 서로 다른 필수 조건이 섞이면
+# 각각 최상위 AND로 꺼낸다. 창업 단계가 섞인 경우("예비창업자 또는 3년 이내 소상공인")는
+# 진짜 대안일 수 있어 OR로 두고 경고만 남긴다.
+
+_STAGE_FIELDS = {"is_pre_founder", "business_age_years", "business_status"}
+
+
+def _family(rule: dict) -> str | None:
+    """OR로 묶어도 되는 같은 종류. 키 없는 custom(직접 확인·정성)은 None."""
+    f = rule.get("field")
+    if f == "custom":
+        key = rule.get("custom_key")
+        return f"custom:{key}" if key else None
+    return "stage" if f in _STAGE_FIELDS else f
+
+
+def _split_mixed_or(root: dict, report: VerifyReport) -> None:
+    items: list[dict] = []
+    for item in root.get("items") or []:
+        if "rules" not in item or item.get("op") != "OR":
+            items.append(item)
+            continue
+        families = [_family(r) for r in item["rules"]]
+        mixed = None not in families and len(set(families)) > 1
+        if not mixed:
+            items.append(item)
+        elif "stage" in families:
+            items.append(item)
+            report.downgraded.append(
+                f"그룹 {item.get('id')}: 창업 단계와 다른 조건이 '또는'으로 묶임 → 원문 확인 필요"
+            )
+        else:
+            items.extend(item["rules"])
+            texts = ", ".join(f"'{r.get('text')}'" for r in item["rules"])
+            report.downgraded.append(
+                f"그룹 {item.get('id')}: 서로 다른 필수 조건({texts})이 "
+                "'또는'으로 묶여 각각 따로 판정"
+            )
+    root["items"] = items
 
 
 # ---- 뒤집힌 조건 바로잡기 (E2E 2026-12-19 E2) ----
