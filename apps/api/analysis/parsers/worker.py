@@ -40,7 +40,8 @@ def main() -> None:
 
         code = "scanned" if isinstance(e, ScannedPdf) else "error"
         result = {"ok": False, "code": code, "message": f"{type(e).__name__}: {e}"[:300]}
-    sys.stdout.write(json.dumps(result, ensure_ascii=False))
+    # 부모는 UTF-8로 읽는다. Windows 기본 인코딩(cp949)으로 쓰면 일부 문자에서 죽는다
+    sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
 
 
 if __name__ == "__main__":
