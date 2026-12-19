@@ -1,4 +1,5 @@
 import { ButtonLink, EmptyState, PageHeader } from "@/components/ui";
+import { RecentNotices } from "./RecentNotices";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       >
         찾고 싶은 지원사업을 문장으로 입력하면 맞는 공고를 보여 줍니다.
       </EmptyState>
+      <RecentNotices />
     </>
   );
 }
