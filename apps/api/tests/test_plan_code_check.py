@@ -49,6 +49,16 @@ def test_budget_sum_tc_pln_05():
     assert (c.ok, c.value, c.expected) == (False, 48_000_000, 50_000_000)
 
 
+def test_budget_sum_reads_total_saved_as_text():
+    """예전에 글자로 저장된 총액("50000000")도 검사한다. 전에는 조용히 건너뜀."""
+    facts = build_facts(company={"name": "에이랩"}, plan_info={"budget_total": "50,000,000"})
+    text = "- 외주 개발비: 3,000만 원\n- 마케팅비: 1,800만 원"
+    checks = _by_check(
+        run_code_checks(_section(budget=BudgetRule(total_key="budget_total")), text, facts)
+    )
+    assert (checks["budget_sum"].ok, checks["budget_sum"].expected) == (False, 50_000_000)
+
+
 def test_budget_sum_ok_with_bullets():
     text = "- 외주 개발비: 3,000만 원\n- 마케팅비: 2,000만 원\n총 사업비 5,000만 원"
     checks = _by_check(

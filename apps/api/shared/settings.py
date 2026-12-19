@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     LLM_MAIN: str = "gpt-6-luna"
     LLM_EVAL: str = "gpt-6-sol"
     EMBEDDING_MODEL: str = "text-embedding-3-small"
+    # LLM 호출 1회 상한 (TRD 7장). 기본값(600초 × 재시도 2)이면 걸린 호출이 큐를 10분 넘게 막는다
+    LLM_TIMEOUT_SECONDS: float = 90
+    LLM_MAX_RETRIES: int = 1
 
     # 로컬 시연·화면 확인용: true면 계획서 생성·평가에 가짜 LLM(plans/demo_llm.py)을 쓴다. 운영 금지
     PLAN_DEMO_LLM: bool = False

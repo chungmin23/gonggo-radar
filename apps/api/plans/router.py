@@ -13,7 +13,7 @@ from typing import Annotated, Any
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Path, Query, Response, status
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from auth.deps import CurrentUser, CurrentUserDep
 from plans.code_check import run_code_checks
@@ -25,7 +25,7 @@ from plans.repo import PlanRepo, SupabasePlanRepo
 from plans.runner import local_runner
 from plans.templates import ResolvedTemplate, missing_inputs, required_inputs, resolve_template
 from schemas.analysis_v1 import AnnouncementAnalysisRow, TemplateSection
-from schemas.plans import CodeCheck, MissingInput, NeedsInfo, SectionScores
+from schemas.plans import CodeCheck, MissingInput, NeedsInfo, PlanInfo, SectionScores
 from shared.db import get_db
 from shared.errors import ApiError
 from shared.settings import get_settings
@@ -173,6 +173,26 @@ def _label(repo: PlanRepo, t: ResolvedTemplate) -> str | None:
     if t.ref and t.ref.isdigit():
         return repo.file_name(int(t.ref))
     return None
+
+
+_INT_KEYS = {k for k, f in PlanInfo.model_fields.items() if f.annotation == int | None}
+
+
+def _plan_info_values(profile: dict[str, Any]) -> dict[str, Any]:
+    """표준 키 답(웹은 글자로 보냄)을 PlanInfo 형식으로 바꾼다. 예: "50,000,000" → 50000000.
+
+    글자로 저장하면 budget_sum 검사 등이 그 값을 못 읽는다 (DATA_MODEL 6-9).
+    """
+    cleaned = {
+        k: v.replace(",", "").strip() if k in _INT_KEYS and isinstance(v, str) else v
+        for k, v in profile.items()
+    }
+    try:
+        info = PlanInfo.model_validate(cleaned)
+    except ValidationError as e:
+        keys = sorted({str(err["loc"][0]) for err in e.errors() if err["loc"]})
+        raise ApiError(422, "INVALID_REQUEST", "답의 형식이 맞지 않습니다.", {"keys": keys}) from e
+    return info.model_dump(include=set(profile))
 
 
 def _same_time(a: str | None, b: str | None) -> bool:
@@ -670,15 +690,16 @@ async def rewrite_section(
     _not_busy(plan)
     _require_adopted(repo, plan_id, [key])
     inputs = {**(plan.get("inputs") or {}), **body.inputs}
+    profile = _plan_info_values(body.profile)
     fields: dict[str, Any] = {"status": "running", "step": "improve"}
-    if body.profile:
+    if profile:
         # 표준 키 답은 기업 정보에 저장해 다른 공고에서 다시 묻지 않는다 (FR-PLN-19).
         # 저장하면 기업 updated_at이 바뀌므로, 원래 최신이던 계획서는 최신으로 유지한다
         company_updated_at, _ = repo.freshness(plan["company_id"], plan["announcement_id"])
         was_fresh = _same_time(plan["company_updated_at"], company_updated_at)
-        saved_at = repo.save_plan_info(user, plan["company_id"], body.profile)
+        saved_at = repo.save_plan_info(user, plan["company_id"], profile)
         if saved_at is None:  # 샘플 기업: 기업 정보는 고치지 않고 이 계획서의 답으로만 쓴다
-            inputs = {**inputs, **body.profile}
+            inputs = {**inputs, **profile}
         elif was_fresh:
             fields["company_updated_at"] = saved_at
     repo.update_plan(plan_id, {**fields, "inputs": inputs})

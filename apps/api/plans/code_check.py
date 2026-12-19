@@ -40,6 +40,8 @@ def _lookup(facts: AllowedFacts, key: str) -> int | None:
         value = facts.data.get(source, {}).get(key)
         if isinstance(value, int) and not isinstance(value, bool):
             return value
+        if isinstance(value, str) and value.replace(",", "").strip().isdigit():
+            return int(value.replace(",", ""))  # 예전에 글자로 저장된 총액
     return None
 
 

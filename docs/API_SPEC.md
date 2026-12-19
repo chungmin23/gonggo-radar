@@ -705,7 +705,8 @@ supabase.from('business_plans')
 바디 `{ "inputs": { "hiring_plan_in_term": "…" }, "profile": { "founder_career": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
 - `inputs`(`scope: plan` 답)는 이 계획서의 `inputs`에, `profile`(`scope: profile` 답)은 API 서버가 기업 `plan_info`에 저장합니다. 웹이 직접 저장하지 않는 이유: 저장하면 기업 `updated_at`이 바뀌어 계획서가 "다시 생성 권장"이 되므로, 서버가 원래 최신이던 계획서의 `company_updated_at`을 함께 맞춥니다.
 - 샘플 기업이면 `plan_info`를 고치지 않고 `profile` 답을 이 계획서의 `inputs`에 넣습니다.
-- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션 → 다시 생성 필요)
+- `profile` 답은 `plan_info` 형식(DATA_MODEL 6-9)으로 바꿔 저장합니다. 예: `budget_total: "50,000,000"` → `50000000`.
+- 오류: 409 `PLAN_BUSY`, 409 `CONFLICT`(채택 버전이 없는 섹션 → 다시 생성 필요), 422 `INVALID_REQUEST`(`profile` 답이 형식에 맞지 않음, `details.keys`)
 
 ### 9-9. `GET /v1/plans/{id}/export.docx`
 채택 버전으로 DOCX 파일을 만들어 바로 돌려줍니다. 파일은 서버에 저장하지 않습니다. 한도 차감 없음.

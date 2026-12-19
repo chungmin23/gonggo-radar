@@ -744,6 +744,7 @@ finalize    status = done, needs_info 모음 저장
 | 검색 DB 구간 | 두 RPC 합쳐 200ms 이내 (약 1,200건) | API 서버 로그 |
 | 질문 없는 목록 | p95 300ms 이내 | API 서버 로그 |
 | 질문 해석 | 타임아웃 3초, 넘으면 원문 키워드로 진행 | API 서버 로그 |
+| LLM 호출 (그 밖) | 호출당 타임아웃 90초, 재시도 1회 (`LLM_TIMEOUT_SECONDS`·`LLM_MAX_RETRIES`). 최악 약 3분으로 멈춤 기준(heartbeat 10분)보다 짧게 | `llm_calls` |
 | 공고 분석 1건 | p95 3분 이내 (요청부터 done까지, 대기 시간 제외) | `analysis_jobs.finished_at - started_at` |
 | 동시 분석 | 최대 2건, 초과분은 queued 대기 | `analysis_jobs` 상태별 건수 |
 | 다운로드 | 파일당 타임아웃 60초, 50MB 상한 | API 서버 로그 |

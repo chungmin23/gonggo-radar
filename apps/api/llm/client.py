@@ -99,7 +99,12 @@ class LLMClient:
         if openai_client is None:
             from shared.settings import get_settings
 
-            openai_client = AsyncOpenAI(api_key=get_settings().OPENAI_API_KEY)
+            s = get_settings()
+            openai_client = AsyncOpenAI(
+                api_key=s.OPENAI_API_KEY,
+                timeout=s.LLM_TIMEOUT_SECONDS,
+                max_retries=s.LLM_MAX_RETRIES,
+            )
         self._openai = openai_client
         self._recorder = recorder or supabase_recorder
 
