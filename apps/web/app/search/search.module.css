@@ -1,7 +1,16 @@
-/* 공고 목록 필터 */
+/* 공고 검색 (prototype 01) */
 
-.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px }
-.select { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted) }
-.select select { min-width: 140px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line-3); border-radius: 10px; background: var(--surface); font-size: 14px; color: var(--ink) }
-.check { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px }
-.more { display: flex; justify-content: center }
+.search { display: flex; flex-wrap: wrap; gap: 12px }
+.searchBox { flex: 1 1 420px; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 8px 0 16px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 12px }
+.searchBox input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 16px }
+.search > button { min-height: 56px; padding: 0 28px; font-size: 16px; border-radius: 12px }
+.select { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted) }
+.select select { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; color: var(--ink) }
+.tog { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px }
+.onDark { background: var(--dark); border-color: var(--dark); color: var(--on-dark) }
+.grow { flex: 1 1 auto }
+.cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
+.colMain { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+.colSide { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px }
+.more { min-height: 48px; border: 1px dashed var(--line-3); border-radius: 12px; background: transparent; font-size: 15px; color: var(--ink-2) }
+.fine { font-size: 12px; color: var(--muted); line-height: 1.6 }

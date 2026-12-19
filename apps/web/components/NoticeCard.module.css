@@ -1,13 +1,16 @@
-/* 공고 목록 카드 (plans.module.css 목록 카드와 같은 모양) */
+/* 공고 목록 카드 (prototype .result) */
 
 .list { display: flex; flex-direction: column; gap: 12px }
-.item { position: relative }
+.item { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px }
 .item:hover { background: var(--subtle) }
-.item h2 { font-size: 17px }
+.item h2 { font-size: 18px; line-height: 1.45 }
 .item h2 a { color: inherit; text-decoration: none }
-.item h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card) }
+.item h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px }
 .item h2 a:focus-visible { outline: none }
 .item:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
-.tag { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted) }
+.src { padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap }
+.biz { background: var(--accent-soft); color: var(--accent-deep) }
+.ks { background: var(--fix-soft); color: var(--fix) }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted) }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line-2) }
 .grow { flex: 1 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { NoticeCard, noticeListClass } from "@/components/NoticeCard";
-import { Button, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
+import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
 import {
   browseNotices,
   CATEGORY_OPTIONS,
@@ -62,8 +62,24 @@ export function NoticeList() {
 
   return (
     <>
-      <PageHeader title="공고 목록" lead="수집한 정부지원사업 공고를 마감 임박순으로 보여 줍니다. 공고를 누르면 AI 분석 · 자격 판정 · 사업계획서로 이어집니다." />
-      <div className={s.filters} role="group" aria-label="공고 거르기">
+      <PageHeader title="지원사업 공고 검색" lead="찾는 지원사업을 문장으로 적으면 기업마당·K-Startup 공고를 한 번에 찾아 줍니다." />
+      {/* 질문 검색은 검색 API(4-1)가 생기면 켭니다. 그 전에는 모양만 두고 아래 필터 목록을 씁니다 */}
+      <form className={s.search} role="search" onSubmit={(e) => e.preventDefault()}>
+        <label htmlFor="q" className="sr-only">
+          찾는 지원사업
+        </label>
+        <div className={s.searchBox}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.5" stroke="var(--muted)" strokeWidth="1.8" />
+            <path d="M14 14l4 4" stroke="var(--muted)" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          <input id="q" type="search" disabled placeholder="질문 검색은 준비 중입니다 · 지금은 아래 필터로 골라 보세요" />
+        </div>
+        <Button type="submit" variant="primary" disabled>
+          검색
+        </Button>
+      </form>
+      <div className="row" role="group" aria-label="필터">
         <Select label="지역" value={filters.region} options={REGION_OPTIONS.map((v) => [v, v])} onChange={(v) => set("region", v)} />
         <Select label="분야" value={filters.category_std} options={CATEGORY_OPTIONS.map((v) => [v, v])} onChange={(v) => set("category_std", v)} />
         <Select
@@ -72,48 +88,67 @@ export function NoticeList() {
           options={SOURCE_OPTIONS.map((o) => [o.value, o.label])}
           onChange={(v) => set("source", v as NoticeFilters["source"])}
         />
-        <label className={s.check}>
-          <input type="checkbox" checked={filters.open_only} onChange={(e) => set("open_only", e.target.checked)} />
-          마감 지난 공고 숨기기
-        </label>
+        <button
+          type="button"
+          className={`${s.tog} ${filters.open_only ? s.onDark : ""}`}
+          aria-pressed={filters.open_only}
+          onClick={() => set("open_only", !filters.open_only)}
+        >
+          모집 중만
+        </button>
         {changed && (
           <Button size="sm" onClick={() => change(DEFAULT_FILTERS)}>
             필터 초기화
           </Button>
         )}
+        <span className={s.grow} />
+        <span className="note">정렬 · 마감 임박순</span>
       </div>
-      {filters.region && <p className="note">{filters.region} 공고와 함께 전국 공고, 지역 정보가 없는 공고도 보여 줍니다.</p>}
 
-      {error ? (
-        <ErrorState title="공고를 불러오지 못했습니다" onRetry={() => change({ ...filters })} />
-      ) : !rows ? (
-        <Loading label="공고 불러오는 중" />
-      ) : !rows.length ? (
-        <EmptyState
-          title="조건에 맞는 공고가 없습니다"
-          actions={changed ? <Button onClick={() => change(DEFAULT_FILTERS)}>필터 초기화</Button> : undefined}
-        >
-          필터를 줄이거나 마감 지난 공고도 함께 보세요.
-        </EmptyState>
-      ) : (
-        <>
-          <p className="note" aria-live="polite">
-            <strong>{total.toLocaleString()}건</strong> · 마감 임박순 (날짜 없는 공고는 뒤쪽)
-          </p>
-          <ul className={noticeListClass} aria-label="공고 목록">
-            {rows.map((row) => (
-              <NoticeCard key={row.id} row={row} />
-            ))}
-          </ul>
-          {rows.length < total && (
-            <div className={s.more}>
-              <Button onClick={loadMore} disabled={more}>
-                {more ? "불러오는 중…" : `더 보기 (${Math.min(PAGE_SIZE, total - rows.length)}건)`}
-              </Button>
-            </div>
+      <div className={s.cols}>
+        <section className={s.colMain} aria-label="검색 결과">
+          {filters.region && <p className="note">{filters.region} 공고와 함께 전국 공고, 지역 정보가 없는 공고도 보여 줍니다.</p>}
+          {error ? (
+            <ErrorState title="공고를 불러오지 못했습니다" onRetry={() => change({ ...filters })} />
+          ) : !rows ? (
+            <Loading label="공고 불러오는 중" />
+          ) : !rows.length ? (
+            <EmptyState
+              title="조건에 맞는 공고가 없습니다"
+              actions={changed ? <Button onClick={() => change(DEFAULT_FILTERS)}>필터 모두 빼기</Button> : undefined}
+            >
+              조건을 줄이거나 마감된 공고도 함께 보세요.
+            </EmptyState>
+          ) : (
+            <>
+              <p className="note" style={{ fontSize: 14 }} aria-live="polite">
+                <strong style={{ color: "var(--ink)" }}>{total.toLocaleString()}건</strong> · 마감 임박순 (날짜 없는 공고는 뒤쪽)
+              </p>
+              <ul className={noticeListClass} aria-label="공고 목록">
+                {rows.map((row) => (
+                  <NoticeCard key={row.id} row={row} />
+                ))}
+              </ul>
+              {rows.length < total && (
+                <button type="button" className={s.more} onClick={loadMore} disabled={more}>
+                  {more ? "불러오는 중…" : `결과 ${Math.min(PAGE_SIZE, total - rows.length)}건 더 보기`}
+                </button>
+              )}
+            </>
           )}
-        </>
-      )}
+        </section>
+        <aside className={s.colSide} aria-label="안내">
+          <Card>
+            <h2 style={{ fontSize: 16 }}>사전 확인(참고)</h2>
+            <p className="note" style={{ fontSize: 14 }}>
+              분석 전 공고는 목록 정보만 보여 줍니다. 자격 판정은 AI가 공고문과 첨부파일을 읽은 뒤에 합니다.
+            </p>
+          </Card>
+          <p className={s.fine}>
+            출처: 기업마당(공공누리 제3유형 · 출처 표시, 변경 금지), K-Startup. 공고 원문은 각 기관 사이트에서 확인하세요.
+          </p>
+        </aside>
+      </div>
     </>
   );
 }
