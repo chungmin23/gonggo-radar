@@ -1,6 +1,6 @@
 export { Button, ButtonAnchor, ButtonLink } from "./Button";
 export { Card } from "./Card";
-export { DDay } from "./DDay";
+export { DDay, DDayBox } from "./DDay";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
 export { PageHeader } from "./PageHeader";

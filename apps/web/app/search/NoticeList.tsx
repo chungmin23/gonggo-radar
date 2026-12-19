@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
-import { CompanyProfileCard } from "@/components/CompanyProfileCard";
+import { CompletenessCard } from "@/components/CompletenessCard";
 import { Pager } from "@/components/Pager";
 import { NoticeCard, noticeListClass, type CardAnalysis } from "@/components/NoticeCard";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/ui";
@@ -103,25 +103,47 @@ export function NoticeList() {
   const set = <K extends keyof NoticeFilters>(key: K, value: NoticeFilters[K]) => change({ ...filters, [key]: value });
   const changed = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
+  const name = selected?.name ?? "우리 회사";
+  // 이 페이지에 보이는 분석 완료 공고를 고른 기업 판정으로 셉니다
+  const verdicts = rows ? rows.map((r) => analysis[r.id]).filter((a): a is CardAnalysis => !!a?.done) : [];
+  const countOf = (...v: (CardAnalysis["overall"] | null)[]) => verdicts.filter((a) => v.includes(a.overall ?? null)).length;
+
   return (
     <>
-      <PageHeader title="지원사업 공고 검색" lead="찾는 지원사업을 문장으로 적으면 기업마당·K-Startup 공고를 한 번에 찾아 줍니다." />
-      {/* 질문 검색은 검색 API(4-1)가 생기면 켭니다. 그 전에는 모양만 두고 아래 필터 목록을 씁니다 */}
-      <form className={s.search} role="search" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="q" className="sr-only">
-          찾는 지원사업
-        </label>
-        <div className={s.searchBox}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6.5" stroke="var(--muted)" strokeWidth="1.8" />
-            <path d="M14 14l4 4" stroke="var(--muted)" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <input id="q" type="search" disabled placeholder="질문 검색은 준비 중입니다 · 지금은 아래 필터로 골라 보세요" />
+      <PageHeader
+        title={`오늘 ${name}가 볼 만한 지원사업`}
+        lead={`기업마당 · K-Startup 공고 ${rows ? total.toLocaleString() : "…"}건을 마감 순으로 모았어요.`}
+      />
+      <div className={s.searchArea}>
+        <div className={s.tabs} role="tablist" aria-label="검색 방식">
+          <button type="button" role="tab" aria-selected="true">
+            <SearchIcon size={14} /> 일반 검색
+          </button>
+          {/* 질문(프롬프트) 검색은 검색 API(4-1)가 생기면 켭니다 */}
+          <button type="button" role="tab" aria-selected="false" disabled title="질문 검색은 준비 중입니다">
+            ✧ 프롬프트 검색
+          </button>
         </div>
-        <Button type="submit" variant="primary" disabled>
-          검색
-        </Button>
-      </form>
+        <form
+          key={filters.q}
+          className={s.searchBox}
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+            change({ ...filters, q });
+          }}
+        >
+          <SearchIcon size={18} />
+          <label htmlFor="q" className="sr-only">
+            공고명·기관명 키워드
+          </label>
+          <input id="q" name="q" type="search" defaultValue={filters.q} placeholder="공고명, 기관명, 키워드 (예: 창업보육센터, 삼척)" />
+          <Button type="submit" variant="primary">
+            검색
+          </Button>
+        </form>
+      </div>
       <div className="row" role="group" aria-label="필터">
         <Select label="지역" value={filters.region} options={REGION_OPTIONS.map((v) => [v, v])} onChange={(v) => set("region", v)} />
         <Select label="분야" value={filters.category_std} options={CATEGORY_OPTIONS.map((v) => [v, v])} onChange={(v) => set("category_std", v)} />
@@ -137,15 +159,17 @@ export function NoticeList() {
           aria-pressed={filters.open_only}
           onClick={() => set("open_only", !filters.open_only)}
         >
-          모집 중만
+          {filters.open_only && "✓ "}모집 중만
         </button>
         {changed && (
-          <Button size="sm" onClick={() => change(DEFAULT_FILTERS)}>
-            필터 초기화
-          </Button>
+          <button type="button" className={s.reset} onClick={() => change(DEFAULT_FILTERS)}>
+            초기화
+          </button>
         )}
         <span className={s.grow} />
-        <span className="note">정렬 · 마감 임박순</span>
+        <span className="note">
+          정렬: <strong style={{ color: "var(--ink)" }}>마감 임박순</strong>
+        </span>
       </div>
 
       <div className={s.cols}>
@@ -162,13 +186,10 @@ export function NoticeList() {
               title="조건에 맞는 공고가 없습니다"
               actions={changed ? <Button onClick={() => change(DEFAULT_FILTERS)}>필터 모두 빼기</Button> : undefined}
             >
-              조건을 줄이거나 마감된 공고도 함께 보세요.
+              키워드나 조건을 줄이거나 마감된 공고도 함께 보세요.
             </EmptyState>
           ) : (
             <>
-              <p className="note" style={{ fontSize: 14 }} aria-live="polite">
-                <strong style={{ color: "var(--ink)" }}>{total.toLocaleString()}건</strong> · {page} / {lastPage}페이지 · 마감 임박순 (날짜 없는 공고는 뒤쪽)
-              </p>
               <ul className={noticeListClass} aria-label="공고 목록">
                 {rows.map((row) => (
                   <NoticeCard
@@ -186,22 +207,44 @@ export function NoticeList() {
           )}
         </section>
         <aside className={s.colSide} aria-label="선택한 기업">
-          <CompanyProfileCard />
-          <Card>
-            <h2 style={{ fontSize: 16 }}>사전 확인(참고)</h2>
-            <p className="note" style={{ fontSize: 14 }}>
-              분석 전 공고는 목록 정보만 보여 줍니다. 자격 판정은 AI가 공고문과 첨부파일을 읽은 뒤에 합니다.
-            </p>
-          </Card>
-          <p className={s.fine}>
-            출처: 기업마당(공공누리 제3유형 · 출처 표시, 변경 금지), K-Startup. 공고 원문은 각 기관 사이트에서 확인하세요.
-          </p>
+          <CompletenessCard />
+          {selected && (
+            <Card>
+              <h2 style={{ fontSize: 15 }}>{selected.name} 기준 분석 현황</h2>
+              <div className={s.tiles}>
+                <div className={s.okTile}>
+                  <b>{countOf("met", "remediable")}</b>
+                  <span>신청 가능</span>
+                </div>
+                <div className={s.grayTile}>
+                  <b>{countOf("unknown", null)}</b>
+                  <span>판단 불가</span>
+                </div>
+                <div className={s.noTile}>
+                  <b>{countOf("unmet")}</b>
+                  <span>극복 불가</span>
+                </div>
+              </div>
+              <p className="note">이 페이지에서 분석이 끝난 공고 {verdicts.length}건 기준</p>
+            </Card>
+          )}
+          <p className={s.fine}>출처: 기업마당(공공누리 제3유형), K-Startup. 공고 원문은 각 기관 사이트에서 확인하세요.</p>
         </aside>
       </div>
     </>
   );
 }
 
+function SearchIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M14 14l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 알약 모양 선택: "지역 · 전체 ▾" */
 function Select({
   label,
   value,
@@ -214,16 +257,13 @@ function Select({
   onChange: (value: string | null) => void;
 }) {
   return (
-    <label className={s.select}>
-      <span>{label}</span>
-      <select value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
-        <option value="">전체</option>
-        {options.map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </select>
-    </label>
+    <select className={`${s.pill} ${value ? s.pillOn : ""}`} aria-label={label} value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
+      <option value="">{label} · 전체</option>
+      {options.map(([v, l]) => (
+        <option key={v} value={v}>
+          {label} · {l}
+        </option>
+      ))}
+    </select>
   );
 }

@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Badge, ButtonLink, DDay, StatusBadge } from "@/components/ui";
+import { Badge, ButtonAnchor, ButtonLink, DDayBox, StatusBadge } from "@/components/ui";
 import { SOURCE_LABEL } from "@/lib/analysis";
-import { formatDate } from "@/lib/format";
 import type { NoticeRow } from "@/lib/notices";
 import s from "./NoticeCard.module.css";
 
 export const noticeListClass = s.list;
 
-/** 카드 아래 줄에 쓰는 분석 상태. undefined면 아직 확인 중 */
+/** 카드 오른쪽에 쓰는 분석 상태. undefined면 아직 확인 중 */
 export type CardAnalysis = { done: boolean; overall?: "met" | "remediable" | "unknown" | "unmet" | null };
 
 type Props = {
@@ -18,63 +17,60 @@ type Props = {
   requesting?: boolean;
 };
 
-/** 공고 목록 카드 1장 (prototype 01 검색 결과 카드). 제목 링크가 카드 전체를 덮어 공고 상세로 이동합니다. */
+/** "12.08 ~ 12.20" (리디자인 카드는 연도를 빼고 짧게) */
+const shortDate = (d: string | null) => (d ? d.slice(5, 10).replace("-", ".") : "");
+
+/** 공고 목록 카드 1장 (리디자인 3쪽): 왼쪽 마감 상자 · 가운데 공고 · 오른쪽 상태와 버튼. 제목 링크가 카드 전체를 덮어 공고 상세로 이동합니다. */
 export function NoticeCard({ row, analysis, companyName, onRequest, requesting }: Props) {
-  const region = row.region?.length ? row.region.join(" · ") : "지역 정보 없음";
-  const period =
-    row.apply_start || row.apply_end ? `${formatDate(row.apply_start, "")} ~ ${formatDate(row.apply_end, "")}`.trim() : row.apply_period_text;
+  const period = row.apply_start || row.apply_end ? `${shortDate(row.apply_start)} ~ ${shortDate(row.apply_end)}`.trim() : row.apply_period_text;
+  const where = row.region?.length ? row.region.join(" · ") : null;
   return (
     <li className={s.item}>
-      <div className="row">
-        <span className={`${s.src} ${row.source === "kstartup" ? s.ks : s.biz}`}>{SOURCE_LABEL[row.source]}</span>
-        {row.category_std && <span className="note">{row.category_std}</span>}
-        <span className={s.grow} />
-        <DDay applyEnd={row.apply_end} noDateText={row.apply_period_text ?? undefined} />
+      <DDayBox applyEnd={row.apply_end} periodText={row.apply_period_text} />
+      <div className={s.body}>
+        <div className={s.kicker}>
+          <span className={row.source === "kstartup" ? s.ks : s.biz}>{SOURCE_LABEL[row.source]}</span>
+          {[row.category_std, where].filter(Boolean).map((v) => (
+            <span key={v}> · {v}</span>
+          ))}
+        </div>
+        <h2>
+          <Link href={`/notices/${row.id}`}>{row.title}</Link>
+        </h2>
+        <div className={s.meta}>{[period, row.organization].filter(Boolean).join(" · ")}</div>
       </div>
-      <h2>
-        <Link href={`/notices/${row.id}`}>{row.title}</Link>
-      </h2>
-      <div className={s.meta}>
-        {period && <span>{period}</span>}
-        {row.organization && <span>{row.organization}</span>}
-        <span>{region}</span>
-      </div>
-      <div className={s.foot}>
-        <Foot row={row} analysis={analysis} companyName={companyName} onRequest={onRequest} requesting={requesting} />
+      <div className={s.side}>
+        <Side row={row} analysis={analysis} companyName={companyName} onRequest={onRequest} requesting={requesting} />
       </div>
     </li>
   );
 }
 
-function Foot({ row, analysis, companyName, onRequest, requesting }: Omit<Props, never>) {
+function Side({ row, analysis, companyName, onRequest, requesting }: Props) {
   if (row.source === "kstartup")
     return (
       <>
-        <Badge tone="gray">AI 분석 미지원</Badge>
-        <span className="note">K-Startup은 첨부파일을 제공하지 않습니다</span>
+        <Badge tone="gray">첨부 미제공</Badge>
+        {row.detail_url && (
+          <ButtonAnchor size="sm" href={row.detail_url} className={s.onTop}>
+            원문 보기
+          </ButtonAnchor>
+        )}
       </>
     );
-  if (!analysis) return <span className="note">분석 상태 확인 중…</span>;
+  if (!analysis) return <span className="note">확인 중…</span>;
   if (analysis.done)
     return (
       <>
-        <Badge tone="ok">✓ 분석 완료</Badge>
-        {analysis.overall && companyName ? (
-          <StatusBadge kind="eligibility" value={analysis.overall} prefix={companyName} />
-        ) : (
-          <span className="note">다른 사용자도 이 결과를 다시 씁니다</span>
-        )}
-        <span className={s.grow} />
+        {analysis.overall && companyName ? <StatusBadge kind="eligibility" value={analysis.overall} /> : <Badge tone="ok">✓ 분석 완료</Badge>}
         <ButtonLink size="sm" href={`/notices/${row.id}/analysis`} className={s.onTop}>
-          분석 결과 보기
+          분석 결과
         </ButtonLink>
       </>
     );
   return (
     <>
-      <Badge tone="gray">분석 전</Badge>
-      <span className="note">첨부파일을 AI가 읽고 자격 조건 · 평가 기준 · 양식을 정리합니다 · 약 1~2분</span>
-      <span className={s.grow} />
+      <Badge tone="gray">AI 분석 전</Badge>
       {onRequest && (
         <button type="button" className={`${s.dark} ${s.onTop}`} onClick={onRequest} disabled={requesting}>
           {requesting ? "요청 중…" : "AI 분석 요청"}

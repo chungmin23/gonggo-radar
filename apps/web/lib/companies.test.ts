@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyKind, EMPTY_COMPANY_FORM, parseCompanyForm, toCompanyForm } from "./companies";
+import { companyKind, EMPTY_COMPANY_FORM, parseCompanyForm, profileCompleteness, toCompanyForm } from "./companies";
 
 describe("parseCompanyForm (FR-CO-04)", () => {
   it("TC-CO-04: 기업명만 입력하면 나머지는 모두 null", () => {
@@ -38,5 +38,18 @@ describe("companyKind (FR-CO-01)", () => {
     expect(companyKind({ owner_id: null, based_on: null })).toBe("sample");
     expect(companyKind({ owner_id: "u", based_on: 1 })).toBe("copy");
     expect(companyKind({ owner_id: "u", based_on: null })).toBe("own");
+  });
+});
+
+describe("profileCompleteness", () => {
+  it("비어 있으면 0%, 빠진 항목 이름을 돌려줌", () => {
+    const r = profileCompleteness({ name: "C사" });
+    expect(r).toMatchObject({ filled: 0, total: 10, percent: 0 });
+    expect(r.missing).toContain("소재지");
+  });
+  it("0·false도 채운 값으로 세고, 예비창업자면 개업일은 채운 것으로", () => {
+    const r = profileCompleteness({ is_pre_founder: true, annual_revenue: 0, is_registered: false, region: "서울" });
+    expect(r.filled).toBe(5);
+    expect(r.missing).not.toContain("개업일");
   });
 });

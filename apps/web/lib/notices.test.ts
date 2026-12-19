@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/supabase/client", () => ({ getSupabaseBrowserClient: () => ({}) }));
 
-import { DEFAULT_FILTERS, listStateFromParams, listStateToQuery, pageNumbers } from "./notices";
+import { DEFAULT_FILTERS, keywordPattern, listStateFromParams, listStateToQuery, pageNumbers } from "./notices";
 
 describe("목록 주소 ↔ 필터·페이지 (FR-SRC-01·02)", () => {
   it("기본 필터·1페이지는 빈 주소", () => {
@@ -11,7 +11,7 @@ describe("목록 주소 ↔ 필터·페이지 (FR-SRC-01·02)", () => {
   });
 
   it("주소로 바꿨다가 다시 읽으면 같은 필터·페이지", () => {
-    const filters = { open_only: false, region: "서울", category_std: "창업·사업화", source: "bizinfo" as const };
+    const filters = { q: "창업", open_only: false, region: "서울", category_std: "창업·사업화", source: "bizinfo" as const };
     const query = listStateToQuery(filters, 3);
     expect(listStateFromParams(new URLSearchParams(query))).toEqual({ filters, page: 3 });
   });
@@ -32,5 +32,13 @@ describe("pageNumbers", () => {
   });
   it("한 칸만 비면 …대신 그 번호", () => {
     expect(pageNumbers(3, 59)).toEqual([1, 2, 3, 4, null, 59]);
+  });
+});
+
+describe("keywordPattern", () => {
+  it("PostgREST 문법 글자를 빼고 *…* 패턴으로", () => {
+    expect(keywordPattern("창업,보육(센터)")).toBe("*창업 보육 센터*");
+    expect(keywordPattern("  ")).toBeNull();
+    expect(keywordPattern("%_*")).toBeNull();
   });
 });

@@ -5,10 +5,10 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export type NoticeRow = Pick<
   Notice,
-  "id" | "source" | "title" | "category_std" | "organization" | "region" | "apply_start" | "apply_end" | "apply_period_text" | "first_seen_at"
+  "id" | "source" | "title" | "category_std" | "organization" | "region" | "apply_start" | "apply_end" | "apply_period_text" | "first_seen_at" | "detail_url"
 >;
 
-const ROW_COLUMNS = "id, source, title, category_std, organization, region, apply_start, apply_end, apply_period_text, first_seen_at";
+const ROW_COLUMNS = "id, source, title, category_std, organization, region, apply_start, apply_end, apply_period_text, first_seen_at, detail_url";
 
 /** 목록에 보인 공고 중 분석이 끝난 공고 id (announcement_analysis 공개 읽기). 카드에 "분석 완료"·"AI 분석 요청"을 나눠 보여 줍니다. */
 export async function analyzedIds(ids: number[]): Promise<Set<number>> {
@@ -29,16 +29,18 @@ export const SOURCE_OPTIONS: { value: Notice["source"]; label: string }[] = [
 ];
 
 export type NoticeFilters = {
+  /** 공고명·기관명 키워드 (질문 검색이 아니라 글자 포함 검색) */
+  q: string;
   open_only: boolean;
   region: string | null;
   category_std: string | null;
   source: Notice["source"] | null;
 };
-export const DEFAULT_FILTERS: NoticeFilters = { open_only: true, region: null, category_std: null, source: null };
+export const DEFAULT_FILTERS: NoticeFilters = { q: "", open_only: true, region: null, category_std: null, source: null };
 export const PAGE_SIZE = 20;
 
 // ---- 주소(URL)에 필터·페이지를 둡니다: 뒤로 가기·새로고침·링크 공유 때 같은 목록으로 ----
-// /search?region=서울&category=창업·사업화&source=bizinfo&closed=1&page=3 (closed=1이면 마감 지난 공고도)
+// /search?q=창업&region=서울&category=창업·사업화&source=bizinfo&closed=1&page=3 (closed=1이면 마감 지난 공고도)
 
 export function listStateFromParams(params: URLSearchParams): { filters: NoticeFilters; page: number } {
   const pick = (key: string, allowed: readonly string[]) => {
@@ -48,6 +50,7 @@ export function listStateFromParams(params: URLSearchParams): { filters: NoticeF
   const page = Number(params.get("page"));
   return {
     filters: {
+      q: (params.get("q") ?? "").trim().slice(0, 50),
       open_only: params.get("closed") !== "1",
       region: pick("region", REGION_OPTIONS),
       category_std: pick("category", CATEGORY_OPTIONS),
@@ -59,6 +62,7 @@ export function listStateFromParams(params: URLSearchParams): { filters: NoticeF
 
 export function listStateToQuery(filters: NoticeFilters, page = 1): string {
   const q = new URLSearchParams();
+  if (filters.q) q.set("q", filters.q);
   if (filters.region) q.set("region", filters.region);
   if (filters.category_std) q.set("category", filters.category_std);
   if (filters.source) q.set("source", filters.source);
@@ -81,6 +85,12 @@ export function pageNumbers(current: number, last: number): (number | null)[] {
   return out;
 }
 
+/** PostgREST or() 문법을 깨는 글자(쉼표·괄호 등)와 와일드카드를 빼고 ilike 패턴으로. 남는 글자가 없으면 null */
+export function keywordPattern(q: string): string | null {
+  const clean = q.replace(/[,()*%_\\:."']/g, " ").trim().replace(/\s+/g, " ");
+  return clean ? `*${clean}*` : null;
+}
+
 /**
  * 필터만 적용한 목록, 마감 임박순 (FR-SRC-01·02). 날짜 없는 공고는 뒤로.
  * 지역을 고르면 그 지역 + 전국 + 지역 정보 없는 공고를 보여 줍니다.
@@ -88,6 +98,8 @@ export function pageNumbers(current: number, last: number): (number | null)[] {
 export async function browseNotices(filters: NoticeFilters, offset = 0, now = new Date()): Promise<{ items: NoticeRow[]; total: number }> {
   let q = getSupabaseBrowserClient().from("announcements").select(ROW_COLUMNS, { count: "exact" }).is("duplicate_of", null);
   if (filters.open_only) q = q.or(`apply_end.gte.${toKstDateString(now)},apply_end.is.null`);
+  const keyword = keywordPattern(filters.q);
+  if (keyword) q = q.or(`title.ilike.${keyword},organization.ilike.${keyword}`);
   if (filters.region) q = q.or(`region.ov.{"${filters.region}","전국"},region.is.null`);
   if (filters.category_std) q = q.eq("category_std", filters.category_std);
   if (filters.source) q = q.eq("source", filters.source);
