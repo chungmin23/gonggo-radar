@@ -1,0 +1,7 @@
+/* 공고 목록 필터 */
+
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px }
+.select { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted) }
+.select select { min-width: 140px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line-3); border-radius: 10px; background: var(--surface); font-size: 14px; color: var(--ink) }
+.check { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px }
+.more { display: flex; justify-content: center }
