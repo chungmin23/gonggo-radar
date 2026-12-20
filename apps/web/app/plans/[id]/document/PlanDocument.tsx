@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Card, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import { formatDate, formatManwon } from "@/lib/format";
 import { bodyBlocks, budgetItems, fullText, getPlanMeta, planApi, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { PendingBanner } from "../../PendingBanner";
 import s from "../../plans.module.css";
 import { useExport } from "../../useExport";
 
@@ -108,6 +109,7 @@ export function PlanDocument({ planId }: { planId: number }) {
           <span>계획서를 만든 뒤 바뀐 내용이 반영되지 않았습니다.</span>
         </div>
       )}
+      <PendingBanner plan={plan} reload={load} compareHref={`/plans/${planId}`} />
       <div className={s.docBar} role="toolbar" aria-label="문서 도구">
         <ButtonLink size="sm" href="/plans">
           목록

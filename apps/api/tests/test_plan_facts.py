@@ -55,6 +55,16 @@ def test_build_facts_names_include_founder():
     assert facts.names == {"에이랩", "김민수"}
 
 
+def test_percent_needs_percent_fact():
+    """직원 50명이 있다고 '점유율 50%'가 근거 있는 숫자가 되지는 않는다. %는 % 사실과만 맞춘다."""
+    facts = build_facts(
+        company={"name": "에이랩", "employee_count": 50},
+        plan_info={"problem": "재구매율 40%에 머무름"},
+    )
+    found = find_unknown_numbers("점유율 50% 달성, 재구매율 40%를 높인다", facts)
+    assert [u.text for u in found] == ["50%"]
+
+
 def test_unknown_numbers_tc_pln_04():
     """TC-PLN-04: 허용 사실에 없는 '연 매출 30억'은 unknown_number."""
     facts = build_facts(company={"name": "에이랩", "annual_revenue": 120_000_000}, plan_info={})

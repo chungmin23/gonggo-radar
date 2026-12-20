@@ -8,7 +8,7 @@ import { ApiError } from "@/lib/api";
 import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
 import type { StatusValue } from "@/lib/status";
-import { PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
+import { DEFAULT_TEMPLATE_NOTE, PLAN_INFO_EXAMPLES, PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
 import s from "../plans.module.css";
 
 const STEP_TEXT: Record<string, [string, string]> = {
@@ -243,7 +243,12 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 );
               })}
             </ol>
-            {t.default_notice && <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>}
+            {t.default_notice && (
+              <>
+                <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>
+                <p className="note">{DEFAULT_TEMPLATE_NOTE}</p>
+              </>
+            )}
           </Card>
 
           {blocked ? (
@@ -262,6 +267,10 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 <h2 id="h-inputs">2. 추가 입력 {missing.length}개</h2>
                 <p className="note">
                   양식이 요구하지만 기업 정보에 없는 것만 묻습니다. 입력하지 않은 사실은 계획서에 만들어 넣지 않습니다.
+                </p>
+                <p className="note">
+                  대상·수량·기간과 근거(인터뷰·통계·실적)를 함께 적을수록 구체적인 계획서가 됩니다. 만든 뒤에도 근거가 더 필요하면
+                  “추가 정보 필요”로 한 번 더 물어볼 수 있어요.
                 </p>
               </div>
               {missing.length === 0 && <p>필요한 정보가 모두 있습니다.</p>}
@@ -409,7 +418,7 @@ function InputField({
   return (
     <div className={s.field}>
       {label}
-      <textarea id={id} rows={2} value={value} onChange={(e) => onChange(e.target.value)} />
+      <textarea id={id} rows={3} placeholder={PLAN_INFO_EXAMPLES[m.key]} value={value} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }

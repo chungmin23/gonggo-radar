@@ -80,12 +80,15 @@ class SectionWorker:
     async def write(self, section: TemplateSection, prev: SectionState | None) -> WriteOut:
         """prev가 없으면 생성, 있으면 개선 (평가 피드백·검증 실패 반영)."""
         if prev is None:
-            purpose, messages = "plan_generate", generate_messages(section, self.facts.data)
+            purpose = "plan_generate"
+            messages = generate_messages(section, self.facts.data, self.job.sections)
         else:
             rubric = prev.evaluation.rubric if prev.evaluation else []
             failed = [c for c in prev.code_checks if not c.ok]
             purpose = "plan_improve"
-            messages = improve_messages(section, self.facts.data, prev.text, rubric, failed)
+            messages = improve_messages(
+                section, self.facts.data, prev.text, rubric, failed, self.job.sections
+            )
         return await self.llm.chat_structured(
             purpose=purpose,
             model=self.job.models["generate"],

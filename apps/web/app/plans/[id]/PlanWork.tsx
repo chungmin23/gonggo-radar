@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import {
   CHECK_LABELS,
+  DEFAULT_TEMPLATE_NOTE,
   STEP_LABELS,
   STEP_ORDER,
   describeCheck,
@@ -22,6 +23,7 @@ import {
   type VersionSummary,
 } from "@/lib/plans";
 import type { StatusValue } from "@/lib/status";
+import { PendingBanner } from "../PendingBanner";
 import s from "../plans.module.css";
 import { useExport } from "../useExport";
 
@@ -92,7 +94,12 @@ export function PlanWork({ planId }: { planId: number }) {
         <PageHeader title="사업계획서 평가·개선" lead={`${lead} 기준`} />
         <Steps plan={plan} />
       </div>
-      {plan.template.default_notice && <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>}
+      {plan.template.default_notice && (
+        <div className={s.warn}>
+          <strong>기본 양식 · 공고 요구와 다를 수 있음</strong>
+          <span>{DEFAULT_TEMPLATE_NOTE}</span>
+        </div>
+      )}
       {plan.stale && (
         <div className={`${s.warn} ${s.warnFix}`}>
           <strong>기업 정보나 공고가 바뀌었습니다 · 다시 생성 권장</strong>
@@ -146,6 +153,9 @@ function Progress({ plan }: { plan: PlanDetail }) {
         <Spinner />
         <strong>{plan.status === "queued" ? "차례를 기다리는 중" : `${STEP_LABELS[step]} 중`}</strong>
       </div>
+      {plan.status === "queued" && (
+        <p className="note">계획서는 한 번에 하나씩 만들어요. 앞선 계획서가 끝나면 바로 시작하고, 이 화면을 닫아도 계속 진행됩니다.</p>
+      )}
       <p className="note">
         개선 {plan.iteration}/2회차 · 쓰는 AI와 다른 AI가 평가합니다 · 단계마다 섹션 버전을 저장해 중간에 멈춰도 남습니다
       </p>
@@ -172,6 +182,7 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
 
   return (
     <>
+      <PendingBanner plan={plan} reload={reload} />
       <Card aria-labelledby="h-export">
         <div className="row" style={{ gap: "12px 16px" }}>
           <div style={{ flex: "1 1 320px" }}>
@@ -199,10 +210,10 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
           ) : (
             <p>공식 배점 없음</p>
           )}
-          <p className="note">공고 평가표 배점 기준 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
+          <p className="note">공고 평가표 배점으로 매긴 예상치 · 실제 심사 결과와 다를 수 있습니다 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
         </Card>
         <Card aria-labelledby="h-rubric">
-          <h2 id="h-rubric">공통 품질 루브릭</h2>
+          <h2 id="h-rubric">글 품질 점수 (공통 루브릭)</h2>
           {rubric.before == null ? (
             <p>아직 평가 전</p>
           ) : (
@@ -211,7 +222,10 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
               {rubric.after != null && rubric.after > rubric.before && <span className={s.plus}>+{Math.round((rubric.after - rubric.before) * 10) / 10}</span>}
             </div>
           )}
-          <p className="note">지금 버전 → AI 개선본을 쓰면 · 100점 기준 섹션 평균 · 공식 점수와 합산하지 않습니다</p>
+          <p className="note">
+            완전성·구체성·근거성 등 글의 완성도입니다. 심사 점수나 선정 가능성이 아닙니다 · 지금 버전 → AI 개선본을 쓰면 · 100점 기준 섹션
+            평균 · 공식 점수와 합산하지 않습니다
+          </p>
         </Card>
       </div>
 

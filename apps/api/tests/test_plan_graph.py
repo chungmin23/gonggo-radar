@@ -3,7 +3,7 @@
 from plans.graph import run_plan, run_reevaluate, run_rewrite
 from plans.repo import PlanJob
 from schemas.analysis_v1 import BudgetRule, OfficialCriterionRef, TemplateSection
-from tests.plan_fakes import FakeLLM, evaluation, write
+from tests.plan_fakes import FakeLLM, current_section, evaluation, write
 
 GOOD = "본 기업은 동네 마트 점주를 위한 재고관리 앱을 만든다."
 WEAK = "본 기업은 앱을 만든다."
@@ -95,7 +95,7 @@ async def test_all_sections_pass_no_improvement():
 
 async def test_only_below_bar_sections_are_improved_and_not_adopted():
     def gen(messages):
-        return write(WEAK if "실현 가능성" in messages[1]["content"] else GOOD)
+        return write(WEAK if "실현 가능성" in current_section(messages) else GOOD)
 
     llm = FakeLLM(
         default={
@@ -239,7 +239,7 @@ async def test_one_section_failure_keeps_other_sections():
     """섹션 하나가 실패해도 다른 섹션은 저장되고 계획서는 완료된다 (TRD 2-7)."""
 
     def gen(messages):
-        if "실현 가능성" in messages[1]["content"]:
+        if "실현 가능성" in current_section(messages):
             raise RuntimeError("timeout")
         return write(GOOD)
 

@@ -67,6 +67,29 @@ def test_budget_sum_ok_with_bullets():
     assert checks["budget_sum"].ok
 
 
+def test_budget_sum_reads_amounts_without_won():
+    """머리글이 '금액(원)'이고 칸에는 숫자만 있어도 합계를 계산한다. 전에는 0원으로 실패."""
+    text = (
+        "| 항목 | 금액(원) |\n|---|---|\n"
+        "| 외주 개발비 | 30,000,000 |\n"
+        "| 마케팅비 | 20,000,000 |\n"
+        "| 합계 | 50,000,000 |\n"
+    )
+    checks = _by_check(
+        run_code_checks(_section(budget=BudgetRule(total_key="budget_total")), text, FACTS)
+    )
+    assert (checks["budget_sum"].ok, checks["budget_sum"].value) == (True, 50_000_000)
+
+
+def test_budget_sum_skips_row_number_column():
+    """표 앞의 순번 칸(1, 2)은 금액이 아니다."""
+    text = "| 1 | 외주 개발비 | 30,000,000 |\n| 2 | 마케팅비 | 20,000,000 |"
+    checks = _by_check(
+        run_code_checks(_section(budget=BudgetRule(total_key="budget_total")), text, FACTS)
+    )
+    assert checks["budget_sum"].ok
+
+
 def test_blind_reports_company_and_founder_names():
     text = "에이랩의 대표 김민수는 10년간 유통업에 종사했다."
     checks = _by_check(run_code_checks(_section(blind=True), text, FACTS))

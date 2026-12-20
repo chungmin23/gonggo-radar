@@ -791,7 +791,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 | `consistency` 일관성 | 15 |
 | `feasibility` 실현 가능성 | 15 |
 | `differentiation` 차별성 | 10 |
-- `code_checks`의 `check`: `missing`(본문 비어 있음) · `length`(공백 포함, `max_chars` 있을 때) · `budget_sum`(표·목록 행의 금액 합 = `budget_total`, 합계 행 제외) · `blind`(`blind` 섹션, `found` = 노출된 기업명·대표자명) · `unknown_number`
+- `code_checks`의 `check`: `missing`(본문 비어 있음) · `length`(공백 포함, `max_chars` 있을 때) · `budget_sum`(표·목록 행의 금액 합 = `budget_total`, 합계 행 제외. 행마다 '원'이 붙은 첫 금액, 없으면 1,000 이상의 단위 없는 첫 숫자) · `blind`(`blind` 섹션, `found` = 노출된 기업명·대표자명) · `unknown_number`(허용 사실에 없는 값. %는 허용 사실 속 %와만 비교)
 - 배점 = 등급(0~5) / 5 × 항목 배점 (코드). `rnd` 양식은 측정 방법 없는 정량 목표면 구체성 등급 상한 2.
 
 ---
