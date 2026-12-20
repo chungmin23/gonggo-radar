@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLAN_INFO_EXAMPLES, bodyBlocks, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -107,5 +107,46 @@ describe("budgetItems", () => {
   it("형식이 맞는 항목만", () => {
     expect(budgetItems({ budget: [{ item: "개발", amount: 1 }, { item: "x" }, null] })).toEqual([{ item: "개발", amount: 1 }]);
     expect(budgetItems(null)).toEqual([]);
+  });
+});
+
+describe("목차 편집 (FR-PLN-27)", () => {
+  const original = [
+    { key: "s1", title: "개요", guidance: "요약", max_chars: 800, budget: false, blind: false, required_keys: ["item_name", "hiring_plan"] },
+    { key: "s3", title: "사업비", guidance: null, max_chars: null, budget: true, blind: false, required_keys: ["budget_total"] },
+  ];
+
+  it("공고 섹션을 편집 행으로", () => {
+    expect(toDraftRows(original)[0]).toMatchObject({ key: "s1", title: "개요", guidance: "요약", maxChars: "800", budget: false });
+  });
+
+  it("남긴 섹션은 원래 입력, 새 섹션은 기본 질문 세트, 사업비 섹션은 총액·항목", () => {
+    const rows = [...toDraftRows(original).slice(0, 1), newDraftRow({ title: "새 섹션", budget: true })];
+    const keys = requiredKeysFor(rows, original);
+    expect(keys).toEqual(new Set(["item_name", "hiring_plan", ...CUSTOM_BASE_KEYS, "budget_total", "budget"]));
+  });
+
+  it("입력 제한 (Q17)", () => {
+    expect(draftErrors([])).toContain("섹션을 1개 이상 넣어 주세요.");
+    expect(draftErrors([newDraftRow({ title: " " })])).toContain("1번 섹션 제목을 입력해 주세요.");
+    expect(draftErrors([newDraftRow({ title: "가".repeat(61) })])).toContain("1번 섹션 제목은 60자까지입니다.");
+    expect(draftErrors([newDraftRow({ title: "a", maxChars: "50" })])).toContain("1번 섹션 분량은 100~10,000자로 적어 주세요.");
+    expect(draftErrors(Array.from({ length: 21 }, (_, i) => newDraftRow({ title: `s${i}` })))).toContain("섹션은 20개까지 넣을 수 있습니다.");
+    expect(draftErrors([newDraftRow({ title: "정상", maxChars: "1000" })])).toEqual([]);
+  });
+
+  it("API로 보내는 형식", () => {
+    const rows = [...toDraftRows(original).slice(0, 1), newDraftRow({ title: " 새 섹션 ", guidance: "" })];
+    expect(toSectionsPayload(rows)).toEqual([
+      { key: "s1", title: "개요", guidance: "요약", max_chars: 800, budget: false },
+      { key: null, title: "새 섹션", guidance: null, max_chars: null, budget: false },
+    ]);
+  });
+
+  it("양식 표시: 직접 입력한 목차, 고친 공고 목차", () => {
+    expect(planTemplateText({ source: "custom", variant: null, edited: false })).toBe("직접 입력한 목차");
+    expect(planTemplateText({ source: "designated", variant: "예비창업자용", edited: true })).toBe("지정 양식 · 예비창업자용 · 목차 수정");
+    expect(planTemplateText({ source: "guideline", variant: null, edited: false })).toBe("공고문 작성 지침");
+    expect(templateLabel({ template_source: "custom", variant: null })).toBe("직접 입력한 목차");
   });
 });

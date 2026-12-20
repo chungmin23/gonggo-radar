@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/format";
 import {
   CHECK_LABELS,
   DEFAULT_TEMPLATE_NOTE,
+  planTemplateText,
   STEP_LABELS,
   STEP_ORDER,
   describeCheck,
@@ -86,7 +87,7 @@ export function PlanWork({ planId }: { planId: number }) {
     );
 
   const setupHref = `/plans/new?announcement_id=${plan.announcement_id}&company_id=${plan.company_id}`;
-  const lead = [plan.template.default_notice ? "기본 양식" : "지정 양식", plan.template.variant].filter(Boolean).join(" · ");
+  const lead = planTemplateText(plan.template);
   return (
     <>
       {crumb}
@@ -98,6 +99,12 @@ export function PlanWork({ planId }: { planId: number }) {
         <div className={s.warn}>
           <strong>기본 양식 · 공고 요구와 다를 수 있음</strong>
           <span>{DEFAULT_TEMPLATE_NOTE}</span>
+        </div>
+      )}
+      {(plan.template.source === "custom" || plan.template.edited) && (
+        <div className={s.warn}>
+          <strong>{plan.template.source === "custom" ? "직접 입력한 목차로 만든 계획서" : "공고 목차를 고쳐서 만든 계획서"} · 공고 양식과 다를 수 있음</strong>
+          <span>제출 전에 공고 원문 양식의 목차·분량과 같은지 확인하세요.</span>
         </div>
       )}
       {plan.stale && (
