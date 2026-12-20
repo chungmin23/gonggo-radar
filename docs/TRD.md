@@ -553,7 +553,7 @@ status = done, finished_at
    eligibility_rules.reference_date: date → 그 날짜 / notice_date → apply_start
    없음 → apply_end → 없으면 오늘(KST).   응답에 { value, source } 표시
 ② 조건별 비교 (트리 순회, AND/OR 1단계)
-   기창업자 대상 조건     → 문구가 "기창업자는·기창업자가·기존 사업자는·기창업자의 경우 …"로 시작하고
+   기창업자 대상 조건     → 문구(또는 근거 원문, 글머리 무시)가 "기창업자는·기창업자가·기존 사업자는·기창업자의 경우 …"로 시작하고
                            is_pre_founder = true면 충족(해당 없음). 질문·정성 의견 없음.
                            "기창업자만·기창업자에 한해"는 해당 안 됨, 예비창업자 여부 모름이면 아래대로
    field ∈ 고정 10개     → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,

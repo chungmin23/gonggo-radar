@@ -126,16 +126,30 @@ def _answer(company: dict[str, Any], announcement_id: int, rule_id: str) -> Any:
 
 # "기창업자는 …", "기존 사업자가 …", "기창업자의 경우 …"처럼 기창업자만 대상인 조건 (E2E 12/20 N11).
 # "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 넣지 않는다.
-_EXISTING_ONLY_RE = re.compile(
-    r"^\s*[\[(<]?\s*(?:기\s*창업\s*(?:자|기업|팀)|기존\s*(?:창업자|사업자)|기\s*사업자)\s*"
+_EXISTING_SUBJECT = (
+    r"(?:기\s*창업\s*(?:자|기업|팀)|기존\s*(?:창업자|사업자)|기\s*사업자)\s*"
     r"(?:는|은|가|이|의\s*경우|인\s*경우|일\s*경우)(?![가-힣])"
 )
+_EXISTING_ONLY_RE = re.compile(r"^\s*[\[(<]?\s*" + _EXISTING_SUBJECT)
+# 공고문 인용은 글머리(○ ※ - ① 1. 가.)로 시작할 수 있다
+_QUOTE_LEAD = r"^[\s\-–·•※○●◦▪*\[(<]*(?:[①-⑳]|\d{1,2}[.)]|[가-하][.)])?\s*"
+_EXISTING_QUOTE_RE = re.compile(_QUOTE_LEAD + _EXISTING_SUBJECT)
 NOT_TARGET_VALUE = "예비창업자 (기창업자 대상 조건 아님)"
 
 
 def targets_existing_business(rule: Rule) -> bool:
-    """조건 문구가 기창업자만 대상으로 하는지. 예비창업자에게는 해당 없음."""
-    return bool(_EXISTING_ONLY_RE.match(rule.text or ""))
+    """조건이 기창업자만 대상으로 하는지. 예비창업자에게는 해당 없음 (N11).
+
+    LLM이 조건 문구에서 대상을 빼는 일이 있어(N11-b: "기창업자가 동종 사업을 이전해 신청" →
+    "동종 사업을 이전해 신청하는 경우 제외") 근거 원문이 대상으로 시작해도 같다고 본다.
+    인용에 예비창업자가 함께 나오면 대상이 섞인 것이라 보지 않는다.
+    """
+    if _EXISTING_ONLY_RE.match(rule.text or ""):
+        return True
+    quotes = [e.quote for e in rule.evidence]
+    if any("예비" in q for q in quotes):
+        return False
+    return any(_EXISTING_QUOTE_RE.match(q) for q in quotes)
 
 
 def evaluate_rule(

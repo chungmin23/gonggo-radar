@@ -436,3 +436,50 @@ def test_other_wordings_are_not_treated_as_existing_only(text):
     """'기창업자만'처럼 예비창업자를 막는 조건이나 다른 대상은 건드리지 않는다."""
     r = _r("r64", "custom", None, None, text=text)
     assert cond(judge(A_SA, analysis(_add(r))), "r64").status == "unknown"
+
+
+def _ev_quote(quote):
+    return [{"file_id": 1, "line": None, "page": 3, "quote": quote}]
+
+
+def test_existing_only_detected_from_evidence_when_text_drops_subject():
+    """N11-b: 6차 E2E 경주 r5 — 문구에서 '기창업자가'가 빠졌지만 원문은 대상으로 시작."""
+    r = _r(
+        "r65",
+        "custom",
+        None,
+        None,
+        kind="exclusion",
+        qualitative=True,
+        text="기존 사업과 동종·유사한 사업을 사업장만 이전해 신청하는 경우 제외",
+        evidence=_ev_quote(
+            "기창업자가 기존 사업과 동종 또는 유사한 사업을 사업장만 이전하여 신청하는"
+        ),
+    )
+    a = analysis(_add(r))
+    pre = cond(judge(A_SA, a), "r65")
+    assert pre.status == "met" and pre.reason is None
+    assert pre.company_value == "예비창업자 (기창업자 대상 조건 아님)"
+    assert cond(judge(B_SA, a), "r65").reason == "qualitative"  # 기창업자는 그대로
+
+
+@pytest.mark.parametrize(
+    "quote",
+    ["○ 기창업자는 업종과 관계없이 폐업", "※ 기창업자의 경우 폐업", "1. 기존 사업자는 폐업"],
+)
+def test_evidence_with_bullet_marks(quote):
+    r = _r("r66", "custom", None, None, text="협약 전 기존 사업 폐업", evidence=_ev_quote(quote))
+    assert cond(judge(A_SA, analysis(_add(r))), "r66").status == "met"
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "기창업자만 신청 가능",
+        "신청자 중 기창업자는 폐업",  # 대상으로 시작하지 않음
+        "기창업자는 폐업, 예비창업자는 사업자 미등록",  # 대상이 섞인 인용
+    ],
+)
+def test_evidence_not_existing_only(quote):
+    r = _r("r67", "custom", None, None, text="사업자 상태 확인", evidence=_ev_quote(quote))
+    assert cond(judge(A_SA, analysis(_add(r))), "r67").status == "unknown"

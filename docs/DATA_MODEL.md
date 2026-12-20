@@ -720,7 +720,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 - 중첩은 `root` 아래 1단계까지 (`items` 안의 `{id, op, rules}`). 그룹 `id`(예: `g1`)는 판정 응답(API_SPEC 8-1)의 `groups[].id`·`conditions[].group`과 연결됩니다.
 - OR 그룹은 "하나만 맞으면 되는 대안"만: 같은 필드끼리, 창업 단계(`is_pre_founder`·`business_age_years`·`business_status`)끼리, 또는 키 없는 `custom`이 섞인 경우. 서로 다른 필수 조건(예: `founder_age` OR `founder_region`)이 섞이면 정규화에서 각각 최상위로 꺼냅니다(`rule_normalized`). 창업 단계와 다른 필드가 섞이면 그대로 두고 경고만 남깁니다. "(개인: A 그리고 B) 또는 (팀: C 그리고 D)" 같은 2단계는 지금 형식으로 표현할 수 없어 Schema v1 합의 때 정합니다 (E2E 12/20 N6).
 - 협약일 기준 조건: 바꿀 수 있는 필드(`region`·`founder_region`·`business_status`)인데 근거·문구에 협약일 기준 표현("협약일 기준", "협약 체결 전까지" 등)이 있거나 공고의 `reference_date.type`이 `agreement_date`이면, LLM이 `remediable=false`로 내도 정규화에서 `remediable=true`, `remediation.deadline_type=before_agreement`로 바꿉니다(`rule_normalized`). 나이·업력처럼 바꿀 수 없는 조건은 그대로 둡니다 (E2E 12/20 N9).
-- 기창업자 대상 조건: `text`가 "기창업자는 …", "기창업자가 …", "기존 사업자는 …", "기창업자의 경우 …"처럼 기창업자로 대상을 한정하면, 판정에서 예비창업자(`is_pre_founder = true`)에게는 충족(해당 없음, `company_value` "예비창업자 (기창업자 대상 조건 아님)")으로 둡니다. 질문·정성 의견을 만들지 않습니다. "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 해당하지 않습니다 (E2E 12/20 N11).
+- 기창업자 대상 조건: `text`가 "기창업자는 …", "기창업자가 …", "기존 사업자는 …", "기창업자의 경우 …"처럼 기창업자로 대상을 한정하면(LLM이 문구에서 대상을 빼도 근거 `quote`가 그렇게 시작하면 같음. 단 인용에 "예비창업자"도 있으면 아님), 판정에서 예비창업자(`is_pre_founder = true`)에게는 충족(해당 없음, `company_value` "예비창업자 (기창업자 대상 조건 아님)")으로 둡니다. 질문·정성 의견을 만들지 않습니다. "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 해당하지 않습니다 (E2E 12/20 N11·N11-b).
 
 ### 6-8. `company_profiles.extra_fields`·`planned_changes`
 ```json
