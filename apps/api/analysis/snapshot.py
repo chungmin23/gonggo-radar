@@ -11,8 +11,10 @@
 content_hash로 넣으므로 화면에서는 '최신'으로 보인다.
 
 사용법 (apps/api 에서, .env 의 SUPABASE_URL·SUPABASE_SERVICE_ROLE_KEY 환경으로):
-    .venv/bin/python -m analysis.snapshot export bizinfo PBLN_000000000128437
-    .venv/bin/python -m analysis.snapshot load ../../supabase/demo/bizinfo_PBLN_000000000128437.json
+    .venv/Scripts/python -m analysis.snapshot export bizinfo PBLN_000000000128437
+    .venv/Scripts/python -m analysis.snapshot load \
+        ../../supabase/demo/bizinfo_PBLN_000000000128437.json
+Mac·Linux는 .venv/Scripts/ 대신 .venv/bin/. load가 중간에 실패하면 같은 명령을 다시 실행하면 된다.
 """
 
 from __future__ import annotations
