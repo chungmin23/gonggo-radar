@@ -158,13 +158,11 @@ Browser
   └─ apps/web  검색 화면 → lib/api.ts → POST {API_URL}/v1/search
                                             │
 apps/api (FastAPI)                          ▼
-   ├─ search/router.py       요청 검증, 한도 확인(auth/quota.py)
+   ├─ search/router.py       요청 검증 (질문 검색은 한도 없음), 기업 소유 확인(auth/ownership.py)
    ├─ search/interpret.py    질문 해석: 작은 LLM + Structured Output → query_type, keywords, filters
-   ├─ search/embed_query.py  질문 임베딩 (EMBEDDING_MODEL)
-   ├─ search/retrieve.py     키워드 RPC + 의미 RPC 병렬 호출
-   ├─ search/fuse.py         RRF로 합치기, duplicate_of로 묶기
-   ├─ search/browse.py       질문 없는 목록 (필터 + 마감 임박순)
-   └─ eligibility/precheck.py  사전 확인(참고) 비교 함수 (P3 작성, 검색은 호출만). MVP는 지역만
+   ├─ search/service.py      질문 임베딩 ∥ 해석 → 키워드 RPC ∥ 의미 RPC, 목록(search_browse RPC),
+   │                         사전 확인(참고) 지역 비교 precheck(). MVP는 지역만
+   └─ search/fuse.py         RRF로 합치기, duplicate_of로 묶기
         │
         ├──▶ OpenAI (질문 해석 LLM, 임베딩)
         └──▶ Supabase RPC
