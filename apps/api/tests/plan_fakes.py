@@ -28,6 +28,11 @@ class FakeLLM:
         return sum(1 for c in self.calls if c["purpose"] == purpose)
 
 
+def current_section(messages) -> str:
+    """작성·개선 요청에서 지금 쓰는 섹션 부분만 (목차에는 모든 섹션 제목이 있으므로)."""
+    return messages[1]["content"].split("## 섹션\n", 1)[1]
+
+
 def write(text: str, needs_info=()) -> WriteOut:
     return WriteOut(text=text, needs_info=list(needs_info))
 

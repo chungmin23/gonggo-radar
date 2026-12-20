@@ -635,7 +635,8 @@ status = done, finished_at
 ```
 load        sections_def, 기업 정보, plan_info, inputs, 공고 기본 정보, 평가 기준, 우대 해당 여부
             → facts = 허용 사실 집합 (숫자는 정규화된 값)
-generate    섹션별 LLM_MAIN (지침·분량·블라인드 + 허용 사실만 제공, "없는 사실은 쓰지 말 것")
+generate    섹션별 LLM_MAIN (계획서 목차 + 지침·분량·블라인드 + 허용 사실만 제공, "없는 사실은 쓰지 말 것")
+            목차: 섹션을 따로 쓰므로 전체 섹션 제목·지침과 지금 위치를 주고, 고객·문제·해결책·숫자를 섹션끼리 같게 쓰게 함
             → plan_section_versions (source = generated, version 1, adopted = true)
 code_check  섹션별: 누락 / 분량 / 예산 합계 = 총액 / 블라인드(기업명·대표자명 노출) / unknown_number
 evaluate    섹션별 LLM_EVAL, temperature 0, 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
@@ -645,7 +646,7 @@ evaluate    섹션별 LLM_EVAL, temperature 0, 생성 프롬프트·맥락 없�
             scoring.py: 등급 → 배점 (코드), ④ 가점 표시
 decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 code_check 실패
             종료: 미달 없음 / iteration = 2 / 이전 회차보다 미달 섹션 점수 합이 오르지 않음 / 비용 상한(P1)
-improve     미달 섹션만 LLM_MAIN (기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
+improve     미달 섹션만 LLM_MAIN (계획서 목차 + 기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
             허용 사실에 없는 숫자·실적이 필요하면 쓰지 않고 needs_info로 반환
             → plan_section_versions (source = improved, adopted = false)  → code_check
 finalize    status = done, needs_info 모음 저장

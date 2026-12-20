@@ -14,7 +14,7 @@ from plans.rubric import RUBRIC_CRITERIA, RUBRIC_LABELS, RUBRIC_POINTS, load_exa
 from schemas.analysis_v1 import OfficialCriterionRef, TemplateSection
 from schemas.plans import CodeCheck, RubricGrade
 
-PROMPT_VERSION = "plan-v1"
+PROMPT_VERSION = "plan-v2"  # v2: 작성·개선에 계획서 목차 추가 (섹션 간 일관성)
 
 _TEXT_DIR = Path(__file__).parent / "prompt_text"
 
@@ -39,8 +39,23 @@ def _json(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1, default=str)
 
 
-def generate_messages(section: TemplateSection, facts: dict[str, Any]) -> Messages:
-    user = f"## 섹션\n{_json(_section_spec(section))}\n\n## 허용 사실\n{_json(facts)}"
+def _outline(section: TemplateSection, outline: list[TemplateSection]) -> str:
+    """섹션은 따로 쓰므로 계획서 전체 목차와 지금 섹션의 위치를 알려 준다 (섹션 간 일관성)."""
+    lines = [
+        f"{i}. {s.title}{' ← 지금 쓰는 섹션' if s.key == section.key else ''}"
+        f"{f' — {s.guidance}' if s.guidance else ''}"
+        for i, s in enumerate(outline, start=1)
+    ]
+    return "## 계획서 목차\n" + "\n".join(lines)
+
+
+def generate_messages(
+    section: TemplateSection, facts: dict[str, Any], outline: list[TemplateSection]
+) -> Messages:
+    user = (
+        f"{_outline(section, outline)}\n\n"
+        f"## 섹션\n{_json(_section_spec(section))}\n\n## 허용 사실\n{_json(facts)}"
+    )
     return [{"role": "system", "content": WRITE_SYSTEM}, {"role": "user", "content": user}]
 
 
@@ -50,6 +65,7 @@ def improve_messages(
     text: str,
     rubric: list[RubricGrade],
     failed_checks: list[CodeCheck],
+    outline: list[TemplateSection],
 ) -> Messages:
     feedback = [
         {"항목": RUBRIC_LABELS[g.item], "등급": g.grade, "이유": g.reason, "제안": g.suggestion}
@@ -58,6 +74,7 @@ def improve_messages(
     ]
     checks = [c.model_dump(exclude_defaults=True) for c in failed_checks]
     user = (
+        f"{_outline(section, outline)}\n\n"
         f"## 섹션\n{_json(_section_spec(section))}\n\n## 허용 사실\n{_json(facts)}\n\n"
         f"## 지금 본문\n{text}\n\n## 평가 피드백\n{_json(feedback)}\n\n"
         f"## 자동 검증 실패\n{_json(checks)}\n\n"
