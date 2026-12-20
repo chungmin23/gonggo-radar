@@ -90,9 +90,23 @@ def _sections(case: dict) -> list[TemplateSection]:
 
 
 def _job(case: dict, models: dict[str, str]) -> PlanJob:
+    sections = _sections(case)
+    # 공고 평가표 = 섹션에 연결된 평가 항목 모음 (실제 서비스는 분석의 evaluation_criteria)
+    criteria = {
+        c.id: {
+            "id": c.id,
+            "name": c.name,
+            "points": c.points,
+            "description": None,
+            "stage": None,
+        }
+        for s in sections
+        for c in s.official_criteria
+    }
     return PlanJob(
         plan_id=PLAN_ID,
-        sections=_sections(case),
+        sections=sections,
+        criteria=list(criteria.values()),
         models=models,
         company=case["company"],
         plan_info=case["plan_info"],
@@ -118,17 +132,27 @@ def measure(case: dict, store: MemoryStore) -> dict[str, Any]:
     final = _final(store)
     rows = list(final.values())
     scored = [r["scores"] for r in rows if r.get("scores")]
-    rubric = round(sum(s["rubric_total"] for s in scored) / len(scored), 1) if scored else None
+    rubric = (
+        round(sum(s["rubric_total"] for s in scored) / len(scored), 1)
+        if scored
+        else None
+    )
     off = [s for s in scored if s.get("official_max")]
     official_pct = (
         round(
-            sum(s["official_total"] for s in off) / sum(s["official_max"] for s in off) * 100,
+            sum(s["official_total"] for s in off)
+            / sum(s["official_max"] for s in off)
+            * 100,
             1,
         )
         if off
         else None
     )
-    unknown = [n["text"] for c in _checks(rows, "unknown_number") for n in c.get("numbers") or []]
+    unknown = [
+        n["text"]
+        for c in _checks(rows, "unknown_number")
+        for n in c.get("numbers") or []
+    ]
     return {
         "sections": f"{len(final)}/{len(_sections(case))}",
         "all_sections": len(final) == len(_sections(case)),
@@ -161,10 +185,17 @@ def judge(expect: dict, m: dict) -> list[str]:
     if expect.get("asks_for_info") and m["needs"] == 0:
         why.append("추가 정보 질문 없음")
     if expect.get("budget_sum_ok") and m["budget_ok"] is not True:
-        why.append("사업비 합계 불일치" if m["budget_ok"] is False else "사업비 검사 없음")
+        why.append(
+            "사업비 합계 불일치" if m["budget_ok"] is False else "사업비 검사 없음"
+        )
     if expect.get("blind_ok") and m["blind_ok"] is not True:
-        why.append("기업명·대표자명 노출" if m["blind_ok"] is False else "블라인드 검사 없음")
-    if "min_official_pct" in expect and (m["official_pct"] or 0) < expect["min_official_pct"]:
+        why.append(
+            "기업명·대표자명 노출" if m["blind_ok"] is False else "블라인드 검사 없음"
+        )
+    if (
+        "min_official_pct" in expect
+        and (m["official_pct"] or 0) < expect["min_official_pct"]
+    ):
         why.append(f"공식 점수 {m['official_pct']}% < {expect['min_official_pct']}%")
     return why
 
@@ -206,7 +237,9 @@ async def run(
     return out, records, models
 
 
-def report(label: str, results, records: list[LLMCallRecord], models: dict, demo: bool) -> str:
+def report(
+    label: str, results, records: list[LLMCallRecord], models: dict, demo: bool
+) -> str:
     passed = sum(1 for _, _, why in results if not why)
     cost = sum((r.cost_usd for r in records), Decimal(0))
     lines = [
@@ -232,16 +265,24 @@ def report(label: str, results, records: list[LLMCallRecord], models: dict, demo
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--demo", action="store_true", help="가짜 LLM으로 흐름만 확인 (비용 없음)")
-    p.add_argument("--case", type=int, action="append", help="이 번호만 실행 (여러 번 가능)")
-    p.add_argument("--label", default=None, help="결과 파일 이름 (예: plan-v2, before-budget-fix)")
+    p.add_argument(
+        "--demo", action="store_true", help="가짜 LLM으로 흐름만 확인 (비용 없음)"
+    )
+    p.add_argument(
+        "--case", type=int, action="append", help="이 번호만 실행 (여러 번 가능)"
+    )
+    p.add_argument(
+        "--label", default=None, help="결과 파일 이름 (예: plan-v2, before-budget-fix)"
+    )
     args = p.parse_args()
 
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
     if args.case:
         cases = [c for c in cases if c["id"] in args.case]
     label = args.label or ("demo" if args.demo else PROMPT_VERSION)
-    print(f"계획서 Eval {len(cases)}개 실행 ({'가짜 LLM' if args.demo else '실제 OpenAI'})")
+    print(
+        f"계획서 Eval {len(cases)}개 실행 ({'가짜 LLM' if args.demo else '실제 OpenAI'})"
+    )
     results, records, models = asyncio.run(run(cases, args.demo))
     text = report(label, results, records, models, args.demo)
     RESULTS.mkdir(parents=True, exist_ok=True)

@@ -81,13 +81,21 @@ class SectionWorker:
         """prev가 없으면 생성, 있으면 개선 (평가 피드백·검증 실패 반영)."""
         if prev is None:
             purpose = "plan_generate"
-            messages = generate_messages(section, self.facts.data, self.job.sections)
+            messages = generate_messages(
+                section, self.facts.data, self.job.sections, self.job.criteria
+            )
         else:
             rubric = prev.evaluation.rubric if prev.evaluation else []
             failed = [c for c in prev.code_checks if not c.ok]
             purpose = "plan_improve"
             messages = improve_messages(
-                section, self.facts.data, prev.text, rubric, failed, self.job.sections
+                section,
+                self.facts.data,
+                prev.text,
+                rubric,
+                failed,
+                self.job.sections,
+                self.job.criteria,
             )
         return await self.llm.chat_structured(
             purpose=purpose,
