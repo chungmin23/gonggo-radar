@@ -620,6 +620,8 @@ status = done, finished_at
 2. 양식: template_source / template_ref, blocked면 이유와 원문 링크만 반환
 3. variant: 자격 판정의 template_variant (applies_when)
 4. 섹션 정의: 지정·지침 양식 → template_sections, 기본 양식 → plans/templates/{ref}
+   양식이 없거나(default) 못 읽은(blocked parse_failed) 공고 → custom.choice_required: 목차 입력 또는 연습용 기본 양식 선택
+   목차 편집용: 섹션별 guidance·max_chars·budget·blind·required_keys, input_catalog, 기존 계획서의 saved_sections
 5. 필요한 입력: sections의 required_inputs vs company.plan_info + 기존 계획서 inputs
    → missing_inputs [{key, label, section, scope: profile | plan}]
       scope = profile : 표준 plan_info 키 → 웹이 company_profiles.plan_info에 저장
@@ -629,7 +631,10 @@ status = done, finished_at
 
 **생성 요청 (`POST /v1/plans`)**
 ```
-1. 토큰·소유 확인 → 분석 확인 → blocked면 422 TEMPLATE_BLOCKED
+1. 토큰·소유 확인 → 분석 확인 → 양식 결정 (FR-PLN-27)
+   sections 있음 → plans/templates.build_sections (남긴 섹션은 원래 입력·평가 항목 유지, 새 섹션 u1… 기본 질문 세트)
+                  공고 양식이면 출처 유지 + sections_edited / 양식 없음·못 읽음이면 custom / no_plan_required면 422 TEMPLATE_BLOCKED
+   sections 없음 → blocked면 422 TEMPLATE_BLOCKED, default인데 use_default_template ≠ true면 422 TEMPLATE_REQUIRED
 2. 필수 입력이 아직 비어 있으면 400 INPUTS_MISSING (빠진 키 목록)
 3. 자격 재계산: overall = unmet 이고 confirm_unmet ≠ true → 409 ELIGIBILITY_UNMET
 4. 기존 계획서 있음: regenerate ≠ true → 409 PLAN_EXISTS / true → 기존 버전 삭제 후 재사용
@@ -639,10 +644,12 @@ status = done, finished_at
 
 **LangGraph (계획서 1건)**
 ```
-load        sections_def, 기업 정보, plan_info, inputs, 공고 기본 정보, 평가 기준, 우대 해당 여부
+load        sections_def, 기업 정보, plan_info, inputs, 공고 기본 정보, 평가 기준(announcement_analysis.evaluation_criteria 전체), 우대 해당 여부
             → facts = 허용 사실 집합 (숫자는 정규화된 값)
-generate    섹션별 LLM_MAIN (계획서 목차 + 지침·분량·블라인드 + 허용 사실만 제공, "없는 사실은 쓰지 말 것")
+generate    섹션별 LLM_MAIN (계획서 목차 + 공고 평가표 + 지침·분량·블라인드 + 허용 사실만 제공, "없는 사실은 쓰지 말 것")
             목차: 섹션을 따로 쓰므로 전체 섹션 제목·지침과 지금 위치를 주고, 고객·문제·해결책·숫자를 섹션끼리 같게 쓰게 함
+            평가표: 섹션에 연결되지 않은 항목도 버리지 않도록 전체를 주고, 이 섹션의 연결 항목(official_criteria)만 표시
+                    (양식이 없어 직접 입력한 목차·연습용 기본 양식도 공고 평가표를 보고 씀. 점수는 연결된 항목만 매김)
             → plan_section_versions (source = generated, version 1, adopted = true)
 code_check  섹션별: 누락 / 분량 / 예산 합계 = 총액 / 블라인드(기업명·대표자명 노출) / unknown_number
 evaluate    섹션별 LLM_EVAL, temperature 0(모델이 거절하면 기본값), 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
@@ -652,7 +659,7 @@ evaluate    섹션별 LLM_EVAL, temperature 0(모델이 거절하면 기본값),
             scoring.py: 등급 → 배점 (코드), ④ 가점 표시
 decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 code_check 실패
             종료: 미달 없음 / iteration = 2 / 이전 회차보다 미달 섹션 점수 합이 오르지 않음 / 비용 상한(P1)
-improve     미달 섹션만 LLM_MAIN (계획서 목차 + 기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
+improve     미달 섹션만 LLM_MAIN (계획서 목차 + 공고 평가표 + 기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
             허용 사실에 없는 숫자·실적이 필요하면 쓰지 않고 needs_info로 반환
             → plan_section_versions (source = improved, adopted = false)  → code_check
 finalize    status = done, needs_info 모음 저장

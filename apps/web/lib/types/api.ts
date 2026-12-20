@@ -596,6 +596,18 @@ export interface components {
              * @default false
              */
             regenerate: boolean;
+            /** Sections */
+            sections?: components["schemas"]["SectionDraft"][] | null;
+            /**
+             * Blind
+             * @default false
+             */
+            blind: boolean;
+            /**
+             * Use Default Template
+             * @default false
+             */
+            use_default_template: boolean;
         };
         /** CreatePlanResponse */
         CreatePlanResponse: {
@@ -616,6 +628,18 @@ export interface components {
             points?: number | null;
             /** Description */
             description?: string | null;
+        };
+        /**
+         * CustomTemplateOut
+         * @description 양식 선택지 (FR-PLN-01·13·27).
+         */
+        CustomTemplateOut: {
+            /** Allowed */
+            allowed: boolean;
+            /** Practice Allowed */
+            practice_allowed: boolean;
+            /** Choice Required */
+            choice_required: boolean;
         };
         /** DecisionStep */
         DecisionStep: {
@@ -969,6 +993,11 @@ export interface components {
             variant: string | null;
             /** Default Notice */
             default_notice: boolean;
+            /**
+             * Edited
+             * @default false
+             */
+            edited: boolean;
         };
         /** PreferenceItem */
         PreferenceItem: {
@@ -1019,6 +1048,11 @@ export interface components {
             missing_inputs: components["schemas"]["MissingInput"][];
             eligibility: components["schemas"]["EligibilityOut"];
             existing_plan: components["schemas"]["ExistingPlan"] | null;
+            custom: components["schemas"]["CustomTemplateOut"];
+            /** Input Catalog */
+            input_catalog: components["schemas"]["MissingInput"][];
+            /** Saved Sections */
+            saved_sections?: components["schemas"]["SectionOut"][] | null;
         };
         /**
          * PreviewProfile
@@ -1262,12 +1296,50 @@ export interface components {
             /** Rules */
             rules: components["schemas"]["Rule"][];
         };
+        /**
+         * SectionDraft
+         * @description 준비 화면에서 사용자가 입력·편집한 섹션 1개 (POST /v1/plans sections, FR-PLN-27).
+         *
+         *     key가 분석 양식의 섹션과 같으면 그 섹션을 고친 것(원래 필요한 입력·평가 항목 유지),
+         *     없거나 모르는 key면 새 섹션이다.
+         */
+        SectionDraft: {
+            /** Key */
+            key?: string | null;
+            /** Title */
+            title: string;
+            /** Guidance */
+            guidance?: string | null;
+            /** Max Chars */
+            max_chars?: number | null;
+            /**
+             * Budget
+             * @default false
+             */
+            budget: boolean;
+        };
         /** SectionOut */
         SectionOut: {
             /** Key */
             key: string;
             /** Title */
             title: string;
+            /** Guidance */
+            guidance?: string | null;
+            /** Max Chars */
+            max_chars?: number | null;
+            /**
+             * Budget
+             * @default false
+             */
+            budget: boolean;
+            /**
+             * Blind
+             * @default false
+             */
+            blind: boolean;
+            /** Required Keys */
+            required_keys?: string[];
         };
         /** SectionScores */
         SectionScores: {

@@ -132,3 +132,17 @@
 .howSteps span { font-size: 13px; font-weight: 700; color: var(--accent) }
 .howSteps strong { font-size: 16px }
 .howSteps p { font-size: 14px; color: var(--ink-2); line-height: 1.6 }
+
+/* 목차 직접 입력·편집 (FR-PLN-27) */
+.choice { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--subtle) }
+.choice strong { font-size: 15px }
+.sectionList { display: flex; flex-direction: column; gap: 10px }
+.sectionRow { display: grid; grid-template-columns: 26px minmax(0, 1fr) 120px; gap: 8px; align-items: start; padding: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface) }
+.sectionRow .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); font-size: 13px; font-weight: 600; margin-top: 9px }
+.sectionRow input, .sectionRow textarea { width: 100%; border: 1px solid var(--line-3); border-radius: 10px; padding: 8px 10px; background: var(--surface); line-height: 1.5; min-height: 40px }
+.sectionRow .wide { grid-column: 2 / -1 }
+.sectionRow .tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+@media (max-width: 720px) {
+  .sectionRow { grid-template-columns: 26px minmax(0, 1fr) }
+  .sectionRow > input:nth-of-type(2) { grid-column: 2 / -1 }
+}

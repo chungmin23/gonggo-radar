@@ -48,6 +48,7 @@
 | 409 | `PLAN_EXISTS` | 같은 기업·공고 계획서가 이미 있음 (`regenerate` 필요) |
 | 409 | `PLAN_BUSY` | 계획서가 생성·평가 중이라 변경 불가 |
 | 422 | `TEMPLATE_BLOCKED` | 양식 생성 차단 공고 (`details.blocked_reason`) |
+| 422 | `TEMPLATE_REQUIRED` | 양식이 없는 공고에 목차(`sections`)도 연습용 기본 양식 선택(`use_default_template`)도 없이 계획서 생성 요청 |
 | 400 | `INPUTS_MISSING` | 필수 추가 입력이 비어 있음 (`details.keys`) |
 | 422 | `ANALYSIS_NOT_SUPPORTED` | 분석할 수 없는 공고 (기업마당과 연결되지 않은 K-Startup 공고) |
 | 429 | `QUOTA_EXCEEDED` | 하루 한도 초과. `error.details`에 `action`, `limit`, `resets_at` 포함 |
@@ -632,16 +633,25 @@ supabase.from('business_plans')
     { "step": "designated", "result": "used" }, { "step": "guideline", "result": "skipped" },
     { "step": "default", "result": "skipped" }, { "step": "blocked", "result": "not_applicable" }
   ],
-  "sections": [ { "key": "s1", "title": "일반 현황" }, { "key": "s3", "title": "실현 가능성 (사업비 집행 계획 포함)" } ],
+  "sections": [
+    { "key": "s1", "title": "일반 현황", "guidance": "…", "max_chars": 800, "budget": false, "blind": false, "required_keys": ["item_name"] },
+    { "key": "s3", "title": "실현 가능성 (사업비 집행 계획 포함)", "guidance": "…", "max_chars": 2000, "budget": true, "blind": false, "required_keys": ["budget", "budget_total"] }
+  ],
   "prefilled": { "item_name": "AI 기반 소상공인 재고관리 SaaS", "budget_total": 50000000 },
   "missing_inputs": [
     { "key": "founder_career", "label": "대표자 주요 경력", "section": "s5", "scope": "profile" },
     { "key": "hiring_plan_in_term", "label": "협약 기간 내 채용 계획", "section": "s5", "scope": "plan" }
   ],
   "eligibility": { "overall": "remediable" },
-  "existing_plan": null
+  "existing_plan": null,
+  "custom": { "allowed": true, "practice_allowed": false, "choice_required": false },
+  "input_catalog": [ { "key": "founder_career", "label": "대표자 주요 경력", "section": "s5", "scope": "profile" }, { "key": "problem", "label": "고객이 겪는 문제", "section": "", "scope": "profile" } ],
+  "saved_sections": null
 }
 ```
+- 목차 직접 입력·편집 (FR-PLN-27): `custom.allowed`면 웹이 `sections`를 편집 화면에 띄울 수 있습니다 (계획서를 받지 않는 공고만 false). `custom.choice_required: true`(양식을 못 찾았거나 못 읽은 공고)면 기본 양식을 자동으로 쓰지 않으므로 사용자가 목차를 입력하거나, `custom.practice_allowed`일 때 "연습용 기본 양식"을 골라야 합니다. 이때 `sections`·`missing_inputs`는 연습용 기본 양식 기준입니다.
+- `input_catalog`: 목차를 고치거나 새로 만들 때 물을 수 있는 입력 중 비어 있는 것 (양식 섹션의 입력 + 새 섹션의 기본 질문 세트 + 사업비). 웹은 남긴 섹션의 `required_keys`, 새 섹션이면 기본 질문 세트, 사업비 섹션이면 `budget_total`·`budget`에 해당하는 것만 묻습니다. 기본 세트 키: `item_name`, `item_summary`, `target_customer`, `problem`, `solution`, `founder_career`.
+- `saved_sections`: 기존 계획서가 입력·편집한 목차(`template_source = custom` 또는 `sections_edited`)로 만들어졌으면 그 목차. 다시 생성할 때 편집 화면에 불러옵니다.
 - `scope: profile`은 웹이 `company_profiles.plan_info`에 저장합니다 (샘플이면 사본 생성 후 그 `company_id` 사용). `scope: plan`은 `POST /v1/plans`의 `inputs`로 보냅니다.
 - `template.default_notice: true`면 "기본 양식 · 공고 요구와 다를 수 있음"을 표시합니다.
 - 차단 공고는 `template.blocked_reason`과 `template.detail_url`(공고 원문 링크, 차단일 때만 값)만 의미가 있습니다.
@@ -658,6 +668,9 @@ supabase.from('business_plans')
 | `inputs` | object | | `scope: plan` 답 `{key: value}` |
 | `confirm_unmet` | boolean | | 자격 극복 불가여도 생성 |
 | `regenerate` | boolean | | 기존 계획서를 지우고 다시 생성 |
+| `sections` | array | | 입력·편집한 목차 (1~20개). `[{key?, title(1~60자), guidance?(≤500자), max_chars?(100~10,000), budget?}]`. `key`가 공고 양식 섹션과 같으면 그 섹션을 고친 것(원래 입력·평가 항목 유지), 없으면 새 섹션(기본 질문 세트를 물음). 공고 양식이 있으면 `template_source`는 그대로 두고 `sections_edited`를 기록, 없거나 못 읽은 공고면 `custom` |
+| `blind` | boolean | | `sections`를 보낼 때만: 계획서 전체 블라인드 |
+| `use_default_template` | boolean | | 양식이 없는 공고에서 연습용 기본 양식으로 생성 |
 
 **응답 202**
 ```json
@@ -670,7 +683,8 @@ supabase.from('business_plans')
 | 400 | `INPUTS_MISSING` | 필수 입력 비어 있음 |
 | 404 | `NOT_FOUND` | 없는 공고·남의 기업 |
 | 409 | `ANALYSIS_REQUIRED` / `ELIGIBILITY_UNMET` / `PLAN_EXISTS` / `PLAN_BUSY` | 위 공통 규칙 |
-| 422 | `TEMPLATE_BLOCKED` | 생성 차단 |
+| 422 | `TEMPLATE_BLOCKED` | 생성 차단 (계획서를 받지 않는 공고. 양식을 못 읽은 공고는 `sections` 없이 요청할 때만) |
+| 422 | `TEMPLATE_REQUIRED` | 양식이 없는 공고에 `sections`도 `use_default_template`도 없음 |
 | 429 | `QUOTA_EXCEEDED` | `details.action = "plan"` |
 
 ### 9-3. `GET /v1/plans/{id}`
@@ -683,7 +697,7 @@ supabase.from('business_plans')
   "status": "running",
   "step": "evaluate",
   "iteration": 1,
-  "template": { "source": "designated", "variant": "예비창업자용", "default_notice": false },
+  "template": { "source": "designated", "variant": "예비창업자용", "default_notice": false, "edited": false },
   "stale": false,
   "sections": [
     {
@@ -868,6 +882,6 @@ supabase.from('business_plans')
 |---|---|---|
 | 모델 | `LLM_MAIN` (`gpt-6-luna`) | `LLM_EVAL` (`gpt-6-sol`, 생성보다 상위 등급) |
 | 설정 | | temperature 0 (모델이 거절하면 빼고 1회 다시 요청), Structured Output |
-| 입력 | 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
+| 입력 | 계획서 목차 + 공고 평가표 전체(이 섹션 연결 항목 표시) + 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
 | 출력 | `{ text, needs_info[] }` | `{ official[], rubric[ {item, grade, quote, reason, suggestion} ], needs_info[] }` |
 | 기록 | `llm_calls` purpose `plan_generate` / `plan_improve`, `plan_id` | `llm_calls` purpose `plan_evaluate`, `plan_id` |

@@ -8,7 +8,21 @@ import { ApiError } from "@/lib/api";
 import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
 import type { StatusValue } from "@/lib/status";
-import { DEFAULT_TEMPLATE_NOTE, PLAN_INFO_EXAMPLES, PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
+import {
+  DEFAULT_TEMPLATE_NOTE,
+  PLAN_INFO_EXAMPLES,
+  PLAN_INFO_LABELS,
+  SECTION_LIMITS,
+  draftErrors,
+  newDraftRow,
+  planApi,
+  requiredKeysFor,
+  toDraftRows,
+  toSectionsPayload,
+  type DraftRow,
+  type MissingInput,
+  type PrepareResponse,
+} from "@/lib/plans";
 import s from "../plans.module.css";
 
 const STEP_TEXT: Record<string, [string, string]> = {
@@ -24,6 +38,13 @@ const BLOCKED_TEXT: Record<string, string> = {
 };
 
 type BudgetRowInput = { item: string; man: string };
+/** 양식 선택: 공고 양식 그대로 / 목차 입력·편집 / 연습용 기본 양식 / 아직 안 고름 (FR-PLN-01·13·27) */
+type Mode = "template" | "edit" | "practice" | null;
+
+function initialMode(d: PrepareResponse): { mode: Mode; rows: DraftRow[]; blind: boolean } {
+  if (d.saved_sections?.length) return { mode: "edit", rows: toDraftRows(d.saved_sections), blind: d.saved_sections.some((x) => x.blind) };
+  return { mode: d.custom.choice_required ? null : "template", rows: [], blind: false };
+}
 
 const toId = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
 
@@ -86,6 +107,9 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   const [regenArmed, setRegenArmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>(null);
+  const [rows, setRows] = useState<DraftRow[]>([]);
+  const [blindAll, setBlindAll] = useState(false);
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -100,7 +124,14 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
     let cancelled = false;
     planApi
       .prepare(announcementId, companyId)
-      .then((d) => !cancelled && setData(d))
+      .then((d) => {
+        if (cancelled) return;
+        setData(d);
+        const init = initialMode(d); // 처음 한 번만: 다시 불러와도 편집 중인 목차는 그대로
+        setMode(init.mode);
+        setRows(init.rows);
+        setBlindAll(init.blind);
+      })
       .catch((e) => !cancelled && setLoadError(e instanceof ApiError ? e : new ApiError(0, "NETWORK", "")));
     return () => {
       cancelled = true;
@@ -139,10 +170,23 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
     );
 
   const t = data.template;
-  const blocked = t.source === "blocked";
+  const blocked = !data.custom.allowed; // 계획서를 받지 않는 공고만 완전히 막힘
   const unmet = data.eligibility.overall === "unmet";
   const existing = data.existing_plan;
-  const missing = data.missing_inputs;
+  const analyzed = t.source === "designated" || t.source === "guideline";
+  const original = analyzed ? data.sections : [];
+  const errors = mode === "edit" ? draftErrors(rows) : [];
+  const needKeys = requiredKeysFor(rows, original);
+  const missing: MissingInput[] = mode === "edit" ? data.input_catalog.filter((m) => needKeys.has(m.key)) : mode === null ? [] : data.missing_inputs;
+  const shownSections = mode === "edit" ? rows.map((r) => ({ key: r.id, title: r.title.trim() || "(제목 없음)" })) : mode === null ? [] : data.sections;
+
+  function startEdit() {
+    if (mode !== "edit" && !rows.length) {
+      setRows(analyzed ? toDraftRows(data!.sections) : [newDraftRow()]);
+      setBlindAll(analyzed && data!.sections.some((x) => x.blind));
+    }
+    setMode("edit");
+  }
 
   const valueOf = (m: MissingInput): unknown => {
     if (m.key === "budget") {
@@ -157,7 +201,8 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
     return raw;
   };
   const allFilled = missing.every((m) => valueOf(m) !== null);
-  const canGenerate = !blocked && allFilled && (!unmet || confirmUnmet) && !submitting && !(existing && isBusyStatus(existing.status));
+  const canGenerate =
+    !blocked && mode !== null && errors.length === 0 && allFilled && (!unmet || confirmUnmet) && !submitting && !(existing && isBusyStatus(existing.status));
 
   async function generate() {
     if (existing && !regenArmed) {
@@ -178,6 +223,9 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
         inputs,
         confirm_unmet: unmet && confirmUnmet,
         regenerate: Boolean(existing) && targetCompany === companyId,
+        sections: mode === "edit" ? toSectionsPayload(rows) : null,
+        blind: mode === "edit" && blindAll,
+        use_default_template: mode === "practice",
       });
       router.push(`/plans/${res.plan_id}`);
     } catch (e) {
@@ -243,13 +291,57 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 );
               })}
             </ol>
-            {t.default_notice && (
-              <>
-                <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>
-                <p className="note">{DEFAULT_TEMPLATE_NOTE}</p>
-              </>
+            {data.custom.choice_required && !blocked && (
+              <div className={s.choice}>
+                <strong>{t.source === "blocked" ? "공고의 양식 파일을 읽지 못했어요" : "공고에서 계획서 양식을 찾지 못했어요"}</strong>
+                <span className="note">
+                  공고 원문의 사업계획서 양식을 보고 목차를 입력하면 그 목차대로 작성해요.
+                  {t.detail_url && (
+                    <>
+                      {" "}
+                      <a href={t.detail_url} target="_blank" rel="noopener noreferrer">
+                        원문에서 양식 확인
+                      </a>
+                    </>
+                  )}
+                </span>
+                <div className={s.seg} role="group" aria-label="양식 고르기">
+                  <button type="button" aria-pressed={mode === "edit"} onClick={startEdit}>
+                    목차 직접 입력
+                  </button>
+                  {data.custom.practice_allowed && (
+                    <button type="button" aria-pressed={mode === "practice"} onClick={() => setMode("practice")}>
+                      연습용 기본 양식
+                    </button>
+                  )}
+                </div>
+                {mode === "practice" && (
+                  <>
+                    <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>
+                    <p className="note">{DEFAULT_TEMPLATE_NOTE}</p>
+                  </>
+                )}
+              </div>
+            )}
+            {analyzed && (
+              <div className="row">
+                {mode === "edit" ? (
+                  <Button size="sm" variant="ghost" onClick={() => setMode("template")}>
+                    공고 목차 그대로 쓰기
+                  </Button>
+                ) : (
+                  <Button size="sm" onClick={startEdit}>
+                    목차 수정
+                  </Button>
+                )}
+                <span className="note">공고 목차를 고치면 “공고 양식과 다를 수 있음”으로 표시됩니다.</span>
+              </div>
             )}
           </Card>
+
+          {mode === "edit" && !blocked && (
+            <SectionEditor rows={rows} onRows={setRows} blind={blindAll} onBlind={setBlindAll} errors={errors} fromAnnouncement={analyzed} />
+          )}
 
           {blocked ? (
             <Card tone="no">
@@ -273,7 +365,7 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                   “추가 정보 필요”로 한 번 더 물어볼 수 있어요.
                 </p>
               </div>
-              {missing.length === 0 && <p>필요한 정보가 모두 있습니다.</p>}
+              {mode === null ? <p className="note">위에서 양식을 먼저 골라 주세요.</p> : missing.length === 0 && <p>필요한 정보가 모두 있습니다.</p>}
               {missing.map((m) => (
                 <InputField
                   key={m.key}
@@ -282,7 +374,7 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                   onChange={(v) => setText((prev) => ({ ...prev, [m.key]: v }))}
                   budget={budget}
                   onBudget={setBudget}
-                  sectionTitle={data.sections.find((x) => x.key === m.section)?.title}
+                  sectionTitle={mode === "edit" ? undefined : data.sections.find((x) => x.key === m.section)?.title}
                 />
               ))}
             </Card>
@@ -305,11 +397,11 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
               <p className="note">기업 정보에서 불러온 값이 없습니다.</p>
             )}
           </Card>
-          {!blocked && (
+          {!blocked && shownSections.length > 0 && (
             <Card>
-              <h2>작성할 섹션 {data.sections.length}</h2>
+              <h2>작성할 섹션 {shownSections.length}</h2>
               <ol className={s.plain}>
-                {data.sections.map((sec) => (
+                {shownSections.map((sec) => (
                   <li key={sec.key}>{sec.title}</li>
                 ))}
               </ol>
@@ -324,8 +416,10 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                     ? "한 번 더 누르면 기존 계획서를 지우고 다시 생성"
                     : `${existing ? "다시 생성" : "사업계획서 생성"} · 약 3분`}
               </Button>
-              {(unmet && !confirmUnmet) || !allFilled ? (
+              {(unmet && !confirmUnmet) || !allFilled || mode === null || errors.length > 0 ? (
                 <ul className={s.todo}>
+                  {mode === null && <li>양식을 골라 주세요: 목차 직접 입력{data.custom.practice_allowed ? " 또는 연습용 기본 양식" : ""}.</li>}
+                  {errors.length > 0 && <li>{errors[0]}</li>}
                   {unmet && !confirmUnmet && <li>자격 극복 불가 확인에 체크해 주세요.</li>}
                   {!allFilled && <li>추가 입력 {missing.length}개를 모두 채워 주세요.</li>}
                 </ul>
@@ -342,6 +436,105 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
         </aside>
       </div>
     </>
+  );
+}
+
+/** 목차 직접 입력·편집 (FR-PLN-27): 섹션 제목·분량·작성 지침·사업비 표, 계획서 전체 블라인드 */
+function SectionEditor({
+  rows,
+  onRows,
+  blind,
+  onBlind,
+  errors,
+  fromAnnouncement,
+}: {
+  rows: DraftRow[];
+  onRows: (rows: DraftRow[]) => void;
+  blind: boolean;
+  onBlind: (v: boolean) => void;
+  errors: string[];
+  fromAnnouncement: boolean;
+}) {
+  const L = SECTION_LIMITS;
+  const update = (i: number, patch: Partial<DraftRow>) => onRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const move = (i: number, d: number) => {
+    const next = [...rows];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    onRows(next);
+  };
+  return (
+    <Card aria-labelledby="h-sections">
+      <div>
+        <h2 id="h-sections">목차 {rows.length}개</h2>
+        <p className="note">
+          {fromAnnouncement
+            ? "공고 양식에서 가져온 목차입니다. 남긴 섹션은 원래 필요한 정보를 그대로 묻고, 새로 넣은 섹션은 기본 정보를 묻습니다."
+            : "공고 원문의 사업계획서 양식 목차를 순서대로 옮겨 적어 주세요. 섹션마다 따로 작성합니다."}
+        </p>
+      </div>
+      <ol className={s.sectionList}>
+        {rows.map((r, i) => (
+          <li key={r.id} className={s.sectionRow}>
+            <span className={s.num}>{i + 1}</span>
+            <input
+              aria-label={`${i + 1}번 섹션 제목`}
+              placeholder="섹션 제목 (예: 사업 개요)"
+              maxLength={L.title}
+              value={r.title}
+              onChange={(e) => update(i, { title: e.target.value })}
+            />
+            <input
+              aria-label={`${i + 1}번 섹션 분량 (글자 수)`}
+              inputMode="numeric"
+              placeholder="분량(자) 선택"
+              value={r.maxChars}
+              onChange={(e) => update(i, { maxChars: e.target.value.replace(/[^\d]/g, "") })}
+            />
+            <textarea
+              className={s.wide}
+              aria-label={`${i + 1}번 섹션 작성 지침`}
+              rows={2}
+              maxLength={L.guidance}
+              placeholder="작성 지침 (선택) · 양식에 적힌 안내 문구를 옮겨 적으면 더 정확해요"
+              value={r.guidance}
+              onChange={(e) => update(i, { guidance: e.target.value })}
+            />
+            <div className={s.tools}>
+              <label className={s.checkLine}>
+                <input type="checkbox" checked={r.budget} onChange={(e) => update(i, { budget: e.target.checked })} />
+                사업비 표 넣기
+              </label>
+              <span className={s.grow} />
+              <Button size="sm" variant="ghost" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`${i + 1}번 섹션 위로`}>
+                ↑
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => move(i, 1)} disabled={i === rows.length - 1} aria-label={`${i + 1}번 섹션 아래로`}>
+                ↓
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => onRows(rows.filter((_, j) => j !== i))} disabled={rows.length === 1}>
+                삭제
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="row">
+        <Button size="sm" onClick={() => onRows([...rows, newDraftRow()])} disabled={rows.length >= L.count}>
+          + 섹션 추가
+        </Button>
+        <label className={s.checkLine}>
+          <input type="checkbox" checked={blind} onChange={(e) => onBlind(e.target.checked)} />
+          블라인드 (기업명·대표자명을 쓰지 않음)
+        </label>
+      </div>
+      {errors.length > 0 && (
+        <ul className={s.todo} role="alert">
+          {errors.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }
 
@@ -444,6 +637,8 @@ function submitMessage(e: unknown): string {
       return "계획서를 만드는 중입니다. 끝난 뒤 다시 시도해 주세요.";
     case "TEMPLATE_BLOCKED":
       return "이 공고는 계획서를 생성할 수 없습니다.";
+    case "TEMPLATE_REQUIRED":
+      return "공고에 계획서 양식이 없습니다. 목차를 입력하거나 연습용 기본 양식을 골라 주세요.";
     case "QUOTA_EXCEEDED":
       return "오늘 생성 횟수를 모두 썼습니다.";
     default:

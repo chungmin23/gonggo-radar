@@ -14,7 +14,7 @@ from plans.rubric import RUBRIC_CRITERIA, RUBRIC_LABELS, RUBRIC_POINTS, load_exa
 from schemas.analysis_v1 import OfficialCriterionRef, TemplateSection
 from schemas.plans import CodeCheck, RubricGrade
 
-PROMPT_VERSION = "plan-v2"  # v2: 작성·개선에 계획서 목차 추가 (섹션 간 일관성)
+PROMPT_VERSION = "plan-v3"  # v2: 계획서 목차 (섹션 간 일관성), v3: 공고 평가표 전체
 
 _TEXT_DIR = Path(__file__).parent / "prompt_text"
 
@@ -49,11 +49,29 @@ def _outline(section: TemplateSection, outline: list[TemplateSection]) -> str:
     return "## 계획서 목차\n" + "\n".join(lines)
 
 
+def _criteria(section: TemplateSection, criteria: list[dict[str, Any]]) -> str:
+    """공고 평가표 전체. 이 섹션에 연결된 항목은 표시한다 (평가표가 없으면 빈 문자열)."""
+    if not criteria:
+        return ""
+    linked = {c.id for c in section.official_criteria}
+    lines = []
+    for c in criteria:
+        points = f" ({c['points']:g}점)" if c.get("points") is not None else ""
+        stage = f" · {c['stage']}" if c.get("stage") else ""
+        desc = f": {c['description']}" if c.get("description") else ""
+        mark = " ← 이 섹션 평가 항목" if c["id"] in linked else ""
+        lines.append(f"- [{c['id']}] {c['name']}{points}{stage}{desc}{mark}")
+    return "## 공고 평가표\n" + "\n".join(lines) + "\n\n"
+
+
 def generate_messages(
-    section: TemplateSection, facts: dict[str, Any], outline: list[TemplateSection]
+    section: TemplateSection,
+    facts: dict[str, Any],
+    outline: list[TemplateSection],
+    criteria: list[dict[str, Any]],
 ) -> Messages:
     user = (
-        f"{_outline(section, outline)}\n\n"
+        f"{_outline(section, outline)}\n\n{_criteria(section, criteria)}"
         f"## 섹션\n{_json(_section_spec(section))}\n\n## 허용 사실\n{_json(facts)}"
     )
     return [{"role": "system", "content": WRITE_SYSTEM}, {"role": "user", "content": user}]
@@ -66,6 +84,7 @@ def improve_messages(
     rubric: list[RubricGrade],
     failed_checks: list[CodeCheck],
     outline: list[TemplateSection],
+    criteria: list[dict[str, Any]],
 ) -> Messages:
     feedback = [
         {"항목": RUBRIC_LABELS[g.item], "등급": g.grade, "이유": g.reason, "제안": g.suggestion}
@@ -74,7 +93,7 @@ def improve_messages(
     ]
     checks = [c.model_dump(exclude_defaults=True) for c in failed_checks]
     user = (
-        f"{_outline(section, outline)}\n\n"
+        f"{_outline(section, outline)}\n\n{_criteria(section, criteria)}"
         f"## 섹션\n{_json(_section_spec(section))}\n\n## 허용 사실\n{_json(facts)}\n\n"
         f"## 지금 본문\n{text}\n\n## 평가 피드백\n{_json(feedback)}\n\n"
         f"## 자동 검증 실패\n{_json(checks)}\n\n"

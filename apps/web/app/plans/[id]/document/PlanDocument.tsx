@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Card, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import { formatDate, formatManwon } from "@/lib/format";
-import { bodyBlocks, budgetItems, fullText, getPlanMeta, planApi, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { bodyBlocks, budgetItems, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
 import { PendingBanner } from "../../PendingBanner";
 import s from "../../plans.module.css";
 import { useExport } from "../../useExport";
@@ -143,6 +143,7 @@ export function PlanDocument({ planId }: { planId: number }) {
           <p className={s.draftNote}>
             AI 초안 · 제출 전 공고 지정 양식과 원문을 확인하세요. 입력하지 않은 수치·실적은 넣지 않았습니다.
             {plan.template.default_notice && " 기본 양식 · 공고 요구와 다를 수 있습니다."}
+            {(plan.template.source === "custom" || plan.template.edited) && " 직접 입력·수정한 목차 · 공고 양식과 다를 수 있습니다."}
           </p>
           <div className={s.docTitle}>사업계획서</div>
           <table className={s.docMeta}>
@@ -157,7 +158,7 @@ export function PlanDocument({ planId }: { planId: number }) {
               </tr>
               <tr>
                 <th scope="row">양식</th>
-                <td>{[plan.template.default_notice ? "기본 양식" : "지정 양식", plan.template.variant].filter(Boolean).join(" · ")}</td>
+                <td>{planTemplateText(plan.template)}</td>
               </tr>
               <tr>
                 <th scope="row">작성일</th>

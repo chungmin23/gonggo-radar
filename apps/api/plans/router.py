@@ -23,9 +23,24 @@ from plans.graph import run_plan_job, run_reevaluate_job, run_rewrite_job
 from plans.prompts import PROMPT_VERSION
 from plans.repo import PlanRepo, SupabasePlanRepo
 from plans.runner import local_runner
-from plans.templates import ResolvedTemplate, missing_inputs, required_inputs, resolve_template
-from schemas.analysis_v1 import AnnouncementAnalysisRow, TemplateSection
-from schemas.plans import CodeCheck, MissingInput, NeedsInfo, PlanInfo, SectionScores
+from plans.templates import (
+    BUDGET_ITEMS_INPUT,
+    CUSTOM_BASE_INPUTS,
+    ResolvedTemplate,
+    build_sections,
+    missing_inputs,
+    required_inputs,
+    resolve_template,
+)
+from schemas.analysis_v1 import AnnouncementAnalysisRow, BudgetRule, TemplateSection
+from schemas.plans import (
+    CodeCheck,
+    MissingInput,
+    NeedsInfo,
+    PlanInfo,
+    SectionDraft,
+    SectionScores,
+)
 from shared.db import get_db
 from shared.errors import ApiError
 from shared.settings import get_settings
@@ -34,8 +49,10 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/plans", tags=["plans"])
 
 TEMPLATE_LABELS = {"psst": "기본 양식 (PSST)"}
+CUSTOM_LABEL = "직접 입력한 목차"
 DECISION_ORDER = ("designated", "guideline", "default", "blocked")
 BUSY = ("queued", "running")
+ANALYZED_SOURCES = ("designated", "guideline")  # 공고에서 뽑은 목차 (고치면 sections_edited)
 
 # ---- 의존성 (테스트·연결 시 교체) ----
 
@@ -90,6 +107,20 @@ class DecisionStep(BaseModel):
 class SectionOut(BaseModel):
     key: str
     title: str
+    # 목차 편집 화면용 (FR-PLN-27)
+    guidance: str | None = None
+    max_chars: int | None = None
+    budget: bool = False
+    blind: bool = False
+    required_keys: list[str] = Field(default_factory=list)  # 이 섹션이 요구하는 입력 키
+
+
+class CustomTemplateOut(BaseModel):
+    """양식 선택지 (FR-PLN-01·13·27)."""
+
+    allowed: bool  # 목차 직접 입력·편집 가능 (계획서를 받지 않는 공고만 불가)
+    practice_allowed: bool  # 연습용 기본 양식 선택 가능 (양식을 못 찾은 공고만)
+    choice_required: bool  # 기본 양식을 자동으로 쓰지 않음: 목차 입력이나 연습용 선택이 필요
 
 
 class EligibilityOut(BaseModel):
@@ -110,6 +141,11 @@ class PrepareResponse(BaseModel):
     missing_inputs: list[MissingInput]
     eligibility: EligibilityOut
     existing_plan: ExistingPlan | None
+    custom: CustomTemplateOut
+    # 목차를 고치거나 새로 만들 때 물을 수 있는 입력 중 비어 있는 것 (섹션 required_keys로 고름)
+    input_catalog: list[MissingInput]
+    # 기존 계획서가 입력·편집한 목차로 만들어졌으면 그 목차 (다시 생성 때 불러옴)
+    saved_sections: list[SectionOut] | None = None
 
 
 class CreatePlanRequest(BaseModel):
@@ -121,6 +157,10 @@ class CreatePlanRequest(BaseModel):
     inputs: dict[str, Any] = Field(default_factory=dict)
     confirm_unmet: bool = False
     regenerate: bool = False
+    # 목차 직접 입력·편집 (FR-PLN-27). 보내면 이 목차로 생성, 없으면 분석한 양식 그대로
+    sections: list[SectionDraft] | None = Field(default=None, min_length=1, max_length=20)
+    blind: bool = False  # sections를 보낼 때만: 계획서 전체 블라인드
+    use_default_template: bool = False  # 양식이 없는 공고에서 연습용 기본 양식을 고름 (FR-PLN-13)
 
 
 class CreatePlanResponse(BaseModel):
@@ -201,6 +241,32 @@ def _same_time(a: str | None, b: str | None) -> bool:
     return datetime.fromisoformat(a) == datetime.fromisoformat(b)
 
 
+def _section_out(s: TemplateSection) -> SectionOut:
+    return SectionOut(
+        key=s.key,
+        title=s.title,
+        guidance=s.guidance,
+        max_chars=s.max_chars,
+        budget=s.budget is not None,
+        blind=s.blind,
+        required_keys=[r.key for r in required_inputs(s)],
+    )
+
+
+def _plan_blocked(t: ResolvedTemplate) -> bool:
+    """계획서를 받지 않는 공고만 완전히 막는다. 양식을 못 읽은 공고는 목차 입력으로 진행 가능."""
+    return t.source == "blocked" and t.blocked_reason == "no_plan_required"
+
+
+# 목차를 새로 만들 때 물을 수 있는 입력 (기본 질문 세트 + 사업비). 빈 것만 input_catalog에
+_CATALOG_SECTION = TemplateSection(
+    key="",
+    title="",
+    budget=BudgetRule(total_key="budget_total"),
+    required_inputs=[*CUSTOM_BASE_INPUTS, BUDGET_ITEMS_INPUT],
+)
+
+
 def _is_stale(ctx: _Context) -> bool:
     plan = ctx.plan or {}
     return not _same_time(plan.get("company_updated_at"), ctx.company.get("updated_at")) or (
@@ -222,9 +288,13 @@ async def prepare(
     ctx = _Context(repo, user, announcement_id, company_id)
     overall, variant = await _judge(judge, ctx)
     t = resolve_template(ctx.analysis, variant)
-    inputs = (ctx.plan or {}).get("inputs") or {}
-    keys = {r.key for s in t.sections for r in required_inputs(s)}
+    plan = ctx.plan or {}
+    inputs = plan.get("inputs") or {}
+    keys = {r.key for s in [*t.sections, _CATALOG_SECTION] for r in required_inputs(s)}
     filled = {**ctx.plan_info, **inputs}
+    saved = None
+    if plan.get("template_source") == "custom" or plan.get("sections_edited"):
+        saved = [_section_out(TemplateSection.model_validate(s)) for s in plan["sections_def"]]
 
     return PrepareResponse(
         template=TemplateOut(
@@ -237,7 +307,7 @@ async def prepare(
             detail_url=ctx.announcement.get("detail_url") if t.source == "blocked" else None,
         ),
         decision_steps=_decision_steps(t.source),
-        sections=[SectionOut(key=s.key, title=s.title) for s in t.sections],
+        sections=[_section_out(s) for s in t.sections],
         prefilled={k: filled[k] for k in sorted(keys) if filled.get(k) not in (None, "", [], {})},
         missing_inputs=missing_inputs(t.sections, ctx.plan_info, inputs),
         eligibility=EligibilityOut(overall=overall),
@@ -246,6 +316,13 @@ async def prepare(
             if ctx.plan
             else None
         ),
+        custom=CustomTemplateOut(
+            allowed=not _plan_blocked(t),
+            practice_allowed=t.source == "default",
+            choice_required=t.source in ("default", "blocked"),
+        ),
+        input_catalog=missing_inputs([*t.sections, _CATALOG_SECTION], ctx.plan_info, inputs),
+        saved_sections=saved,
     )
 
 
@@ -260,16 +337,35 @@ async def create_plan(
     ctx = _Context(repo, user, body.announcement_id, body.company_id)
     overall, variant = await _judge(judge, ctx)
     t = resolve_template(ctx.analysis, variant)
-    if t.source == "blocked":
+    blocked = ApiError(
+        422,
+        "TEMPLATE_BLOCKED",
+        "이 공고는 계획서를 생성할 수 없습니다.",
+        {"blocked_reason": t.blocked_reason},
+    )
+    # 양식 결정 (FR-PLN-01·13·27): 입력한 목차 > 공고 양식 > 직접 고른 연습용 기본 양식
+    source, ref, variant_name, edited = t.source, t.ref, t.variant, False
+    if body.sections is not None:
+        if _plan_blocked(t):
+            raise blocked
+        analyzed = t.source in ANALYZED_SOURCES
+        sections, edited = build_sections(t.sections if analyzed else [], body.sections, body.blind)
+        if not analyzed:  # 양식이 없거나 못 읽은 공고: 사용자가 만든 목차
+            source, ref, variant_name, edited = "custom", None, None, False
+    elif t.source == "blocked":
+        raise blocked
+    elif t.source == "default" and not body.use_default_template:
         raise ApiError(
             422,
-            "TEMPLATE_BLOCKED",
-            "이 공고는 계획서를 생성할 수 없습니다.",
-            {"blocked_reason": t.blocked_reason},
+            "TEMPLATE_REQUIRED",
+            "공고에서 계획서 양식을 찾지 못했습니다. "
+            "목차를 입력하거나 연습용 기본 양식을 골라 주세요.",
         )
+    else:
+        sections = t.sections
     # 다시 생성: 기존 계획서의 공고 전용 답은 준비 화면이 다시 묻지 않으므로 합쳐서 쓴다
     inputs = {**((ctx.plan or {}).get("inputs") or {}), **body.inputs}
-    missing = missing_inputs(t.sections, ctx.plan_info, inputs)
+    missing = missing_inputs(sections, ctx.plan_info, inputs)
     if missing:
         raise ApiError(
             400, "INPUTS_MISSING", "필수 입력이 비어 있습니다.", {"keys": [m.key for m in missing]}
@@ -287,10 +383,11 @@ async def create_plan(
 
     settings = get_settings()
     row: dict[str, Any] = {
-        "template_source": t.source,
-        "template_ref": t.ref,
-        "variant": t.variant,
-        "sections_def": [s.model_dump(mode="json") for s in t.sections],
+        "template_source": source,
+        "template_ref": ref,
+        "variant": variant_name,
+        "sections_def": [s.model_dump(mode="json") for s in sections],
+        "sections_edited": edited,
         "inputs": inputs,
         "status": "queued",
         "step": None,
@@ -301,7 +398,7 @@ async def create_plan(
         "analyzed_hash": ctx.analysis.analyzed_hash,
         "models": {"generate": settings.LLM_MAIN, "evaluate": settings.LLM_EVAL},
         "prompt_version": PROMPT_VERSION,
-        "warnings": ["default_template"] if t.default_notice else [],
+        "warnings": ["default_template"] if source == "default" else [],
         "error_code": None,
         "error": None,
         "heartbeat_at": None,
@@ -359,9 +456,10 @@ class Totals(BaseModel):
 
 
 class PlanTemplateOut(BaseModel):
-    source: str
+    source: str  # designated / guideline / default / custom
     variant: str | None
     default_notice: bool
+    edited: bool = False  # 공고 목차를 사용자가 고침 → '공고 양식과 다를 수 있음' (FR-PLN-27)
 
 
 class PlanDetail(BaseModel):
@@ -532,6 +630,7 @@ async def get_plan(plan_id: PlanIdPath, user: CurrentUserDep, repo: RepoDep) -> 
             source=plan["template_source"],
             variant=plan.get("variant"),
             default_notice=plan["template_source"] == "default",
+            edited=bool(plan.get("sections_edited")),
         ),
         stale=stale,
         sections=sections,
@@ -715,8 +814,11 @@ def _template_label(repo: PlanRepo, plan: Mapping[str, Any]) -> str:
     ref = plan.get("template_ref") or ""
     if plan["template_source"] == "default":
         return TEMPLATE_LABELS.get(ref, "기본 양식")
+    if plan["template_source"] == "custom":
+        return CUSTOM_LABEL
     name = repo.file_name(int(ref)) if ref.isdigit() else None
-    return " · ".join(p for p in (name or "공고 지정 양식", plan.get("variant")) if p)
+    edited = "목차 수정" if plan.get("sections_edited") else None
+    return " · ".join(p for p in (name or "공고 지정 양식", plan.get("variant"), edited) if p)
 
 
 @router.get(

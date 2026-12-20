@@ -12,6 +12,9 @@ export type VersionSummary = S["VersionSummary"];
 export type CodeCheck = S["CodeCheck"];
 export type NeedsInfo = S["NeedsInfo"];
 export type VersionOut = S["VersionOut"];
+export type SectionOut = S["SectionOut"];
+export type SectionDraft = S["SectionDraft"];
+export type PlanTemplate = S["PlanTemplateOut"];
 
 export type PlanStatus = "queued" | "running" | "done" | "failed";
 export type PlanStep = "load" | "generate" | "code_check" | "evaluate" | "improve" | "finalize";
@@ -117,7 +120,8 @@ export type PlanListRow = {
   id: number;
   status: PlanStatus;
   step: PlanStep | null;
-  template_source: "designated" | "guideline" | "default";
+  template_source: "designated" | "guideline" | "default" | "custom";
+  sections_edited?: boolean;
   template_ref: string | null;
   variant: string | null;
   updated_at: string;
@@ -136,7 +140,7 @@ export async function listMyPlans(): Promise<PlanListRow[]> {
   const { data, error } = await getSupabaseBrowserClient()
     .from("business_plans")
     .select(
-      `id, status, step, template_source, template_ref, variant, updated_at, company_updated_at, analyzed_hash,
+      `id, status, step, template_source, template_ref, variant, sections_edited, updated_at, company_updated_at, analyzed_hash,
        company:company_profiles ( id, name, updated_at ),
        announcement:announcements ( id, title, category_std, announcement_analysis ( analyzed_hash ) )`,
     )
@@ -164,10 +168,79 @@ export const matchesFilter = (row: Pick<PlanListRow, "status">, f: PlanFilter) =
 export const planHref = (row: Pick<PlanListRow, "id" | "status">) =>
   row.status === "done" ? `/plans/${row.id}/document` : `/plans/${row.id}`;
 
-export function templateLabel(row: Pick<PlanListRow, "template_source" | "variant">): string {
-  if (row.template_source === "default") return "기본 양식";
-  const base = row.template_source === "designated" ? "지정 양식" : "공고문 작성 지침";
-  return row.variant ? `${base} · ${row.variant}` : base;
+export function templateLabel(row: Pick<PlanListRow, "template_source" | "variant" | "sections_edited">): string {
+  return planTemplateText({ source: row.template_source, variant: row.variant, edited: Boolean(row.sections_edited) });
+}
+
+/** 계획서 양식 표시 (목록·평가·문서 공통). 개발 용어 대신 화면 용어로 */
+export function planTemplateText(t: Pick<PlanTemplate, "source" | "variant"> & { edited?: boolean }): string {
+  if (t.source === "custom") return CUSTOM_TEMPLATE_LABEL;
+  if (t.source === "default") return "기본 양식";
+  const base = t.source === "designated" ? "지정 양식" : "공고문 작성 지침";
+  return [base, t.variant, t.edited ? "목차 수정" : null].filter(Boolean).join(" · ");
+}
+
+// ---- 목차 직접 입력·편집 (FR-PLN-27, API_SPEC 9-1·9-2) ----
+
+export const CUSTOM_TEMPLATE_LABEL = "직접 입력한 목차";
+/** 새 섹션에 묻는 기본 질문 세트 (서버 plans/templates CUSTOM_BASE_KEYS와 같음) */
+export const CUSTOM_BASE_KEYS = ["item_name", "item_summary", "target_customer", "problem", "solution", "founder_career"];
+const BUDGET_KEYS = ["budget_total", "budget"];
+export const SECTION_LIMITS = { count: 20, title: 60, guidance: 500, minChars: 100, maxChars: 10_000 };
+
+/** 편집 중인 섹션 한 줄. key가 있으면 공고 양식 섹션을 고친 것, null이면 새 섹션 */
+export type DraftRow = { id: string; key: string | null; title: string; guidance: string; maxChars: string; budget: boolean };
+
+let rowSeq = 0;
+export function newDraftRow(over: Partial<Omit<DraftRow, "id">> = {}): DraftRow {
+  rowSeq += 1;
+  return { id: `r${rowSeq}`, key: null, title: "", guidance: "", maxChars: "", budget: false, ...over };
+}
+
+export function toDraftRows(sections: SectionOut[]): DraftRow[] {
+  return sections.map((s) =>
+    newDraftRow({ key: s.key, title: s.title, guidance: s.guidance ?? "", maxChars: s.max_chars ? String(s.max_chars) : "", budget: Boolean(s.budget) }),
+  );
+}
+
+/** 이 목차로 만들 때 물어야 하는 입력 키: 남긴 섹션은 원래 입력, 새 섹션은 기본 세트, 사업비 섹션은 총액·항목 */
+export function requiredKeysFor(rows: DraftRow[], original: SectionOut[]): Set<string> {
+  const byKey = new Map(original.map((s) => [s.key, s]));
+  const keys = new Set<string>();
+  for (const r of rows) {
+    const base = r.key ? byKey.get(r.key) : undefined;
+    for (const k of base ? (base.required_keys ?? []) : CUSTOM_BASE_KEYS) keys.add(k);
+    if (r.budget) for (const k of BUDGET_KEYS) keys.add(k);
+  }
+  return keys;
+}
+
+/** 입력 제한 (서버 SectionDraft와 같은 값). 빈 배열이면 통과 */
+export function draftErrors(rows: DraftRow[]): string[] {
+  const L = SECTION_LIMITS;
+  const errors: string[] = [];
+  if (rows.length === 0) errors.push("섹션을 1개 이상 넣어 주세요.");
+  if (rows.length > L.count) errors.push(`섹션은 ${L.count}개까지 넣을 수 있습니다.`);
+  rows.forEach((r, i) => {
+    const n = i + 1;
+    if (!r.title.trim()) errors.push(`${n}번 섹션 제목을 입력해 주세요.`);
+    else if (r.title.trim().length > L.title) errors.push(`${n}번 섹션 제목은 ${L.title}자까지입니다.`);
+    if (r.guidance.trim().length > L.guidance) errors.push(`${n}번 섹션 작성 지침은 ${L.guidance}자까지입니다.`);
+    const chars = Number(r.maxChars);
+    if (r.maxChars.trim() && (!Number.isInteger(chars) || chars < L.minChars || chars > L.maxChars))
+      errors.push(`${n}번 섹션 분량은 100~10,000자로 적어 주세요.`);
+  });
+  return errors;
+}
+
+export function toSectionsPayload(rows: DraftRow[]): SectionDraft[] {
+  return rows.map((r) => ({
+    key: r.key,
+    title: r.title.trim(),
+    guidance: r.guidance.trim() || null,
+    max_chars: r.maxChars.trim() ? Number(r.maxChars) : null,
+    budget: r.budget,
+  }));
 }
 
 // ---- 본문 표시 (문서 보기 · DOCX와 같은 규칙: 마크다운 표는 표로, 사업비 섹션은 plan_info 표만) ----

@@ -79,7 +79,9 @@ class SupabasePlanRepo:
     ) -> dict[str, Any] | None:
         rows = (
             self.db.table("business_plans")
-            .select("id,status,company_updated_at,analyzed_hash,inputs")
+            .select(
+                "id,status,company_updated_at,analyzed_hash,inputs,template_source,sections_edited,sections_def"
+            )
             .eq("owner_id", str(user.id))
             .eq("company_id", company_id)
             .eq("announcement_id", announcement_id)
@@ -191,6 +193,8 @@ class PlanJob:
     prompt_version: str
     iteration: int = 0
     needs_info: list[dict[str, Any]] = field(default_factory=list)
+    # 공고 평가표 전체 (작성 AI에게 보여 줌, criteria_list 형식)
+    criteria: list[dict[str, Any]] = field(default_factory=list)
 
 
 class PlanStore(Protocol):
@@ -251,7 +255,7 @@ class SupabasePlanStore:
         )
         basic = (
             self.db.table("announcement_analysis")
-            .select("basic")
+            .select("basic,evaluation_criteria")
             .eq("announcement_id", plan["announcement_id"])
             .limit(1)
             .execute()
@@ -271,7 +275,24 @@ class SupabasePlanStore:
             prompt_version=plan["prompt_version"],
             iteration=plan["iteration"],
             needs_info=plan["needs_info"] or [],
+            criteria=criteria_list(basic[0].get("evaluation_criteria")) if basic else [],
         )
+
+
+def criteria_list(evaluation_criteria: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """분석의 evaluation_criteria(단계별 항목) → 평가 항목 목록 (단계 이름을 붙여 한 줄로)."""
+    value = (evaluation_criteria or {}).get("value") or {}
+    return [
+        {
+            "id": item["id"],
+            "name": item["name"],
+            "points": item.get("points"),
+            "description": item.get("description"),
+            "stage": stage.get("name"),
+        }
+        for stage in value.get("stages") or []
+        for item in stage.get("items") or []
+    ]
 
     def set_step(self, plan_id: int, step: str, iteration: int) -> None:
         fields: dict[str, Any] = {

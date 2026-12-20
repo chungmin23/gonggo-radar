@@ -39,6 +39,23 @@ class PlanInfo(BaseModel):
 
 SectionsDef = list[TemplateSection]
 
+
+class SectionDraft(BaseModel):
+    """준비 화면에서 사용자가 입력·편집한 섹션 1개 (POST /v1/plans sections, FR-PLN-27).
+
+    key가 분석 양식의 섹션과 같으면 그 섹션을 고친 것(원래 필요한 입력·평가 항목 유지),
+    없거나 모르는 key면 새 섹션이다.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    key: str | None = None
+    title: str = Field(min_length=1, max_length=60)
+    guidance: str | None = Field(default=None, max_length=500)
+    max_chars: int | None = Field(default=None, ge=100, le=10_000)
+    budget: bool = False  # 사업비 표를 넣는 섹션 (budget_sum 검사)
+
+
 InputScope = Literal["profile", "plan"]  # profile = plan_info 표준 키, plan = 이 공고 전용 (inputs)
 
 

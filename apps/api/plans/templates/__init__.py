@@ -14,10 +14,11 @@ from plans.templates.psst import PSST
 from schemas.analysis_v1 import (
     AnnouncementAnalysisRow,
     BlockedReason,
+    BudgetRule,
     RequiredInput,
     TemplateSection,
 )
-from schemas.plans import MissingInput
+from schemas.plans import MissingInput, SectionDraft
 
 # P1에서 rnd·export·sales·general 추가 (FR-PLN-14)
 DEFAULT_TEMPLATES: dict[str, list[TemplateSection]] = {"psst": PSST}
@@ -87,6 +88,73 @@ def missing_inputs(
             if value in (None, "", [], {}):
                 missing.append(MissingInput(key=r.key, label=r.label, section=s.key, scope=scope))
     return missing
+
+
+# ---- 목차 직접 입력·편집 (FR-PLN-27) ----
+
+# 사용자가 새로 만든 섹션에 묻는 기본 질문 세트 (이미 기업 정보에 있으면 묻지 않음)
+CUSTOM_BASE_INPUTS = [
+    RequiredInput(key="item_name", label="창업 아이템명", scope="profile"),
+    RequiredInput(key="item_summary", label="아이템 한 줄 소개", scope="profile"),
+    RequiredInput(key="target_customer", label="목표 고객", scope="profile"),
+    RequiredInput(key="problem", label="고객이 겪는 문제", scope="profile"),
+    RequiredInput(key="solution", label="해결 방법과 핵심 기능", scope="profile"),
+    RequiredInput(key="founder_career", label="대표자 주요 경력", scope="profile"),
+]
+CUSTOM_BASE_KEYS = [r.key for r in CUSTOM_BASE_INPUTS]
+BUDGET_ITEMS_INPUT = RequiredInput(key="budget", label="사업비 항목별 금액", scope="profile")
+CUSTOM_KEY_PREFIX = "u"
+
+
+def build_sections(
+    original: list[TemplateSection], drafts: list[SectionDraft], blind: bool
+) -> tuple[list[TemplateSection], bool]:
+    """입력한 목차 → 섹션 정의와 '공고 목차를 고쳤는지'.
+
+    key가 원래 섹션과 같으면 그 섹션의 필요한 입력·평가 항목·근거를 유지하고,
+    새 섹션(u1, u2 …)에는 기본 질문 세트를 붙인다. 블라인드는 계획서 전체에 한 값.
+    """
+    by_key = {s.key: s for s in original}
+    used: set[str] = set()
+    sections: list[TemplateSection] = []
+    n = 0
+    for d in drafts:
+        base = by_key.get(d.key) if d.key and d.key not in used else None
+        if base is not None:
+            key = base.key
+        else:
+            n += 1
+            while f"{CUSTOM_KEY_PREFIX}{n}" in by_key:
+                n += 1
+            key = f"{CUSTOM_KEY_PREFIX}{n}"
+        used.add(key)
+        reqs = list(base.required_inputs) if base else list(CUSTOM_BASE_INPUTS)
+        budget = None
+        if d.budget:
+            budget = base.budget if base and base.budget else BudgetRule(total_key="budget_total")
+            if all(r.key != BUDGET_ITEMS_INPUT.key for r in reqs):
+                reqs.append(BUDGET_ITEMS_INPUT)
+        sections.append(
+            TemplateSection(
+                key=key,
+                title=d.title.strip(),
+                guidance=(d.guidance or "").strip() or None,
+                max_chars=d.max_chars,
+                blind=blind,
+                budget=budget,
+                required_inputs=reqs,
+                official_criteria=list(base.official_criteria) if base else [],
+                evidence=list(base.evidence) if base else [],
+            )
+        )
+    return sections, _shape(sections) != _shape(original)
+
+
+def _shape(sections: list[TemplateSection]) -> list[tuple[Any, ...]]:
+    """'고쳤는지' 비교에 쓰는 값 (화면에서 바꿀 수 있는 칸만)."""
+    return [
+        (s.key, s.title, s.guidance, s.max_chars, s.blind, s.budget is not None) for s in sections
+    ]
 
 
 def required_inputs(section: TemplateSection) -> list[RequiredInput]:
