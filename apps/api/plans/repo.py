@@ -278,22 +278,6 @@ class SupabasePlanStore:
             criteria=criteria_list(basic[0].get("evaluation_criteria")) if basic else [],
         )
 
-
-def criteria_list(evaluation_criteria: dict[str, Any] | None) -> list[dict[str, Any]]:
-    """분석의 evaluation_criteria(단계별 항목) → 평가 항목 목록 (단계 이름을 붙여 한 줄로)."""
-    value = (evaluation_criteria or {}).get("value") or {}
-    return [
-        {
-            "id": item["id"],
-            "name": item["name"],
-            "points": item.get("points"),
-            "description": item.get("description"),
-            "stage": stage.get("name"),
-        }
-        for stage in value.get("stages") or []
-        for item in stage.get("items") or []
-    ]
-
     def set_step(self, plan_id: int, step: str, iteration: int) -> None:
         fields: dict[str, Any] = {
             "status": "running",
@@ -369,3 +353,19 @@ def criteria_list(evaluation_criteria: dict[str, Any] | None) -> list[dict[str, 
         self._plans().update(
             {"status": "failed", "error_code": error_code, "error": error, "finished_at": _now()}
         ).eq("id", plan_id).execute()
+
+
+def criteria_list(evaluation_criteria: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """분석의 evaluation_criteria(단계별 항목) → 평가 항목 목록 (단계 이름을 붙여 한 줄로)."""
+    value = (evaluation_criteria or {}).get("value") or {}
+    return [
+        {
+            "id": item["id"],
+            "name": item["name"],
+            "points": item.get("points"),
+            "description": item.get("description"),
+            "stage": stage.get("name"),
+        }
+        for stage in value.get("stages") or []
+        for item in stage.get("items") or []
+    ]
