@@ -8,7 +8,7 @@ import { ApiError } from "@/lib/api";
 import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
 import type { StatusValue } from "@/lib/status";
-import { PLAN_INFO_EXAMPLES, PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
+import { DEFAULT_TEMPLATE_NOTE, PLAN_INFO_EXAMPLES, PLAN_INFO_LABELS, planApi, type MissingInput, type PrepareResponse } from "@/lib/plans";
 import s from "../plans.module.css";
 
 const STEP_TEXT: Record<string, [string, string]> = {
@@ -243,7 +243,12 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 );
               })}
             </ol>
-            {t.default_notice && <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>}
+            {t.default_notice && (
+              <>
+                <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>
+                <p className="note">{DEFAULT_TEMPLATE_NOTE}</p>
+              </>
+            )}
           </Card>
 
           {blocked ? (

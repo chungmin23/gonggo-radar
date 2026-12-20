@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import {
   CHECK_LABELS,
+  DEFAULT_TEMPLATE_NOTE,
   STEP_LABELS,
   STEP_ORDER,
   describeCheck,
@@ -93,7 +94,12 @@ export function PlanWork({ planId }: { planId: number }) {
         <PageHeader title="사업계획서 평가·개선" lead={`${lead} 기준`} />
         <Steps plan={plan} />
       </div>
-      {plan.template.default_notice && <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>}
+      {plan.template.default_notice && (
+        <div className={s.warn}>
+          <strong>기본 양식 · 공고 요구와 다를 수 있음</strong>
+          <span>{DEFAULT_TEMPLATE_NOTE}</span>
+        </div>
+      )}
       {plan.stale && (
         <div className={`${s.warn} ${s.warnFix}`}>
           <strong>기업 정보나 공고가 바뀌었습니다 · 다시 생성 권장</strong>

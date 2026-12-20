@@ -67,6 +67,10 @@ export function describeCheck(c: CodeCheck): string {
 
 const won = (v: number | null | undefined) => (v == null ? "-" : `${v.toLocaleString("ko-KR")}원`);
 
+/** 기본 양식 안내 (FR-PLN-13). MVP의 기본 양식은 창업 1종뿐이라, 다른 분야 공고에서는 목차가 맞지 않을 수 있음을 알립니다 */
+export const DEFAULT_TEMPLATE_NOTE =
+  "공고가 계획서 양식이나 작성 지침을 주지 않아 창업 공고용 기본 양식(아이템 개요·문제·해결·성장·팀)을 씁니다. 기술개발·수출·판로 공고라면 공고문이 요구하는 목차와 다를 수 있으니 원문을 확인하세요.";
+
 /** 채택을 기다리는 AI 개선본. 고르지 않으면 결과물(문서·DOCX)에는 처음 작성본이 들어갑니다 (FR-PLN-10) */
 export function pendingCandidates(sections: Pick<PlanSection, "key" | "title" | "adopted" | "candidate">[]) {
   return sections.flatMap((sec) => (sec.adopted && sec.candidate ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : []));
