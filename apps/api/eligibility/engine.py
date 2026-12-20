@@ -135,6 +135,7 @@ _EXISTING_ONLY_RE = re.compile(r"^\s*[\[(<]?\s*" + _EXISTING_SUBJECT)
 _QUOTE_LEAD = r"^[\s\-–·•※○●◦▪*\[(<]*(?:[①-⑳]|\d{1,2}[.)]|[가-하][.)])?\s*"
 _EXISTING_QUOTE_RE = re.compile(_QUOTE_LEAD + _EXISTING_SUBJECT)
 NOT_TARGET_VALUE = "예비창업자 (기창업자 대상 조건 아님)"
+PRE_FOUNDER_SIZE_VALUE = "예비창업자 (기업 규모 해당 없음)"
 
 
 def targets_existing_business(rule: Rule) -> bool:
@@ -171,6 +172,12 @@ def evaluate_rule(
     if company.get("is_pre_founder") is True and targets_existing_business(rule):
         # 기창업자 대상 조건은 예비창업자에게 해당 없음 → 충족. 질문·정성 의견도 만들지 않는다 (N11)
         return Condition(**base, company_value=NOT_TARGET_VALUE, status="met")
+    if (
+        rule.field == "company_size"
+        and company.get("is_pre_founder") is True
+        and company.get("company_size") is None
+    ):
+        return _pre_founder_size(rule, base)
     if rule.field == "custom" and not rule.custom_key:
         if rule.qualitative:  # 정성 조건: 코드로 판단하지 않는다 (FR-ELG-07)
             return Condition(**base, status="unknown", reason="qualitative")
@@ -211,6 +218,20 @@ def evaluate_rule(
         )
     return Condition(
         **base, company_value=display, status=result.outcome, remediation=result.remediation
+    )
+
+
+def _pre_founder_size(rule: Rule, base: dict[str, Any]) -> Condition:
+    """예비창업자 + 기업 규모 비움('해당 없음'): 아직 기업이 없어 규모가 없다 (E2E N7).
+
+    - "대기업 제외"처럼 특정 규모를 막는 제외 조건(in·eq) → 해당하지 않으므로 충족
+    - 자격 조건("중소기업만")과 "중소기업이 아니면 제외"(not_in·neq) → 예비창업자도 되는지는
+      공고마다 달라 코드가 정하지 않는다. 판단 불가(사람 확인)로 두고, 규모를 다시 묻지 않는다.
+    """
+    if rule.kind == "exclusion" and rule.op in ("in", "eq"):
+        return Condition(**base, company_value=PRE_FOUNDER_SIZE_VALUE, status="met")
+    return Condition(
+        **base, company_value=PRE_FOUNDER_SIZE_VALUE, status="unknown", reason="ambiguous"
     )
 
 

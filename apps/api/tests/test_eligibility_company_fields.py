@@ -167,6 +167,31 @@ def test_company_size():
     assert cond(judge({**B_SA, "company_size": "midsize"}, a), "r22").status == "unmet"
 
 
+def test_pre_founder_without_size_is_not_asked_size():
+    """예비창업자가 규모를 '해당 없음'(null)으로 두면 다시 묻지 않는다 (E2E N7, FR-ELG-06)."""
+    sme = _r("r22", "company_size", "in", ["micro", "small", "medium"])
+    big_excluded = _r("r23", "company_size", "in", ["large"], kind="exclusion")
+    non_sme_excluded = _r("r24", "company_size", "not_in", ["micro", "small"], kind="exclusion")
+    a = analysis(_add(sme, big_excluded, non_sme_excluded))
+    res = judge({**A_SA, "company_size": None}, a)
+
+    elig = cond(res, "r22")  # 자격 조건: 예비창업자도 되는지는 사람이 확인
+    assert (elig.status, elig.reason, elig.question) == ("unknown", "ambiguous", None)
+    assert elig.company_value == "예비창업자 (기업 규모 해당 없음)"
+    assert cond(res, "r23").status == "met"  # "대기업 제외"에는 해당하지 않음
+    assert (cond(res, "r24").status, cond(res, "r24").reason) == ("unknown", "ambiguous")
+    assert all(q.key != "company_size" for q in res.questions)
+
+
+def test_size_still_asked_unless_pre_founder_without_size():
+    sme = _r("r22", "company_size", "in", ["micro", "small", "medium"])
+    a = analysis(_add(sme))
+    unknown_founder = judge({**A_SA, "is_pre_founder": None, "company_size": None}, a)
+    assert cond(unknown_founder, "r22").question.key == "company_size"  # 예비창업 여부 모름 → 질문
+    entered = judge({**A_SA, "company_size": "micro"}, a)  # 예비창업자도 규모를 넣었으면 그 값으로
+    assert cond(entered, "r22").status == "met"
+
+
 # ---- 추출 결과 정규화 ----
 
 
