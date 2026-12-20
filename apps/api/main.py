@@ -14,6 +14,7 @@ from analysis.router import router as analysis_router
 from eligibility.router import router as eligibility_router
 from plans.router import router as plans_router
 from plans.runner import recover_on_startup as recover_plans
+from search.router import router as search_router
 from shared.errors import install_error_handlers
 from shared.settings import get_settings
 
@@ -48,7 +49,7 @@ def create_app() -> FastAPI:
 
     # 라우터는 각 담당이 기능 모듈에 만들고 여기서 등록한다
     # app.include_router(collect.router)      # /internal/collect (A)
-    # app.include_router(search.router)       # /v1/search (A)
+    app.include_router(search_router)  # /v1/search, /v1/search/filters (A)
     app.include_router(analysis_router)  # /v1/announcements/{id}/analysis (B)
     app.include_router(eligibility_router)  # /v1/eligibility, /v1/companies/options (B)
     app.include_router(plans_router)  # /v1/plans (C)
