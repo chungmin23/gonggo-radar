@@ -30,6 +30,8 @@ describe("기업 값 표시 — 모르는 값은 '모름'", () => {
     ["business_age_years", 9.6, "9.6년"],
     ["founder_age", 29, "만 29세"],
     ["business_status", "not_started", "개업 전"],
+    ["company_size", "midsize", "중견기업"],
+    ["region", "경북 경주시", "경북 경주시"],
     ["custom", false, "아니오"],
     ["custom", [], "없음"],
   ])("%s %o → %s", (field, value, text) => {

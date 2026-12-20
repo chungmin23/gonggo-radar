@@ -6,11 +6,12 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
 from eligibility.aggregate import best, preferences, template_variant, worst
-from eligibility.compare import company_value, matches
+from eligibility.compare import AREA_FIELDS, company_value, rule_applies
 from eligibility.refdate import LABELS, reference_date
 from eligibility.remedy import plan_key, remedy
 from schemas.analysis_v1 import AnnouncementAnalysisRow, Rule, RuleGroup
@@ -23,7 +24,14 @@ from schemas.eligibility import (
     QuestionItem,
     ReferenceDateOut,
 )
-from shared.ksic import BUSINESS_STATUS, EXTRA_FIELDS, KSIC_SECTIONS, REGIONS
+from shared.ksic import (
+    BUSINESS_STATUS,
+    COMPANY_SIZES,
+    EXTRA_FIELDS,
+    KSIC_SECTIONS,
+    REGIONS,
+)
+from shared.sigungu import SIGUNGU
 
 # 고정 필드 → (company_profiles 컬럼, 질문, 입력 형식, 선택지)
 _COLUMN_QUESTIONS: dict[str, tuple[str, str, str, list[str] | None]] = {
@@ -45,6 +53,22 @@ _COLUMN_QUESTIONS: dict[str, tuple[str, str, str, list[str] | None]] = {
         list(BUSINESS_STATUS),
     ),
     "is_pre_founder": ("is_pre_founder", "예비창업자(사업자 등록 전)인가요?", "boolean", None),
+    "company_size": (
+        "company_size",
+        "기업 규모는 어떻게 되나요? (해당하는 가장 작은 범주)",
+        "select",
+        list(COMPANY_SIZES),
+    ),
+    "founder_region": (
+        "founder_region",
+        "대표자 주민등록상 주소(시도)는 어디인가요?",
+        "select",
+        list(REGIONS),
+    ),
+}
+_SIGUNGU_QUESTIONS = {
+    "region": ("region_sigungu", "사업장 소재지 시군구는 어디인가요?"),
+    "founder_region": ("founder_sigungu", "대표자 주민등록상 주소 시군구는 어디인가요?"),
 }
 _EXTRA_INPUT = {
     "boolean": "boolean",
@@ -55,8 +79,18 @@ _EXTRA_INPUT = {
 }
 
 
-def question_for(rule: Rule) -> Question:
-    """정보가 없을 때 무엇을 어디에 물을지 (FR-ELG-06, TRD 4-5 추가 질문 표)."""
+def question_for(rule: Rule, company: dict[str, Any] | None = None) -> Question:
+    """정보가 없을 때 무엇을 어디에 물을지 (FR-ELG-06, TRD 4-5 추가 질문 표).
+
+    지역은 시도를 알고 시군구만 모를 때 그 시도의 시군구 목록으로 묻는다.
+    """
+    if rule.field in AREA_FIELDS:
+        sido = (company or {}).get(AREA_FIELDS[rule.field][0])
+        if sido and SIGUNGU.get(sido):
+            col, label = _SIGUNGU_QUESTIONS[rule.field]
+            return Question(
+                target="column", key=col, label=label, input="select", options=list(SIGUNGU[sido])
+            )
     if rule.field in _COLUMN_QUESTIONS:
         col, label, kind, options = _COLUMN_QUESTIONS[rule.field]
         return Question(target="column", key=col, label=label, input=kind, options=options)  # type: ignore[arg-type]
@@ -90,6 +124,34 @@ def _answer(company: dict[str, Any], announcement_id: int, rule_id: str) -> Any:
     return item.get("answer") if isinstance(item, dict) else item
 
 
+# "기창업자는 …", "기존 사업자가 …", "기창업자의 경우 …"처럼 기창업자만 대상인 조건 (E2E 12/20 N11).
+# "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 넣지 않는다.
+_EXISTING_SUBJECT = (
+    r"(?:기\s*창업\s*(?:자|기업|팀)|기존\s*(?:창업자|사업자)|기\s*사업자)\s*"
+    r"(?:는|은|가|이|의\s*경우|인\s*경우|일\s*경우)(?![가-힣])"
+)
+_EXISTING_ONLY_RE = re.compile(r"^\s*[\[(<]?\s*" + _EXISTING_SUBJECT)
+# 공고문 인용은 글머리(○ ※ - ① 1. 가.)로 시작할 수 있다
+_QUOTE_LEAD = r"^[\s\-–·•※○●◦▪*\[(<]*(?:[①-⑳]|\d{1,2}[.)]|[가-하][.)])?\s*"
+_EXISTING_QUOTE_RE = re.compile(_QUOTE_LEAD + _EXISTING_SUBJECT)
+NOT_TARGET_VALUE = "예비창업자 (기창업자 대상 조건 아님)"
+
+
+def targets_existing_business(rule: Rule) -> bool:
+    """조건이 기창업자만 대상으로 하는지. 예비창업자에게는 해당 없음 (N11).
+
+    LLM이 조건 문구에서 대상을 빼는 일이 있어(N11-b: "기창업자가 동종 사업을 이전해 신청" →
+    "동종 사업을 이전해 신청하는 경우 제외") 근거 원문이 대상으로 시작해도 같다고 본다.
+    인용에 예비창업자가 함께 나오면 대상이 섞인 것이라 보지 않는다.
+    """
+    if _EXISTING_ONLY_RE.match(rule.text or ""):
+        return True
+    quotes = [e.quote for e in rule.evidence]
+    if any("예비" in q for q in quotes):
+        return False
+    return any(_EXISTING_QUOTE_RE.match(q) for q in quotes)
+
+
 def evaluate_rule(
     rule: Rule,
     company: dict[str, Any],
@@ -106,6 +168,9 @@ def evaluate_rule(
         "custom_key": rule.custom_key,
         "evidence": rule.evidence,
     }
+    if company.get("is_pre_founder") is True and targets_existing_business(rule):
+        # 기창업자 대상 조건은 예비창업자에게 해당 없음 → 충족. 질문·정성 의견도 만들지 않는다 (N11)
+        return Condition(**base, company_value=NOT_TARGET_VALUE, status="met")
     if rule.field == "custom" and not rule.custom_key:
         if rule.qualitative:  # 정성 조건: 코드로 판단하지 않는다 (FR-ELG-07)
             return Condition(**base, status="unknown", reason="qualitative")
@@ -120,14 +185,14 @@ def evaluate_rule(
         return Condition(**base, status="unknown", reason="ambiguous")  # TC-ELG-05
     else:
         value = company_value(rule, company, on)
-        applies = matches(rule.op, value, rule.value)
+        applies = rule_applies(rule, value)
         if applies is None:  # 모르면 판단 불가 + 질문 (NFR-ELG-03)
             return Condition(
                 **base,
                 company_value=value,
                 status="unknown",
                 reason="missing_info",
-                question=question_for(rule),
+                question=question_for(rule, company),
             )
 
     ok = applies if rule.kind == "eligibility" else not applies  # 제외 조건은 해당하면 불충족

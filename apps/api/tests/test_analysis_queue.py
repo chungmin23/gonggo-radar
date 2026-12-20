@@ -7,8 +7,10 @@ import zipfile
 from pathlib import Path
 
 import httpx
+import pytest
 
-from analysis.download import SourceFile, files_from_bizinfo_item
+from analysis import download
+from analysis.download import DownloadError, SourceFile, fetch, files_from_bizinfo_item
 from analysis.pipeline import PipelineDeps, run_job, step_download
 from analysis.queue import WorkQueue
 from analysis.recovery import recover_analysis
@@ -278,3 +280,54 @@ async def test_no_attachments_fails():
     job = repo.add_job(1)
     await run_job(job["id"], _deps(repo, lambda r: httpx.Response(200)))
     assert repo.jobs[job["id"]]["error_code"] == "download_failed"
+
+
+# ---- 일시 오류 재시도 (E2E 12/19 E10) ----
+
+
+def _flaky(*responses):
+    """요청마다 차례로: 예외 클래스면 던지고, 숫자면 그 상태 코드로 응답. 호출 수를 센다."""
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        r = responses[min(calls["n"], len(responses) - 1)]
+        calls["n"] += 1
+        if isinstance(r, type):
+            raise r("boom", request=request)
+        return httpx.Response(r, content=b"ok" if r == 200 else b"")
+
+    return handler, calls
+
+
+@pytest.fixture
+def no_backoff(monkeypatch):
+    monkeypatch.setattr(download, "RETRY_BACKOFF_SECONDS", 0)
+
+
+@pytest.mark.parametrize(
+    "first", [httpx.RemoteProtocolError, httpx.ReadError, httpx.ConnectError, 502, 503]
+)
+async def test_transient_error_is_retried_once(no_backoff, first):
+    handler, calls = _flaky(first, 200)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+        assert await fetch(c, "https://x/f.hwpx") == b"ok"
+    assert calls["n"] == 2
+
+
+async def test_transient_error_twice_fails(no_backoff):
+    handler, calls = _flaky(httpx.RemoteProtocolError, httpx.RemoteProtocolError)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+        with pytest.raises(DownloadError, match="RemoteProtocolError"):
+            await fetch(c, "https://x/f.hwpx")
+    assert calls["n"] == 2  # 1회만 재시도
+
+
+@pytest.mark.parametrize("first", [404, 403, httpx.ReadTimeout])
+async def test_non_transient_error_is_not_retried(no_backoff, first):
+    """4xx는 다시 받아도 같고(403은 새 URL로 따로 재시도), 시간 초과는 60초를 또 기다리지 않음."""
+    handler, calls = _flaky(first, 200)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+        with pytest.raises(DownloadError) as e:
+            await fetch(c, "https://x/f.hwpx")
+    assert calls["n"] == 1
+    assert e.value.expired is (first == 403)

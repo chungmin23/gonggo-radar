@@ -491,9 +491,15 @@ status = running, started_at
              입력 우선순위: 공고문 > 시행지침 > FAQ·기타, 분량 초과 시 낮은 쪽부터 잘라내고 warnings
              "시행지침 참조" 문구 → 지침 파일 구간도 포함
 ⑤ verify     Pydantic 검증 + quote가 parsed_text에 있는지 (공백 정규화 후 포함 여부)
-             자격 조건 정규화 검증: field 허용 목록, 단위(원·명·년), 지역 표준명, 업종 KSIC 대분류, custom_key 허용 목록
+             자격 조건 정규화 검증: field 허용 목록, 단위(원·명·년), 지역 표준명, 업종 KSIC 대분류, custom_key 허용 목록,
+             대표자 칸(founder_age·founder_region)에 대표자가 아닌 사람(근로자·직원·채용자·팀원 등) 조건
              → 실패한 조건은 field = custom 으로 내림 (원문 보존)
+             뒤집힌 조건 바로잡기: 휴·폐업 제외 조건이 휴·폐업을 제외하지 않으면(예: not_in [휴업, 폐업]) in으로,
+             체납·참여 제한은 제외 조건 = '참이면 제외', 자격 조건 = '거짓이어야 함'으로 맞춤 (그 밖의 필드는 그대로)
              실패 그룹만 1회 재추출 → 그래도 실패한 값은 버리고 warnings
+             (근거가 아예 빈 found 값은 응답을 받을 때 거부하지 않고, 재추출 없이 여기서 not_found로 내림)
+             자격 그룹: 원문에 제외·제한 대상 표현이 있는데 제외 조건이 0개면 그 줄을 알려 주고 1회 재추출
+             (재추출은 그룹당 1회까지. 다시 뽑은 결과에 제외 조건이 있을 때만 바꾸고, 없으면 exclusions_missing)
 ⑥ template   designated → guideline → default → blocked
              양식 파일 파싱 실패 → blocked(parse_failed), 기본 양식 자동 적용 안 함
 ⑦ store      announcement_analysis UPSERT (공고당 1행, 덮어쓰기)
@@ -548,8 +554,13 @@ status = done, finished_at
    eligibility_rules.reference_date: date → 그 날짜 / notice_date → apply_start
    없음 → apply_end → 없으면 오늘(KST).   응답에 { value, source } 표시
 ② 조건별 비교 (트리 순회, AND/OR 1단계)
-   field ∈ 고정 8개      → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,
+   기창업자 대상 조건     → 문구(또는 근거 원문, 글머리 무시)가 "기창업자는·기창업자가·기존 사업자는·기창업자의 경우 …"로 시작하고
+                           is_pre_founder = true면 충족(해당 없음). 질문·정성 의견 없음.
+                           "기창업자만·기창업자에 한해"는 해당 안 됨, 예비창업자 여부 모름이면 아래대로
+   field ∈ 고정 10개     → 기업 값 (나이·업력은 기준일로 계산, 예비창업자는 업력 0,
                            예비창업자의 영업 상태는 "개업 전": 휴·폐업 제외엔 해당 안 함, 영업 중 요구는 불충족)
+   region·founder_region → "시도" 또는 "시도 시군구" 비교. 시도 다르면 불충족,
+                           조건이 시군구까지인데 기업 시군구 모름 → 판단 불가 (질문은 그 시도의 시군구 목록)
    field = custom
      custom_key 있음    → extra_fields[custom_key]로 코드 비교
      qualitative       → ④로 (상태 판단 불가, reason = qualitative)
@@ -567,11 +578,13 @@ status = done, finished_at
      기한이 날짜 아님 (협약 전 등)              → 보완 가능 + deadline_unclear
 ④ 정성 조건 의견
    eligibility_opinions (company_id, announcement_id, rule_id) 조회
-   company_updated_at·analyzed_hash가 같으면 재사용, 아니면 LLM_SMALL 호출 (요청당 새 의견 최대 5개)
+   company_updated_at·analyzed_hash가 같으면 재사용, 아니면 LLM_SMALL 호출 (응답 안 새 의견 최대 5개,
+   나머지는 응답 뒤 BackgroundTasks로 동시 5개씩 채움, 만드는 중인 의견은 다른 요청에서 건너뜀 → opinion_partial)
    → llm_calls 기록, eligibility_opinions UPSERT. 상태는 계속 판단 불가
 ⑤ 집계
    공고 결과 = 가장 나쁜 상태 (극복 불가 > 판단 불가 > 보완 가능 > 충족)
    OR 묶음 = 가장 좋은 상태, AND 묶음 = 가장 나쁜 상태
+   (OR 묶음은 정규화에서 진짜 대안만 남김: 서로 다른 필수 조건이 섞이면 최상위 AND로 꺼냄. 협약일 기준인 소재지·대표자 주소·영업 상태 조건은 보완 가능으로, DATA_MODEL 6-7)
    추가 질문 목록 (missing_info), 우대 해당 여부, 기업에 맞는 양식 variant (applies_when)
 ```
 
@@ -581,7 +594,7 @@ status = done, finished_at
 **추가 질문 답변 저장 (웹 → Supabase 직접)**
 | 질문 대상 | 저장 위치 | 다른 공고 재사용 |
 |---|---|---|
-| 고정 필드 (매출 등) | 해당 컬럼 | ✅ |
+| 고정 필드 (매출·기업 규모·시군구 등) | 해당 컬럼 | ✅ |
 | 정해진 키 custom (체납 등) | `extra_fields[key]` | ✅ |
 | 보완 계획 (이전 예정 등) | `planned_changes[]` | ✅ |
 | 키 없는 custom | `answers[announcement_id][rule_id]` | ❌ (그 공고만) |
@@ -832,6 +845,7 @@ finalize    status = done, needs_info 모음 저장
 | 질문 임베딩 실패 | 의미 검색 생략, 키워드 검색 결과만 | 응답 `warnings`에 `vector_skipped` |
 | 결과 0건 | 빈 목록 + 해석된 키워드·필터를 보여 주고 필터 해제 제안 | 화면 |
 | 다운로드 토큰 만료 | 그 공고만 기업마당 API로 재조회해 새 URL로 1회 재시도 → 실패 시 `error_code = download_expired` | `analysis_jobs.error_code` |
+| 다운로드 일시 오류 (연결 끊김·5xx) | 1초 뒤 같은 URL로 1회 재시도 → 그래도 실패하면 그 파일만 실패 처리 (시간 초과·4xx는 재시도 안 함) | `warnings`(`file_failed`) |
 | 다운로드·파싱 실패 (일부 파일) | 나머지 파일로 진행. 실패 파일에서 나올 칸은 `unavailable`, `warnings`에 실패 파일 | `announcement_files.parse_status` |
 | 다운로드·파싱 실패 (전부) | `status = failed`, 실패 사유와 원문 링크 표시. 기본 양식 자동 적용 안 함 | `error_code` |
 | 근거 검증 실패 | 그 그룹 1회 재추출 → 그래도 실패한 값은 버리고 `warnings` | `warnings` |

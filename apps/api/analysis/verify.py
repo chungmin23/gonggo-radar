@@ -19,11 +19,12 @@ from analysis.parsers.pdf import PAGE_MARK
 from analysis.segment import FileDoc
 from shared.ksic import (
     BUSINESS_STATUS,
+    COMPANY_SIZES,
     EXTRA_FIELDS,
     KSIC_SECTIONS,
     NATIONWIDE,
     REGIONS,
-    normalize_region,
+    normalize_area,
 )
 
 _DROP = re.compile(r"[\s|¦]+")
@@ -190,7 +191,8 @@ def verify_eligibility(out: dict, index, allowed, report) -> dict:
     if er.get("status") == "found" and not er.get("root"):
         er["status"] = "not_found"
     if er.get("root"):
-        normalize_rules(er["root"], report)
+        ref_type = (er.get("reference_date") or {}).get("type")
+        normalize_rules(er["root"], report, agreement_ref=ref_type == "agreement_date")
 
     prefs = out.get("preferences")
     if prefs:
@@ -216,6 +218,36 @@ def _keep_rule(rule: dict, index, allowed, report) -> bool:
         report.dropped.append(f"조건 '{rule.get('text')}': 근거 확인 실패")
         return False
     return True
+
+
+# ---- 제외 조건 누락 감지 (E2E 12/20 N1) ----
+
+_EXCLUSION_CUE = re.compile(
+    r"(지원|신청|참여|선정)\s*[·ㆍ]?\s*(제외|제한|불가)|제외\s*대상|결격\s*사유|참여\s*제한"
+)
+_LINE_PREFIX = re.compile(r"^\[\d+:\d+\]\s*")
+MAX_CUES = 8
+
+
+def exclusion_cues(text: str) -> list[str]:
+    """추출 입력에서 제외·제한 대상을 말하는 줄 (재추출 안내에 그대로 보여 준다)."""
+    cues = []
+    for line in text.splitlines():
+        body = _LINE_PREFIX.sub("", line).strip()
+        if body and _EXCLUSION_CUE.search(body):
+            cues.append(f"- {line.strip()[:120]}")
+            if len(cues) >= MAX_CUES:
+                break
+    return cues
+
+
+def count_exclusions(out: dict) -> int:
+    root = (out.get("eligibility_rules") or {}).get("root") or {}
+    n = 0
+    for item in root.get("items") or []:
+        for r in item.get("rules", [item]):
+            n += r.get("kind") == "exclusion"
+    return n
 
 
 VERIFIERS = {
@@ -279,7 +311,7 @@ def _check_region(rule: dict) -> None:
     for raw in _as_list(rule.get("value")):
         if not isinstance(raw, str):
             raise _Invalid("지역 값")
-        n = normalize_region(raw)
+        n = normalize_area(raw)  # '시도' 또는 '시도 시군구'
         if n is None:
             raise _Invalid(f"모르는 지역 {raw}")
         names.extend(REGIONS if n == NATIONWIDE else [n])
@@ -322,12 +354,34 @@ def _check_custom_key(rule: dict) -> None:
         raise _Invalid(f"정해진 키 형식 {key}")
 
 
+# ---- 대표자 칸에 다른 사람 조건 (E2E 12/20 N14) ----
+# "기숙사 이용근로자 만 19~39세"가 founder_age로 추출돼 대표자가 52세인 기업이 극복 불가가 됐다.
+# 대표자 칸(founder_*)인데 문구에 근로자·직원 등이 있으면, 또는 근거 원문에만 있고 문구에
+# 대표자가 없으면 코드로 비교하지 않고 직접 확인 조건으로 내린다.
+
+_FOUNDER_FIELDS = {"founder_age", "founder_region"}
+_OTHER_PERSON_RE = re.compile(r"근로자|직원|종업원|재직자|채용|피고용|인턴|연수생|팀원|구성원")
+
+
+def _check_founder_subject(rule: dict) -> None:
+    text = rule.get("text") or ""
+    quotes = [ev.get("quote") or "" for ev in rule.get("evidence") or []]
+    if _OTHER_PERSON_RE.search(text) or (
+        "대표" not in text and any(_OTHER_PERSON_RE.search(q) for q in quotes)
+    ):
+        raise _Invalid("대표자가 아닌 사람(근로자·직원 등)의 조건")
+
+
 def _validate(rule: dict) -> None:
     f = rule["field"]
+    if f in _FOUNDER_FIELDS:
+        _check_founder_subject(rule)
     if f in _NUMERIC_UNITS:
         _check_numeric(rule)
-    elif f == "region":
+    elif f in ("region", "founder_region"):
         _check_region(rule)
+    elif f == "company_size":
+        _check_codes(rule, set(COMPANY_SIZES), "기업 규모")
     elif f == "industry":
         _check_codes(rule, set(KSIC_SECTIONS), "업종")
     elif f == "business_status":
@@ -368,7 +422,36 @@ def _fix_remediation(rule: dict) -> None:
         rem["deadline"] = None
 
 
-def normalize_rules(root: dict, report: VerifyReport) -> None:
+# ---- 협약일 기준 조건 (E2E 12/20 N9) ----
+# "주민등록상 주소지가 경주시 (최종 합격자 협약일 기준)"처럼 협약일에 갖추면 되는 조건을 LLM이
+# remediable=false로 내면, 전입 계획이 있어도 극복 불가가 된다. 옮기거나 바꿀 수 있는 필드만
+# 보완 가능(기한: 협약 전)으로 바로잡는다. 나이·업력 등은 바꿀 수 없으므로 그대로 둔다.
+
+_CHANGEABLE_FIELDS = {"region", "founder_region", "business_status"}
+_AGREEMENT_RE = re.compile(r"협약[^.\n]{0,10}?(기준|현재|전까지|이전까지|까지|시점)")
+
+
+def _mentions_agreement(rule: dict) -> bool:
+    texts = [rule.get("text") or ""] + [ev.get("quote") or "" for ev in rule.get("evidence") or []]
+    return any(_AGREEMENT_RE.search(t) for t in texts)
+
+
+def _fix_agreement_remediable(rule: dict, agreement_ref: bool, report: VerifyReport) -> None:
+    if rule.get("remediable") or rule.get("field") not in _CHANGEABLE_FIELDS:
+        return
+    if not (agreement_ref or _mentions_agreement(rule)):
+        return
+    rule["remediable"] = True
+    rule["remediation"] = {
+        "text": f"협약일 전까지 갖추면 인정 ({rule.get('text')})",
+        "deadline_type": "before_agreement",
+        "deadline": None,
+    }
+    report.downgraded.append(f"조건 '{rule.get('text')}': 협약일 기준이라 보완 가능으로 바꿈")
+
+
+def normalize_rules(root: dict, report: VerifyReport, *, agreement_ref: bool = False) -> None:
+    """agreement_ref: 공고의 판단 기준일이 협약일이면 True (모든 조건을 협약일에 본다)."""
     seen_rules: set[str] = set()
     seen_groups: set[str] = set()
     counter = {"r": 0, "g": 0}
@@ -390,6 +473,9 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
             _validate(rule)
         except (_Invalid, KeyError) as e:
             _downgrade(rule, str(e), report)
+        else:
+            _fix_inverted(rule, report)
+        _fix_agreement_remediable(rule, agreement_ref, report)
         _fix_remediation(rule)
 
     _lift_exclusions(root, report)
@@ -400,6 +486,107 @@ def normalize_rules(root: dict, report: VerifyReport) -> None:
                 fix(r)
         else:
             fix(item)
+    _split_mixed_or(root, report)
+
+
+# ---- OR 묶음 오용 (E2E 12/20 N6) ----
+# 형식이 1단계라 "(개인: 19~39세 그리고 경주 주민) 또는 (팀: …)"를 못 담는다. LLM이 한 갈래의
+# 필수 조건들을 "나이 OR 주소"로 묶으면 나이만 맞아도 통과해 주소 조건이 무시된다.
+# 진짜 대안인 경우만 OR로 둔다: 같은 필드끼리, 창업 단계(예비창업자·업력·영업 상태)끼리,
+# 직접 확인 조건이 섞인 경우(코드가 판단 못 함). 그 밖에 서로 다른 필수 조건이 섞이면
+# 각각 최상위 AND로 꺼낸다. 창업 단계가 섞인 경우("예비창업자 또는 3년 이내 소상공인")는
+# 진짜 대안일 수 있어 OR로 두고 경고만 남긴다.
+
+_STAGE_FIELDS = {"is_pre_founder", "business_age_years", "business_status"}
+
+
+def _family(rule: dict) -> str | None:
+    """OR로 묶어도 되는 같은 종류. 키 없는 custom(직접 확인·정성)은 None."""
+    f = rule.get("field")
+    if f == "custom":
+        key = rule.get("custom_key")
+        return f"custom:{key}" if key else None
+    return "stage" if f in _STAGE_FIELDS else f
+
+
+def _split_mixed_or(root: dict, report: VerifyReport) -> None:
+    items: list[dict] = []
+    for item in root.get("items") or []:
+        if "rules" not in item or item.get("op") != "OR":
+            items.append(item)
+            continue
+        families = [_family(r) for r in item["rules"]]
+        mixed = None not in families and len(set(families)) > 1
+        if not mixed:
+            items.append(item)
+        elif "stage" in families:
+            items.append(item)
+            report.downgraded.append(
+                f"그룹 {item.get('id')}: 창업 단계와 다른 조건이 '또는'으로 묶임 → 원문 확인 필요"
+            )
+        else:
+            items.extend(item["rules"])
+            texts = ", ".join(f"'{r.get('text')}'" for r in item["rules"])
+            report.downgraded.append(
+                f"그룹 {item.get('id')}: 서로 다른 필수 조건({texts})이 "
+                "'또는'으로 묶여 각각 따로 판정"
+            )
+    root["items"] = items
+
+
+# ---- 뒤집힌 조건 바로잡기 (E2E 2026-12-19 E2) ----
+# LLM이 "휴·폐업이면 불가"를 exclusion + not_in [휴업, 폐업]처럼 부정을 두 번 써서 뽑으면
+# 영업 중·개업 전 기업이 모두 탈락한다. 뜻이 분명한 경우만 고친다.
+
+_SUSPENDED_WORDS = re.compile(r"휴업|휴[·ㆍ‧∙・.,/ ]?폐업|휴폐업")
+_CLOSED_WORDS = re.compile(r"폐업")
+# 참이면 나쁜 상태인 정해진 키: 이 값이 참인 기업만 지원하는 공고는 없다
+_BAD_WHEN_TRUE = ("tax_delinquent", "participation_restricted")
+
+
+def _fix_inverted(rule: dict, report: VerifyReport) -> None:
+    before = (rule.get("op"), rule.get("value"))
+    if rule["field"] == "business_status" and rule["kind"] == "exclusion":
+        _fix_status_exclusion(rule)
+    elif rule["field"] == "custom" and rule.get("custom_key") in _BAD_WHEN_TRUE:
+        _fix_bad_flag(rule)
+    if (rule.get("op"), rule.get("value")) != before:
+        report.downgraded.append(
+            f"조건 '{rule.get('text')}': 뒤집힌 비교({before[0]} {before[1]})를 "
+            f"{rule['op']} {rule['value']}로 바로잡음"
+        )
+
+
+def _fix_status_exclusion(rule: dict) -> None:
+    """제외 조건이 말하는 휴업·폐업이 실제로 제외되도록. '영업 중 제외'처럼 뜻이 다른 건 그대로."""
+    text = rule.get("text") or ""
+    named = []
+    if _SUSPENDED_WORDS.search(text):
+        named.append("suspended")
+    if _CLOSED_WORDS.search(text):
+        named.append("closed")
+    if not named:
+        return
+    values = _as_list(rule.get("value"))
+    op = rule.get("op")
+    if op in ("in", "eq"):
+        excluded = set(values)
+    else:  # not_in / neq: 나열하지 않은 상태가 제외됨
+        excluded = set(BUSINESS_STATUS) - set(values)
+    if excluded & set(named):
+        return  # 이미 휴·폐업을 제외하고 있음
+    rule["op"], rule["value"] = "in", named
+
+
+def _fix_bad_flag(rule: dict) -> None:
+    """체납·참여 제한: 제외 조건은 '참이면 제외', 자격 조건은 '거짓이어야 함'."""
+    op, value = rule.get("op"), rule.get("value")
+    if op not in ("eq", "neq") or not isinstance(value, bool):
+        return
+    means_true = (op == "eq") == value  # 이 조건이 가리키는 상태가 '참'인가
+    wanted = rule["kind"] == "exclusion"
+    if means_true != wanted:
+        rule["op"], rule["value"] = "eq", wanted
 
 
 def _lift_exclusions(root: dict, report: VerifyReport) -> None:

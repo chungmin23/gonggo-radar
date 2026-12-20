@@ -22,6 +22,8 @@ RuleField = Literal[
     "industry",
     "business_status",
     "is_pre_founder",
+    "company_size",  # 기업 규모 (COMPANY_SIZES 목록, in/not_in)
+    "founder_region",  # 대표자 거주지 (region과 같은 값 형식)
     "custom",
 ]
 RuleOp = Literal["eq", "neq", "lte", "gte", "between", "in", "not_in"]

@@ -10,10 +10,11 @@ from typing import Any
 
 from eligibility.derive import company_age, founder_age
 from schemas.analysis_v1 import Rule
+from shared.ksic import NATIONWIDE, split_area
 
 NOT_STARTED = "not_started"  # 예비창업자의 영업 상태 (저장값 아님, 비교에만)
 _COLUMN_FIELDS = {
-    "region": "region",
+    "company_size": "company_size",
     "annual_revenue": "annual_revenue",
     "employee_count": "employee_count",
     "industry": "industry_ksic",
@@ -22,9 +23,22 @@ _COLUMN_FIELDS = {
 }
 
 
+# 지역 조건: 값은 "시도" 또는 "시도 시군구". 기업 값은 (시도 컬럼, 시군구 컬럼)
+AREA_FIELDS = {
+    "region": ("region", "region_sigungu"),
+    "founder_region": ("founder_region", "founder_sigungu"),
+}
+
+
 def company_value(rule: Rule, company: dict[str, Any], on: date) -> Any:
-    """조건 필드에 해당하는 기업 값. 모르면 None."""
+    """조건 필드에 해당하는 기업 값. 모르면 None. 지역은 '시도' 또는 '시도 시군구' 글자."""
     f = rule.field
+    if f in AREA_FIELDS:
+        sido_col, sgg_col = AREA_FIELDS[f]
+        sido, sgg = company.get(sido_col), company.get(sgg_col)
+        if not sido:
+            return None
+        return f"{sido} {sgg}" if sgg else sido
     if f == "business_age_years":
         return company_age(company, on)
     if f == "founder_age":
@@ -38,6 +52,42 @@ def company_value(rule: Rule, company: dict[str, Any], on: date) -> Any:
         extra = company.get("extra_fields") or {}
         return extra.get(rule.custom_key)
     return None
+
+
+def rule_applies(rule: Rule, actual: Any) -> bool | None:
+    """조건이 말하는 상태에 기업 값(또는 보완 계획 값)이 해당하는가. 모르면 None."""
+    if rule.field in AREA_FIELDS:
+        return area_matches(rule.op, actual, rule.value)
+    return matches(rule.op, actual, rule.value)
+
+
+def area_matches(op: str | None, actual: Any, expected: Any) -> bool | None:
+    """지역 비교. 조건이 시군구까지 정했는데 기업 시군구를 모르면 None (모름 ≠ 아니오)."""
+    if not isinstance(actual, str) or op not in ("in", "not_in", "eq", "neq"):
+        return None
+    sido, sgg = split_area(actual)
+    results: list[bool | None] = []
+    for v in expected if isinstance(expected, list) else [expected]:
+        if not isinstance(v, str):
+            continue
+        want_sido, want_sgg = split_area(v)
+        if want_sido == NATIONWIDE:
+            results.append(True)
+        elif want_sido != sido:
+            results.append(False)
+        elif want_sgg is None:
+            results.append(True)
+        else:
+            results.append(None if sgg is None else sgg == want_sgg)
+    if True in results:
+        inside: bool | None = True
+    elif None in results:
+        inside = None
+    else:
+        inside = False
+    if inside is None:
+        return None
+    return inside if op in ("in", "eq") else not inside
 
 
 def matches(op: str | None, actual: Any, expected: Any) -> bool | None:

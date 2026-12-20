@@ -3,7 +3,9 @@
 - 상태는 계속 판단 불가(qualitative). 의견은 표시용으로만 붙는다
 - eligibility_opinions (company_id, announcement_id, rule_id)에 캐시:
   company_updated_at·analyzed_hash가 지금과 같으면 재사용, 다르면 다시 만든다
-- 요청당 새 의견은 최대 5개. 실패하면 의견 없이 warnings: opinion_failed
+- 요청 안에서 새 의견은 최대 5개(응답을 빨리 주려고). 나머지는 응답 뒤 백그라운드로 채우고
+  warnings: opinion_partial (웹이 잠시 뒤 다시 불러 캐시로 보여 줌, E2E 12/20 N4)
+- 실패하면 의견 없이 warnings: opinion_failed
 - 샘플 기업의 의견은 모든 사용자가 같이 쓴다 (company_id가 같으므로)
 """
 
@@ -22,7 +24,12 @@ from schemas.eligibility import Condition, EligibilityResponse, Opinion, Opinion
 
 logger = logging.getLogger(__name__)
 
-MAX_NEW_OPINIONS = 5
+MAX_NEW_OPINIONS = 5  # 요청 안에서 기다리는 새 의견 수
+MAX_BACKFILL = 40  # 응답 뒤 한 번에 채우는 최대 수 (공고 1건의 정성 조건은 보통 이보다 적음)
+BACKFILL_CONCURRENCY = 5
+# 백그라운드로 만드는 중인 의견: (company_id, announcement_id) → rule_id들.
+# 같은 의견을 두 번 만들지 않게 요청 안에서는 이 rule은 건너뛴다
+_IN_FLIGHT: dict[tuple[int, int], set[str]] = {}
 _COMPANY_FIELDS = (
     "name",
     "is_pre_founder",
@@ -87,6 +94,7 @@ async def attach_opinions(
     *,
     llm: Any = None,
     model: str | None = None,
+    background: Any = None,  # fastapi.BackgroundTasks. 없으면 남은 의견은 다음 요청에서
 ) -> EligibilityResponse:
     targets = [c for c in result.conditions if c.reason == "qualitative"]
     if not targets or result.company_id is None:
@@ -111,6 +119,10 @@ async def attach_opinions(
         else:
             fresh.append(c)
 
+    key = (result.company_id, analysis.announcement_id)
+    busy = _IN_FLIGHT.get(key, set())
+    waiting = [c for c in fresh if c.rule_id in busy]  # 백그라운드가 만드는 중
+    fresh = [c for c in fresh if c.rule_id not in busy]
     todo, later = fresh[:MAX_NEW_OPINIONS], fresh[MAX_NEW_OPINIONS:]
     ctx = CallContext(
         prompt_version=PROMPT_VERSION,
@@ -118,46 +130,89 @@ async def attach_opinions(
         user_id=getattr(user, "id", None),
     )
 
+    gen = _Generator(llm, model, ctx, repo, rules, company, analysis, result.company_id)
+
     async def make(c: Condition) -> bool:
-        rule = rules.get(c.rule_id)
-        if rule is None:
-            return False
-        try:
-            out: OpinionOut = await llm.chat_structured(
-                purpose="eligibility_opinion",
-                model=model,
-                messages=messages(rule, company),
-                response_model=OpinionOut,
-                ctx=ctx,
-            )
-        except Exception as e:  # 의견 실패는 판정을 막지 않는다 (TRD 9장)
-            logger.warning("정성 의견 실패 rule=%s: %s", c.rule_id, e)
+        out = await gen.one(c.rule_id)
+        if out is None:
             return False
         c.opinion = Opinion(leaning=out.leaning, reason=out.reason)
-        try:
-            await asyncio.to_thread(repo.save_opinion, _row(c, rule, out))
-        except Exception:  # 캐시 저장 실패: 이번 응답엔 의견을 그대로 보여 준다
-            logger.exception("정성 의견 저장 실패 rule=%s", c.rule_id)
         return True
-
-    def _row(c: Condition, rule: Rule, out: OpinionOut) -> dict[str, Any]:
-        return dict(
-            company_id=result.company_id,
-            announcement_id=analysis.announcement_id,
-            rule_id=c.rule_id,
-            company_updated_at=company.get("updated_at"),
-            analyzed_hash=analysis.analyzed_hash,
-            opinion={
-                **out.model_dump(),
-                "quote": rule.evidence[0].quote if rule.evidence else None,
-            },
-            model=model,
-            prompt_version=PROMPT_VERSION,
-        )
 
     ok = await asyncio.gather(*(make(c) for c in todo))
     if not all(ok):
         result.warnings.append("opinion_failed")
-    if later:
+    if later and background is not None:
+        ids = [c.rule_id for c in later[:MAX_BACKFILL]]
+        _IN_FLIGHT.setdefault(key, set()).update(ids)
+        background.add_task(backfill, gen, key, ids)
+    if later or waiting:
         result.warnings.append("opinion_partial")
     return result
+
+
+class _Generator:
+    """의견 1개 만들기 + 캐시 저장. 요청 안과 백그라운드가 같이 쓴다."""
+
+    def __init__(self, llm, model, ctx, repo, rules, company, analysis, company_id):  # noqa: ANN001
+        self.llm, self.model, self.ctx, self.repo = llm, model, ctx, repo
+        self.rules, self.company, self.analysis, self.company_id = (
+            rules,
+            company,
+            analysis,
+            company_id,
+        )
+
+    async def one(self, rule_id: str) -> OpinionOut | None:
+        rule = self.rules.get(rule_id)
+        if rule is None:
+            return None
+        try:
+            out: OpinionOut = await self.llm.chat_structured(
+                purpose="eligibility_opinion",
+                model=self.model,
+                messages=messages(rule, self.company),
+                response_model=OpinionOut,
+                ctx=self.ctx,
+            )
+        except Exception as e:  # 의견 실패는 판정을 막지 않는다 (TRD 9장)
+            logger.warning("정성 의견 실패 rule=%s: %s", rule_id, e)
+            return None
+        try:
+            await asyncio.to_thread(self.repo.save_opinion, self._row(rule, out))
+        except Exception:  # 캐시 저장 실패: 이번 응답엔 의견을 그대로 보여 준다
+            logger.exception("정성 의견 저장 실패 rule=%s", rule_id)
+        return out
+
+    def _row(self, rule: Rule, out: OpinionOut) -> dict[str, Any]:
+        return dict(
+            company_id=self.company_id,
+            announcement_id=self.analysis.announcement_id,
+            rule_id=rule.id,
+            company_updated_at=self.company.get("updated_at"),
+            analyzed_hash=self.analysis.analyzed_hash,
+            opinion={
+                **out.model_dump(),
+                "quote": rule.evidence[0].quote if rule.evidence else None,
+            },
+            model=self.model,
+            prompt_version=PROMPT_VERSION,
+        )
+
+
+async def backfill(gen: _Generator, key: tuple[int, int], rule_ids: list[str]) -> None:
+    """응답 뒤 남은 의견을 채운다. 실패한 것은 다음 판정 요청에서 다시 시도된다."""
+    sem = asyncio.Semaphore(BACKFILL_CONCURRENCY)
+
+    async def run(rid: str) -> None:
+        async with sem:
+            try:
+                await gen.one(rid)
+            finally:
+                _IN_FLIGHT.get(key, set()).discard(rid)
+
+    try:
+        await asyncio.gather(*(run(r) for r in rule_ids))
+    finally:
+        if not _IN_FLIGHT.get(key):
+            _IN_FLIGHT.pop(key, None)

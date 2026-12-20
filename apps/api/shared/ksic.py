@@ -1,10 +1,13 @@
 """판정·추출·기업 입력이 함께 쓰는 표준값 (DATA_MODEL 부록 B·C, 6-8).
 
-- KSIC 대분류 A~U, 17개 시도 표준명, 정해진 키 custom 8종과 값 형식
+- KSIC 대분류 A~U, 17개 시도 표준명·시군구(shared/sigungu.py), 기업 규모
+- 정해진 키 custom 8종과 값 형식
 - 웹 선택지는 GET /v1/companies/options로 이 값을 받는다 (API_SPEC 7-2)
 """
 
 from __future__ import annotations
+
+from shared.sigungu import SIGUNGU
 
 KSIC_SECTIONS: dict[str, str] = {
     "A": "농업, 임업 및 어업",
@@ -64,6 +67,59 @@ def normalize_region(name: str) -> str | None:
     if n in REGIONS or n == NATIONWIDE:
         return n
     return _REGION_ALIASES.get(n)
+
+
+# ---- 시군구까지 쓰는 지역 값: "시도" 또는 "시도 시군구" (DATA_MODEL 6-7, 부록 B) ----
+
+
+def split_area(value: str) -> tuple[str, str | None]:
+    """'경북 경주시' → ('경북', '경주시'), '서울' → ('서울', None). 정규화된 값에만 쓴다."""
+    sido, _, sgg = value.strip().partition(" ")
+    return sido, (sgg.strip() or None)
+
+
+def _find_sigungu(sido: str, name: str) -> str | None:
+    names = SIGUNGU.get(sido, ())
+    if name in names:
+        return name
+    hits = [n for n in names if n[:-1] == name]  # '경주' → '경주시'
+    return hits[0] if len(hits) == 1 else None
+
+
+def normalize_area(text: str) -> str | None:
+    """원문·입력 표기 → '시도' 또는 '시도 시군구' 표준값. 모르면 None. '전국'은 그대로.
+
+    '경상북도 경주시' → '경북 경주시', '경주시' → '경북 경주시'(전국에서 하나일 때만),
+    '경기도 수원시 장안구' → '경기 수원시'(일반구는 상위 시), '세종특별자치시' → '세종'.
+    """
+    parts = text.split()
+    if not parts:
+        return None
+    sido = normalize_region(parts[0])
+    if sido is None:
+        if len(parts) != 1:
+            return None
+        hits = [(s, n) for s in SIGUNGU if (n := _find_sigungu(s, parts[0]))]
+        return f"{hits[0][0]} {hits[0][1]}" if len(hits) == 1 else None
+    if len(parts) == 1 or sido in (NATIONWIDE, "세종"):
+        return sido
+    sgg = _find_sigungu(sido, parts[1])
+    return f"{sido} {sgg}" if sgg else None
+
+
+def valid_sigungu(sido: str | None, sgg: str | None) -> bool:
+    return sgg is None or (sido is not None and sgg in SIGUNGU.get(sido, ()))
+
+
+# 기업 규모 (DATA_MODEL 3-9 company_size). 해당하는 가장 작은 범주 하나를 저장한다.
+# 조건은 범주 목록: 중소기업 = micro·small·medium, 소상공인 = micro, 중소·중견 = + midsize
+COMPANY_SIZES: dict[str, str] = {
+    "micro": "소상공인",
+    "small": "소기업",
+    "medium": "중기업",
+    "midsize": "중견기업",
+    "large": "대기업",
+}
 
 
 BUSINESS_STATUS = {"operating": "영업 중", "suspended": "휴업", "closed": "폐업"}

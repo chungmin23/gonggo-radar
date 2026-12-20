@@ -15,10 +15,11 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any, Literal
 
-from eligibility.compare import matches
+from eligibility.compare import AREA_FIELDS, rule_applies
 from eligibility.refdate import _as_date
 from schemas.analysis_v1 import Rule
 from schemas.eligibility import ConditionRemediation, RemediationPlan
+from shared.ksic import normalize_area
 
 Outcome = Literal["remediable", "unmet", "need_plan"]
 
@@ -52,7 +53,7 @@ def remedy(rule: Rule, company: dict[str, Any], announcement: dict[str, Any]) ->
 
     by = _as_date(plan.get("by"))
     info = ConditionRemediation(text=text, plan=RemediationPlan(value=plan.get("value"), by=by))
-    satisfied = matches(rule.op, plan.get("value"), rule.value)
+    satisfied = rule_applies(rule, _plan_value(rule, plan.get("value")))
     if rule.kind == "exclusion":
         satisfied = None if satisfied is None else not satisfied
     if not satisfied:  # False(계획해도 안 맞음) 또는 None(비교 불가)
@@ -62,6 +63,13 @@ def remedy(rule: Rule, company: dict[str, Any], announcement: dict[str, Any]) ->
     if deadline is None or by is None:
         return RemedyResult("remediable", info.model_copy(update={"deadline_unclear": True}))
     return RemedyResult("remediable" if by <= deadline else "unmet", info)
+
+
+def _plan_value(rule: Rule, value: Any) -> Any:
+    """지역 계획은 '서울' 또는 '경북 경주시'처럼 적는다. 표기가 달라도 표준값으로 맞춘다."""
+    if rule.field in AREA_FIELDS and isinstance(value, str):
+        return normalize_area(value) or value
+    return value
 
 
 def _deadline(rule: Rule, announcement: dict[str, Any]) -> date | None:

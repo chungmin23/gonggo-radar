@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSelectedCompany } from "@/components/CompanyContext";
 import { Badge, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge, useToast } from "@/components/ui";
 import { ApiError } from "@/lib/api";
-import { analysisApi, evidenceRef, fetchNotice } from "@/lib/analysis";
+import { analysisApi, evidenceRef, fetchNotice, valueLabel } from "@/lib/analysis";
 import {
   companyValueText,
   countByStatus,
@@ -23,6 +23,9 @@ import {
 import { formatDate } from "@/lib/format";
 import { statusOf } from "@/lib/status";
 import s from "./eligibility.module.css";
+
+const OPINION_REFRESH_MS = 5000;
+const OPINION_REFRESH_LIMIT = 3;
 
 const toId = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
 
@@ -63,6 +66,21 @@ export function EligibilityView() {
 
   // 다른 기업으로 바꾼 직후에는 이전 기업 결과를 보이지 않습니다
   const shownResult = result && result.company_id === companyId ? result : null;
+
+  // AI 의견 일부는 응답 뒤 서버가 채웁니다(opinion_partial). 잠시 뒤 다시 불러 캐시로 보여 줍니다 (최대 3번)
+  const opinionRefreshes = useRef(0);
+  useEffect(() => {
+    opinionRefreshes.current = 0;
+  }, [announcementId, companyId]);
+  const opinionsPending = !!shownResult?.warnings?.includes("opinion_partial");
+  useEffect(() => {
+    if (!opinionsPending || opinionRefreshes.current >= OPINION_REFRESH_LIMIT) return;
+    const t = setTimeout(() => {
+      opinionRefreshes.current += 1;
+      setNonce((n) => n + 1);
+    }, OPINION_REFRESH_MS);
+    return () => clearTimeout(t);
+  }, [opinionsPending, shownResult]);
   const crumb = (
     <nav className={s.crumb} aria-label="경로">
       <Link href="/analyzed">분석된 공고</Link> › <Link href={`/notices/${announcementId ?? ""}`}>공고 상세</Link> › 자격 판정
@@ -234,7 +252,7 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
                   <span className={s.fine}>판정 상태는 코드만 정합니다. AI 의견은 상태를 바꾸지 않습니다.</span>
                 </div>
               ) : (
-                <p className="note">{result.warnings?.includes("opinion_partial") ? "AI 의견은 다시 판정하면 이어서 만듭니다." : "AI 의견이 없습니다."}</p>
+                <p className="note">{result.warnings?.includes("opinion_partial") ? "AI 의견을 만드는 중입니다. 잠시 뒤 자동으로 채워집니다." : "AI 의견이 없습니다."}</p>
               )}
               <p className="note">사람 확인 필요 · 공고 수행기관에 문의하세요.</p>
             </Card>
@@ -425,7 +443,7 @@ function QuestionInput({ id, q }: { id: string; q: QuestionItem }) {
         </option>
         {q.options.map((o) => (
           <option key={o} value={o}>
-            {o}
+            {valueLabel(o)}
           </option>
         ))}
       </select>

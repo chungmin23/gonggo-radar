@@ -5,13 +5,21 @@ import hashlib
 from pathlib import Path
 
 import httpx
+import pytest
 
 from analysis.extract import build_input
 from analysis.pipeline import PipelineDeps, run_job
 from analysis.prompts import PROMPT_VERSION
 from analysis.segment import FileDoc, segment_files, split_by_rules
 from analysis.template import decide
-from analysis.verify import TextIndex, VerifyReport, normalize_rules, verify_eligibility
+from analysis.verify import (
+    TextIndex,
+    VerifyReport,
+    count_exclusions,
+    exclusion_cues,
+    normalize_rules,
+    verify_eligibility,
+)
 from schemas.analysis_v1 import (
     AnnouncementAnalysisRow,
     ExtractBasic,
@@ -334,13 +342,20 @@ def test_failed_template_file_blocks_instead_of_default():
 Q_TITLE = "○ (지원금액) 개별 예비 창업자당 최대 10,000천원 이내"
 Q_PRE = "공고일 기준 신청자 명의의 사업자등록 및 법인 설립등기를 하지 않은 자(개인 또는 팀)"
 Q_REGION = "창업 후 최소 1년 이상 서천군 관내 사업장 소재지 유지가 가능한 자"
+Q_EXCL = "국가연구개발사업 참여제한에 해당하는 자"
 
 
 def _ev(fid, quote, line=1):
     return [{"file_id": fid, "line": line, "page": None, "quote": quote}]
 
 
-def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool = False):
+def _responses(
+    fid: int,
+    *,
+    bad_first_eligibility: bool = False,
+    injected: bool = False,
+    no_exclusion_first: bool = False,
+):
     basic = ExtractBasic.model_validate(
         {
             "basic": {
@@ -384,6 +399,14 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
                             **_rule("r2", "서천군 사업장 유지", Q_REGION),
                             "evidence": _ev(fid, Q_REGION),
                         },
+                        {
+                            **_rule("r3", "국가R&D 참여제한", Q_EXCL),
+                            "kind": "exclusion",
+                            "custom_key": "participation_restricted",
+                            "op": "eq",
+                            "value": True,
+                            "evidence": _ev(fid, Q_EXCL),
+                        },
                     ],
                 },
             },
@@ -391,6 +414,8 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
             "conflicts": [],
         }
     )
+    no_exclusion = ExtractEligibility.model_validate(good.model_dump())
+    no_exclusion.eligibility_rules.root.items.pop()  # 제외 조건만 빠진 답
     hallucinated = ExtractEligibility.model_validate(
         {
             **good.model_dump(),
@@ -429,6 +454,8 @@ def _responses(fid: int, *, bad_first_eligibility: bool = False, injected: bool 
         }
     )
     eligibility = [hallucinated, good] if (bad_first_eligibility or injected) else [good]
+    if no_exclusion_first:
+        eligibility = [no_exclusion, good]
     return {
         "basic": basic,
         "eligibility": eligibility,
@@ -503,7 +530,7 @@ async def test_full_pipeline_stores_verified_analysis():
     assert {c["purpose"] for c in llm.calls} <= {"analysis_extract", "analysis_segment"}
 
     rules = row.eligibility_rules.root.items
-    assert [r.id for r in rules] == ["r1", "r2"]
+    assert [r.id for r in rules] == ["r1", "r2", "r3"]
     assert rules[0].evidence[0].line > 1  # 실제 줄 번호로 바로잡힘
     assert row.basic.value.amount == "최대 10,000천원"
     assert (row.template_source, row.template_ref) == ("default", "psst")
@@ -521,7 +548,150 @@ async def test_invalid_quote_triggers_one_reextract():
     reextract = next(c for c in llm.calls if c["purpose"] == "analysis_reextract")
     assert "자격 조건은 없음" in reextract["messages"][-1]["content"]
     rules = repo.analyses[1]["eligibility_rules"]["root"]["items"]
-    assert [r["text"] for r in rules] == ["예비창업자", "서천군 사업장 유지"]
+    assert [r["text"] for r in rules] == ["예비창업자", "서천군 사업장 유지", "국가R&D 참여제한"]
+
+
+async def test_missing_exclusions_trigger_one_reextract():
+    """N1: 원문에 '신청 제외 대상'이 있는데 제외 조건이 0개 → 그 줄을 알려 주고 1회 다시 뽑는다."""
+    repo, notice, job, handler = _setup()
+    llm = GroupLLM(_responses(notice["id"], no_exclusion_first=True))
+    await run_job(job["id"], _deps(repo, handler, llm))
+    assert llm.count("analysis_reextract") == 1
+    msg = next(c for c in llm.calls if c["purpose"] == "analysis_reextract")["messages"][-1]
+    assert "kind=exclusion" in msg["content"] and "신청 제외 대상" in msg["content"]
+    row = repo.analyses[1]
+    kinds = [r["kind"] for r in row["eligibility_rules"]["root"]["items"]]
+    assert kinds.count("exclusion") == 1 and kinds.count("eligibility") == 2
+    assert "exclusions_missing" not in [w["code"] for w in row["warnings"]]
+
+
+async def test_still_no_exclusions_keeps_first_answer_with_warning():
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"], no_exclusion_first=True)
+    groups["eligibility"] = [groups["eligibility"][0]]  # 다시 뽑아도 제외 조건 없음
+    llm = GroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+    assert llm.count("analysis_reextract") == 1  # 1회만
+    row = repo.analyses[1]
+    assert [r["id"] for r in row["eligibility_rules"]["root"]["items"]] == ["r1", "r2"]
+    assert "exclusions_missing" in [w["code"] for w in row["warnings"]]
+
+
+def test_exclusion_cues_and_count():
+    text = "[5:1] 1. 신청 자격\n[5:2] 누구나\n[5:3] ○ 신청 제외 대상\n[5:4] 휴·폐업 기업"
+    assert exclusion_cues(text) == ["- [5:3] ○ 신청 제외 대상"]
+    assert exclusion_cues("[5:1] 창업보육센터 지정 요건\n[5:2] 전문인력 2명") == []
+    out = {"eligibility_rules": {"root": {"items": [
+        {"kind": "eligibility"},
+        {"id": "g1", "rules": [{"kind": "exclusion"}, {"kind": "eligibility"}]},
+        {"kind": "exclusion"},
+    ]}}}  # fmt: skip
+    assert count_exclusions(out) == 2
+    assert count_exclusions({"eligibility_rules": {"root": None}}) == 0
+
+
+class RawGroupLLM(GroupLLM):
+    """실제 SDK처럼 받은 JSON(dict)을 호출 시점에 response_model로 검증한다 (N12)."""
+
+    async def chat_structured(self, *, purpose, model, messages, response_model, ctx=None, **kw):
+        out = await super().chat_structured(
+            purpose=purpose, model=model, messages=messages, response_model=response_model, ctx=ctx
+        )
+        return response_model.model_validate(out) if isinstance(out, dict) else out
+
+
+async def test_found_without_group_evidence_does_not_reject_whole_group():
+    """N12: 우대 묶음 근거만 비어도 그룹 전체가 형식 오류로 버려져 재추출하던 것.
+
+    E2E 12/20: 실제 공고 5건 중 2건에서 첫 자격 추출이 이 때문에 실패했다. 이제 받아 두고
+    근거 검증이 항목 근거로 묶음 근거를 채운다. 재추출을 안 쓰니 N1 제외 조건 재확인도 그대로 돈다.
+    """
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    elig = groups["eligibility"][0].model_dump(mode="json")
+    elig["preferences"] = {
+        "status": "found",
+        "value": [{"text": "서천군 사업장 유지", "evidence": _ev(notice["id"], Q_REGION)}],
+        "evidence": [],  # 묶음 근거가 빈 답
+        "type": "priority_rank",
+    }
+    groups["eligibility"] = elig
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    assert llm.count("analysis_reextract") == 0
+    row = AnnouncementAnalysisRow.model_validate({**repo.analyses[1], "id": None})
+    assert row.preferences.status == "found"
+    assert row.preferences.evidence and row.preferences.evidence[0].quote == Q_REGION
+    assert [r.id for r in row.eligibility_rules.root.items] == ["r1", "r2", "r3"]
+
+
+async def test_found_without_evidence_is_dropped_by_verify_not_reextracted():
+    """N12: 근거 없는 found 값은 재추출 없이 not_found로 내리고 evidence_invalid로 남긴다."""
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    basic = groups["basic"].model_dump(mode="json")
+    basic["basic"]["evidence"] = []
+    groups["basic"] = basic
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    assert llm.count("analysis_reextract") == 0
+    row = repo.analyses[1]
+    assert row["basic"]["status"] == "not_found" and row["basic"]["value"] is None
+    warn = [w for w in row["warnings"] if w["code"] == "evidence_invalid"]
+    assert warn and "기본 정보" in warn[0]["message"]
+
+
+async def test_unverified_evaluation_still_feeds_template_extraction():
+    """N12: 평가 항목은 근거 검증 전에 양식 추출 힌트로 쓰인다.
+
+    근거가 빈 found여도 멈추지 않는다.
+    """
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    groups["evaluation"] = {
+        "evaluation_criteria": {
+            "status": "found",
+            "value": {
+                "stages": [
+                    {
+                        "name": "서류평가",
+                        "order": 1,
+                        "items": [{"id": "c1", "name": "사업성", "points": 50}],
+                    }
+                ]
+            },
+            "evidence": [],
+        },
+        "conflicts": [],
+    }
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    template_call = next(
+        c for c in llm.calls if "id=c1 name=사업성" in c["messages"][-1]["content"]
+    )
+    assert template_call["purpose"] == "analysis_extract"
+    assert repo.analyses[1]["evaluation_criteria"]["status"] == "not_found"
+
+
+def test_found_without_evidence_is_still_rejected_outside_extraction():
+    """저장·API 쪽 검증은 그대로 엄격하다."""
+    from pydantic import ValidationError
+
+    from schemas.common import FieldValue, unverified_extraction
+
+    with pytest.raises(ValidationError):
+        FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+    with unverified_extraction():
+        fv = FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+    assert fv.status == "found"
+    with pytest.raises(ValidationError):  # 블록을 나오면 다시 엄격
+        FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
 
 
 async def test_still_invalid_after_retry_is_dropped_with_warning():
@@ -581,3 +751,97 @@ async def test_reanalysis_reuses_parse_and_segments():
     assert repo.file_rows[notice["id"]]["parsed_text"] == text_before
     assert repo.file_rows[notice["id"]]["file_hash"] == hashlib.sha256(SEOCHEON).hexdigest()
     assert llm.count("analysis_segment") == 0
+
+
+# ---- 뒤집힌 조건 바로잡기 (E2E 2026-12-19 E2) ----
+
+
+def _norm_one(**kw) -> tuple[dict, VerifyReport]:
+    rule = {**_rule("r1", kw.pop("text"), "q"), **kw}
+    root = {"op": "AND", "items": [rule]}
+    report = VerifyReport()
+    normalize_rules(root, report)
+    return root["items"][0], report
+
+
+SC = ["suspended", "closed"]
+CASE_128365 = (
+    "접수 마감일 현재 휴업·폐업 중이면 신청 불가"  # 실제 사례: 영업 중 기업이 모두 탈락하던 것
+)
+
+
+@pytest.mark.parametrize(
+    ("op", "value", "text", "expected"),
+    [
+        ("not_in", SC, CASE_128365, ("in", SC)),
+        ("neq", "closed", "폐업한 기업은 지원 제외", ("in", ["closed"])),
+        ("not_in", ["operating"], "휴·폐업 기업 제외", ("not_in", ["operating"])),  # 이미 맞음
+        ("in", SC, "휴·폐업 기업 제외", ("in", SC)),
+        ("eq", "suspended", "휴업 중인 기업은 지원 제외", ("eq", "suspended")),
+        ("in", ["operating"], "현재 사업 운영 중인 자 제외", ("in", ["operating"])),  # 재기 지원
+    ],
+)
+def test_inverted_business_status_exclusion(op, value, text, expected):
+    rule, report = _norm_one(
+        kind="exclusion", field="business_status", op=op, value=value, text=text
+    )
+    assert (rule["op"], rule["value"]) == expected
+    assert bool(report.downgraded) == ((op, value) != expected)
+
+
+def test_eligibility_business_status_is_not_touched():
+    """'폐업한 소상공인' 대상 재기 지원 같은 자격 조건은 그대로 둔다."""
+    rule, report = _norm_one(
+        kind="eligibility", field="business_status", op="in", value=["closed"], text="폐업 소상공인"
+    )
+    assert (rule["op"], rule["value"], report.downgraded) == ("in", ["closed"], [])
+
+
+@pytest.mark.parametrize(
+    ("kind", "op", "value", "expected"),
+    [
+        ("exclusion", "eq", False, ("eq", True)),  # "체납 없으면 제외" → 체납 있으면 제외
+        ("exclusion", "neq", True, ("eq", True)),
+        ("exclusion", "eq", True, ("eq", True)),
+        ("exclusion", "neq", False, ("neq", False)),  # 뜻이 같아 그대로
+        ("eligibility", "eq", True, ("eq", False)),  # "체납 기업만 지원" → 체납 없어야 함
+        ("eligibility", "eq", False, ("eq", False)),
+    ],
+)
+def test_inverted_bad_flags(kind, op, value, expected):
+    for key in ("tax_delinquent", "participation_restricted"):
+        rule, _ = _norm_one(
+            kind=kind, field="custom", custom_key=key, op=op, value=value, text="체납"
+        )
+        assert (rule["op"], rule["value"]) == expected
+
+
+def test_prior_support_is_not_touched():
+    """이전 수혜 기업만 대상인 후속 지원도 있으므로 prior_support는 고치지 않는다."""
+    rule, _ = _norm_one(
+        kind="eligibility",
+        field="custom",
+        custom_key="prior_support",
+        op="eq",
+        value=True,
+        text="기존 수혜기업",
+    )
+    assert (rule["op"], rule["value"]) == ("eq", True)
+
+
+def test_fixed_exclusion_judges_operating_company_as_met():
+    """판정까지: 바로잡으면 영업 중 B사·예비창업 A사 모두 충족 (개업 전은 휴·폐업 아님)."""
+    from tests.test_eligibility_engine import A_SA, B_SA, analysis, cond, judge
+
+    rule, _ = _norm_one(
+        kind="exclusion",
+        field="business_status",
+        op="not_in",
+        value=["suspended", "closed"],
+        text="접수 마감일 현재 휴업·폐업 중이면 신청 불가",
+    )
+    rule = {**rule, "id": "r30", "evidence": []}
+    a = analysis(lambda raw: raw["eligibility_rules"]["root"]["items"].append(rule))
+    assert cond(judge(B_SA, a), "r30").status == "met"
+    assert cond(judge(A_SA, a), "r30").status == "met"
+    assert cond(judge({**B_SA, "business_status": "closed"}, a), "r30").status == "unmet"

@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from auth.deps import CurrentUser, get_current_user
+from eligibility import opinion as opinion_mod
 from eligibility.router import get_eligibility_repo, get_opinion_llm
 from main import app
 from schemas.analysis_v1 import AnnouncementAnalysisRow
@@ -175,6 +176,10 @@ def test_preview_uses_unsaved_values_without_writes(api):
         {"industry_ksic": "Z"},
         {"annual_revenue": -1},
         {"business_status": "open"},
+        {"company_size": "small_business"},
+        {"region": "대구", "region_sigungu": "경주시"},  # 시도와 맞지 않는 시군구
+        {"region_sigungu": "동구"},  # 시도 없이 시군구
+        {"founder_region": "Seoul"},
     ],
 )
 def test_preview_rejects_values_db_would_reject(api, bad):
@@ -187,6 +192,17 @@ def test_company_options(api):
     assert {"code": "J", "label": "정보통신업"} in body["industry_ksic"]
     assert len(body["region"]) == 17
     assert {e["key"] for e in body["extra_fields"]} >= {"tax_delinquent", "certifications"}
+    assert body["sigungu"]["경북"][:2] == ["포항시", "경주시"] and body["sigungu"]["세종"] == []
+    assert {"value": "micro", "label": "소상공인"} in body["company_size"]
+
+
+def test_preview_accepts_new_company_fields(api):
+    profile = {**A_SA, "region": "대구", "region_sigungu": "동구", "company_size": "micro"}
+    profile |= {"founder_region": "경북", "founder_sigungu": "경주시"}
+    r = api(FakeRepo()).post(
+        "/v1/eligibility/preview", json={"announcement_id": 1, "profile": profile}
+    )
+    assert r.status_code == 200
 
 
 def test_requires_token():
@@ -265,17 +281,42 @@ def test_opinion_failure_keeps_judgement(api):
     assert body["overall"] == "unknown" and repo.writes == 0
 
 
-def test_at_most_five_new_opinions_per_request(api):
-    """NFR-ELG-04"""
-    repo = FakeRepo()
+def _many_qualitative(repo, n=6):
     root = repo.analyses[1].eligibility_rules.root
     extra = [
         r.model_copy(update={"id": f"q{i}", "text": f"정성 {i}"})
-        for i, r in enumerate([root.items[-1]] * 6)
+        for i, r in enumerate([root.items[-1]] * n)
     ]
     root.items.extend(extra)
+
+
+def test_at_most_five_new_opinions_per_request(api):
+    """NFR-ELG-04: 응답 안에서는 새 의견 5개만, 나머지는 응답 뒤 백그라운드로 (N4)."""
+    repo = FakeRepo()
+    _many_qualitative(repo)  # 정성 조건 7개 (r5 + q0~q5)
     llm = OpinionLLM()
     body = _post(api(repo, llm))
-    assert llm.calls == 5 and "opinion_partial" in body["warnings"]
-    _post(api(repo, llm))
-    assert llm.calls == 7  # 남은 2개는 다음 요청에
+    with_opinion = [c for c in body["conditions"] if c.get("opinion")]
+    assert len(with_opinion) == 5 and "opinion_partial" in body["warnings"]
+    assert llm.calls == 7  # TestClient는 응답 뒤 백그라운드 작업까지 마친다
+    again = _post(api(repo, llm))
+    assert llm.calls == 7  # 두 번째는 전부 캐시
+    assert "opinion_partial" not in again["warnings"]
+    assert sum(1 for c in again["conditions"] if c.get("opinion")) == 7
+    assert opinion_mod._IN_FLIGHT == {}  # 다 만들면 비움
+
+
+def test_opinions_being_backfilled_are_not_made_twice(api):
+    """백그라운드가 만드는 중인 의견은 그 사이 들어온 요청에서 다시 만들지 않는다."""
+    repo = FakeRepo()
+    _many_qualitative(repo)
+    opinion_mod._IN_FLIGHT[(10, 1)] = {"q0", "q1", "q2"}
+    try:
+        llm = OpinionLLM()
+        body = _post(api(repo, llm))
+        made = {c["rule_id"] for c in body["conditions"] if c.get("opinion")}
+        assert not made & {"q0", "q1", "q2"}
+        assert "opinion_partial" in body["warnings"]
+        assert llm.calls == 4  # 나머지 4개만 (r5, q3~q5)
+    finally:
+        opinion_mod._IN_FLIGHT.clear()
