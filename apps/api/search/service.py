@@ -23,7 +23,7 @@ from schemas.search import (
 )
 from search.fuse import group_duplicates, rrf
 from search.interpret import InterpretResult, interpret
-from shared.ksic import NATIONWIDE
+from shared.ksic import NATIONWIDE, split_area
 
 log = logging.getLogger(__name__)
 
@@ -65,15 +65,25 @@ def merge_filters(user: SearchFilters, it: InterpretResult) -> SearchFilters:
     )
 
 
+SIGUNGU_NOTE = "시군구·다른 자격은 자격 판정에서 확인"
+
+
 def precheck(ann_region: list[str] | None, company_region: str | None) -> Precheck:
-    """사전 확인(참고). MVP는 지역만 (FR-SRC-09, API_SPEC 4-1)."""
+    """사전 확인(참고). MVP는 시도만 비교 (FR-SRC-09, API_SPEC 4-1).
+
+    지역 값은 판정과 같은 "시도" 또는 "시도 시군구" 형식 (shared.ksic.split_area).
+    공고가 시군구까지 정했으면 시도로만 비교하고, reason에 SIGUNGU_NOTE를 붙인다.
+    """
     if not ann_region or not company_region:
         return Precheck(status="check", reason="지역 정보가 없어 확인이 필요해요")
-    if NATIONWIDE in ann_region or company_region in ann_region:
-        return Precheck(status="ok", reason="지역이 맞음")
+    areas = [split_area(v) for v in ann_region]
+    sidos = {sido for sido, _ in areas}
+    note = f" ({SIGUNGU_NOTE})" if any(sgg for _, sgg in areas) else ""
+    if NATIONWIDE in sidos or company_region in sidos:
+        return Precheck(status="ok", reason=f"지역이 맞음{note}")
     return Precheck(
         status="no",
-        reason=f"지역이 맞지 않음 (공고: {', '.join(ann_region)}, 기업: {company_region})",
+        reason=f"지역이 맞지 않음 (공고: {', '.join(ann_region)}, 기업: {company_region}){note}",
     )
 
 

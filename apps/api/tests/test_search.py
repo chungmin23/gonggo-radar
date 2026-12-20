@@ -270,6 +270,16 @@ def test_tc_src_11_precheck_region_only():
     assert precheck(["서울"], None).status == "check"
 
 
+def test_precheck_sigungu_announcement_adds_note():
+    """공고가 시군구까지 정했으면 시도로만 비교하고, 나머지는 자격 판정에서 확인하라고 붙인다."""
+    ok = precheck(["대구 동구"], "대구")
+    assert ok.status == "ok"
+    assert ok.reason == "지역이 맞음 (시군구·다른 자격은 자격 판정에서 확인)"
+    no = precheck(["대구 동구"], "경북")
+    assert no.status == "no" and no.reason.endswith("(시군구·다른 자격은 자격 판정에서 확인)")
+    assert precheck(["대구"], "대구").reason == "지역이 맞음"  # 시도만 정한 공고는 그대로
+
+
 # ---------- 라우터 ----------
 
 
