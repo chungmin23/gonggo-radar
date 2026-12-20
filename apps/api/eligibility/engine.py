@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
@@ -123,6 +124,20 @@ def _answer(company: dict[str, Any], announcement_id: int, rule_id: str) -> Any:
     return item.get("answer") if isinstance(item, dict) else item
 
 
+# "기창업자는 …", "기존 사업자가 …", "기창업자의 경우 …"처럼 기창업자만 대상인 조건 (E2E 12/20 N11).
+# "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 넣지 않는다.
+_EXISTING_ONLY_RE = re.compile(
+    r"^\s*[\[(<]?\s*(?:기\s*창업\s*(?:자|기업|팀)|기존\s*(?:창업자|사업자)|기\s*사업자)\s*"
+    r"(?:는|은|가|이|의\s*경우|인\s*경우|일\s*경우)(?![가-힣])"
+)
+NOT_TARGET_VALUE = "예비창업자 (기창업자 대상 조건 아님)"
+
+
+def targets_existing_business(rule: Rule) -> bool:
+    """조건 문구가 기창업자만 대상으로 하는지. 예비창업자에게는 해당 없음."""
+    return bool(_EXISTING_ONLY_RE.match(rule.text or ""))
+
+
 def evaluate_rule(
     rule: Rule,
     company: dict[str, Any],
@@ -139,6 +154,9 @@ def evaluate_rule(
         "custom_key": rule.custom_key,
         "evidence": rule.evidence,
     }
+    if company.get("is_pre_founder") is True and targets_existing_business(rule):
+        # 기창업자 대상 조건은 예비창업자에게 해당 없음 → 충족. 질문·정성 의견도 만들지 않는다 (N11)
+        return Condition(**base, company_value=NOT_TARGET_VALUE, status="met")
     if rule.field == "custom" and not rule.custom_key:
         if rule.qualitative:  # 정성 조건: 코드로 판단하지 않는다 (FR-ELG-07)
             return Condition(**base, status="unknown", reason="qualitative")

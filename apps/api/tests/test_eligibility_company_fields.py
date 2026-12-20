@@ -349,3 +349,90 @@ def test_agreement_fix_then_judged_remediable_with_plan():
     }
     assert cond(judge(company, a), "r50").status == "remediable"
     assert cond(judge({**company, "planned_changes": []}, a), "r50").status == "unknown"
+
+
+# ---- 기창업자만 대상인 조건 (E2E 12/20 N11) ----
+
+_EXISTING_RULES = (
+    # 5차 E2E 경주 공고에서 실제로 나온 모양
+    _r(
+        "r60",
+        "custom",
+        None,
+        None,
+        text="기창업자는 기존 사업을 협약 전까지 모두 폐업",
+        remediable=True,
+        remediation={
+            "text": "협약 전까지 폐업",
+            "deadline_type": "before_agreement",
+            "deadline": None,
+        },
+    ),
+    _r(
+        "r61",
+        "custom",
+        None,
+        None,
+        kind="exclusion",
+        text="기창업자가 기존과 동종·유사 사업을 사업장 이전만으로 신청하면 제외",
+    ),
+    _r(
+        "r62",
+        "custom",
+        None,
+        None,
+        qualitative=True,
+        text="기창업자는 기존 상호·유사상호 사용 불가",
+    ),
+    # 0-C E2E에서 나온 모양: 대상 한정이 빠진 business_status
+    _r(
+        "r63",
+        "business_status",
+        "eq",
+        "closed",
+        text="기창업자는 협약 체결 전까지 기존 사업 폐업",
+        remediable=True,
+        remediation={
+            "text": "협약 전까지 폐업",
+            "deadline_type": "before_agreement",
+            "deadline": None,
+        },
+    ),
+)
+
+
+def test_existing_business_only_rules_are_met_for_pre_founder_without_questions():
+    """N11: 예비창업자에게 '기창업자는 …' 조건을 묻지 않는다. 충족(해당 없음), 질문·의견 없음."""
+    result = judge(A_SA, analysis(_add(*_EXISTING_RULES)))
+    for rid in ("r60", "r61", "r62", "r63"):
+        c = cond(result, rid)
+        assert c.status == "met" and c.reason is None and c.question is None, rid
+        assert c.company_value == "예비창업자 (기창업자 대상 조건 아님)"
+    asked = {q.rule_id for q in result.questions}
+    assert not asked & {"r60", "r61", "r62", "r63"}
+
+
+def test_existing_business_only_rules_still_judged_for_existing_or_unknown():
+    """기창업자·예비창업자 여부 모름이면 지금처럼 판정한다."""
+    a = analysis(_add(*_EXISTING_RULES))
+    b = judge(B_SA, a)
+    assert cond(b, "r60").status == "unknown" and cond(b, "r60").question is not None
+    assert cond(b, "r62").reason == "qualitative"
+    assert cond(b, "r63").status == "unknown"  # 영업 중 + 폐업 계획 없음 → 계획 질문
+    unknown = judge({**A_SA, "is_pre_founder": None}, a)
+    assert cond(unknown, "r60").status == "unknown"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "기창업자만 신청 가능",
+        "기창업자에 한해 신청 가능",
+        "재창업자는 폐업 후 1년 경과",
+        "예비창업자는 사업자 없음",
+    ],
+)
+def test_other_wordings_are_not_treated_as_existing_only(text):
+    """'기창업자만'처럼 예비창업자를 막는 조건이나 다른 대상은 건드리지 않는다."""
+    r = _r("r64", "custom", None, None, text=text)
+    assert cond(judge(A_SA, analysis(_add(r))), "r64").status == "unknown"
