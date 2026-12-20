@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyKind, EMPTY_COMPANY_FORM, parseCompanyForm, profileCompleteness, toCompanyForm } from "./companies";
+import { companyKind, EMPTY_COMPANY_FORM, fieldErrors, parseCompanyForm, profileCompleteness, SIZE_NOT_APPLICABLE, toCompanyForm } from "./companies";
 
 describe("parseCompanyForm (FR-CO-04)", () => {
   it("TC-CO-04: 기업명만 입력하면 나머지는 모두 null", () => {
@@ -44,12 +44,37 @@ describe("companyKind (FR-CO-01)", () => {
 describe("profileCompleteness", () => {
   it("비어 있으면 0%, 빠진 항목 이름을 돌려줌", () => {
     const r = profileCompleteness({ name: "C사" });
-    expect(r).toMatchObject({ filled: 0, total: 10, percent: 0 });
+    expect(r).toMatchObject({ filled: 0, total: 14, percent: 0 });
     expect(r.missing).toContain("소재지");
   });
   it("0·false도 채운 값으로 세고, 예비창업자면 개업일은 채운 것으로", () => {
     const r = profileCompleteness({ is_pre_founder: true, annual_revenue: 0, is_registered: false, region: "서울" });
-    expect(r.filled).toBe(5);
+    expect(r.filled).toBe(6);
     expect(r.missing).not.toContain("개업일");
+  });
+  it("예비창업자는 기업 규모를 빠진 정보로 세지 않고, 세종은 시군구가 없어 채운 것으로", () => {
+    const pre = profileCompleteness({ is_pre_founder: true, company_size: null });
+    expect(pre.missing).not.toContain("기업 규모");
+    expect(profileCompleteness({ is_pre_founder: false }).missing).toContain("기업 규모");
+    const sejong = profileCompleteness({ region: "세종", founder_region: "세종" });
+    expect(sejong.missing).not.toContain("소재지 시군구");
+    expect(sejong.missing).not.toContain("대표자 거주 시군구");
+  });
+});
+
+describe("새 기업 칸 (기업 규모·시군구)", () => {
+  it("해당 없음(예비창업자)은 null로 저장하고, 다시 열면 해당 없음으로 보인다", () => {
+    const { values } = parseCompanyForm({ ...EMPTY_COMPANY_FORM, name: "a", is_pre_founder: "true", company_size: SIZE_NOT_APPLICABLE });
+    expect(values.company_size).toBeNull();
+    expect(toCompanyForm(values).company_size).toBe(SIZE_NOT_APPLICABLE);
+  });
+  it("시도가 없으면 시군구를 저장하지 않는다", () => {
+    const { values } = parseCompanyForm({ ...EMPTY_COMPANY_FORM, name: "a", region_sigungu: "금천구", founder_region: "경기", founder_sigungu: "성남시" });
+    expect(values.region_sigungu).toBeNull();
+    expect(values.founder_sigungu).toBe("성남시");
+  });
+  it("검사 API 400의 details를 칸별 오류로 바꾼다", () => {
+    const errors = fieldErrors({ errors: [{ loc: ["body", "founder_sigungu"], msg: "Value error, 시군구가 고른 시도에 속하지 않습니다" }, { loc: ["body"], msg: "x" }] });
+    expect(errors).toEqual({ founder_sigungu: "시군구가 고른 시도에 속하지 않습니다" });
   });
 });

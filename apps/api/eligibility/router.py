@@ -6,7 +6,7 @@ import asyncio
 from typing import Annotated, Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from auth.deps import CurrentUserDep
 from eligibility.service import (
@@ -24,6 +24,8 @@ from shared.ksic import (
     EXTRA_FIELDS,
     KSIC_SECTIONS,
     REGIONS,
+    SIGUNGU_COLUMNS,
+    drop_invalid_sigungu,
     valid_sigungu,
 )
 from shared.sigungu import SIGUNGU
@@ -61,6 +63,7 @@ async def judge(
 ) -> EligibilityResponse:
     announcement = await _db(resolve_target, repo, body.announcement_id)
     company = await _db(repo.company, user, body.company_id)  # 내 기업 또는 샘플, 아니면 404
+    company = drop_invalid_sigungu(company)
     analysis = await _db(load_analysis, repo, announcement)
     result = judge_code_only(analysis, announcement, company, body.company_id)
     from eligibility.opinion import attach_opinions
@@ -126,13 +129,14 @@ class PreviewProfile(BaseModel):
             raise ValueError("기업 규모 값이 올바르지 않습니다")
         return v
 
-    @model_validator(mode="after")
-    def _sigungu(self) -> PreviewProfile:
-        if not valid_sigungu(self.region, self.region_sigungu):
-            raise ValueError("소재지 시군구가 시도와 맞지 않습니다")
-        if not valid_sigungu(self.founder_region, self.founder_sigungu):
-            raise ValueError("대표자 주소 시군구가 시도와 맞지 않습니다")
-        return self
+    # 시군구 오류는 그 필드 이름으로 돌려준다 (웹이 칸 옆에 표시). 시도 필드가 먼저 선언돼 있어야 함
+    @field_validator("region_sigungu", "founder_sigungu")
+    @classmethod
+    def _sigungu(cls, v: str | None, info: ValidationInfo) -> str | None:
+        sido = info.data.get(SIGUNGU_COLUMNS[info.field_name])
+        if not valid_sigungu(sido, v):
+            raise ValueError("시군구가 고른 시도에 속하지 않습니다")
+        return v
 
 
 class PreviewRequest(BaseModel):
@@ -151,6 +155,19 @@ async def preview(body: PreviewRequest, _: CurrentUserDep, repo: RepoDep) -> Eli
     if any(c.reason == "qualitative" for c in result.conditions):
         result.warnings.append("opinion_after_save")
     return result
+
+
+# ---- 기업 저장 전 검사 (7-3) ----
+
+
+class ValidateResult(BaseModel):
+    ok: bool
+
+
+@router.post("/v1/companies/validate", response_model=ValidateResult)
+async def validate_company(body: PreviewProfile, _: CurrentUserDep) -> ValidateResult:
+    """웹이 Supabase에 저장하기 전에 부른다. DB check가 없는 시군구의 시도 짝도 검사 (400)."""
+    return ValidateResult(ok=True)
 
 
 # ---- 기업 입력 선택지 (7-2) ----

@@ -111,6 +111,16 @@ def valid_sigungu(sido: str | None, sgg: str | None) -> bool:
     return sgg is None or (sido is not None and sgg in SIGUNGU.get(sido, ()))
 
 
+SIGUNGU_COLUMNS = {"region_sigungu": "region", "founder_sigungu": "founder_region"}
+
+
+def drop_invalid_sigungu(company: dict) -> dict:
+    """DB에는 시군구 check가 없으므로, 시도와 맞지 않는 시군구는 판정에서 모름(None)으로 본다."""
+    get = company.get
+    bad = [c for c, s in SIGUNGU_COLUMNS.items() if not valid_sigungu(get(s), get(c))]
+    return {**company, **dict.fromkeys(bad)} if bad else company
+
+
 # 기업 규모 (DATA_MODEL 3-9 company_size). 해당하는 가장 작은 범주 하나를 저장한다.
 # 조건은 범주 목록: 중소기업 = micro·small·medium, 소상공인 = micro, 중소·중견 = + midsize
 COMPANY_SIZES: dict[str, str] = {
