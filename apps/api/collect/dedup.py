@@ -7,6 +7,8 @@ K-Startup 행의 `duplicate_of`에 기업마당 공고 id를 기록한다. 행�
 - 제목 유사도: pg_trgm과 같은 방식의 3-gram 자카드 유사도. 비교 전에 제목을 정규화한다
   (대괄호 지역 태그·괄호·연도·"공고/모집" 같은 상투어·특수문자·공백 정리).
 - 차수("1차", "2차")가 양쪽에 있는데 다르면 다른 공고로 본다.
+- 두 공고의 지역이 모두 있고(전국 아님) 겹치지 않으면 다른 공고로 본다.
+  예: 전국 사업 "청년일자리도약장려금"을 서울·충북 운영기관이 따로 올린 공고 (마감일이 같아도 다름).
 - 마감일이 없는(null) 공고는 비교하지 않는다 (마감일 일치를 확인할 수 없음).
 - 기준을 넘는 후보가 여럿이고 1·2위 점수 차가 AMBIGUOUS_GAP 미만이면 연결하지 않는다.
 - 이미 연결된 K-Startup 행은 다시 판단하지 않는다 (연결을 지우지 않음).
@@ -39,6 +41,13 @@ def normalize_title(title: str) -> str:
     t = _STOPWORDS.sub(" ", t)
     t = _NON_WORD.sub(" ", t)
     return " ".join(t.lower().split())
+
+
+def regions_conflict(a: list[str] | None, b: list[str] | None) -> bool:
+    """둘 다 지역이 있고, 어느 쪽도 전국이 아니고, 겹치지 않으면 True."""
+    if not a or not b or "전국" in a or "전국" in b:
+        return False
+    return not set(a) & set(b)
 
 
 def rounds(title: str) -> set[str]:
@@ -78,7 +87,7 @@ class DedupResult:
 
 
 def find_links(rows: list[dict[str, Any]]) -> DedupResult:
-    """rows: announcements의 id, source, title, apply_end(문자열/날짜), duplicate_of."""
+    """rows: announcements의 id, source, title, region, apply_end(문자열/날짜), duplicate_of."""
     by_end: dict[Any, list[dict[str, Any]]] = {}
     for r in rows:
         if r["source"] == "bizinfo" and r.get("apply_end"):
@@ -97,6 +106,8 @@ def find_links(rows: list[dict[str, Any]]) -> DedupResult:
         for b in by_end.get(str(k["apply_end"]), []):
             rk, rb = rounds(k["title"]), rounds(b["title"])
             if rk and rb and rk != rb:
+                continue
+            if regions_conflict(k.get("region"), b.get("region")):
                 continue
             scored.append(Candidate(k["id"], b["id"], title_similarity(k["title"], b["title"])))
         scored.sort(key=lambda c: c.score, reverse=True)

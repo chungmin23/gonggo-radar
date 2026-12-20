@@ -5,8 +5,15 @@ from collect.runner import fixture_fetchers, run_collect
 from tests.test_collect_runner import T1, T2, MemoryRepo
 
 
-def _row(id_, source, title, end, dup=None):
-    return {"id": id_, "source": source, "title": title, "apply_end": end, "duplicate_of": dup}
+def _row(id_, source, title, end, dup=None, region=None):
+    return {
+        "id": id_,
+        "source": source,
+        "title": title,
+        "apply_end": end,
+        "duplicate_of": dup,
+        "region": region,
+    }
 
 
 def test_normalize_title_drops_tags_years_and_boilerplate():
@@ -48,6 +55,20 @@ def test_different_round_not_linked():
     assert title_similarity(a, b) >= 0.75  # 정규화하면 같아 보이지만
     rows = [_row(1, "bizinfo", a, "2027-01-05"), _row(2, "kstartup", b, "2027-01-05")]
     assert find_links(rows).linked == []
+
+
+def test_same_program_different_region_not_linked():
+    """실제 수집 사례: 전국 사업을 지역 운영기관이 따로 올림. 마감일·제목이 비슷해도 지역이 다름."""
+    k = "[종로여성인력개발센터] 2026년 청년일자리도약장려금 참여기업 모집 공고"
+    b = "[충북] 2026년 청년일자리도약장려금 사업 참여기업 모집 공고"
+    assert title_similarity(k, b) >= 0.75
+    rows = [
+        _row(1, "bizinfo", b, "2026-12-31", region=["충북"]),
+        _row(2, "kstartup", k, "2026-12-31", region=["서울"]),
+    ]
+    assert find_links(rows).linked == []
+    rows[0]["region"] = ["전국"]  # 한쪽이 전국이면 지역으로 막지 않음
+    assert len(find_links(rows).linked) == 1
 
 
 def test_ambiguous_two_bizinfo_candidates_not_linked():

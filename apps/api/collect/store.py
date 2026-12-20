@@ -210,7 +210,7 @@ class SupabaseRepo:
 
     # 4단계 중복 연결 (collect/dedup.py)
     def dedup_rows(self) -> list[dict[str, Any]]:
-        return self._select_all("announcements", "id,source,title,apply_end,duplicate_of")
+        return self._select_all("announcements", "id,source,title,region,apply_end,duplicate_of")
 
     def set_duplicate_of(self, kstartup_id: int, bizinfo_id: int) -> None:
         (
