@@ -110,6 +110,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/companies/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Validate Company
+         * @description 웹이 Supabase에 저장하기 전에 부른다. DB check가 없는 시군구의 시도 짝도 검사 (400).
+         */
+        post: operations["validate_company_v1_companies_validate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/companies/options": {
         parameters: {
             query?: never;
@@ -1350,6 +1370,11 @@ export interface components {
             /** Normalized */
             normalized: string;
         };
+        /** ValidateResult */
+        ValidateResult: {
+            /** Ok */
+            ok: boolean;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -1625,6 +1650,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EligibilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    validate_company_v1_companies_validate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewProfile"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidateResult"];
                 };
             };
             /** @description Validation Error */

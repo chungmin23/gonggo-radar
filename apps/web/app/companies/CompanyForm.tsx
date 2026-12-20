@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button, Card, EmptyState, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import {
   COMPANY_KIND_LABEL,
+  CompanyFieldError,
   companyKind,
   companyOptions,
   deleteCompany,
@@ -16,6 +17,7 @@ import {
   EMPTY_COMPANY_FORM,
   parseCompanyForm,
   profileCompleteness,
+  SIZE_NOT_APPLICABLE,
   toCompanyForm,
   type CompanyForm as Form,
 } from "@/lib/companies";
@@ -79,6 +81,9 @@ export function CompanyForm({ id }: { id: number | null }) {
   if (id !== null && target === null) return shell(null, <EmptyState title="없는 기업입니다">삭제되었거나 볼 수 없는 기업입니다.</EmptyState>);
 
   const set = (key: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  // 시도를 바꾸면 그 시도에 없는 시군구는 지웁니다
+  const setSido = (sido: "region" | "founder_region", sgg: "region_sigungu" | "founder_sigungu") => (e: { target: { value: string } }) =>
+    setForm((f) => ({ ...f, [sido]: e.target.value, [sgg]: (options.sigungu[e.target.value] ?? []).includes(f[sgg]) ? f[sgg] : "" }));
 
   const save = async () => {
     const { values, errors } = parseCompanyForm(form);
@@ -93,6 +98,12 @@ export function CompanyForm({ id }: { id: number | null }) {
       toast(kind === "sample" ? "내 사본으로 저장했습니다. 샘플 원본은 그대로입니다" : "저장했습니다");
       router.push("/companies");
     } catch (e) {
+      if (e instanceof CompanyFieldError) {
+        setErrors(e.errors);
+        toast("입력 값을 확인해 주세요");
+        setBusy(false);
+        return;
+      }
       const code = (e as { code?: string }).code;
       toast(code === "23514" ? "입력 값을 확인해 주세요 (허용되지 않는 값이 있습니다)" : "저장하지 못했습니다. 잠시 후 다시 시도해 주세요");
       setBusy(false);
@@ -125,6 +136,26 @@ export function CompanyForm({ id }: { id: number | null }) {
       </select>
     </label>
   );
+
+  // 소재지·대표자 거주지 시군구: 시도를 고른 뒤 그 시도의 목록에서 고릅니다 (세종은 없음)
+  const sigungu = (sido: "region" | "founder_region", sgg: "region_sigungu" | "founder_sigungu", label: string) => {
+    const list = options.sigungu[form[sido]] ?? [];
+    const none = form[sido] !== "" && list.length === 0;
+    return (
+      <label className={s.field}>
+        <span>{label}</span>
+        <select value={form[sgg]} onChange={set(sgg)} disabled={form[sido] === "" || none} aria-invalid={!!errors[sgg]}>
+          <option value="">{form[sido] === "" ? "시도를 먼저 고르세요" : none ? "시군구 없음" : "모름"}</option>
+          {list.map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+        {errors[sgg] && <span className={s.err}>{errors[sgg]}</span>}
+      </label>
+    );
+  };
 
   const index = Math.max(0, companies?.findIndex((c) => c.id === id) ?? 0);
   const head = (
@@ -223,8 +254,22 @@ export function CompanyForm({ id }: { id: number | null }) {
         </div>
         <div className={s.form}>
           <label className={s.field}>
+            <span>기업 규모</span>
+            <select value={form.company_size} onChange={set("company_size")} aria-invalid={!!errors.company_size}>
+              <option value="">모름</option>
+              {options.company_size.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+              <option value={SIZE_NOT_APPLICABLE}>해당 없음 (예비창업자)</option>
+            </select>
+            {errors.company_size && <span className={s.err}>{errors.company_size}</span>}
+            <span className={s.hint}>해당하는 가장 작은 범주 하나를 고르세요</span>
+          </label>
+          <label className={s.field}>
             <span>소재지 (본점)</span>
-            <select value={form.region} onChange={set("region")}>
+            <select value={form.region} onChange={setSido("region", "region_sigungu")}>
               <option value="">모름</option>
               {options.region.map((r) => (
                 <option key={r} value={r}>
@@ -233,6 +278,20 @@ export function CompanyForm({ id }: { id: number | null }) {
               ))}
             </select>
           </label>
+          {sigungu("region", "region_sigungu", "소재지 시군구")}
+          <label className={s.field}>
+            <span>대표자 거주 시도</span>
+            <select value={form.founder_region} onChange={setSido("founder_region", "founder_sigungu")}>
+              <option value="">모름</option>
+              {options.region.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+            <span className={s.hint}>주민등록상 주소의 시도·시군구만 받아요</span>
+          </label>
+          {sigungu("founder_region", "founder_sigungu", "대표자 거주 시군구")}
           <label className={s.field}>
             <span>
               직전년도 매출 <em>· 원</em>
