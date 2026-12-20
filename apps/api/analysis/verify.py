@@ -509,11 +509,45 @@ def _family(rule: dict) -> str | None:
     return "stage" if f in _STAGE_FIELDS else f
 
 
+# 신청 유형별 조건 (E2E 12/20 N15): "개인 신청자는 주소 경주시" OR "팀 신청자는 팀원 50% 청년"은
+# 고를 수 있는 대안이 아니라 신청 유형마다 지켜야 하는 조건이다. OR로 두면 팀 조건이 판단 불가라
+# 주소가 안 맞아도 묶음 전체가 판단 불가로 남는다. 문구가 서로 다른 신청 유형으로 시작하면 꺼낸다.
+# "컨소시엄 구성 신청" / "1개사 단독 신청"처럼 유형 자체를 고르는 대안은 문구가 유형+조사로
+# 시작하지 않아 그대로 둔다.
+_APPLICANT_SCOPE_RE = re.compile(
+    r"^\s*[\[(<]?\s*(개인\s*사업자|개인|팀|단체|법인|컨소시엄)\s*"
+    r"(?:신청자|신청|참여자|지원자|신청\s*기업)?\s*"
+    r"(?:는|은|의\s*경우|인\s*경우|일\s*경우|[:：])"
+)
+_SCOPE_ALIASES = {"단체": "팀"}
+
+
+def _applicant_scopes(rules: list[dict]) -> list[str]:
+    """OR 묶음의 조건들이 모두 신청 유형으로 시작하고 유형이 2개 이상이면 그 유형들. 아니면 []."""
+    scopes: list[str] = []
+    for r in rules:
+        m = _APPLICANT_SCOPE_RE.match(r.get("text") or "")
+        if not m:
+            return []
+        scope = re.sub(r"\s+", "", m.group(1))
+        scopes.append(_SCOPE_ALIASES.get(scope, scope))
+    unique = list(dict.fromkeys(scopes))
+    return unique if len(unique) > 1 else []
+
+
 def _split_mixed_or(root: dict, report: VerifyReport) -> None:
     items: list[dict] = []
     for item in root.get("items") or []:
         if "rules" not in item or item.get("op") != "OR":
             items.append(item)
+            continue
+        scopes = _applicant_scopes(item["rules"])
+        if scopes:
+            items.extend(item["rules"])
+            report.downgraded.append(
+                f"그룹 {item.get('id')}: 신청 유형별 조건({'·'.join(scopes)})이 '또는'으로 묶여 "
+                "각각 따로 판정"
+            )
             continue
         families = [_family(r) for r in item["rules"]]
         mixed = None not in families and len(set(families)) > 1

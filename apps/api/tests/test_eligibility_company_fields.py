@@ -292,6 +292,46 @@ def test_split_group_is_judged_strictly():
     assert cond(judge(company, a), "r41").status == "unmet"
 
 
+# ---- 신청 유형별 조건을 OR로 묶음 (E2E 12/20 N15) ----
+
+_ADDRESS = ("founder_region", ["경북 경주시"], {"text": "개인 신청자는 주민등록상 주소지가 경주시"})
+_TEAM = ("custom", None, {"op": None, "text": "팀 신청자는 팀원 50% 이상이 청년으로 구성"})
+
+
+def test_or_of_applicant_type_conditions_is_split():
+    """실제 사례 128437 (10차): '개인은 경주 주민' OR '팀은 팀원 절반 청년'으로 뽑혀,
+    서울로 이전할 대표도 팀 조건(판단 불가) 때문에 묶음 전체가 판단 불가였다."""
+    root, report = _or_group(("r50",) + _ADDRESS, ("r51",) + _TEAM)
+    assert [x.get("rules") is None for x in root["items"]] == [True, True]
+    assert any("신청 유형별 조건(개인·팀)" in d for d in report.downgraded)
+
+    rules = [{**x, "evidence": []} for x in root["items"]]
+    moving = {
+        **A_SA,
+        "founder_region": "경기",
+        "planned_changes": [{"field": "founder_region", "value": "서울", "by": None}],
+    }
+    res = judge(moving, analysis(_add(*rules)))
+    assert cond(res, "r50").status == "unmet" and res.overall == "unmet"  # 예전엔 unknown
+
+
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ("개인 신청자는 경주시 거주", "개인은 만 39세 이하"),  # 같은 유형끼리
+        ("컨소시엄 구성 신청", "1개사 단독 신청"),  # 유형을 고르는 진짜 대안 (스마트팜 128419)
+        ("팀원 50% 이상 청년", "개인 신청자는 경주시 거주"),  # '팀원'은 유형이 아님
+    ],
+)
+def test_applicant_type_split_needs_two_different_scopes(texts):
+    root, report = _or_group(
+        ("r1", "custom", None, {"op": None, "text": texts[0]}),
+        ("r2", "custom", None, {"op": None, "text": texts[1]}),
+    )
+    assert root["items"][0]["op"] == "OR"
+    assert not any("신청 유형별" in d for d in report.downgraded)
+
+
 # ---- 협약일 기준 조건 (E2E 12/20 N9) ----
 
 
