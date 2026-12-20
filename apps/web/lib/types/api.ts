@@ -21,6 +21,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search */
+        post: operations["search_v1_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Filters */
+        get: operations["filters_v1_search_filters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/announcements/{announcement_id}/analysis": {
         parameters: {
             query?: never;
@@ -648,6 +682,18 @@ export interface components {
             /** Result */
             result: string;
         };
+        /** Duplicate */
+        Duplicate: {
+            /** Id */
+            id: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "bizinfo" | "kstartup";
+            /** Detail Url */
+            detail_url: string;
+        };
         /** EditRequest */
         EditRequest: {
             /** Text */
@@ -822,6 +868,15 @@ export interface components {
             variant?: string | null;
             duplicate_of?: components["schemas"]["SegmentRef"] | null;
         };
+        /** FilterOptions */
+        FilterOptions: {
+            /** Category Std */
+            category_std: ("자금" | "기술개발" | "창업·사업화" | "인력" | "수출·글로벌" | "판로·내수" | "경영·컨설팅·교육" | "시설·공간" | "기타")[];
+            /** Region */
+            region: ("전국" | "서울" | "부산" | "대구" | "인천" | "광주" | "대전" | "울산" | "세종" | "경기" | "강원" | "충북" | "충남" | "전북" | "전남" | "경북" | "경남" | "제주")[];
+            /** Source */
+            source: components["schemas"]["SourceOption"][];
+        };
         /** GroupResult */
         GroupResult: {
             /** Id */
@@ -843,6 +898,16 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Interpreted */
+        Interpreted: {
+            /** Query Type */
+            query_type: ("keyword" | "sentence" | "question") | null;
+            /** Keywords */
+            keywords: string[];
+            filters: components["schemas"]["SearchFilters"];
+            /** Fallback */
+            fallback: boolean;
         };
         /** JobAccepted */
         JobAccepted: {
@@ -873,6 +938,15 @@ export interface components {
             code: string;
             /** Label */
             label: string;
+        };
+        /** Match */
+        Match: {
+            /** Keyword Rank */
+            keyword_rank: number | null;
+            /** Vector Rank */
+            vector_rank: number | null;
+            /** Score */
+            score: number;
         };
         /**
          * MissingInput
@@ -998,6 +1072,16 @@ export interface components {
              * @default false
              */
             edited: boolean;
+        };
+        /** Precheck */
+        Precheck: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "check" | "no";
+            /** Reason */
+            reason: string;
         };
         /** PreferenceItem */
         PreferenceItem: {
@@ -1296,6 +1380,91 @@ export interface components {
             /** Rules */
             rules: components["schemas"]["Rule"][];
         };
+        /** SearchFilters */
+        SearchFilters: {
+            /**
+             * Open Only
+             * @default true
+             */
+            open_only: boolean;
+            /** Region */
+            region?: ("전국" | "서울" | "부산" | "대구" | "인천" | "광주" | "대전" | "울산" | "세종" | "경기" | "강원" | "충북" | "충남" | "전북" | "전남" | "경북" | "경남" | "제주")[] | null;
+            /** Category Std */
+            category_std?: ("자금" | "기술개발" | "창업·사업화" | "인력" | "수출·글로벌" | "판로·내수" | "경영·컨설팅·교육" | "시설·공간" | "기타")[] | null;
+            /** Source */
+            source?: ("bizinfo" | "kstartup")[] | null;
+        };
+        /** SearchItem */
+        SearchItem: {
+            /** Id */
+            id: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "bizinfo" | "kstartup";
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string | null;
+            /**
+             * Category Std
+             * @enum {string}
+             */
+            category_std: "자금" | "기술개발" | "창업·사업화" | "인력" | "수출·글로벌" | "판로·내수" | "경영·컨설팅·교육" | "시설·공간" | "기타";
+            /** Region */
+            region: string[] | null;
+            /** Apply End */
+            apply_end: string | null;
+            /** Apply Period Text */
+            apply_period_text: string | null;
+            /** D Day */
+            d_day: number | null;
+            /** Analysis Supported */
+            analysis_supported: boolean;
+            /** Duplicates */
+            duplicates: components["schemas"]["Duplicate"][];
+            match?: components["schemas"]["Match"] | null;
+            precheck?: components["schemas"]["Precheck"] | null;
+        };
+        /** SearchRequest */
+        SearchRequest: {
+            /**
+             * Query
+             * @default
+             */
+            query: string;
+            filters?: components["schemas"]["SearchFilters"];
+            /**
+             * Limit
+             * @default 20
+             */
+            limit: number;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset: number;
+            /** Company Id */
+            company_id?: number | null;
+        };
+        /** SearchResponse */
+        SearchResponse: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "search" | "browse";
+            interpreted: components["schemas"]["Interpreted"] | null;
+            /** Items */
+            items: components["schemas"]["SearchItem"][];
+            /** Total */
+            total: number;
+            /** Warnings */
+            warnings?: string[];
+            /** Message */
+            message?: string | null;
+        };
         /**
          * SectionDraft
          * @description 준비 화면에서 사용자가 입력·편집한 섹션 1개 (POST /v1/plans sections, FR-PLN-27).
@@ -1361,6 +1530,16 @@ export interface components {
                 number,
                 number
             ];
+        };
+        /** SourceOption */
+        SourceOption: {
+            /**
+             * Value
+             * @enum {string}
+             */
+            value: "bizinfo" | "kstartup";
+            /** Label */
+            label: string;
         };
         /** TemplateOut */
         TemplateOut: {
@@ -1526,6 +1705,59 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    search_v1_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    filters_v1_search_filters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FilterOptions"];
                 };
             };
         };

@@ -1,0 +1,71 @@
+"""공고 검색 API (API_SPEC 4-1 `POST /v1/search`, 4-2 `GET /v1/search/filters`)."""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Annotated, Any, get_args
+
+from fastapi import APIRouter, Depends
+
+from auth.deps import CurrentUserDep
+from auth.ownership import get_readable_company
+from llm.client import get_llm
+from schemas.announcement import CategoryStd
+from schemas.search import FilterOptions, Region, SearchRequest, SearchResponse, SourceOption
+from search.service import SearchRepo, SupabaseSearchRepo, run_search
+from shared.db import get_db
+from shared.settings import get_settings
+
+router = APIRouter(tags=["search"])
+
+
+def get_search_repo() -> SearchRepo:
+    return SupabaseSearchRepo(get_db())
+
+
+def get_search_llm() -> Any:
+    return get_llm()
+
+
+def get_company_loader():
+    """company_id → 기업 소재지. 남의 기업은 404 (auth/ownership.py)."""
+
+    def load(user, company_id: int) -> str | None:
+        return get_readable_company(get_db(), user, company_id, "id,region").get("region")
+
+    return load
+
+
+@router.post("/v1/search", response_model=SearchResponse, response_model_exclude_none=False)
+async def search(
+    req: SearchRequest,
+    user: CurrentUserDep,
+    repo: Annotated[SearchRepo, Depends(get_search_repo)],
+    llm: Annotated[Any, Depends(get_search_llm)],
+    load_company: Annotated[Any, Depends(get_company_loader)],
+) -> SearchResponse:
+    s = get_settings()
+    company_region = None
+    if req.company_id is not None:
+        company_region = await asyncio.to_thread(load_company, user, req.company_id)
+    return await run_search(
+        repo,
+        llm,
+        req,
+        small_model=s.LLM_SMALL,
+        embedding_model=s.EMBEDDING_MODEL,
+        company_region=company_region,
+        with_precheck=req.company_id is not None,
+    )
+
+
+@router.get("/v1/search/filters", response_model=FilterOptions)
+async def filters(_: CurrentUserDep) -> FilterOptions:
+    return FilterOptions(
+        category_std=list(get_args(CategoryStd)),
+        region=list(get_args(Region)),
+        source=[
+            SourceOption(value="bizinfo", label="기업마당"),
+            SourceOption(value="kstartup", label="K-Startup"),
+        ],
+    )

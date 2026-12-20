@@ -284,13 +284,13 @@
 | US-USR-03 | FR-USR-02 | NFR-USR-07 | TC-USR-02 | 미구현 |
 | US-USR-04 | FR-USR-06 | — | TC-USR-08 | 미구현 |
 | US-USR-05 | FR-USR-05 | NFR-USR-05, NFR-USR-06 | TC-USR-07, TC-USR-09 | 미구현 |
-| US-SRC-01 | FR-SRC-03, FR-SRC-05, FR-SRC-06, FR-SRC-07 | NFR-SRC-01, NFR-SRC-03 | TC-SRC-01, TC-SRC-02, TC-SRC-03 | 미구현 |
-| US-SRC-02 | FR-SRC-01, FR-SRC-04 | — | TC-SRC-04, TC-SRC-05 | 미구현 |
-| US-SRC-03 | FR-SRC-02 | NFR-SRC-02 | TC-SRC-06 | 미구현 |
-| US-SRC-04 | FR-SRC-03, FR-SRC-08 | — | TC-SRC-01, TC-SRC-07 | 미구현 |
-| US-SRC-05 | FR-SRC-07 | — | TC-SRC-10 | 미구현 |
-| — | — | NFR-SRC-04 | TC-SRC-08 | 미구현 |
-| — | FR-SRC-09 | — | TC-SRC-11 | 미구현 |
+| US-SRC-01 | FR-SRC-03, FR-SRC-05, FR-SRC-06, FR-SRC-07 | NFR-SRC-01, NFR-SRC-03 | TC-SRC-01, TC-SRC-02, TC-SRC-03 | 구현 (API) |
+| US-SRC-02 | FR-SRC-01, FR-SRC-04 | — | TC-SRC-04, TC-SRC-05 | 구현 (API) |
+| US-SRC-03 | FR-SRC-02 | NFR-SRC-02 | TC-SRC-06 | 구현 (API) |
+| US-SRC-04 | FR-SRC-03, FR-SRC-08 | — | TC-SRC-01, TC-SRC-07 | 구현 (API) |
+| US-SRC-05 | FR-SRC-07 | — | TC-SRC-10 | 구현 (API) |
+| — | — | NFR-SRC-04 | TC-SRC-08 | 구현 (API) |
+| — | FR-SRC-09 | — | TC-SRC-11 | 구현 (API, search/service.py) |
 | US-ANA-01 | FR-ANA-03~07, FR-ANA-13, FR-ANA-14 | NFR-ANA-01 | TC-ANA-02, TC-ANA-03, TC-ANA-04 | 미구현 |
 | US-ANA-02 | FR-ANA-08, FR-ANA-09 | NFR-ANA-02, NFR-ANA-07 | TC-ANA-05 | 미구현 |
 | US-ANA-03 | FR-ANA-02, FR-ANA-11, FR-ANA-16, FR-ANA-17 | — | TC-ANA-06, TC-ANA-07, TC-ANA-11 | 미구현 |
