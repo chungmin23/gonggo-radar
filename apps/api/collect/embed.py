@@ -2,10 +2,10 @@
 
 - 대상: 이 모델의 벡터 행이 없거나, 행의 `source_hash`가 공고의 `content_hash`와 다른 공고.
   (DATA_MODEL 3-2-1: `source_hash` = 벡터를 만들 때의 `content_hash`.)
-- 임베딩 글: content_hash에 들어가는 칸만 쓴다 (제목·주관 기관·소관부처·분야·지역·지원 대상·요약).
-  그래서 "글이 바뀌면 다시 임베딩"과 "content_hash가 바뀌면 다시 임베딩"이 같은 뜻이 된다.
-  공통 분야(category_std)는 매핑표가 바뀌어도 임베딩이 다시 돌지 않게 넣지 않는다
-  (DATA_MODEL 부록 A).
+- 임베딩 글: API_SPEC 10-3대로 `[제목] [분야] [대상] [요약] [해시태그]` (분야는 출처 원래 값,
+  해시태그는 기업마당 원본 `hashtags`. K-Startup은 없음).
+  다시 만드는 기준은 명세대로 content_hash다. 해시태그는 content_hash에 없어서
+  해시태그만 바뀐 공고는 다시 임베딩하지 않는다 (나머지 칸이 바뀌면 함께 갱신됨).
 - 너무 긴 글은 앞 MAX_CHARS 글자만 (모델 입력 상한 8,191토큰보다 넉넉히 작게).
 - 배치당 최대 100건 (TRD 7장). 배치가 실패하면 1번 다시 시도하고, 그래도 실패하면 한 건씩 보내
   실패한 공고만 건너뛴다. 건너뛴 공고는 벡터가 없어서 다음 수집 때 자동으로 다시 대상이 된다
@@ -34,14 +34,12 @@ class EmbedRepo(Protocol):
 
 
 def embed_text(a: dict[str, Any]) -> str:
-    org = " / ".join(x for x in (a.get("organization"), a.get("ministry")) if x)
     parts = [
         a.get("title"),
-        f"기관: {org}" if org else None,
         f"분야: {a['category']}" if a.get("category") else None,
-        f"지역: {', '.join(a['region'])}" if a.get("region") else None,
         f"대상: {a['target']}" if a.get("target") else None,
         a.get("summary"),
+        f"해시태그: {a['hashtags']}" if a.get("hashtags") else None,
     ]
     return "\n".join(p.strip() for p in parts if p and p.strip())[:MAX_CHARS]
 

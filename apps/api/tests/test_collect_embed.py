@@ -32,21 +32,20 @@ def _run(repo, embedder, fetchers=None, now=T1):
     )
 
 
-def test_embed_text_uses_hashed_fields_and_is_capped():
+def test_embed_text_follows_api_spec_and_is_capped():
     a = {
         "title": "제목",
         "organization": "기관",
-        "ministry": "부처",
         "category": "창업",
         "region": ["경북"],
         "target": "청년",
-        "summary": "요약 " * 5000,
-        "category_std": "창업·사업화",  # 해시에 없는 칸은 넣지 않음
+        "summary": "요약",
+        "hashtags": "창업,경북",
+        "category_std": "창업·사업화",
     }
-    text = embed_text(a)
-    assert text.startswith("제목\n기관: 기관 / 부처\n분야: 창업\n지역: 경북\n대상: 청년\n요약")
-    assert "창업·사업화" not in text
-    assert len(text) == MAX_CHARS
+    # API_SPEC 10-3: [제목] [분야] [대상] [요약] [해시태그]
+    assert embed_text(a) == "제목\n분야: 창업\n대상: 청년\n요약\n해시태그: 창업,경북"
+    assert len(embed_text(a | {"summary": "요약 " * 5000})) == MAX_CHARS
 
 
 def test_first_run_embeds_all_second_run_calls_nothing():

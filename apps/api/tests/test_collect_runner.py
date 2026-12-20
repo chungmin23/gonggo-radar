@@ -66,7 +66,7 @@ class MemoryRepo:
         self.anns[kstartup_id]["duplicate_of"] = bizinfo_id
 
     def embed_rows(self):
-        return [{"id": i, **a} for i, a in self.anns.items()]
+        return [{"id": i, "hashtags": a["raw"].get("hashtags"), **a} for i, a in self.anns.items()]
 
     def embedding_hashes(self, model):
         return {aid: e["source_hash"] for (aid, m), e in self.embeddings.items() if m == model}

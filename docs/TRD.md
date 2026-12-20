@@ -346,7 +346,7 @@ Browser
 5. embed: 대상 조회 → 배치로 생성 → announcement_embeddings UPSERT (embedding, source_hash)
         대상 = announcements LEFT JOIN announcement_embeddings (model = EMBEDDING_MODEL)
                WHERE 행 없음 OR source_hash <> content_hash
-        임베딩 글 = 제목, 기관(주관·소관부처), 분야(출처 원래 값), 지역, 지원 대상, 요약 (content_hash에 들어가는 칸만), 앞 4,000자
+        임베딩 글 = API_SPEC 10-3 [제목] [분야] [대상] [요약] [해시태그], 앞 4,000자
         배치 100건, 배치 실패 시 1회 재시도 후 한 건씩 → 실패한 공고만 건너뜀 (다음 실행에서 다시 대상)
 6. cleanup: auth/cleanup.py 호출 (미사용 익명 계정 삭제). MVP에서는 건너뜀 → anon_users_deleted = 0
 7. collect_runs UPDATE (finished_at, status, source_counts, embedded, error)

@@ -226,7 +226,7 @@ class SupabaseRepo:
     def embed_rows(self) -> list[dict[str, Any]]:
         return self._select_all(
             "announcements",
-            "id,content_hash,title,organization,ministry,category,region,target,summary",
+            "id,content_hash,title,category,target,summary,hashtags:raw->>hashtags",
         )
 
     def embedding_hashes(self, model: str) -> dict[int, str]:
