@@ -354,8 +354,28 @@ def _check_custom_key(rule: dict) -> None:
         raise _Invalid(f"정해진 키 형식 {key}")
 
 
+# ---- 대표자 칸에 다른 사람 조건 (E2E 12/20 N14) ----
+# "기숙사 이용근로자 만 19~39세"가 founder_age로 추출돼 대표자가 52세인 기업이 극복 불가가 됐다.
+# 대표자 칸(founder_*)인데 문구에 근로자·직원 등이 있으면, 또는 근거 원문에만 있고 문구에
+# 대표자가 없으면 코드로 비교하지 않고 직접 확인 조건으로 내린다.
+
+_FOUNDER_FIELDS = {"founder_age", "founder_region"}
+_OTHER_PERSON_RE = re.compile(r"근로자|직원|종업원|재직자|채용|피고용|인턴|연수생|팀원|구성원")
+
+
+def _check_founder_subject(rule: dict) -> None:
+    text = rule.get("text") or ""
+    quotes = [ev.get("quote") or "" for ev in rule.get("evidence") or []]
+    if _OTHER_PERSON_RE.search(text) or (
+        "대표" not in text and any(_OTHER_PERSON_RE.search(q) for q in quotes)
+    ):
+        raise _Invalid("대표자가 아닌 사람(근로자·직원 등)의 조건")
+
+
 def _validate(rule: dict) -> None:
     f = rule["field"]
+    if f in _FOUNDER_FIELDS:
+        _check_founder_subject(rule)
     if f in _NUMERIC_UNITS:
         _check_numeric(rule)
     elif f in ("region", "founder_region"):

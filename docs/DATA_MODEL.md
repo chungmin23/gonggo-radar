@@ -671,7 +671,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ]
 ```
 - `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값, 또는 근거 없이 `found`로 온 값 (FR-ANA-08)
-- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것), 서로 다른 필수 조건이 섞인 OR 묶음을 풀거나 확인 경고를 단 경우, 또는 협약일 기준 조건을 보완 가능으로 바꾼 경우 (FR-ELG-09)
+- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것), 대표자 칸에 들어간 다른 사람(근로자 등) 조건, 서로 다른 필수 조건이 섞인 OR 묶음을 풀거나 확인 경고를 단 경우, 또는 협약일 기준 조건을 보완 가능으로 바꾼 경우 (FR-ELG-09)
 - `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
 - `exclusions_missing`: 원문에 "지원 제외·신청 불가·참여 제한" 같은 표현이 있는데 제외 조건이 0개라 1회 다시 뽑았지만 여전히 0개 (처음 결과를 둠)
 
@@ -720,6 +720,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 - 중첩은 `root` 아래 1단계까지 (`items` 안의 `{id, op, rules}`). 그룹 `id`(예: `g1`)는 판정 응답(API_SPEC 8-1)의 `groups[].id`·`conditions[].group`과 연결됩니다.
 - OR 그룹은 "하나만 맞으면 되는 대안"만: 같은 필드끼리, 창업 단계(`is_pre_founder`·`business_age_years`·`business_status`)끼리, 또는 키 없는 `custom`이 섞인 경우. 서로 다른 필수 조건(예: `founder_age` OR `founder_region`)이 섞이면 정규화에서 각각 최상위로 꺼냅니다(`rule_normalized`). 창업 단계와 다른 필드가 섞이면 그대로 두고 경고만 남깁니다. "(개인: A 그리고 B) 또는 (팀: C 그리고 D)" 같은 2단계는 지금 형식으로 표현할 수 없어 Schema v1 합의 때 정합니다 (E2E 12/20 N6).
 - 협약일 기준 조건: 바꿀 수 있는 필드(`region`·`founder_region`·`business_status`)인데 근거·문구에 협약일 기준 표현("협약일 기준", "협약 체결 전까지" 등)이 있거나 공고의 `reference_date.type`이 `agreement_date`이면, LLM이 `remediable=false`로 내도 정규화에서 `remediable=true`, `remediation.deadline_type=before_agreement`로 바꿉니다(`rule_normalized`). 나이·업력처럼 바꿀 수 없는 조건은 그대로 둡니다 (E2E 12/20 N9).
+- 대표자 칸에 다른 사람 조건: `founder_age`·`founder_region`인데 `text`에 근로자·직원·종업원·재직자·채용·인턴·팀원 등이 있거나, 근거 `quote`에만 있고 `text`에 "대표"가 없으면 정규화에서 `custom`으로 내립니다(`rule_normalized`). 예: "기숙사 이용근로자 만 19~39세"가 `founder_age`로 추출된 경우 (E2E 12/20 N14).
 - 기창업자 대상 조건: `text`가 "기창업자는 …", "기창업자가 …", "기존 사업자는 …", "기창업자의 경우 …"처럼 기창업자로 대상을 한정하면(LLM이 문구에서 대상을 빼도 근거 `quote`가 그렇게 시작하면 같음. 단 인용에 "예비창업자"도 있으면 아님), 판정에서 예비창업자(`is_pre_founder = true`)에게는 충족(해당 없음, `company_value` "예비창업자 (기창업자 대상 조건 아님)")으로 둡니다. 질문·정성 의견을 만들지 않습니다. "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 해당하지 않습니다 (E2E 12/20 N11·N11-b).
 
 ### 6-8. `company_profiles.extra_fields`·`planned_changes`

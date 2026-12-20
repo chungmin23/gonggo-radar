@@ -483,3 +483,60 @@ def test_evidence_with_bullet_marks(quote):
 def test_evidence_not_existing_only(quote):
     r = _r("r67", "custom", None, None, text="사업자 상태 확인", evidence=_ev_quote(quote))
     assert cond(judge(A_SA, analysis(_add(r))), "r67").status == "unknown"
+
+
+# ---- 대표자 칸에 다른 사람 조건 (E2E 12/20 N14) ----
+
+
+def _age_rule(rid, text, quote):
+    return _rule(rid, text, quote, field="founder_age", op="between", value=[19, 39], unit="year")
+
+
+def test_worker_age_on_founder_field_is_downgraded():
+    """N14: 7차 E2E 대구 동구.
+
+    근로자 나이가 founder_age로 추출돼 52세 대표 기업이 극복 불가였다.
+    """
+    r = _age_rule(
+        "r70", "기숙사 이용근로자 만 19세 이상 39세 이하", "청년기준 : 19세 이상 ~ 39세 이하"
+    )
+    rules, report = _normalized(r)
+    assert rules["r70"]["field"] == "custom" and rules["r70"]["value"] is None
+    assert any("대표자가 아닌 사람" in d for d in report.downgraded)
+    # 판정까지: 52세 대표 → 극복 불가가 아니라 판단 불가 + 질문
+    a = analysis(_add({**rules["r70"], "evidence": []}))
+    c = cond(judge(B_SA, a), "r70")
+    assert c.status == "unknown" and c.question is not None
+
+
+@pytest.mark.parametrize(
+    ("text", "quote"),
+    [
+        (
+            "만 19~39세 청년",
+            "신규 채용 근로자는 만 19세 이상 39세 이하",
+        ),  # 근거에만 있고 문구에 대표자 없음
+        ("직원 전원 39세 이하", "직원 전원 39세 이하"),
+        ("팀원 전원 만 39세 이하", "팀원 전원 만 39세 이하"),
+    ],
+)
+def test_other_person_wordings_are_downgraded(text, quote):
+    rules, _ = _normalized(_age_rule("r71", text, quote))
+    assert rules["r71"]["field"] == "custom"
+
+
+def test_founder_wordings_are_kept():
+    """대표자 문구면 근거에 근로자가 함께 나와도 그대로 둔다 (경주 나이·주소 조건)."""
+    age = _age_rule("r72", "대표자 만 19~39세", "대표자 및 근로자 모두 19세 이상 39세 이하")
+    addr = _rule(
+        "r73",
+        "대표자 주민등록상 주소지가 경주시",
+        "주민등록상 주소지가 경주시",
+        field="founder_region",
+        op="in",
+        value=["경북 경주시"],
+    )
+    rules, report = _normalized(age, addr)
+    assert rules["r72"]["field"] == "founder_age" and rules["r72"]["value"] == [19, 39]
+    assert rules["r73"]["field"] == "founder_region"
+    assert not any("대표자가 아닌 사람" in d for d in report.downgraded)
