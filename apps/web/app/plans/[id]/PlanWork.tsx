@@ -201,10 +201,10 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
           ) : (
             <p>공식 배점 없음</p>
           )}
-          <p className="note">공고 평가표 배점 기준 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
+          <p className="note">공고 평가표 배점으로 매긴 예상치 · 실제 심사 결과와 다를 수 있습니다 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
         </Card>
         <Card aria-labelledby="h-rubric">
-          <h2 id="h-rubric">공통 품질 루브릭</h2>
+          <h2 id="h-rubric">글 품질 점수 (공통 루브릭)</h2>
           {rubric.before == null ? (
             <p>아직 평가 전</p>
           ) : (
@@ -213,7 +213,10 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
               {rubric.after != null && rubric.after > rubric.before && <span className={s.plus}>+{Math.round((rubric.after - rubric.before) * 10) / 10}</span>}
             </div>
           )}
-          <p className="note">지금 버전 → AI 개선본을 쓰면 · 100점 기준 섹션 평균 · 공식 점수와 합산하지 않습니다</p>
+          <p className="note">
+            완전성·구체성·근거성 등 글의 완성도입니다. 심사 점수나 선정 가능성이 아닙니다 · 지금 버전 → AI 개선본을 쓰면 · 100점 기준 섹션
+            평균 · 공식 점수와 합산하지 않습니다
+          </p>
         </Card>
       </div>
 
