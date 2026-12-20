@@ -29,7 +29,7 @@
 - [x] 수집 정규화·매핑 오프라인 테스트 (TC-COL-01·02) — `collect/normalize.py`, `collect/mapping.py`
 - [x] 수집 저장·실행 오프라인 (TC-COL-03·04) — `collect/store.py`, `collect/runner.py` (fixtures로 실행)
 - [x] 실제 API 페이지 순회(`collect/sources/`), 실제 API `--max-pages 1`·전체 실행 (12/19, C 진행: 1,166건 167초)
-- [ ] 중복 연결·임베딩
+- [x] 중복 연결·임베딩 (12/20) — `collect/dedup.py`, `collect/embed.py`, 수집 실행 마지막 단계. 실제 전체 수집: 연결 4쌍, 임베딩 1,163건 35초 약 44만 토큰 $0.009, 재실행 임베딩 0건
 - [ ] 검색 API (질문 해석·임베딩 동시 실행, RRF, 목록)
 - [ ] 사전 확인 (지역 비교)
 - [ ] 검색 화면과 상태(0건·오류)

@@ -320,6 +320,7 @@ erDiagram
 | `embedding` | vector(1536) | ❌ | 수집 | `text-embedding-3-small`의 1536차원. 차원이 다른 모델로 바꾸면 8장 규칙대로 새 컬럼·테이블 |
 | `source_hash` | text | ❌ | 수집 | 벡터를 만들 때의 `announcements.content_hash`. 다르면 다시 만듦 |
 | `created_at` | timestamptz | ❌ | 수집 | |
+- 임베딩 글은 `content_hash`에 들어가는 칸(제목·기관·소관부처·분야·지역·지원 대상·요약)만으로 만듭니다 (TRD 4-1 5단계). 그래서 `source_hash`를 `content_hash`와 비교하면 글이 바뀐 공고만 다시 만들어집니다. `category_std`는 넣지 않습니다 (매핑표가 바뀌어도 다시 만들지 않게).
 - `announcements`와 분리한 이유: 공고 조회에 벡터(1건당 약 6KB)가 딸려 오지 않게, 모델 교체 중에도 기존 벡터로 검색을 유지하게, 벡터를 웹에 노출하지 않게.
 - 모델을 바꾸는 동안(P1)에는 공고 1건에 모델별 행이 2개 있을 수 있습니다. 검색은 `EMBEDDING_MODEL`의 행만 쓰고, 교체 기간에는 P1의 `SEARCH_EMBEDDING_MODEL`로 이전 모델을 유지합니다.
 
