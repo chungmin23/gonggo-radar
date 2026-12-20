@@ -340,9 +340,14 @@ Browser
         hash 같음 → last_seen_at, 첨부 source_url만 UPDATE
         hash 다름 → 필드·content_hash UPDATE, 첨부 재동기화
 4. dedup: 마감일 같은 기업마당 공고 중 제목 유사도 ≥ 0.75 → kstartup.duplicate_of
+        제목 정규화(대괄호·괄호·연도·차수·"공고/모집" 등 상투어·특수문자 제거) 후 pg_trgm 방식 3-gram 유사도
+        연결 안 함: 차수 다름 / 두 지역이 모두 있고 전국 아니며 겹치지 않음 / 후보 여럿 점수 차 < 0.05 / 마감일 null
+        이미 duplicate_of가 있는 행은 다시 판단하지 않음 (멱등, 사람이 고친 연결 유지)
 5. embed: 대상 조회 → 배치로 생성 → announcement_embeddings UPSERT (embedding, source_hash)
         대상 = announcements LEFT JOIN announcement_embeddings (model = EMBEDDING_MODEL)
                WHERE 행 없음 OR source_hash <> content_hash
+        임베딩 글 = API_SPEC 10-3 [제목] [분야] [대상] [요약] [해시태그], 앞 4,000자
+        배치 100건, 배치 실패 시 1회 재시도 후 한 건씩 → 실패한 공고만 건너뜀 (다음 실행에서 다시 대상)
 6. cleanup: auth/cleanup.py 호출 (미사용 익명 계정 삭제). MVP에서는 건너뜀 → anon_users_deleted = 0
 7. collect_runs UPDATE (finished_at, status, source_counts, embedded, error)
 ```

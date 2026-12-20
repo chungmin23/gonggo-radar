@@ -22,7 +22,7 @@
 | FR-COL-01 | 기업마당·K-Startup API에서 공고를 매일 수집한다. K-Startup은 모집 중인 공고만, `matchCount` 기준으로 페이지를 처리한다 | P0 | F-COL-01 |
 | FR-COL-02 | 두 출처를 `announcements` 표준 구조로 정규화한다. 날짜 파싱 실패 시 null + 원문(`apply_period_text`) 보존, HTML 태그·엔티티 정리 | P0 | F-COL-02 |
 | FR-COL-03 | 기업마당 첨부(`@`로 연결된 이름·URL)를 `announcement_files`에 파일당 1행으로 저장하고, 실행마다 다운로드 URL을 갱신한다 | P0 | F-COL-03 |
-| FR-COL-04 | 제목 유사도 ≥ 0.75 **그리고** 마감일 일치 시 K-Startup 공고에 `duplicate_of`를 기록한다. 행은 삭제하지 않는다 | P1 | F-COL-04 |
+| FR-COL-04 | 제목 유사도 ≥ 0.75 **그리고** 마감일 일치 시 K-Startup 공고에 `duplicate_of`를 기록한다. 행은 삭제하지 않는다. 애매하면 연결하지 않는다: 차수가 다름, 두 지역이 모두 있고(전국 아님) 겹치지 않음, 기준을 넘는 후보가 여럿이고 점수가 비슷함(차 0.05 미만), 마감일 없음. 이미 있는 연결은 바꾸지 않는다 | P1 | F-COL-04 |
 | FR-COL-05 | 주요 필드 + 첨부 이름 목록으로 `content_hash`를 계산해 변경을 감지한다. 분석 결과의 `analyzed_hash`와 다르면 "오래된 분석"이다 | P1 | F-COL-05 |
 | FR-COL-06 | 소관부처, 신청 방법, 문의처, 지역을 `announcements` 컬럼으로 저장한다 | P0 | F-COL-06 |
 | FR-COL-07 | 수집 실행마다 `collect_runs`에 시각, 출처별 건수, 오류를 기록한다 | P1 | F-COL-07 |
@@ -269,13 +269,13 @@
 | US | FR | NFR | TC | 상태 |
 |---|---|---|---|---|
 | US-COL-01 | FR-COL-01, FR-COL-02, FR-COL-08 | NFR-COL-01, NFR-COL-04 | TC-COL-01, TC-COL-03, TC-COL-04 | 구현 중 |
-| US-COL-02 | FR-COL-04 | — | TC-COL-05, TC-COL-06 | 미구현 |
+| US-COL-02 | FR-COL-04 | — | TC-COL-05, TC-COL-06 | 구현 (수집. 검색 묶기는 FR-SRC-07) |
 | US-COL-03 | FR-COL-02, FR-COL-06 | NFR-COL-09 | TC-COL-01 | 구현 중 |
 | US-COL-04 | FR-COL-07 | NFR-COL-02, NFR-COL-03, NFR-COL-05, NFR-COL-10 | TC-COL-07, TC-COL-08, TC-COL-12 | 미구현 |
 | US-COL-01 | FR-COL-10, FR-COL-11 | — | TC-COL-11 | 미구현 |
 | — | FR-COL-03 | — | TC-COL-02 | 구현 중 |
 | — | FR-COL-05 | — | TC-COL-04 | 구현 중 |
-| — | FR-COL-08 | NFR-COL-08 | TC-COL-04, TC-COL-13 | 미구현 |
+| — | FR-COL-08 | NFR-COL-08 | TC-COL-04, TC-COL-13 | 구현 |
 | — | FR-COL-09 | — | TC-COL-10 | 미구현 |
 | — | — | NFR-COL-06, NFR-COL-07 | TC-COL-09 | 미구현 |
 | US-USR-01 | FR-USR-01 | NFR-USR-01 | TC-USR-01 | 미구현 |
