@@ -239,6 +239,7 @@ apps/api (FastAPI)                   ▼
    ├─ plans/facts.py         허용 사실 집합 만들기, 숫자 추출·단위 정규화
    ├─ plans/code_check.py    필수 조건 검증 (누락·분량·예산 합계·블라인드·없는 숫자)
    ├─ plans/evaluate.py      공식 기준·루브릭 평가 (LLM_EVAL, temperature 0, 캐시), 인용 확인
+                             (temperature를 거절하는 모델이면 llm/client.py가 빼고 1회 다시 요청)
    ├─ plans/scoring.py       등급 → 배점 환산 (코드)
    ├─ plans/rubric/          루브릭 기준 문장 + 고정 예시 18개
    ├─ plans/templates/       분야별 기본 양식 7종 섹션 정의 (Pydantic)
@@ -306,7 +307,7 @@ Browser
 | 워크플로 | LangGraph | 확정 필요 | 계획서 생성·평가·개선 루프 | 반복·분기가 있는 유일한 워크플로 |
 | 문서 내보내기 | python-docx | 확정 필요 | 계획서 DOCX 생성 | 순수 Python, 한글 프로그램·Word에서 열림. HWPX 채우기는 P2 |
 | 생성 LLM | OpenAI (`LLM_MAIN`) | `gpt-6-luna` | 섹션 생성·개선 | |
-| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 | `gpt-6-sol` | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
+| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 (추론형 등 지원하지 않는 모델은 기본값, 재현성은 평가 캐시) | `gpt-6-sol` | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
 |  |  |  |  |  |
 
 ---
@@ -639,7 +640,7 @@ generate    섹션별 LLM_MAIN (계획서 목차 + 지침·분량·블라인드 
             목차: 섹션을 따로 쓰므로 전체 섹션 제목·지침과 지금 위치를 주고, 고객·문제·해결책·숫자를 섹션끼리 같게 쓰게 함
             → plan_section_versions (source = generated, version 1, adopted = true)
 code_check  섹션별: 누락 / 분량 / 예산 합계 = 총액 / 블라인드(기업명·대표자명 노출) / unknown_number
-evaluate    섹션별 LLM_EVAL, temperature 0, 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
+evaluate    섹션별 LLM_EVAL, temperature 0(모델이 거절하면 기본값), 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
             ② 공식 기준 (배점 있을 때) ③ 루브릭 6항목 → 등급 0~5 + 인용 + reason + suggestion + needs_info
             인용이 섹션 텍스트에 없으면 그 항목 무효 → 1회 재평가
             eval_cache_key 같은 평가가 있으면 재사용

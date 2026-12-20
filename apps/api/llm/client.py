@@ -15,7 +15,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Literal
 from uuid import UUID
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, BadRequestError
 from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
@@ -107,6 +107,25 @@ class LLMClient:
             )
         self._openai = openai_client
         self._recorder = recorder or supabase_recorder
+        # temperature를 받지 않는 모델(추론형 등). 한 번 거절당하면 다음부터 빼고 요청한다
+        self._no_temperature: set[str] = set()
+
+    async def _parse(self, model: str, **kwargs: Any) -> Any:
+        """temperature를 거절하는 모델이면 temperature를 빼고 1회 다시 요청 (NFR-PLN-04).
+
+        재현성은 평가 캐시(eval_cache_key)가 지킨다. 다른 400은 그대로 실패로 둔다.
+        """
+        if model in self._no_temperature:
+            kwargs.pop("temperature", None)
+        try:
+            return await self._openai.chat.completions.parse(model=model, **kwargs)
+        except BadRequestError as e:
+            if "temperature" not in kwargs or not _temperature_unsupported(e):
+                raise
+            logger.warning("temperature 미지원 모델: %s → 기본값으로 다시 요청", model)
+            self._no_temperature.add(model)
+            kwargs.pop("temperature")
+            return await self._openai.chat.completions.parse(model=model, **kwargs)
 
     async def chat_structured[T: BaseModel](
         self,
@@ -123,8 +142,8 @@ class LLMClient:
         started = time.perf_counter()
         in_tok = out_tok = 0
         try:
-            resp = await self._openai.chat.completions.parse(
-                model=model, messages=messages, response_format=response_model, **kwargs
+            resp = await self._parse(
+                model, messages=messages, response_format=response_model, **kwargs
             )
             in_tok, out_tok = _usage(resp)
             message = resp.choices[0].message
@@ -191,6 +210,11 @@ class LLMClient:
 
 class LLMError(Exception):
     pass
+
+
+def _temperature_unsupported(e: BadRequestError) -> bool:
+    """'temperature does not support 0 … Only the default (1) value is supported' 같은 400."""
+    return getattr(e, "param", None) == "temperature" or "'temperature'" in str(e)
 
 
 def _usage(resp: Any) -> tuple[int, int]:

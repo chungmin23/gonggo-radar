@@ -4,6 +4,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from uuid import uuid4
 
+import httpx
+import openai
 import pytest
 from pydantic import BaseModel
 
@@ -102,3 +104,91 @@ async def test_recorder_failure_does_not_break_call():
 
 def test_unknown_model_cost_is_zero():
     assert estimate_cost("unknown-model", 1000, 1000) == Decimal("0")
+
+
+# ---- temperature를 지원하지 않는 모델 (NFR-PLN-04) ----
+
+TEMP_MSG = (
+    "Unsupported value: 'temperature' does not support 0 with this model. "
+    "Only the default (1) value is supported."
+)
+
+
+def _bad_request(message: str, param: str | None) -> openai.BadRequestError:
+    response = httpx.Response(400, request=httpx.Request("POST", "https://api.openai.com/v1/chat"))
+    body = {
+        "message": message,
+        "type": "invalid_request_error",
+        "param": param,
+        "code": "unsupported_value",
+    }
+    return openai.BadRequestError(f"Error code: 400 - {body}", response=response, body=body)
+
+
+class NoTemperature:
+    """temperature를 주면 400을 내는 추론형 모델 흉내."""
+
+    def __init__(self, error: openai.BadRequestError | None = None):
+        self.calls: list[dict] = []
+        self.error = error or _bad_request(TEMP_MSG, "temperature")
+
+    async def parse(self, **kwargs):
+        self.calls.append(kwargs)
+        if "temperature" in kwargs:
+            raise self.error
+        return await FakeCompletions().parse(**kwargs)
+
+
+async def _ask(client: LLMClient, model: str = "gpt-6-sol"):
+    return await client.chat_structured(
+        purpose="plan_evaluate",
+        model=model,
+        messages=[{"role": "user", "content": "평가"}],
+        response_model=Keywords,
+        temperature=0,
+    )
+
+
+async def test_retries_without_temperature_when_model_rejects_it():
+    completions = NoTemperature()
+    records: list[LLMCallRecord] = []
+    client = LLMClient(
+        openai_client=SimpleNamespace(chat=SimpleNamespace(completions=completions)),
+        recorder=records.append,
+    )
+    out = await _ask(client)
+    assert out.keywords == ["창업", "서울"]
+    assert [("temperature" in c) for c in completions.calls] == [True, False]
+    assert [r.status for r in records] == ["ok"]  # 다시 요청해 성공한 호출 1건으로 기록
+
+    await _ask(client)  # 두 번째부터는 처음부터 temperature를 빼고 요청
+    assert [("temperature" in c) for c in completions.calls] == [True, False, False]
+
+
+async def test_other_bad_request_is_not_retried():
+    error = _bad_request("Invalid schema for response_format", "response_format")
+    completions = NoTemperature(error)
+    records: list[LLMCallRecord] = []
+    client = LLMClient(
+        openai_client=SimpleNamespace(chat=SimpleNamespace(completions=completions)),
+        recorder=records.append,
+    )
+    with pytest.raises(openai.BadRequestError):
+        await _ask(client)
+    assert len(completions.calls) == 1 and [r.status for r in records] == ["error"]
+
+
+async def test_models_supporting_temperature_keep_it():
+    seen: list[dict] = []
+
+    class Spy(FakeCompletions):
+        async def parse(self, **kwargs):
+            seen.append(kwargs)
+            return await super().parse(**kwargs)
+
+    client = LLMClient(
+        openai_client=SimpleNamespace(chat=SimpleNamespace(completions=Spy())),
+        recorder=lambda _r: None,
+    )
+    await _ask(client, model="gpt-6-luna")
+    assert seen[0]["temperature"] == 0
