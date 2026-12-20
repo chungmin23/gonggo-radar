@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bodyBlocks, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { PLAN_INFO_EXAMPLES, bodyBlocks, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -80,6 +80,14 @@ describe("bodyBlocks", () => {
   });
   it("사업비 섹션은 본문 표를 뺌", () => {
     expect(bodyBlocks(text, { keepTables: false }).map((b) => b.kind)).toEqual(["para", "para"]);
+  });
+});
+
+describe("PLAN_INFO_EXAMPLES (FR-PLN-19)", () => {
+  it("글로 답하는 표준 키에는 숫자·근거가 들어간 예시가 있음", () => {
+    for (const key of ["item_name", "item_summary", "target_customer", "problem", "solution", "business_model", "founder_career", "team"]) {
+      expect(PLAN_INFO_EXAMPLES[key], key).toMatch(/^예: /);
+    }
   });
 });
 

@@ -243,3 +243,18 @@ export const PLAN_INFO_LABELS: Record<string, string> = {
   budget_total: "총 사업비",
   budget: "사업비 항목별 금액",
 };
+
+/**
+ * 입력 칸 예시 (FR-PLN-19). 계획서에는 입력한 숫자·실적만 들어가므로, 대상·수량·출처를 함께 적게 이끕니다.
+ * 짧게 답하면 초안이 일반론이 되어 구체성·근거성 점수가 낮고 개선으로도 오르지 않습니다.
+ */
+export const PLAN_INFO_EXAMPLES: Record<string, string> = {
+  item_name: "예: 동네 마트용 재고관리 앱 '재고콕'",
+  item_summary: "예: 바코드 촬영만으로 입출고를 기록하는 소상공인용 재고관리 앱",
+  target_customer: "예: 직원 5명 이하 동네 마트 점주. 아는 범위의 규모와 출처도 적어 주세요 (전국 ○만 곳, ○○ 통계)",
+  problem: "예: 재고를 수기로 관리해 한 달에 2~3번 품절·과잉 발주가 생김 (점주 10명 인터뷰)",
+  solution: "예: 바코드 입출고 기록, 품절 알림, 발주서 자동 작성. 협약 6개월 안에 시제품 완성",
+  business_model: "예: 매장당 월 2만 원 구독, 첫 달 무료",
+  founder_career: "예: 유통 대기업 MD 7년, 매장 재고관리 시스템 도입 프로젝트 리드",
+  team: "예: 앱 개발자 1명(경력 5년), 협약 기간 안에 디자이너 1명 채용 예정",
+};
