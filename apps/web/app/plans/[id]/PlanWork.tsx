@@ -153,6 +153,9 @@ function Progress({ plan }: { plan: PlanDetail }) {
         <Spinner />
         <strong>{plan.status === "queued" ? "차례를 기다리는 중" : `${STEP_LABELS[step]} 중`}</strong>
       </div>
+      {plan.status === "queued" && (
+        <p className="note">계획서는 한 번에 하나씩 만들어요. 앞선 계획서가 끝나면 바로 시작하고, 이 화면을 닫아도 계속 진행됩니다.</p>
+      )}
       <p className="note">
         개선 {plan.iteration}/2회차 · 쓰는 AI와 다른 AI가 평가합니다 · 단계마다 섹션 버전을 저장해 중간에 멈춰도 남습니다
       </p>
