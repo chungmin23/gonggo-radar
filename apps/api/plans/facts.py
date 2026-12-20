@@ -2,6 +2,7 @@
 
 허용 사실 = 기업 정보 + plan_info + 공고 전용 입력 + 공고 기본 정보 (TRD 1-3).
 생성 프롬프트에는 이 사실만 넣고, 계획서 본문의 숫자는 이 집합과 값으로 비교한다.
+본문의 %는 사실 속 %와만 비교한다 (다른 단위의 같은 값은 근거가 아님).
 
 예외 (숫자로 보지 않음, D8에 Eval 결과로 조정):
 - 연도 (1900~2099, 단위 없음 또는 '년')
@@ -51,10 +52,11 @@ class FoundNumber:
 
 @dataclass
 class AllowedFacts:
-    """허용 사실. data는 생성 프롬프트용 원본, number_values·names는 검사용."""
+    """허용 사실. data는 생성 프롬프트용 원본, number_values·percent_values·names는 검사용."""
 
     data: dict[str, Any] = field(default_factory=dict)
     number_values: set[Decimal] = field(default_factory=set)
+    percent_values: set[Decimal] = field(default_factory=set)  # 본문의 %는 이 값과만 맞춘다
     names: set[str] = field(default_factory=set)
 
 
@@ -113,15 +115,19 @@ def build_facts(
         "announcement": dict(announcement or {}),
     }
     values: set[Decimal] = set()
+    percents: set[Decimal] = set()
     for v in _leaves(data):
         if isinstance(v, bool):
             continue
         if isinstance(v, int | float):
             values.add(Decimal(str(v)))
         elif isinstance(v, str):
-            values |= {n.value for n in extract_numbers(v)}
+            for n in extract_numbers(v):
+                values.add(n.value)
+                if n.unit == "percent":
+                    percents.add(n.value)
     names = {n for n in (company.get("name"), plan_info.get("founder_name")) if n}
-    return AllowedFacts(data=data, number_values=values, names=names)
+    return AllowedFacts(data=data, number_values=values, percent_values=percents, names=names)
 
 
 def _leaves(obj: Any) -> Iterable[Any]:
@@ -136,10 +142,11 @@ def _leaves(obj: Any) -> Iterable[Any]:
 
 
 def find_unknown_numbers(text: str, facts: AllowedFacts) -> list[UnknownNumber]:
+    """%는 % 사실과만 맞춘다 (직원 50명이 '점유율 50%'의 근거가 되지 않게)."""
     return [
         UnknownNumber(text=n.text, normalized=n.normalized)
         for n in extract_numbers(text)
-        if n.value not in facts.number_values
+        if n.value not in (facts.percent_values if n.unit == "percent" else facts.number_values)
     ]
 
 
