@@ -188,6 +188,8 @@ def test_size_still_asked_unless_pre_founder_without_size():
     a = analysis(_add(sme))
     unknown_founder = judge({**A_SA, "is_pre_founder": None, "company_size": None}, a)
     assert cond(unknown_founder, "r22").question.key == "company_size"  # 예비창업 여부 모름 → 질문
+    existing = judge({**A_SA, "is_pre_founder": False, "company_size": None}, a)
+    assert cond(existing, "r22").question.key == "company_size"  # 기존 기업인데 규모 모름 → 질문
     entered = judge({**A_SA, "company_size": "micro"}, a)  # 예비창업자도 규모를 넣었으면 그 값으로
     assert cond(entered, "r22").status == "met"
 
