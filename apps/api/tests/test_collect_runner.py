@@ -20,6 +20,7 @@ class MemoryRepo:
         self.runs: dict[int, dict] = {}
         self.anns: dict[int, dict] = {}
         self.file_rows: dict[int, dict] = {}
+        self.embeddings: dict[tuple[int, str], dict] = {}
 
     def start_run(self, trigger):
         if any(r["status"] == "running" for r in self.runs.values()):
@@ -56,6 +57,23 @@ class MemoryRepo:
 
     def delete_file(self, file_id):
         del self.file_rows[file_id]
+
+    # 중복 연결·임베딩 (collect/dedup.py, collect/embed.py)
+    def dedup_rows(self):
+        return [{"id": i, **a} for i, a in self.anns.items()]
+
+    def set_duplicate_of(self, kstartup_id, bizinfo_id):
+        self.anns[kstartup_id]["duplicate_of"] = bizinfo_id
+
+    def embed_rows(self):
+        return [{"id": i, **a} for i, a in self.anns.items()]
+
+    def embedding_hashes(self, model):
+        return {aid: e["source_hash"] for (aid, m), e in self.embeddings.items() if m == model}
+
+    def upsert_embeddings(self, rows):
+        for r in rows:
+            self.embeddings[(r["announcement_id"], r["model"])] = r
 
 
 T1 = datetime(2026, 12, 19, 6, 0, tzinfo=UTC)
