@@ -119,6 +119,48 @@ async def test_download_same_hash_keeps_previous_parse():
     assert repo.storage == {}  # 다시 올리지 않음
 
 
+async def test_download_same_hash_reprocesses_file_that_failed_before():
+    """지난번에 읽지 못한 파일은 같은 파일이어도 다시 처리 (다시 분석 때 경고가 빠지지 않게)."""
+    repo = FakeAnalysisRepo()
+    repo.add_announcement(id=1)
+    f = repo.add_file(
+        1,
+        "포스터.pdf",
+        "https://files/1",
+        file_hash=hashlib.sha256(PDF).hexdigest(),
+        storage_path="1/100/file.pdf",
+        parse_status="failed",
+    )
+    await step_download(_state(repo, 1), _deps(repo, lambda r: httpx.Response(200, content=PDF)))
+    assert repo.file_rows[f["id"]]["parse_status"] == "pending"  # ② parse가 다시 읽음
+
+
+async def test_same_malicious_zip_is_refused_again_with_warning():
+    """압축 해제를 거부했던 같은 ZIP도 다시 거부하고 경고를 남긴다."""
+    repo = FakeAnalysisRepo()
+    repo.add_announcement(id=1)
+    repo.add_file(1, "공고문.hwpx", "https://files/ok")
+    evil = _zip({"../../etc/cron.d/x": b"boom"})
+    z = repo.add_file(
+        1,
+        "evil.zip",
+        "https://files/evil",
+        kind="file",
+        file_hash=hashlib.sha256(evil).hexdigest(),
+        storage_path="1/2/file.zip",
+        parse_status="failed",
+    )
+
+    def handler(req):
+        return httpx.Response(200, content=evil if "evil" in str(req.url) else HWPX)
+
+    state = _state(repo, 1)
+    await step_download(state, _deps(repo, handler))
+    assert repo.file_rows[z["id"]]["parse_status"] == "failed"
+    assert [w.file_ids for w in state.warnings] == [[z["id"]]]
+    assert "압축 해제 거부" in state.warnings[0].message
+
+
 async def test_expired_url_refetches_once_and_retries():
     """TC-ANA-06: 403 → 기업마당 단건 재조회 → 새 URL로 1회 재시도, source_url 갱신."""
     repo = FakeAnalysisRepo()

@@ -185,8 +185,10 @@ async def _store_original(
 ) -> None:
     file_hash = hashlib.sha256(data).hexdigest()
     state.blobs[f["id"]] = data
-    if file_hash == f.get("file_hash") and f.get("storage_path"):
+    if file_hash == f.get("file_hash") and f.get("storage_path") and f["parse_status"] != "failed":
         return  # 같은 파일: 이전 파싱 결과를 그대로 쓴다 (② parse가 건너뜀)
+    # 지난번에 읽지 못한 파일은 같은 파일이어도 다시 처리해 file_failed 경고를 다시 남긴다.
+    # 건너뛰면 다시 분석한 결과에서 '읽지 못한 첨부' 경고가 빠진다 (E2E 12/20 11차)
 
     path = storage_path(f["announcement_id"], f["id"], f["name"])
     await _db(deps.repo.upload, path, data)
@@ -249,12 +251,16 @@ _SKIP_TYPES = {"xlsx", "docx", "pptx", "image"}  # 문서 본문이 아님: 이�
 async def step_parse(state: JobState, deps: PipelineDeps) -> None:
     """형식별 파서를 별도 프로세스로 실행해 parsed_text(줄 단위)를 저장한다 (FR-ANA-04·05).
 
-    file_hash가 같아 parse_status가 done으로 남은 파일은 건너뛴다.
+    file_hash가 같아 parse_status가 done으로 남은 파일은 건너뛴다. 지난번에 읽지 못한(failed)
+    파일은 이번 작업에서 이미 경고를 남긴 경우(다운로드 실패·압축 해제 거부)가 아니면 다시 읽는다.
+    압축 파일 안의 파일은 압축 파일이 같으면 ① download를 건너뛰므로 여기서 다시 읽힌다.
     """
     from analysis.parsers import PARSEABLE, run_parser
 
+    warned = {fid for w in state.warnings if w.code == "file_failed" for fid in w.file_ids}
     for f in state.files:
-        if f["parse_status"] != "pending" or not f["storage_path"]:
+        retry = f["parse_status"] == "failed" and f["id"] not in warned
+        if (f["parse_status"] != "pending" and not retry) or not f["storage_path"]:
             continue
         data = state.blobs.get(f["id"])
         if data is None:
