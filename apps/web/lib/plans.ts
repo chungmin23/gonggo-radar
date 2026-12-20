@@ -67,6 +67,16 @@ export function describeCheck(c: CodeCheck): string {
 
 const won = (v: number | null | undefined) => (v == null ? "-" : `${v.toLocaleString("ko-KR")}원`);
 
+/** 채택을 기다리는 AI 개선본. 고르지 않으면 결과물(문서·DOCX)에는 처음 작성본이 들어갑니다 (FR-PLN-10) */
+export function pendingCandidates(sections: Pick<PlanSection, "key" | "title" | "adopted" | "candidate">[]) {
+  return sections.flatMap((sec) => (sec.adopted && sec.candidate ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : []));
+}
+
+/** AI 개선본 모두 쓰기: 섹션마다 채택 API를 차례로 부릅니다 (섹션당 채택 1개, API_SPEC 9-5) */
+export async function adoptAll(planId: number, items: { key: string; version: number }[]) {
+  for (const c of items) await planApi.adopt(planId, c.key, c.version);
+}
+
 /** 섹션 복사·전체 복사에 쓰는 텍스트 (채택 버전만, API_SPEC 9-10) */
 export function fullText(sections: { title: string; text: string | null | undefined }[]): string {
   return sections

@@ -22,6 +22,7 @@ import {
   type VersionSummary,
 } from "@/lib/plans";
 import type { StatusValue } from "@/lib/status";
+import { PendingBanner } from "../PendingBanner";
 import s from "../plans.module.css";
 import { useExport } from "../useExport";
 
@@ -172,6 +173,7 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
 
   return (
     <>
+      <PendingBanner plan={plan} reload={reload} />
       <Card aria-labelledby="h-export">
         <div className="row" style={{ gap: "12px 16px" }}>
           <div style={{ flex: "1 1 320px" }}>

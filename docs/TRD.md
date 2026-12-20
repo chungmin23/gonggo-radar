@@ -656,7 +656,7 @@ finalize    status = done, needs_info 모음 저장
 **결과 화면 이후**
 | 동작 | API | 처리 | 한도 |
 |---|---|---|---|
-| 채택 / 유지 | `POST /v1/plans/{id}/sections/{key}/adopt` | 채택 버전 변경 | — |
+| 채택 / 유지 | `POST /v1/plans/{id}/sections/{key}/adopt` | 채택 버전 변경. "개선본 모두 쓰기"는 웹이 후보가 있는 섹션마다 차례로 호출 | — |
 | 문서 보기 | `GET /v1/plans/{id}` (섹션별 `adopted`만 사용) | 별도 화면 `plans/[id]/document`: 표지 정보, 목차, 채택 버전 본문, 사업비 표. 점수·비교·편집은 평가·개선 화면에만. 브라우저 인쇄 지원 | — |
 | 섹션 복사 | 없음 (웹에서 처리) | 화면에 있는 채택 버전 텍스트를 `navigator.clipboard.writeText`로 복사. 실패하면 텍스트 선택 상태로 안내 | — |
 | DOCX로 받기 | `GET /v1/plans/{id}/export.docx` | 채택 버전만, 양식 섹션 순서로 생성 → 바로 응답 (파일 저장 안 함) | — |

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bodyBlocks, budgetItems, describeCheck, fullText, matchesFilter, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { bodyBlocks, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -80,6 +80,18 @@ describe("bodyBlocks", () => {
   });
   it("사업비 섹션은 본문 표를 뺌", () => {
     expect(bodyBlocks(text, { keepTables: false }).map((b) => b.kind)).toEqual(["para", "para"]);
+  });
+});
+
+describe("pendingCandidates (FR-PLN-10)", () => {
+  const v = (version: number, source = "generated") => ({ version, source, text: "본문", scores: null, code_checks: null });
+  it("채택 버전이 있고 AI 개선본이 기다리는 섹션만", () => {
+    const sections = [
+      { key: "s1", title: "개요", adopted: v(1), candidate: v(3, "improved") },
+      { key: "s2", title: "문제", adopted: v(1), candidate: null },
+      { key: "s3", title: "해결", adopted: null, candidate: null },
+    ];
+    expect(pendingCandidates(sections)).toEqual([{ key: "s1", title: "개요", version: 3 }]);
   });
 });
 
