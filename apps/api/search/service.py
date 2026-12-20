@@ -23,6 +23,7 @@ from schemas.search import (
 )
 from search.fuse import group_duplicates, rrf
 from search.interpret import InterpretResult, interpret
+from shared.ksic import NATIONWIDE
 
 log = logging.getLogger(__name__)
 
@@ -68,7 +69,7 @@ def precheck(ann_region: list[str] | None, company_region: str | None) -> Preche
     """사전 확인(참고). MVP는 지역만 (FR-SRC-09, API_SPEC 4-1)."""
     if not ann_region or not company_region:
         return Precheck(status="check", reason="지역 정보가 없어 확인이 필요해요")
-    if "전국" in ann_region or company_region in ann_region:
+    if NATIONWIDE in ann_region or company_region in ann_region:
         return Precheck(status="ok", reason="지역이 맞음")
     return Precheck(
         status="no",
