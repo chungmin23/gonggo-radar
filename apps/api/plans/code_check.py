@@ -54,8 +54,8 @@ def _budget_check(text: str, expected: int | None) -> CodeCheck | None:
         if not _BUDGET_ROW_RE.match(line) or _BUDGET_TOTAL_RE.search(line):
             continue
         numbers = extract_numbers(line)
-        # '금액(원)' 머리글 표는 칸에 '원'을 안 붙이는 일이 많다. 원 단위가 없으면 1,000 이상 맨숫자를
-        # 금액으로 본다 (앞쪽 순번 칸 1·2는 제외)
+        # '금액(원)' 머리글 표는 칸에 '원'을 안 붙이는 일이 많다.
+        # 원 단위가 없으면 1,000 이상 맨숫자를 금액으로 본다 (앞쪽 순번 칸 1·2는 제외)
         amounts = [n for n in numbers if n.unit == "won"] or [
             n for n in numbers if n.unit == "none" and n.value >= 1000
         ]
