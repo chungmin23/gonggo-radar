@@ -8,6 +8,7 @@ import { Badge, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, S
 import { ApiError } from "@/lib/api";
 import { analysisApi, evidenceRef, fetchNotice, valueLabel } from "@/lib/analysis";
 import {
+  ambiguousNote,
   companyValueText,
   countByStatus,
   eligibilityApi,
@@ -251,6 +252,8 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
                   <span>{c.opinion.reason}</span>
                   <span className={s.fine}>판정 상태는 코드만 정합니다. AI 의견은 상태를 바꾸지 않습니다.</span>
                 </div>
+              ) : c.reason === "ambiguous" ? (
+                <p className="note">{ambiguousNote(c.company_value)}</p>
               ) : (
                 <p className="note">{result.warnings?.includes("opinion_partial") ? "AI 의견을 만드는 중입니다. 잠시 뒤 자동으로 채워집니다." : "AI 의견이 없습니다."}</p>
               )}

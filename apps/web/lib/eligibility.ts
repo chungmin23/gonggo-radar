@@ -23,6 +23,15 @@ export const REASON_LABEL: Record<string, string> = {
   qualitative: "정성 조건 · 사람 확인 필요",
 };
 
+/** 조건 모호(ambiguous)는 AI 의견을 만들지 않는 조건. 왜 코드가 정하지 않았는지 기업 값과 함께 알려 줍니다 (E2E N7). */
+export function ambiguousNote(companyValue: unknown): string {
+  const base = "코드로 판정하지 않은 조건이에요.";
+  if (typeof companyValue === "string" && companyValue.startsWith("예비창업자")) {
+    return `${base} ${companyValue} — 예비창업자도 신청할 수 있는지 확인이 필요해요.`;
+  }
+  return `${base} 공고 원문을 확인해 주세요.`;
+}
+
 export const LEANING_LABEL: Record<string, string> = {
   likely_met: "갖췄을 가능성 높음",
   likely_unmet: "갖추지 못했을 가능성 높음",

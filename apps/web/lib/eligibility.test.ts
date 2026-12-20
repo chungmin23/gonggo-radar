@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyValueText, countByStatus, summaryText, type EligibilityResult } from "./eligibility";
+import { ambiguousNote, companyValueText, countByStatus, summaryText, type EligibilityResult } from "./eligibility";
 
 const cond = (status: string, reason: string | null = null) => ({ rule_id: "r", kind: "eligibility", text: "t", field: "custom", status, reason });
 const result = (overall: string, conditions: ReturnType<typeof cond>[]) => ({ overall, conditions }) as unknown as EligibilityResult;
@@ -91,5 +91,16 @@ describe("saveAnswer", () => {
     const answers = db.updates[0].patch.answers as Record<string, Record<string, { answer: unknown }>>;
     expect(answers["9"]).toEqual({ r1: { answer: true } });
     expect(answers["10"].r7.answer).toBe(true);
+  });
+});
+
+describe("조건 모호 안내 (E2E N7)", () => {
+  it("규모를 비운 예비창업자는 이유를 함께 보여 줌", () => {
+    expect(ambiguousNote("예비창업자 (기업 규모 해당 없음)")).toBe(
+      "코드로 판정하지 않은 조건이에요. 예비창업자 (기업 규모 해당 없음) — 예비창업자도 신청할 수 있는지 확인이 필요해요.",
+    );
+  });
+  it("그 밖의 모호한 조건(업종 정규화 실패 등)은 원문 확인 안내", () => {
+    expect(ambiguousNote(null)).toBe("코드로 판정하지 않은 조건이에요. 공고 원문을 확인해 주세요.");
   });
 });
