@@ -25,6 +25,7 @@ from schemas.analysis_v1 import (
     ExtractTemplate,
     SegmentGuess,
 )
+from schemas.common import unverified_extraction
 
 GROUPS = ("basic", "eligibility", "evaluation", "template", "documents")
 OUTPUT_MODELS: dict[str, type[BaseModel]] = {
@@ -141,13 +142,14 @@ async def extract_group(
     feedback: str | None = None,
     note: str | None = None,
 ) -> BaseModel:
-    return await llm.chat_structured(
-        purpose="analysis_reextract" if (feedback or note) else "analysis_extract",
-        model=model,
-        messages=messages(group, inp, extra, feedback, note),
-        response_model=OUTPUT_MODELS[group],
-        ctx=ctx,
-    )
+    with unverified_extraction():  # 근거 없는 found는 거부하지 않고 근거 검증에 맡김 (N12)
+        return await llm.chat_structured(
+            purpose="analysis_reextract" if (feedback or note) else "analysis_extract",
+            model=model,
+            messages=messages(group, inp, extra, feedback, note),
+            response_model=OUTPUT_MODELS[group],
+            ctx=ctx,
+        )
 
 
 def criteria_hint(evaluation: ExtractEvaluation | None) -> str:

@@ -638,7 +638,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ```
 | `status` | 의미 |
 |---|---|
-| `found` | 찾음. `evidence` 1개 이상 필수, `quote`는 `parsed_text`에 실제로 있어야 함 |
+| `found` | 찾음. `evidence` 1개 이상 필수, `quote`는 `parsed_text`에 실제로 있어야 함 (저장 기준. LLM 응답을 받을 때는 근거가 빈 `found`도 받아 두고 근거 검증이 `not_found`로 내림) |
 | `not_found` | 문서를 다 읽었지만 없음 |
 | `not_applicable` | 이 공고에는 해당 없음 (예: 사업계획서를 받지 않음) |
 | `unavailable` | 확인 불가 — 그 정보가 있을 파일을 읽지 못했거나 비용 상한으로 추출을 생략 |
@@ -670,7 +670,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
   { "code": "exclusions_missing", "message": "원문에 신청 제외·제한 대상 표현이 있지만 제외 조건을 찾지 못했습니다. 원문을 확인하세요." }
 ]
 ```
-- `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값 (FR-ANA-08)
+- `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값, 또는 근거 없이 `found`로 온 값 (FR-ANA-08)
 - `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것), 서로 다른 필수 조건이 섞인 OR 묶음을 풀거나 확인 경고를 단 경우, 또는 협약일 기준 조건을 보완 가능으로 바꾼 경우 (FR-ELG-09)
 - `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
 - `exclusions_missing`: 원문에 "지원 제외·신청 불가·참여 제한" 같은 표현이 있는데 제외 조건이 0개라 1회 다시 뽑았지만 여전히 0개 (처음 결과를 둠)

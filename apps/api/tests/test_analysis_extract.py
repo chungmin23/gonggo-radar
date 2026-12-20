@@ -590,6 +590,110 @@ def test_exclusion_cues_and_count():
     assert count_exclusions({"eligibility_rules": {"root": None}}) == 0
 
 
+class RawGroupLLM(GroupLLM):
+    """실제 SDK처럼 받은 JSON(dict)을 호출 시점에 response_model로 검증한다 (N12)."""
+
+    async def chat_structured(self, *, purpose, model, messages, response_model, ctx=None, **kw):
+        out = await super().chat_structured(
+            purpose=purpose, model=model, messages=messages, response_model=response_model, ctx=ctx
+        )
+        return response_model.model_validate(out) if isinstance(out, dict) else out
+
+
+async def test_found_without_group_evidence_does_not_reject_whole_group():
+    """N12: 우대 묶음 근거만 비어도 그룹 전체가 형식 오류로 버려져 재추출하던 것.
+
+    E2E 12/20: 실제 공고 5건 중 2건에서 첫 자격 추출이 이 때문에 실패했다. 이제 받아 두고
+    근거 검증이 항목 근거로 묶음 근거를 채운다. 재추출을 안 쓰니 N1 제외 조건 재확인도 그대로 돈다.
+    """
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    elig = groups["eligibility"][0].model_dump(mode="json")
+    elig["preferences"] = {
+        "status": "found",
+        "value": [{"text": "서천군 사업장 유지", "evidence": _ev(notice["id"], Q_REGION)}],
+        "evidence": [],  # 묶음 근거가 빈 답
+        "type": "priority_rank",
+    }
+    groups["eligibility"] = elig
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    assert llm.count("analysis_reextract") == 0
+    row = AnnouncementAnalysisRow.model_validate({**repo.analyses[1], "id": None})
+    assert row.preferences.status == "found"
+    assert row.preferences.evidence and row.preferences.evidence[0].quote == Q_REGION
+    assert [r.id for r in row.eligibility_rules.root.items] == ["r1", "r2", "r3"]
+
+
+async def test_found_without_evidence_is_dropped_by_verify_not_reextracted():
+    """N12: 근거 없는 found 값은 재추출 없이 not_found로 내리고 evidence_invalid로 남긴다."""
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    basic = groups["basic"].model_dump(mode="json")
+    basic["basic"]["evidence"] = []
+    groups["basic"] = basic
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    assert llm.count("analysis_reextract") == 0
+    row = repo.analyses[1]
+    assert row["basic"]["status"] == "not_found" and row["basic"]["value"] is None
+    warn = [w for w in row["warnings"] if w["code"] == "evidence_invalid"]
+    assert warn and "기본 정보" in warn[0]["message"]
+
+
+async def test_unverified_evaluation_still_feeds_template_extraction():
+    """N12: 평가 항목은 근거 검증 전에 양식 추출 힌트로 쓰인다.
+
+    근거가 빈 found여도 멈추지 않는다.
+    """
+    repo, notice, job, handler = _setup()
+    groups = _responses(notice["id"])
+    groups["evaluation"] = {
+        "evaluation_criteria": {
+            "status": "found",
+            "value": {
+                "stages": [
+                    {
+                        "name": "서류평가",
+                        "order": 1,
+                        "items": [{"id": "c1", "name": "사업성", "points": 50}],
+                    }
+                ]
+            },
+            "evidence": [],
+        },
+        "conflicts": [],
+    }
+    llm = RawGroupLLM(groups)
+    await run_job(job["id"], _deps(repo, handler, llm))
+
+    assert repo.jobs[job["id"]]["status"] == "done"
+    template_call = next(
+        c for c in llm.calls if "id=c1 name=사업성" in c["messages"][-1]["content"]
+    )
+    assert template_call["purpose"] == "analysis_extract"
+    assert repo.analyses[1]["evaluation_criteria"]["status"] == "not_found"
+
+
+def test_found_without_evidence_is_still_rejected_outside_extraction():
+    """저장·API 쪽 검증은 그대로 엄격하다."""
+    from pydantic import ValidationError
+
+    from schemas.common import FieldValue, unverified_extraction
+
+    with pytest.raises(ValidationError):
+        FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+    with unverified_extraction():
+        fv = FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+    assert fv.status == "found"
+    with pytest.raises(ValidationError):  # 블록을 나오면 다시 엄격
+        FieldValue[str].model_validate({"status": "found", "value": "x", "evidence": []})
+
+
 async def test_still_invalid_after_retry_is_dropped_with_warning():
     repo, notice, job, handler = _setup()
     groups = _responses(notice["id"], bad_first_eligibility=True)

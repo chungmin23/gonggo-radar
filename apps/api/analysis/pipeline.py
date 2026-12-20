@@ -37,6 +37,7 @@ from analysis.unzip import UnsafeZip, safe_unzip
 from analysis.verify import VERIFIERS, TextIndex, VerifyReport, count_exclusions, exclusion_cues
 from llm.client import CallContext
 from schemas.analysis_v1 import AnalysisWarning
+from schemas.common import unverified_extraction
 
 logger = logging.getLogger(__name__)
 
@@ -360,7 +361,8 @@ async def step_extract(state: JobState, deps: PipelineDeps) -> None:
 
 def _criteria_extra(state: JobState) -> str:
     ev = state.outputs.get("evaluation")
-    model = OUTPUT_MODELS["evaluation"].model_validate(ev) if ev else None
+    with unverified_extraction():  # 근거 검증 전 원본이라 근거 없는 found가 있을 수 있음 (N12)
+        model = OUTPUT_MODELS["evaluation"].model_validate(ev) if ev else None
     return criteria_hint(model)  # type: ignore[arg-type]
 
 
