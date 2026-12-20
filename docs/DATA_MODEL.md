@@ -442,10 +442,10 @@ erDiagram
 | `business_status` | text | ✅ | | `operating` / `suspended` / `closed` |
 | `is_registered` | boolean | ✅ | | 사업자 등록 여부 |
 | `region` | text | ✅ | | 소재지 표준 시도명 (부록 B) |
-| `region_sigungu` | text | ✅ | | 소재지 시군구 (부록 B-1, `region`의 시군구여야 함). 세종은 없음 ⏳ |
-| `founder_region` | text | ✅ | | 대표자 주민등록상 주소 시도 (부록 B). 개인정보라 시군구까지만 받음 ⏳ |
-| `founder_sigungu` | text | ✅ | | 대표자 주소 시군구 (부록 B-1) ⏳ |
-| `company_size` | text | ✅ | | 기업 규모 `micro`(소상공인) / `small`(소기업) / `medium`(중기업) / `midsize`(중견기업) / `large`(대기업). 해당하는 가장 작은 범주 하나 ⏳ |
+| `region_sigungu` | text | ✅ | | 소재지 시군구 (부록 B-1, `region`의 시군구여야 함). 세종은 없음 |
+| `founder_region` | text | ✅ | | 대표자 주민등록상 주소 시도 (부록 B). 개인정보라 시군구까지만 받음 |
+| `founder_sigungu` | text | ✅ | | 대표자 주소 시군구 (부록 B-1) |
+| `company_size` | text | ✅ | | 기업 규모 `micro`(소상공인) / `small`(소기업) / `medium`(중기업) / `midsize`(중견기업) / `large`(대기업). 해당하는 가장 작은 범주 하나 |
 | `annual_revenue` | bigint | ✅ | | 연매출 (원) |
 | `employee_count` | int | ✅ | | 직원 수 (명) |
 | `industry_ksic` | text | ✅ | | KSIC 대분류 코드 `A`~`U` (부록 C) |
@@ -457,7 +457,7 @@ erDiagram
 | `created_at` / `updated_at` | timestamptz | ❌ | `now()` | `updated_at`은 LLM 의견 캐시 무효화 기준 |
 - 빈 값은 null(모름)입니다. `false`·`0`을 기본값으로 넣지 않습니다.
 - 샘플(A사·B사)은 마이그레이션 시드로 넣습니다 (`owner_id = null`).
-- ⏳ 표시 컬럼은 2026-12-19 판정·선택지 API에 먼저 반영했고, 마이그레이션(check 제약 포함)·시드·기업 관리 화면은 A가 추가합니다. 컬럼이 생기기 전에는 값이 없어 해당 조건은 "판단 불가"로 나옵니다 (근거: `eval/company-fields.md`).
+- `company_size`는 DB check 제약이 있습니다. `region_sigungu`·`founder_sigungu`는 DB 제약 없이 API가 `shared/sigungu.py` 표준값과 시도 짝을 검사합니다 (`POST /v1/companies/validate`, 판정 미리보기). 예비창업자는 `company_size`를 null로 둡니다.
 
 ### 3-9-1. `eligibility_opinions` — 정성 조건 LLM 의견 캐시 (기업·공고·조건당 1행)
 | 컬럼 | 타입 | NULL | 설명 |

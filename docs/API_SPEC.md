@@ -528,6 +528,13 @@ supabase.from('announcement_analysis')
 (예시는 일부만 표시. 전체 목록은 DATA_MODEL 부록 B-1·C, 3-9, 6-8)
 - `sigungu`는 `region_sigungu`(소재지)·`founder_sigungu`(대표자 주소) 선택지입니다. 시도를 먼저 고른 뒤 그 시도의 목록을 보여 줍니다.
 
+### 7-3. `POST /v1/companies/validate`
+웹이 `company_profiles`에 저장하기(7-1) 전에 부르는 값 검사입니다. 저장은 하지 않습니다.
+- 바디: `company_profiles`와 같은 형식 (8-2 `profile`과 같음). 모르는 키(`id`·`owner_id` 등)는 무시
+- 검사: DB check 제약과 같은 값 검사 + `region_sigungu`·`founder_sigungu`가 같은 행의 시도(`region`·`founder_region`) 표준 시군구인지 (`shared/sigungu.py`). DB에는 시군구 check가 없습니다
+- **응답 200** `{ "ok": true }` · **오류:** 400 `INVALID_REQUEST` (`details.errors`에 필드별 메시지), 401
+- 판정(8-1)은 저장된 시군구가 시도와 맞지 않으면 그 시군구를 모름(null)으로 봅니다
+
 ## 8. 자격 판정
 
 ### 8-1. `POST /v1/eligibility`
