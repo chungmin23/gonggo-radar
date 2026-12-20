@@ -179,6 +179,32 @@ async def test_parse_step_partial_failure_warns():
     assert "스캔본" in state.warnings[0].message
 
 
+async def test_parse_step_rewarns_file_that_failed_before():
+    """다시 분석: 지난번에 읽지 못한 같은 파일도 file_failed 경고가 다시 남는다 (E2E 12/20 11차)."""
+    repo = FakeAnalysisRepo()
+    repo.add_announcement(id=1)
+    _stored(repo, 1, "공고문.hwpx", _read("PBLN_000000000128461_hwpx.hwpx"))
+    poster = _stored(repo, 1, "포스터.pdf", _blank_pdf(), parse_status="failed")
+    state = JobState(job_id=repo.add_job(1)["id"], announcement=repo.announcement(1))
+    state.files = repo.files(1)
+    await step_parse(state, _deps(repo))
+    assert [(w.code, w.file_ids) for w in state.warnings] == [("file_failed", [poster["id"]])]
+    assert "스캔본" in state.warnings[0].message
+
+
+async def test_parse_step_does_not_rewarn_file_warned_in_this_job():
+    """다운로드 실패처럼 이번 작업에서 이미 경고한 파일은 다시 읽거나 두 번 경고하지 않는다."""
+    repo = FakeAnalysisRepo()
+    repo.add_announcement(id=1)
+    _stored(repo, 1, "공고문.hwpx", _read("PBLN_000000000128461_hwpx.hwpx"))
+    gone = _stored(repo, 1, "포스터.pdf", _blank_pdf(), parse_status="failed")
+    state = JobState(job_id=repo.add_job(1)["id"], announcement=repo.announcement(1))
+    state.warn("file_failed", "포스터.pdf 다운로드 실패 (404)", [gone["id"]])
+    state.files = repo.files(1)
+    await step_parse(state, _deps(repo))
+    assert len(state.warnings) == 1 and "다운로드 실패" in state.warnings[0].message
+
+
 async def test_parse_step_all_failed_fails_job():
     repo = FakeAnalysisRepo()
     repo.add_announcement(id=1)
