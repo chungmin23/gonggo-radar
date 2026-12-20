@@ -869,6 +869,16 @@ adopt_section_version(p_plan_id bigint, p_section_key text, p_version int) retur
 
 ---
 
+### 7-4. `search_browse` — 질문 없는 목록
+```sql
+search_browse(open_only boolean, regions text[], categories text[], sources text[],
+              match_count int default 20, match_offset int default 0)
+  returns table (id bigint, total bigint)
+```
+- 필터 규칙은 7-1·7-2와 같습니다. 정렬은 `apply_end asc nulls last, id` (마감 임박순, 날짜 없는 공고는 뒤로).
+- 중복 묶기: `duplicate_of`로 연결된 기업마당 공고도 같은 필터를 통과하면 K-Startup 행은 빼고 기업마당 행만 남깁니다. `total`은 묶은 뒤 건수.
+- service role만 실행 (`supabase/migrations/20261221000100_search_browse.sql`).
+
 ## 8. 마이그레이션 규칙
 
 | 규칙 | 내용 |

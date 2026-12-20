@@ -8,7 +8,7 @@
 |---|---|---|
 | 공고 수집 (기업마당·K-Startup, 정규화, 중복, 임베딩, 스케줄러, 수동 실행) | `apps/api/collect/`, `scheduler.py` | FR-COL-01~11, FR-SRC-04 |
 | 공고 검색 (질문 해석, 키워드·의미 검색, RRF, 목록) | `apps/api/search/`, 검색 RPC | FR-SRC-01~08 |
-| 사전 확인 (지역 비교, 참고 표시) | `eligibility/precheck.py` | FR-SRC-09 |
+| 사전 확인 (지역 비교, 참고 표시) | `search/service.py` `precheck()` (eligibility는 B 영역이라 검색 쪽에 둠) | FR-SRC-09 |
 | 익명 로그인, 토큰 검증, 소유 확인 (공통 기반에서 만든 뒤 A가 관리) | `apps/api/auth/`, `apps/web/components/AuthGate` | FR-USR-01~04 |
 | 기업 관리 (샘플 사본, 직접 추가·삭제, KSIC, 미리보기) | `apps/web/app/companies` | FR-CO-01~08 |
 | 화면 | 검색 화면, 기업 관리 화면 | — |
@@ -30,8 +30,8 @@
 - [x] 수집 저장·실행 오프라인 (TC-COL-03·04) — `collect/store.py`, `collect/runner.py` (fixtures로 실행)
 - [x] 실제 API 페이지 순회(`collect/sources/`), 실제 API `--max-pages 1`·전체 실행 (12/19, C 진행: 1,166건 167초)
 - [x] 중복 연결·임베딩 (12/20) — `collect/dedup.py`, `collect/embed.py`, 수집 실행 마지막 단계. 실제 전체 수집: 연결 4쌍, 임베딩 1,163건 약 35초 약 53만 토큰 약 $0.011 (API_SPEC 10-3 글 형식 기준), 재실행 임베딩 0건
-- [ ] 검색 API (질문 해석·임베딩 동시 실행, RRF, 목록)
-- [ ] 사전 확인 (지역 비교)
+- [x] 검색 API (질문 해석·임베딩 동시 실행, RRF, 목록) (12/21) — `search/`, `POST /v1/search`, `GET /v1/search/filters`. 검색 Eval 기준선 Recall@10 0.725 · MRR 0.710 (`eval/search-baseline.md`)
+- [x] 사전 확인 (지역 비교) — API 쪽만 (`search/service.py` `precheck`). 화면 표시는 남음
 - [ ] 검색 화면과 상태(0건·오류)
 
 **마무리**
