@@ -239,6 +239,7 @@ apps/api (FastAPI)                   ▼
    ├─ plans/facts.py         허용 사실 집합 만들기, 숫자 추출·단위 정규화
    ├─ plans/code_check.py    필수 조건 검증 (누락·분량·예산 합계·블라인드·없는 숫자)
    ├─ plans/evaluate.py      공식 기준·루브릭 평가 (LLM_EVAL, temperature 0, 캐시), 인용 확인
+                             (temperature를 거절하는 모델이면 llm/client.py가 빼고 1회 다시 요청)
    ├─ plans/scoring.py       등급 → 배점 환산 (코드)
    ├─ plans/rubric/          루브릭 기준 문장 + 고정 예시 18개
    ├─ plans/templates/       분야별 기본 양식 7종 섹션 정의 (Pydantic)
@@ -306,7 +307,7 @@ Browser
 | 워크플로 | LangGraph | 확정 필요 | 계획서 생성·평가·개선 루프 | 반복·분기가 있는 유일한 워크플로 |
 | 문서 내보내기 | python-docx | 확정 필요 | 계획서 DOCX 생성 | 순수 Python, 한글 프로그램·Word에서 열림. HWPX 채우기는 P2 |
 | 생성 LLM | OpenAI (`LLM_MAIN`) | `gpt-6-luna` | 섹션 생성·개선 | |
-| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 | `gpt-6-sol` | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
+| 평가 LLM | OpenAI 상위 모델 (`LLM_EVAL`, ≠ 생성 모델) + Structured Output, temperature 0 (추론형 등 지원하지 않는 모델은 기본값, 재현성은 평가 캐시) | `gpt-6-sol` | 공식 기준·루브릭 등급과 근거 | 자기 글 후하게 보기 방지 |
 |  |  |  |  |  |
 
 ---
@@ -340,9 +341,14 @@ Browser
         hash 같음 → last_seen_at, 첨부 source_url만 UPDATE
         hash 다름 → 필드·content_hash UPDATE, 첨부 재동기화
 4. dedup: 마감일 같은 기업마당 공고 중 제목 유사도 ≥ 0.75 → kstartup.duplicate_of
+        제목 정규화(대괄호·괄호·연도·차수·"공고/모집" 등 상투어·특수문자 제거) 후 pg_trgm 방식 3-gram 유사도
+        연결 안 함: 차수 다름 / 두 지역이 모두 있고 전국 아니며 겹치지 않음 / 후보 여럿 점수 차 < 0.05 / 마감일 null
+        이미 duplicate_of가 있는 행은 다시 판단하지 않음 (멱등, 사람이 고친 연결 유지)
 5. embed: 대상 조회 → 배치로 생성 → announcement_embeddings UPSERT (embedding, source_hash)
         대상 = announcements LEFT JOIN announcement_embeddings (model = EMBEDDING_MODEL)
                WHERE 행 없음 OR source_hash <> content_hash
+        임베딩 글 = API_SPEC 10-3 [제목] [분야] [대상] [요약] [해시태그], 앞 4,000자
+        배치 100건, 배치 실패 시 1회 재시도 후 한 건씩 → 실패한 공고만 건너뜀 (다음 실행에서 다시 대상)
 6. cleanup: auth/cleanup.py 호출 (미사용 익명 계정 삭제). MVP에서는 건너뜀 → anon_users_deleted = 0
 7. collect_runs UPDATE (finished_at, status, source_counts, embedded, error)
 ```
@@ -646,7 +652,7 @@ generate    섹션별 LLM_MAIN (계획서 목차 + 공고 평가표 + 지침·�
                     (양식이 없어 직접 입력한 목차·연습용 기본 양식도 공고 평가표를 보고 씀. 점수는 연결된 항목만 매김)
             → plan_section_versions (source = generated, version 1, adopted = true)
 code_check  섹션별: 누락 / 분량 / 예산 합계 = 총액 / 블라인드(기업명·대표자명 노출) / unknown_number
-evaluate    섹션별 LLM_EVAL, temperature 0, 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
+evaluate    섹션별 LLM_EVAL, temperature 0(모델이 거절하면 기본값), 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
             ② 공식 기준 (배점 있을 때) ③ 루브릭 6항목 → 등급 0~5 + 인용 + reason + suggestion + needs_info
             인용이 섹션 텍스트에 없으면 그 항목 무효 → 1회 재평가
             eval_cache_key 같은 평가가 있으면 재사용

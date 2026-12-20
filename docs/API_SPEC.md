@@ -881,7 +881,7 @@ supabase.from('business_plans')
 | 항목 | 생성·개선 | 평가 |
 |---|---|---|
 | 모델 | `LLM_MAIN` (`gpt-6-luna`) | `LLM_EVAL` (`gpt-6-sol`, 생성보다 상위 등급) |
-| 설정 | | temperature 0, Structured Output |
+| 설정 | | temperature 0 (모델이 거절하면 빼고 1회 다시 요청), Structured Output |
 | 입력 | 계획서 목차 + 공고 평가표 전체(이 섹션 연결 항목 표시) + 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
 | 출력 | `{ text, needs_info[] }` | `{ official[], rubric[ {item, grade, quote, reason, suggestion} ], needs_info[] }` |
 | 기록 | `llm_calls` purpose `plan_generate` / `plan_improve`, `plan_id` | `llm_calls` purpose `plan_evaluate`, `plan_id` |

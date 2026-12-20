@@ -22,7 +22,7 @@
 | FR-COL-01 | 기업마당·K-Startup API에서 공고를 매일 수집한다. K-Startup은 모집 중인 공고만, `matchCount` 기준으로 페이지를 처리한다 | P0 | F-COL-01 |
 | FR-COL-02 | 두 출처를 `announcements` 표준 구조로 정규화한다. 날짜 파싱 실패 시 null + 원문(`apply_period_text`) 보존, HTML 태그·엔티티 정리 | P0 | F-COL-02 |
 | FR-COL-03 | 기업마당 첨부(`@`로 연결된 이름·URL)를 `announcement_files`에 파일당 1행으로 저장하고, 실행마다 다운로드 URL을 갱신한다 | P0 | F-COL-03 |
-| FR-COL-04 | 제목 유사도 ≥ 0.75 **그리고** 마감일 일치 시 K-Startup 공고에 `duplicate_of`를 기록한다. 행은 삭제하지 않는다 | P1 | F-COL-04 |
+| FR-COL-04 | 제목 유사도 ≥ 0.75 **그리고** 마감일 일치 시 K-Startup 공고에 `duplicate_of`를 기록한다. 행은 삭제하지 않는다. 애매하면 연결하지 않는다: 차수가 다름, 두 지역이 모두 있고(전국 아님) 겹치지 않음, 기준을 넘는 후보가 여럿이고 점수가 비슷함(차 0.05 미만), 마감일 없음. 이미 있는 연결은 바꾸지 않는다 | P1 | F-COL-04 |
 | FR-COL-05 | 주요 필드 + 첨부 이름 목록으로 `content_hash`를 계산해 변경을 감지한다. 분석 결과의 `analyzed_hash`와 다르면 "오래된 분석"이다 | P1 | F-COL-05 |
 | FR-COL-06 | 소관부처, 신청 방법, 문의처, 지역을 `announcements` 컬럼으로 저장한다 | P0 | F-COL-06 |
 | FR-COL-07 | 수집 실행마다 `collect_runs`에 시각, 출처별 건수, 오류를 기록한다 | P1 | F-COL-07 |
@@ -179,7 +179,7 @@
 | NFR-PLN-01 | 성능 | 계획서 생성+평가+개선이 제한 시간 안에 끝난다 | p95 3분 이내 (대기 제외) | `business_plans` 소요 시간 |
 | NFR-PLN-02 | 안전성 | 사용자가 주지 않은 수치·실적을 계획서에 넣지 않는다 | 채택 버전의 `unknown_number` 0건 또는 사용자 확인 | TC-PLN-04, 개선 루프 허위 탐지 Eval |
 | NFR-PLN-03 | 공정성 | 평가가 생성 모델의 자기 평가가 되지 않는다 | 생성 ≠ 평가 모델, 생성 맥락 미전달 | 코드 리뷰 |
-| NFR-PLN-04 | 재현성 | 같은 텍스트는 같은 평가를 받는다 | temperature 0 + 평가 캐시 | TC-PLN-08 |
+| NFR-PLN-04 | 재현성 | 같은 텍스트는 같은 평가를 받는다 | temperature 0(지원하지 않는 모델은 기본값) + 평가 캐시 | TC-PLN-08 |
 | NFR-PLN-05 | 비용 | 계획서 1건 비용이 상한을 넘지 않는다 (P1, MVP는 OpenAI 월 예산 한도) | `PLAN_COST_CAP_USD` | TC-PLN-09 |
 | NFR-ELG-01 | 성능 | 자격 판정이 빠르다 | 의견 캐시 있으면 p95 300ms, 새 의견 생성 시 5초 | API 서버 로그 |
 | NFR-ELG-02 | 정확성 | 같은 입력이면 항상 같은 판정이 나온다 (상태는 코드로만 결정) | LLM 출력이 상태를 바꾸지 않음 | TC-ELG-08 |
@@ -270,13 +270,13 @@
 | US | FR | NFR | TC | 상태 |
 |---|---|---|---|---|
 | US-COL-01 | FR-COL-01, FR-COL-02, FR-COL-08 | NFR-COL-01, NFR-COL-04 | TC-COL-01, TC-COL-03, TC-COL-04 | 구현 중 |
-| US-COL-02 | FR-COL-04 | — | TC-COL-05, TC-COL-06 | 미구현 |
+| US-COL-02 | FR-COL-04 | — | TC-COL-05, TC-COL-06 | 구현 (수집. 검색 묶기는 FR-SRC-07) |
 | US-COL-03 | FR-COL-02, FR-COL-06 | NFR-COL-09 | TC-COL-01 | 구현 중 |
 | US-COL-04 | FR-COL-07 | NFR-COL-02, NFR-COL-03, NFR-COL-05, NFR-COL-10 | TC-COL-07, TC-COL-08, TC-COL-12 | 미구현 |
 | US-COL-01 | FR-COL-10, FR-COL-11 | — | TC-COL-11 | 미구현 |
 | — | FR-COL-03 | — | TC-COL-02 | 구현 중 |
 | — | FR-COL-05 | — | TC-COL-04 | 구현 중 |
-| — | FR-COL-08 | NFR-COL-08 | TC-COL-04, TC-COL-13 | 미구현 |
+| — | FR-COL-08 | NFR-COL-08 | TC-COL-04, TC-COL-13 | 구현 |
 | — | FR-COL-09 | — | TC-COL-10 | 미구현 |
 | — | — | NFR-COL-06, NFR-COL-07 | TC-COL-09 | 미구현 |
 | US-USR-01 | FR-USR-01 | NFR-USR-01 | TC-USR-01 | 미구현 |

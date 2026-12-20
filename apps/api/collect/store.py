@@ -131,11 +131,26 @@ class SourceCount:
         }
 
 
+PAGE = 1000  # PostgREST 기본 최대 행 수
+
+
 class SupabaseRepo:
     """service role 클라이언트로 실제 테이블에 쓴다 (shared/db.py get_db())."""
 
     def __init__(self, db):
         self.db = db
+
+    def _select_all(self, table: str, columns: str, **eq: Any) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        while True:
+            q = self.db.table(table).select(columns)
+            for k, v in eq.items():
+                q = q.eq(k, v)
+            page = q.order("announcement_id" if table == "announcement_embeddings" else "id")
+            data = page.range(len(rows), len(rows) + PAGE - 1).execute().data
+            rows += data
+            if len(data) < PAGE:
+                return rows
 
     def start_run(self, trigger: str) -> int:
         try:
@@ -192,3 +207,35 @@ class SupabaseRepo:
 
     def delete_file(self, file_id: int) -> None:
         self.db.table("announcement_files").delete().eq("id", file_id).execute()
+
+    # 4단계 중복 연결 (collect/dedup.py)
+    def dedup_rows(self) -> list[dict[str, Any]]:
+        return self._select_all("announcements", "id,source,title,region,apply_end,duplicate_of")
+
+    def set_duplicate_of(self, kstartup_id: int, bizinfo_id: int) -> None:
+        (
+            self.db.table("announcements")
+            .update({"duplicate_of": bizinfo_id})
+            .eq("id", kstartup_id)
+            .eq("source", "kstartup")
+            .is_("duplicate_of", "null")
+            .execute()
+        )
+
+    # 5단계 임베딩 (collect/embed.py)
+    def embed_rows(self) -> list[dict[str, Any]]:
+        return self._select_all(
+            "announcements",
+            "id,content_hash,title,category,target,summary,hashtags:raw->>hashtags",
+        )
+
+    def embedding_hashes(self, model: str) -> dict[int, str]:
+        rows = self._select_all(
+            "announcement_embeddings", "announcement_id,source_hash", model=model
+        )
+        return {r["announcement_id"]: r["source_hash"] for r in rows}
+
+    def upsert_embeddings(self, rows: list[dict[str, Any]]) -> None:
+        self.db.table("announcement_embeddings").upsert(
+            rows, on_conflict="announcement_id,model"
+        ).execute()
