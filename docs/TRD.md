@@ -614,6 +614,8 @@ status = done, finished_at
 2. 양식: template_source / template_ref, blocked면 이유와 원문 링크만 반환
 3. variant: 자격 판정의 template_variant (applies_when)
 4. 섹션 정의: 지정·지침 양식 → template_sections, 기본 양식 → plans/templates/{ref}
+   양식이 없거나(default) 못 읽은(blocked parse_failed) 공고 → custom.choice_required: 목차 입력 또는 연습용 기본 양식 선택
+   목차 편집용: 섹션별 guidance·max_chars·budget·blind·required_keys, input_catalog, 기존 계획서의 saved_sections
 5. 필요한 입력: sections의 required_inputs vs company.plan_info + 기존 계획서 inputs
    → missing_inputs [{key, label, section, scope: profile | plan}]
       scope = profile : 표준 plan_info 키 → 웹이 company_profiles.plan_info에 저장
@@ -623,7 +625,10 @@ status = done, finished_at
 
 **생성 요청 (`POST /v1/plans`)**
 ```
-1. 토큰·소유 확인 → 분석 확인 → blocked면 422 TEMPLATE_BLOCKED
+1. 토큰·소유 확인 → 분석 확인 → 양식 결정 (FR-PLN-27)
+   sections 있음 → plans/templates.build_sections (남긴 섹션은 원래 입력·평가 항목 유지, 새 섹션 u1… 기본 질문 세트)
+                  공고 양식이면 출처 유지 + sections_edited / 양식 없음·못 읽음이면 custom / no_plan_required면 422 TEMPLATE_BLOCKED
+   sections 없음 → blocked면 422 TEMPLATE_BLOCKED, default인데 use_default_template ≠ true면 422 TEMPLATE_REQUIRED
 2. 필수 입력이 아직 비어 있으면 400 INPUTS_MISSING (빠진 키 목록)
 3. 자격 재계산: overall = unmet 이고 confirm_unmet ≠ true → 409 ELIGIBILITY_UNMET
 4. 기존 계획서 있음: regenerate ≠ true → 409 PLAN_EXISTS / true → 기존 버전 삭제 후 재사용

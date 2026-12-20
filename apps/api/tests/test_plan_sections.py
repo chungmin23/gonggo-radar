@@ -370,3 +370,32 @@ def test_rewrite_profile_answers_for_sample_company_go_to_plan_inputs(setup):
     client, _ = setup(repo)
     client.post("/v1/plans/57/sections/s2/rewrite", json={"profile": {"founder_career": "10년"}})
     assert repo.updates[0]["inputs"] == {"a": 1, "founder_career": "10년"}
+
+
+def test_get_plan_marks_edited_and_custom_template(setup):
+    """공고 목차를 고친 계획서는 edited, 직접 입력한 목차는 source = custom (FR-PLN-27)."""
+    repo = FakeRepo(rows=_rows())
+    repo._plan["sections_edited"] = True
+    client, _ = setup(repo)
+    assert client.get("/v1/plans/57").json()["template"]["edited"] is True
+    repo._plan.update(template_source="custom", variant=None, sections_edited=False)
+    t = client.get("/v1/plans/57").json()["template"]
+    assert (t["source"], t["edited"], t["default_notice"]) == ("custom", False, False)
+
+
+def test_template_label_for_custom_and_edited():
+    from plans.router import _template_label
+
+    class Files:
+        def file_name(self, _id):
+            return "서식.hwpx"
+
+    plan = {"template_source": "custom", "template_ref": None}
+    assert _template_label(Files(), plan) == "직접 입력한 목차"
+    plan = {
+        "template_source": "designated",
+        "template_ref": "5",
+        "variant": "예비창업자용",
+        "sections_edited": True,
+    }
+    assert _template_label(Files(), plan) == "서식.hwpx · 예비창업자용 · 목차 수정"

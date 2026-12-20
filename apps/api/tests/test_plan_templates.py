@@ -3,8 +3,15 @@
 import json
 from pathlib import Path
 
-from plans.templates import DEFAULT_TEMPLATES, missing_inputs, resolve_template
+from plans.templates import (
+    CUSTOM_BASE_KEYS,
+    DEFAULT_TEMPLATES,
+    build_sections,
+    missing_inputs,
+    resolve_template,
+)
 from schemas.analysis_v1 import AnnouncementAnalysisRow, BudgetRule, RequiredInput, TemplateSection
+from schemas.plans import SectionDraft
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -97,3 +104,76 @@ def test_budget_section_requires_total_key():
         TemplateSection(key="s2", title="사업비", budget=BudgetRule(total_key="budget_total"))
     ]
     assert [m.key for m in missing_inputs(sections, plan_info={}, inputs={})] == ["budget_total"]
+
+
+# ---- 목차 직접 입력·편집 (FR-PLN-27) ----
+
+
+def _drafts(*rows):
+    return [SectionDraft.model_validate(r) for r in rows]
+
+
+def test_custom_sections_ask_base_inputs_and_budget():
+    """양식 없이 입력한 목차: 새 섹션은 기본 질문 세트, 사업비 섹션은 총액·항목을 묻는다."""
+    sections, edited = build_sections(
+        [],
+        _drafts(
+            {"title": "사업 개요", "max_chars": 800},
+            {"title": "예산 계획", "guidance": "항목별 금액", "budget": True},
+        ),
+        blind=True,
+    )
+    assert [s.key for s in sections] == ["u1", "u2"] and edited
+    assert all(s.blind for s in sections)
+    assert sections[1].budget == BudgetRule(total_key="budget_total")
+    keys = {m.key for m in missing_inputs(sections, {}, {})}
+    assert keys == {*CUSTOM_BASE_KEYS, "budget_total", "budget"}
+
+
+def test_edited_sections_keep_original_inputs_and_criteria():
+    """공고 목차를 고치면: 남긴 섹션(key 같음)은 원래 입력·평가 항목 유지, 새 섹션만 기본 세트."""
+    original = resolve_template(_analysis(), "예비창업자용").sections
+    s1 = original[0]
+    sections, edited = build_sections(
+        original,
+        _drafts({"key": s1.key, "title": "고친 제목"}, {"title": "새 섹션"}),
+        blind=False,
+    )
+    assert edited and [s.key for s in sections] == [s1.key, "u1"]
+    assert sections[0].required_inputs == s1.required_inputs
+    assert sections[0].official_criteria == s1.official_criteria
+    assert {r.key for r in sections[1].required_inputs} == set(CUSTOM_BASE_KEYS)
+
+
+def test_unchanged_sections_are_not_edited():
+    original = resolve_template(_analysis(), "예비창업자용").sections
+    drafts = _drafts(
+        *[
+            {
+                "key": s.key,
+                "title": s.title,
+                "guidance": s.guidance,
+                "max_chars": s.max_chars,
+                "budget": s.budget is not None,
+            }
+            for s in original
+        ]
+    )
+    _, edited = build_sections(original, drafts, blind=any(s.blind for s in original))
+    assert not edited
+
+
+def test_section_draft_limits():
+    """섹션 제목 60자·지침 500자·분량 100~10,000자 (Q17)."""
+    import pytest
+    from pydantic import ValidationError
+
+    for bad in (
+        {"title": ""},
+        {"title": "가" * 61},
+        {"title": "a", "guidance": "가" * 501},
+        {"title": "a", "max_chars": 99},
+        {"title": "a", "max_chars": 10_001},
+    ):
+        with pytest.raises(ValidationError):
+            SectionDraft.model_validate(bad)

@@ -481,10 +481,11 @@ erDiagram
 | `owner_id` | uuid | ❌ | `auth.uid()` | FK `auth.users.id`, ON DELETE CASCADE |
 | `company_id` | bigint | ❌ | | FK `company_profiles.id`, ON DELETE CASCADE (샘플이면 샘플 id) |
 | `announcement_id` | bigint | ❌ | | FK `announcements.id`, ON DELETE CASCADE |
-| `template_source` | text | ❌ | | `designated` / `guideline` / `default` |
+| `template_source` | text | ❌ | | `designated` / `guideline` / `default` / `custom`(양식이 없거나 못 읽은 공고에서 사용자가 입력한 목차) |
 | `template_ref` | text | ✅ | | 파일 id 또는 `psst`·`rnd` 등 |
 | `variant` | text | ✅ | | 사용한 양식 종류 (예: `예비창업자용`) |
-| `sections_def` | jsonb | ❌ | | 생성 시점 섹션 정의 스냅샷 (6-9) |
+| `sections_def` | jsonb | ❌ | | 생성 시점 섹션 정의 스냅샷 (6-9). 사용자가 입력·편집한 목차도 여기에. 새 섹션 key는 `u1`, `u2` … |
+| `sections_edited` | boolean | ❌ | `false` | 공고에서 뽑은 목차(`designated`·`guideline`)를 사용자가 고쳤는지 → "공고 양식과 다를 수 있음" (FR-PLN-27) |
 | `inputs` | jsonb | ❌ | `'{}'` | 이 공고 전용 답 `{key: value}` |
 | `status` | text | ❌ | `'queued'` | `queued` / `running` / `done` / `failed` |
 | `step` | text | ✅ | | `load` / `generate` / `code_check` / `evaluate` / `improve` / `finalize` |

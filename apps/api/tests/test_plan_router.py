@@ -227,7 +227,10 @@ def test_create_default_template_adds_warning(setup):
     }
     repo = FakeRepo(analysis, plan_info=plan_info)
     client, _ = setup(repo)
-    assert _create(client).status_code == 202
+    # 기본 양식은 자동으로 쓰지 않는다: 목차 입력이나 연습용 선택이 필요 (FR-PLN-13·27)
+    r = _create(client)
+    assert (r.status_code, r.json()["error"]["code"]) == (422, "TEMPLATE_REQUIRED")
+    assert _create(client, use_default_template=True).status_code == 202
     assert repo.created[0]["warnings"] == ["default_template"]
     assert repo.created[0]["template_ref"] == "psst"
 
@@ -305,3 +308,135 @@ def test_create_regenerate_while_running_is_busy(setup):
     client, _ = setup(FakeRepo(_analysis(), plan_info=FULL_PLAN_INFO, plan=plan))
     r = _create(client, inputs=ANSWERS, regenerate=True)
     assert (r.status_code, r.json()["error"]["code"]) == (409, "PLAN_BUSY")
+
+
+# ---- 목차 직접 입력·편집 (FR-PLN-27) ----
+
+BASE_INFO = dict.fromkeys(
+    ["item_name", "item_summary", "target_customer", "problem", "solution", "founder_career"], "x"
+)
+DEFAULT_ANALYSIS = {
+    "template_source": "default",
+    "template_ref": None,
+    "template_sections": {"status": "not_found"},
+}
+
+
+def test_prepare_offers_custom_and_practice_for_default(setup):
+    client, _ = setup(FakeRepo(_analysis(**DEFAULT_ANALYSIS)))
+    body = _prepare(client).json()
+    assert body["custom"] == {"allowed": True, "practice_allowed": True, "choice_required": True}
+    catalog = {m["key"] for m in body["input_catalog"]}
+    assert {"item_name", "founder_career", "budget_total", "budget"} <= catalog
+    s3 = next(s for s in body["sections"] if s["key"] == "s3")  # 연습용 기본 양식 미리보기
+    assert s3["budget"] is True and "budget_total" in s3["required_keys"]
+
+
+def test_prepare_designated_allows_editing_without_choice(setup):
+    client, _ = setup(FakeRepo(_analysis()))
+    assert _prepare(client).json()["custom"] == {
+        "allowed": True,
+        "practice_allowed": False,
+        "choice_required": False,
+    }
+
+
+def test_prepare_no_plan_required_cannot_be_unlocked(setup):
+    analysis = _analysis(
+        template_source="blocked",
+        blocked_reason="no_plan_required",
+        template_sections={"status": "not_applicable"},
+    )
+    client, _ = setup(FakeRepo(analysis))
+    assert _prepare(client).json()["custom"]["allowed"] is False
+
+
+def test_create_custom_sections_for_default(setup):
+    repo = FakeRepo(_analysis(**DEFAULT_ANALYSIS), plan_info=BASE_INFO)
+    client, enqueued = setup(repo)
+    sections = [{"title": "사업 개요", "max_chars": 800}, {"title": "추진 계획"}]
+    r = _create(client, sections=sections, blind=True)
+    assert r.status_code == 202 and enqueued == [57]
+    row = repo.created[0]
+    assert (row["template_source"], row["template_ref"], row["sections_edited"]) == (
+        "custom",
+        None,
+        False,
+    )
+    assert [(s["key"], s["title"], s["blind"]) for s in row["sections_def"]] == [
+        ("u1", "사업 개요", True),
+        ("u2", "추진 계획", True),
+    ]
+    assert row["warnings"] == []
+
+
+def test_create_custom_sections_ask_base_inputs(setup):
+    client, _ = setup(FakeRepo(_analysis(**DEFAULT_ANALYSIS)))
+    r = _create(client, sections=[{"title": "사업 개요"}])
+    assert (r.status_code, r.json()["error"]["code"]) == (400, "INPUTS_MISSING")
+    assert set(r.json()["error"]["details"]["keys"]) == set(BASE_INFO)
+
+
+def test_create_custom_unlocks_unreadable_template(setup):
+    """양식 파일을 못 읽은 공고도 목차를 입력하면 만들 수 있다 (Q4)."""
+    analysis = _analysis(
+        template_source="blocked",
+        blocked_reason="parse_failed",
+        template_sections={"status": "not_found"},
+    )
+    repo = FakeRepo(analysis, plan_info=BASE_INFO)
+    client, _ = setup(repo)
+    assert _create(client, sections=[{"title": "사업 개요"}]).status_code == 202
+    assert repo.created[0]["template_source"] == "custom"
+
+
+def test_create_custom_still_blocked_when_no_plan_required(setup):
+    analysis = _analysis(
+        template_source="blocked",
+        blocked_reason="no_plan_required",
+        template_sections={"status": "not_applicable"},
+    )
+    client, _ = setup(FakeRepo(analysis, plan_info=BASE_INFO))
+    r = _create(client, sections=[{"title": "사업 개요"}])
+    assert (r.status_code, r.json()["error"]["code"]) == (422, "TEMPLATE_BLOCKED")
+
+
+def test_create_edited_designated_sections(setup):
+    """공고 목차를 고치면 출처는 그대로, sections_edited = true. 남긴 섹션은 원래 입력을 요구."""
+    repo = FakeRepo(_analysis(), plan_info=FULL_PLAN_INFO)
+    client, _ = setup(repo)
+    r = _create(client, inputs=ANSWERS, sections=[{"key": "s1", "title": "고친 개요"}])
+    assert r.status_code == 202, r.json()
+    row = repo.created[0]
+    assert (row["template_source"], row["variant"], row["sections_edited"]) == (
+        "designated",
+        "예비창업자용",
+        True,
+    )
+    assert [s["key"] for s in row["sections_def"]] == ["s1"]
+
+
+def test_create_sections_limit(setup):
+    client, _ = setup(FakeRepo(_analysis(**DEFAULT_ANALYSIS), plan_info=BASE_INFO))
+    r = _create(client, sections=[{"title": f"섹션 {i}"} for i in range(21)])
+    assert (r.status_code, r.json()["error"]["code"]) == (400, "INVALID_REQUEST")
+    assert _create(client, sections=[]).status_code == 400
+
+
+def test_prepare_returns_saved_custom_sections(setup):
+    """다시 생성할 때 입력했던 목차를 불러온다."""
+    plan = {
+        "id": 57,
+        "status": "done",
+        "company_updated_at": COMPANY_UPDATED,
+        "analyzed_hash": "h",
+        "inputs": {},
+        "template_source": "custom",
+        "sections_edited": False,
+        "sections_def": [{"key": "u1", "title": "사업 개요", "max_chars": 800, "blind": True}],
+    }
+    client, _ = setup(FakeRepo(_analysis(**DEFAULT_ANALYSIS), plan=plan))
+    saved = _prepare(client).json()["saved_sections"]
+    assert [(s["key"], s["title"], s["max_chars"], s["blind"]) for s in saved] == [
+        ("u1", "사업 개요", 800, True)
+    ]

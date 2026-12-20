@@ -79,7 +79,9 @@ class SupabasePlanRepo:
     ) -> dict[str, Any] | None:
         rows = (
             self.db.table("business_plans")
-            .select("id,status,company_updated_at,analyzed_hash,inputs")
+            .select(
+                "id,status,company_updated_at,analyzed_hash,inputs,template_source,sections_edited,sections_def"
+            )
             .eq("owner_id", str(user.id))
             .eq("company_id", company_id)
             .eq("announcement_id", announcement_id)
