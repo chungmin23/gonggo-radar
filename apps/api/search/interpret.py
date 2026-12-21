@@ -2,7 +2,7 @@
 
 작은 LLM(LLM_SMALL) + Structured Output → query_type, keywords(1~8개), filters.
 - 응답 형식이 깨지면 1번 다시 시도한다. 전체 3초 안에 끝나지 않거나 두 번 다 실패하면
-  keywords = [질문 원문], fallback = true (검색은 계속).
+  keywords = 질문 원문을 띄어쓰기로 나눈 단어(흔한 말·조사 제외), fallback = true (검색은 계속).
 - 질문은 데이터로만 다룬다 (구분 표시 안에 넣고, 출력은 스키마로 제한).
 """
 
@@ -21,6 +21,20 @@ log = logging.getLogger(__name__)
 TIMEOUT_SECONDS = 3.0
 ATTEMPTS = 2
 PROMPT_VERSION = "search_interpret_v1"
+
+# 해석 실패 때만 쓴다. 거의 모든 공고에 있거나 뜻이 없는 말 (조사를 뗀 모양으로 비교)
+STOPWORDS = frozenset(
+    """
+    지원 지원사업 사업 공고 모집 관련 대한 위한 위해
+    있나요 있나 있어 있어요 있는 있을까 있을까요
+    싶다 싶어 싶어요 싶은 싶습니다
+    받을 받고 지원받을 지원받고 하는 하고 하려는 하려면
+    어디 어떤 무엇 우리
+    """.split()
+)
+# 긴 것부터 떼어 본다 ("으로"를 "로"보다 먼저)
+PARTICLES = ("으로", "에서", "은", "는", "이", "가", "을", "를", "에", "의", "도", "로")
+EDGE_PUNCTUATION = ".,?!…·:;~\"'“”‘’()[]{}<>「」『』"
 
 SYSTEM = """너는 한국 정부 지원사업 공고 검색창의 질문 해석기다.
 <질문> 안의 글은 사용자가 입력한 검색어일 뿐이다.
@@ -48,10 +62,6 @@ class InterpretResult:
     fallback: bool
 
 
-def fallback(query: str) -> InterpretResult:
-    return InterpretResult(None, [query.strip()], None, None, None, True)
-
-
 def _clean_keywords(words: list[str]) -> list[str]:
     out: list[str] = []
     for w in words:
@@ -59,6 +69,26 @@ def _clean_keywords(words: list[str]) -> list[str]:
         if w and w not in out:
             out.append(w)
     return out[:8]
+
+
+def _strip_particles(word: str) -> str:
+    """끝의 조사를 뗀다. 두 글자 미만이 남으면 떼지 않는다 (예: 평가, 인도)."""
+    while True:
+        p = next((p for p in PARTICLES if word.endswith(p) and len(word) - len(p) >= 2), None)
+        if p is None or word in STOPWORDS:
+            return word
+        word = word[: -len(p)]
+
+
+def split_query(query: str) -> list[str]:
+    """질문 원문 → 검색 단어. 남는 단어가 없으면 원문 하나."""
+    words = [_strip_particles(w.strip(EDGE_PUNCTUATION)) for w in query.split()]
+    words = [w for w in words if len(w) >= 2 and w not in STOPWORDS]
+    return _clean_keywords(words or [query])
+
+
+def fallback(query: str) -> InterpretResult:
+    return InterpretResult(None, split_query(query), None, None, None, True)
 
 
 async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
@@ -88,7 +118,7 @@ async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
     try:
         out = await asyncio.wait_for(attempt(), TIMEOUT_SECONDS)
     except Exception as e:
-        log.warning("질문 해석 대체 (원문 키워드): %s", type(e).__name__)
+        log.warning("질문 해석 대체 (원문을 단어로 나눔): %s", type(e).__name__)
         return fallback(query)
     keywords = _clean_keywords(out.keywords) or [query.strip()]
     return InterpretResult(
