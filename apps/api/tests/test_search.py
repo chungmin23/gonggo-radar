@@ -20,7 +20,7 @@ from schemas.search import (
     SearchRequest,
 )
 from search.fuse import Fused, group_duplicates, rrf
-from search.interpret import interpret
+from search.interpret import interpret, split_query
 from search.router import get_company_loader, get_search_llm, get_search_repo
 from search.service import escape_like, precheck, run_search
 from shared.errors import not_found
@@ -200,11 +200,41 @@ def test_format_error_retries_once_then_succeeds():
     assert llm.chat_calls == 2 and r.fallback is False and r.keywords == ["로봇"]
 
 
-def test_two_failures_fall_back_to_query_text():
+def test_two_failures_fall_back_to_query_words():
     llm = FakeLLM([LLMError("x"), LLMError("y")])
     r = asyncio.run(interpret(llm, "small", "  제조 로봇  "))
     assert llm.chat_calls == 2
-    assert r.fallback is True and r.keywords == ["제조 로봇"] and r.query_type is None
+    assert r.fallback is True and r.keywords == ["제조", "로봇"] and r.query_type is None
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("경북 예비창업 지원", ["경북", "예비창업"]),
+        ("서울에서 창업 공간을 지원받고 싶다", ["서울", "창업", "공간"]),
+        ("스타트업이 홍보를 받을 수 있는 공고가 있나요?", ["스타트업", "홍보"]),
+        ("서울에서는 온라인으로", ["서울", "온라인"]),  # 겹친 조사, 긴 조사 먼저
+        ("평가 인도 AI", ["평가", "인도", "AI"]),  # 떼면 한 글자가 되는 말은 그대로
+        ("로봇 로봇을 로봇", ["로봇"]),
+        ("지원사업 공고 있나요?", ["지원사업 공고 있나요?"]),  # 다 빠지면 원문 하나
+        ("  농  ", ["농"]),
+        ("가나 " + "다라" * 20, ["가나", ("다라" * 20)[:30]]),
+    ],
+)
+def test_split_query(query, expected):
+    assert split_query(query) == expected
+
+
+def test_split_query_keeps_first_eight_words():
+    words = [f"단어{i}" for i in range(10)]
+    assert split_query(" ".join(words)) == words[:8]
+
+
+def test_fallback_words_reach_keyword_search_escaped():
+    repo = FakeRepo([_ann(1)], keyword_ids=[1])
+    res = _search(repo, FakeLLM([LLMError("x")]), query="경북 100%_달성 지원")
+    assert repo.calls[0][1] == ["경북", "100\\%\\_달성"]
+    assert res.interpreted.fallback is True and res.interpreted.keywords == ["경북", "100%_달성"]
 
 
 def test_tc_src_07_interpret_timeout_falls_back(monkeypatch):
