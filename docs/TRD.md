@@ -375,7 +375,8 @@ Browser
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
-     - 실패·타임아웃 → keywords = [질문 원문], 필터는 사용자 값만 (검색은 계속)
+     - 실패·타임아웃 → keywords = 질문 원문을 띄어쓰기로 나눈 단어 (1글자·흔한 말·끝 조사 제외, 최대 8개,
+       남는 단어가 없으면 원문 하나), 필터는 사용자 값만 (검색은 계속)
    3-b. embed_query: 질문 원문을 EMBEDDING_MODEL로 임베딩
      - 실패 → 의미 검색 생략, 키워드 검색만
 4. 두 결과가 모두 오면 (해석의 필터가 두 검색에 다 필요) 다음 단계로
@@ -771,7 +772,7 @@ finalize    status = done, needs_info 모음 저장
 | 검색 전체 (질문 있음) | p95 3초 이내 (질문 해석 LLM 포함. 해석 타임아웃 3초와 맞춤, 해석과 질문 임베딩은 동시 실행) | API 서버 로그 단계별 소요 시간 |
 | 검색 DB 구간 | 두 RPC 합쳐 200ms 이내 (약 1,200건) | API 서버 로그 |
 | 질문 없는 목록 | p95 300ms 이내 | API 서버 로그 |
-| 질문 해석 | 타임아웃 3초, 넘으면 원문 키워드로 진행 | API 서버 로그 |
+| 질문 해석 | 타임아웃 3초, 넘으면 원문을 단어로 나눠 진행 | API 서버 로그 |
 | LLM 호출 (그 밖) | 호출당 타임아웃 90초, 재시도 1회 (`LLM_TIMEOUT_SECONDS`·`LLM_MAX_RETRIES`). 최악 약 3분으로 멈춤 기준(heartbeat 10분)보다 짧게 | `llm_calls` |
 | 공고 분석 1건 | p95 3분 이내 (요청부터 done까지, 대기 시간 제외) | `analysis_jobs.finished_at - started_at` |
 | 동시 분석 | 최대 2건, 초과분은 queued 대기 | `analysis_jobs` 상태별 건수 |
@@ -856,7 +857,7 @@ finalize    status = done, needs_info 모음 저장
 | 익명 로그인 실패 (네트워크, CAPTCHA, IP 제한) | 화면에 "다시 시도" 안내, 자동 재시도 1회 | 브라우저 콘솔, Supabase Auth 로그 |
 | API 서버 호출 중 토큰 만료 | 401 수신 시 세션 갱신 후 1회 재요청 | 웹 `lib/api.ts` |
 | 한도 초과 | 429 + 남은 횟수 0, 다시 가능한 시각(`resets_at`) 표시 | `usage_events` |
-| 질문 해석 실패·타임아웃 | 질문 원문을 키워드로, 사용자 필터만 적용해 계속 | 응답 `interpreted.fallback = true` |
+| 질문 해석 실패·타임아웃 | 질문 원문을 단어로 나눠 키워드로, 사용자 필터만 적용해 계속 | 응답 `interpreted.fallback = true` |
 | 질문 임베딩 실패 | 의미 검색 생략, 키워드 검색 결과만 | 응답 `warnings`에 `vector_skipped` |
 | 결과 0건 | 빈 목록 + 해석된 키워드·필터를 보여 주고 필터 해제 제안 | 화면 |
 | 다운로드 토큰 만료 | 그 공고만 기업마당 API로 재조회해 새 URL로 1회 재시도 → 실패 시 `error_code = download_expired` | `analysis_jobs.error_code` |

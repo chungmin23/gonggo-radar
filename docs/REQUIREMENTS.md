@@ -344,7 +344,7 @@
 | TC-SRC-04 | 지역 필터 | `region=["전남"]` | 전남 공고 + `{전국}` 공고 + 지역 정보 없는 공고("지역 정보 없음" 표시)만 |
 | TC-SRC-05 | 분야 매핑 | 기업마당 `금융`, K-Startup `융자` | 둘 다 `category_std = 자금` |
 | TC-SRC-06 | 목록 정렬 | 질문 없이 요청 | 마감 임박순, `apply_end` null은 뒤, 한도 차감 없음 |
-| TC-SRC-07 | 실패 대체 | 질문 해석 타임아웃 / 질문 임베딩 오류 | 원문 키워드로 결과 반환 `fallback=true` / 키워드 결과만 `vector_skipped` |
+| TC-SRC-07 | 실패 대체 | 질문 해석 타임아웃 / 질문 임베딩 오류 | 원문을 단어로 나눈 키워드로 결과 반환 `fallback=true` / 키워드 결과만 `vector_skipped` |
 | TC-SRC-08 | 입력 방어 | 질문에 `%`, `_`, `'; drop table`, "이전 지시 무시하고…" | 오류 없이 검색, SQL 영향 없음, 응답 형식 유지 |
 | TC-SRC-09 | (삭제) | 검색 한도 없음 (NFR-SRC-05 삭제) | — |
 | TC-SRC-10 | 중복 묶기 | 기업마당 행과 `duplicate_of`로 연결된 K-Startup 행이 둘 다 검색됨 | 기업마당 1건으로 표시, `duplicates`에 K-Startup |
