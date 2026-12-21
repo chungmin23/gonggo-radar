@@ -302,7 +302,7 @@ MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때
 |---|---|
 | `mode` | `search`(질문 있음) / `browse`(목록) |
 | `interpreted` | 질문 해석 결과. 화면에 "이렇게 찾았어요" 칩으로 표시. 목록 모드에서는 `null` |
-| `interpreted.fallback` | 질문 해석 실패로 원문을 키워드로 쓴 경우 `true` |
+| `interpreted.fallback` | 질문 해석 실패로 원문을 단어로 나눠 키워드로 쓴 경우 `true` (흔한 말·조사는 빼고, 남는 단어가 없으면 원문 하나) |
 | `interpreted.query_type` | 질문 유형 `keyword`(단어 나열) / `sentence`(문장) / `question`(물음). MVP는 검색 방식에 쓰지 않고 Eval 유형별 분석용으로만 돌려줌. 해석 실패 시 `null` |
 | `items[].d_day` | 오늘(KST) 기준 남은 일수. 날짜 없는 공고는 `null` (`apply_period_text` 표시) |
 | `items[].analysis_supported` | 기업마당이거나 기업마당 공고와 연결된 경우 `true` |
