@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyKind, EMPTY_COMPANY_FORM, fieldErrors, parseCompanyForm, profileCompleteness, SIZE_NOT_APPLICABLE, toCompanyForm } from "./companies";
+import { companyKind, EMPTY_COMPANY_FORM, fieldErrors, parseCompanyForm, profileCompleteness, SIZE_NOT_APPLICABLE, toCompanyForm, withCompanySize, withPreFounder } from "./companies";
 
 describe("parseCompanyForm (FR-CO-04)", () => {
   it("TC-CO-04: 기업명만 입력하면 나머지는 모두 null", () => {
@@ -59,6 +59,40 @@ describe("profileCompleteness", () => {
     const sejong = profileCompleteness({ region: "세종", founder_region: "세종" });
     expect(sejong.missing).not.toContain("소재지 시군구");
     expect(sejong.missing).not.toContain("대표자 거주 시군구");
+  });
+});
+
+describe("기업 규모 ↔ 예비창업자 여부 (FR-CO-04, E2E N7)", () => {
+  const form = { ...EMPTY_COMPANY_FORM, name: "a" };
+
+  it("해당 없음을 고르면 예비창업자 여부가 '예'가 되고 true·null로 저장된다", () => {
+    for (const before of ["", "false", "true"]) {
+      const next = withCompanySize({ ...form, is_pre_founder: before }, SIZE_NOT_APPLICABLE);
+      expect(next.is_pre_founder).toBe("true");
+      expect(parseCompanyForm(next).values).toMatchObject({ is_pre_founder: true, company_size: null });
+    }
+  });
+  it("다른 규모나 모름을 고르면 예비창업자 여부는 그대로", () => {
+    expect(withCompanySize({ ...form, is_pre_founder: "false" }, "small")).toMatchObject({ is_pre_founder: "false", company_size: "small" });
+    expect(withCompanySize(form, "")).toMatchObject({ is_pre_founder: "", company_size: "" });
+  });
+  it("예비창업자 여부를 아니오·모름으로 바꾸면 해당 없음은 모름으로 돌아간다", () => {
+    const na = withCompanySize(form, SIZE_NOT_APPLICABLE);
+    for (const [value, saved] of [["false", false], ["", null]] as const) {
+      const next = withPreFounder(na, value);
+      expect(next).toMatchObject({ is_pre_founder: value, company_size: "" });
+      expect(parseCompanyForm(next).values).toMatchObject({ is_pre_founder: saved, company_size: null });
+    }
+  });
+  it("직접 고른 규모는 예비창업자 여부를 바꿔도 지우지 않는다", () => {
+    for (const value of ["true", "false", ""]) expect(withPreFounder({ ...form, company_size: "small" }, value).company_size).toBe("small");
+  });
+  it("저장된 기업: 예비창업자 + null만 해당 없음, 그 밖의 null은 모름", () => {
+    const { values } = parseCompanyForm(form);
+    expect(toCompanyForm({ ...values, is_pre_founder: true }).company_size).toBe(SIZE_NOT_APPLICABLE);
+    expect(toCompanyForm({ ...values, is_pre_founder: false }).company_size).toBe("");
+    expect(toCompanyForm({ ...values, is_pre_founder: null }).company_size).toBe("");
+    expect(toCompanyForm({ ...values, is_pre_founder: true, company_size: "micro" }).company_size).toBe("micro");
   });
 });
 

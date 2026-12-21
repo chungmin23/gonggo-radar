@@ -235,6 +235,20 @@ export const toCompanyForm = (c: CompanyProfile): CompanyForm => {
   return form;
 };
 
+/** 기업 규모를 고름. "해당 없음(예비창업자)"이면 예비창업자 여부도 '예'로 (판정은 둘 다 맞아야 규모를 묻지 않음, E2E N7) */
+export const withCompanySize = (f: CompanyForm, size: string): CompanyForm => ({
+  ...f,
+  company_size: size,
+  is_pre_founder: size === SIZE_NOT_APPLICABLE ? "true" : f.is_pre_founder,
+});
+
+/** 예비창업자 여부를 고름. '예'가 아니면 규모가 "해당 없음"일 수 없어 '모름'으로 되돌립니다 */
+export const withPreFounder = (f: CompanyForm, value: string): CompanyForm => ({
+  ...f,
+  is_pre_founder: value,
+  company_size: value !== "true" && f.company_size === SIZE_NOT_APPLICABLE ? "" : f.company_size,
+});
+
 const bool = (v: string) => (v === "" ? null : v === "true");
 const text = (v: string) => v.trim() || null;
 

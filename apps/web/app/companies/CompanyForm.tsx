@@ -19,6 +19,8 @@ import {
   profileCompleteness,
   SIZE_NOT_APPLICABLE,
   toCompanyForm,
+  withCompanySize,
+  withPreFounder,
   type CompanyForm as Form,
 } from "@/lib/companies";
 import { useSelectedCompany } from "@/components/CompanyContext";
@@ -33,6 +35,8 @@ export function CompanyForm({ id }: { id: number | null }) {
   const { companies, reload, select } = useSelectedCompany();
   const [target, setTarget] = useState<Target | null | undefined>(id === null ? null : undefined);
   const [form, setForm] = useState<Form>(EMPTY_COMPANY_FORM);
+  // 규모에서 "해당 없음"을 골라 예비창업자 여부를 함께 바꿨을 때만 안내
+  const [preFounderNote, setPreFounderNote] = useState(false);
   const [options, setOptions] = useState<CompanyOptions | null>(null);
   const [failed, setFailed] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
@@ -81,6 +85,15 @@ export function CompanyForm({ id }: { id: number | null }) {
   if (id !== null && target === null) return shell(null, <EmptyState title="없는 기업입니다">삭제되었거나 볼 수 없는 기업입니다.</EmptyState>);
 
   const set = (key: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  // 기업 규모 "해당 없음(예비창업자)"과 예비창업자 여부는 함께 바꿉니다
+  const setSize = (e: { target: { value: string } }) => {
+    setForm((f) => withCompanySize(f, e.target.value));
+    setPreFounderNote(e.target.value === SIZE_NOT_APPLICABLE);
+  };
+  const setPreFounder = (e: { target: { value: string } }) => {
+    setForm((f) => withPreFounder(f, e.target.value));
+    setPreFounderNote(false);
+  };
   // 시도를 바꾸면 그 시도에 없는 시군구는 지웁니다
   const setSido = (sido: "region" | "founder_region", sgg: "region_sigungu" | "founder_sigungu") => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [sido]: e.target.value, [sgg]: (options.sigungu[e.target.value] ?? []).includes(f[sgg]) ? f[sgg] : "" }));
@@ -129,7 +142,7 @@ export function CompanyForm({ id }: { id: number | null }) {
   const tri = (name: "is_pre_founder" | "is_registered", label: string) => (
     <label className={s.field}>
       <span>{label}</span>
-      <select value={form[name]} onChange={set(name)}>
+      <select value={form[name]} onChange={name === "is_pre_founder" ? setPreFounder : set(name)}>
         <option value="">모름</option>
         <option value="true">예</option>
         <option value="false">아니오</option>
@@ -255,7 +268,7 @@ export function CompanyForm({ id }: { id: number | null }) {
         <div className={s.form}>
           <label className={s.field}>
             <span>기업 규모</span>
-            <select value={form.company_size} onChange={set("company_size")} aria-invalid={!!errors.company_size}>
+            <select value={form.company_size} onChange={setSize} aria-invalid={!!errors.company_size}>
               <option value="">모름</option>
               {options.company_size.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -265,7 +278,9 @@ export function CompanyForm({ id }: { id: number | null }) {
               <option value={SIZE_NOT_APPLICABLE}>해당 없음 (예비창업자)</option>
             </select>
             {errors.company_size && <span className={s.err}>{errors.company_size}</span>}
-            <span className={s.hint}>해당하는 가장 작은 범주 하나를 고르세요</span>
+            <span className={s.hint} role="status">
+              {preFounderNote ? "예비창업자로 설정했어요" : "해당하는 가장 작은 범주 하나를 고르세요"}
+            </span>
           </label>
           <label className={s.field}>
             <span>소재지 (본점)</span>
