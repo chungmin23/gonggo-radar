@@ -375,6 +375,8 @@ Browser
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
+     - 캐시: 같은 질문 + 같은 모델 + 같은 프롬프트 버전이면 저장한 해석을 씀 (search_interpretations, 7일).
+       성공한 해석만 저장. 캐시 읽기·쓰기가 실패해도 검색은 계속
      - 실패·타임아웃 → keywords = 질문 원문을 띄어쓰기로 나눈 단어 (1글자·흔한 말·끝 조사 제외, 최대 8개,
        남는 단어가 없으면 원문 하나), 필터는 사용자 값만 (검색은 계속)
    3-b. embed_query: 질문 원문을 EMBEDDING_MODEL로 임베딩
@@ -414,7 +416,7 @@ Browser
 
 | 단계 | 읽기 | 쓰기 |
 |---|---|---|
-| 3-a | — | `llm_calls` (purpose = `search_interpret`) |
+| 3-a | `search_interpretations` | `search_interpretations`, `llm_calls` (purpose = `search_interpret`) |
 | 3-b | — | `llm_calls` (purpose = `search_embed`) |
 | 5-1 | `announcements` | — |
 | 5-2 | `announcement_embeddings`, `announcements` | — |
@@ -906,5 +908,5 @@ finalize    status = done, needs_info 모음 저장
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
 - [ ] 의미 검색 거리 기준선 (예: 0.5 넘으면 제외) — 검색 Eval 20문항으로 결정
 - [ ] Supabase에서 `pg_trgm`이 한글을 글자로 인식하는지 확인 (`select show_trgm('스마트팜')`). 안 되면 인덱스 없이 `ILIKE`만 사용 (약 1,200건이라 속도 문제 없음)
-- [ ] 같은 질문 결과 캐시 여부 (질문 해석·임베딩 비용 절감)
+- [x] 같은 질문 캐시: 질문 해석만 7일 저장 (12/22, 같은 질문의 결과가 흔들리지 않게). 임베딩은 매번 호출
 - [ ] K-Startup 분야 전체 값 확인 후 매핑표 확정 (샘플 응답에는 3종만 있음)

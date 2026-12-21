@@ -22,6 +22,7 @@ from schemas.search import (
     SearchRequest,
     SearchResponse,
 )
+from search.cache import LLMCache
 from search.fuse import group_duplicates, rrf
 from search.interpret import InterpretResult, interpret, search_keywords
 from shared.ksic import NATIONWIDE, split_area
@@ -146,6 +147,7 @@ async def run_search(
     company_region: str | None = None,
     with_precheck: bool = False,
     now: datetime | None = None,
+    cache: LLMCache | None = None,
 ) -> SearchResponse:
     today = today_kst(now)
     query = req.query.strip()
@@ -170,7 +172,7 @@ async def run_search(
             log.warning("질문 임베딩 실패: %s", type(e).__name__)
             return None
 
-    it, vec = await asyncio.gather(interpret(llm, small_model, query), embed_query())
+    it, vec = await asyncio.gather(interpret(llm, small_model, query, cache), embed_query())
     filters = merge_filters(req.filters, it)
     keywords = [escape_like(k) for k in search_keywords(query, it.keywords)]
 

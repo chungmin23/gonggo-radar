@@ -3,6 +3,7 @@
 작은 LLM(LLM_SMALL) + Structured Output → query_type, keywords(1~8개), filters.
 - 응답 형식이 깨지면 1번 다시 시도한다. 전체 5초 안에 끝나지 않거나 두 번 다 실패하면
   keywords = 질문 원문을 띄어쓰기로 나눈 단어(흔한 말·조사 제외), fallback = true (검색은 계속).
+- 성공한 해석만 저장해 두고 같은 질문에 다시 쓴다 (search/cache.py, 7일).
 - 질문은 데이터로만 다룬다 (구분 표시 안에 넣고, 출력은 스키마로 제한).
 """
 
@@ -15,6 +16,7 @@ from typing import Any
 
 from llm.client import CallContext
 from schemas.search import InterpretOutput, QueryType
+from search.cache import LLMCache
 
 log = logging.getLogger(__name__)
 
@@ -99,7 +101,13 @@ def fallback(query: str) -> InterpretResult:
     return InterpretResult(None, split_query(query), None, None, None, True)
 
 
-async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
+async def interpret(
+    llm: Any, model: str, query: str, cache: LLMCache | None = None
+) -> InterpretResult:
+    if cache:
+        saved = await cache.get(query, model, PROMPT_VERSION, InterpretOutput)
+        if saved:
+            return _to_result(saved, query)
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"<질문>\n{query}\n</질문>"},
@@ -128,6 +136,12 @@ async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
     except Exception as e:
         log.warning("질문 해석 대체 (원문을 단어로 나눔): %s", type(e).__name__)
         return fallback(query)
+    if cache:
+        await cache.put(query, model, PROMPT_VERSION, out)
+    return _to_result(out, query)
+
+
+def _to_result(out: InterpretOutput, query: str) -> InterpretResult:
     keywords = _clean_keywords(out.keywords) or [query.strip()]
     return InterpretResult(
         query_type=out.query_type,

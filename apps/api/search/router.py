@@ -12,6 +12,7 @@ from auth.ownership import get_readable_company
 from llm.client import get_llm
 from schemas.announcement import CategoryStd
 from schemas.search import FilterOptions, Region, SearchRequest, SearchResponse, SourceOption
+from search.cache import LLMCache, SupabaseCacheStore
 from search.service import SearchRepo, SupabaseSearchRepo, run_search
 from shared.db import get_db
 from shared.settings import get_settings
@@ -25,6 +26,10 @@ def get_search_repo() -> SearchRepo:
 
 def get_search_llm() -> Any:
     return get_llm()
+
+
+def get_search_cache() -> LLMCache | None:
+    return LLMCache(SupabaseCacheStore(get_db()))
 
 
 def get_company_loader():
@@ -42,6 +47,7 @@ async def search(
     user: CurrentUserDep,
     repo: Annotated[SearchRepo, Depends(get_search_repo)],
     llm: Annotated[Any, Depends(get_search_llm)],
+    cache: Annotated[Any, Depends(get_search_cache)],
     load_company: Annotated[Any, Depends(get_company_loader)],
 ) -> SearchResponse:
     s = get_settings()
@@ -56,6 +62,7 @@ async def search(
         embedding_model=s.EMBEDDING_MODEL,
         company_region=company_region,
         with_precheck=req.company_id is not None,
+        cache=cache,
     )
 
 
