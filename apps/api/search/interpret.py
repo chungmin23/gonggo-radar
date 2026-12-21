@@ -22,7 +22,7 @@ TIMEOUT_SECONDS = 5.0  # 12/21 팀 회의에서 3초 → 5초
 ATTEMPTS = 2
 PROMPT_VERSION = "search_interpret_v1"
 
-# 해석 실패 때만 쓴다. 거의 모든 공고에 있거나 뜻이 없는 말 (조사를 뗀 모양으로 비교)
+# 원문을 단어로 나눌 때 뺀다. 거의 모든 공고에 있거나 뜻이 없는 말 (조사를 뗀 모양으로 비교)
 STOPWORDS = frozenset(
     """
     지원 지원사업 사업 공고 모집 관련 대한 위한 위해
@@ -63,12 +63,12 @@ class InterpretResult:
 
 
 def _clean_keywords(words: list[str]) -> list[str]:
-    out: list[str] = []
+    out: dict[str, str] = {}  # 대소문자만 다른 말은 먼저 나온 것 하나로
     for w in words:
         w = w.strip()[:30]
-        if w and w not in out:
-            out.append(w)
-    return out[:8]
+        if w:
+            out.setdefault(w.lower(), w)
+    return list(out.values())[:8]
 
 
 def _strip_particles(word: str) -> str:
@@ -85,6 +85,14 @@ def split_query(query: str) -> list[str]:
     words = [_strip_particles(w.strip(EDGE_PUNCTUATION)) for w in query.split()]
     words = [w for w in words if len(w) >= 2 and w not in STOPWORDS]
     return _clean_keywords(words or [query])
+
+
+def search_keywords(query: str, interpreted: list[str]) -> list[str]:
+    """실제 검색 키워드 = 원문 단어 + 해석 키워드 중 겹치지 않는 것 (합쳐서 최대 8개).
+
+    해석 키워드는 부를 때마다 조금씩 달라서, 늘 같은 원문 단어를 먼저 둔다.
+    """
+    return _clean_keywords(split_query(query) + interpreted)
 
 
 def fallback(query: str) -> InterpretResult:

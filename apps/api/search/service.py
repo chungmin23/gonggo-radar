@@ -1,6 +1,7 @@
 """공고 검색·목록 (FR-SRC-01~09, TRD 4-2, API_SPEC 4-1).
 
-질문 있음: 질문 해석 ∥ 질문 임베딩 → 키워드 RPC ∥ 의미 RPC (각 50건) → RRF → 중복 묶기 → 상위 limit.
+질문 있음: 질문 해석 ∥ 질문 임베딩 → 키워드 RPC(원문 단어 + 해석 키워드) ∥ 의미 RPC
+  (각 50건) → RRF → 중복 묶기 → 상위 limit.
 질문 없음: search_browse RPC (필터 + 마감 임박순, 중복 묶기) → offset 페이지.
 """
 
@@ -22,13 +23,12 @@ from schemas.search import (
     SearchResponse,
 )
 from search.fuse import group_duplicates, rrf
-from search.interpret import InterpretResult, interpret
+from search.interpret import InterpretResult, interpret, search_keywords
 from shared.ksic import NATIONWIDE, split_area
 
 log = logging.getLogger(__name__)
 
 CANDIDATES = 50  # 각 검색 상위 50건 (TRD 4-2 5단계)
-MAX_KEYWORDS = 8
 KST = timedelta(hours=9)
 EMPTY_MESSAGE = "조건에 맞는 공고가 없어요. 검색어를 줄이거나 필터를 풀어 보세요."
 ITEM_COLUMNS = (
@@ -172,7 +172,7 @@ async def run_search(
 
     it, vec = await asyncio.gather(interpret(llm, small_model, query), embed_query())
     filters = merge_filters(req.filters, it)
-    keywords = [escape_like(k) for k in it.keywords][:MAX_KEYWORDS]
+    keywords = [escape_like(k) for k in search_keywords(query, it.keywords)]
 
     warnings: list[str] = []
     kw_task = asyncio.to_thread(repo.keyword, keywords, filters, CANDIDATES)
