@@ -369,7 +369,7 @@ Browser
 1. 웹 → POST /v1/search { query: "농업 관련 지원사업", filters: { region: "전남" } }
 2. router: 토큰 검증 (질문 검색은 한도 없음)
 3. interpret ∥ embed_query (동시 실행. 임베딩은 원문 질문만 쓰므로 해석을 기다리지 않음)
-   3-a. interpret (작은 LLM, Structured Output, 타임아웃 3초)
+   3-a. interpret (작은 LLM, Structured Output, 타임아웃 5초)
      → { query_type: "sentence", keywords: ["농업","농식품","스마트팜","귀농","축산"],
          filters: { region: null, category_std: null, open_only: true } }
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
@@ -769,10 +769,10 @@ finalize    status = done, needs_info 모음 저장
 | 첫 방문 익명 로그인 | 화면 표시 전 대기 1초 이내 | 브라우저 성능 측정 |
 | API 서버 토큰 검증 | 요청당 10ms 이내 (JWKS 캐시, 외부 호출 없음) | API 서버 로그 |
 | 한도 확인 | 요청당 쿼리 1회 (`usage_events` 인덱스 사용) | 쿼리 계획 확인 |
-| 검색 전체 (질문 있음) | p95 3초 이내 (질문 해석 LLM 포함. 해석 타임아웃 3초와 맞춤, 해석과 질문 임베딩은 동시 실행) | API 서버 로그 단계별 소요 시간 |
+| 검색 전체 (질문 있음) | p95 3초 이내 (목표. 질문 해석 LLM 포함, 해석과 질문 임베딩은 동시 실행). 해석 타임아웃이 5초라 가장 느린 질문은 5초를 조금 넘을 수 있음 | API 서버 로그 단계별 소요 시간 |
 | 검색 DB 구간 | 두 RPC 합쳐 200ms 이내 (약 1,200건) | API 서버 로그 |
 | 질문 없는 목록 | p95 300ms 이내 | API 서버 로그 |
-| 질문 해석 | 타임아웃 3초, 넘으면 원문을 단어로 나눠 진행 | API 서버 로그 |
+| 질문 해석 | 타임아웃 5초, 넘으면 원문을 단어로 나눠 진행 | API 서버 로그 |
 | LLM 호출 (그 밖) | 호출당 타임아웃 90초, 재시도 1회 (`LLM_TIMEOUT_SECONDS`·`LLM_MAX_RETRIES`). 최악 약 3분으로 멈춤 기준(heartbeat 10분)보다 짧게 | `llm_calls` |
 | 공고 분석 1건 | p95 3분 이내 (요청부터 done까지, 대기 시간 제외) | `analysis_jobs.finished_at - started_at` |
 | 동시 분석 | 최대 2건, 초과분은 queued 대기 | `analysis_jobs` 상태별 건수 |

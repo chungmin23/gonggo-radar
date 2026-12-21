@@ -1,7 +1,7 @@
 """질문 해석 (FR-SRC-03·08, TRD 4-2 3-a, API_SPEC 10-4, TC-SRC-01·07·08).
 
 작은 LLM(LLM_SMALL) + Structured Output → query_type, keywords(1~8개), filters.
-- 응답 형식이 깨지면 1번 다시 시도한다. 전체 3초 안에 끝나지 않거나 두 번 다 실패하면
+- 응답 형식이 깨지면 1번 다시 시도한다. 전체 5초 안에 끝나지 않거나 두 번 다 실패하면
   keywords = 질문 원문을 띄어쓰기로 나눈 단어(흔한 말·조사 제외), fallback = true (검색은 계속).
 - 질문은 데이터로만 다룬다 (구분 표시 안에 넣고, 출력은 스키마로 제한).
 """
@@ -18,7 +18,7 @@ from schemas.search import InterpretOutput, QueryType
 
 log = logging.getLogger(__name__)
 
-TIMEOUT_SECONDS = 3.0
+TIMEOUT_SECONDS = 5.0  # 12/21 팀 회의에서 3초 → 5초
 ATTEMPTS = 2
 PROMPT_VERSION = "search_interpret_v1"
 

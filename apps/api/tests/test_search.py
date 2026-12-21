@@ -20,7 +20,7 @@ from schemas.search import (
     SearchRequest,
 )
 from search.fuse import Fused, group_duplicates, rrf
-from search.interpret import interpret, split_query
+from search.interpret import TIMEOUT_SECONDS, interpret, split_query
 from search.router import get_company_loader, get_search_llm, get_search_repo
 from search.service import escape_like, precheck, run_search
 from shared.errors import not_found
@@ -235,6 +235,11 @@ def test_fallback_words_reach_keyword_search_escaped():
     res = _search(repo, FakeLLM([LLMError("x")]), query="경북 100%_달성 지원")
     assert repo.calls[0][1] == ["경북", "100\\%\\_달성"]
     assert res.interpreted.fallback is True and res.interpreted.keywords == ["경북", "100%_달성"]
+
+
+def test_interpret_timeout_is_five_seconds():
+    """API_SPEC 10-4와 같은 값."""
+    assert TIMEOUT_SECONDS == 5.0
 
 
 def test_tc_src_07_interpret_timeout_falls_back(monkeypatch):

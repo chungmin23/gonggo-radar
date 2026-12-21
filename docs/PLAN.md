@@ -129,7 +129,7 @@ C가 D1 오전에 모노레포·개발 환경을 먼저 올려야 A·B가 그 �
 | 작업 | 위치 | FR |
 |---|---|---|
 | `search_keyword`·`search_vector` RPC, trigram·HNSW 인덱스 | `supabase/migrations/` | FR-SRC-05·06 |
-| 질문 해석(작은 LLM, 3초 타임아웃·대체), 질문 임베딩 | `search/interpret.py`, `search/embed_query.py` | FR-SRC-03·08 |
+| 질문 해석(작은 LLM, 5초 타임아웃·대체), 질문 임베딩 | `search/interpret.py`, `search/embed_query.py` | FR-SRC-03·08 |
 | 병렬 조회 + RRF + 중복 묶기, 질문 없는 목록 | `search/retrieve.py`, `search/fuse.py`, `search/browse.py` | FR-SRC-01·02·07 |
 | `POST /v1/search`, `GET /v1/search/filters` | `search/router.py` | — |
 | 검색 화면 (결과 카드, "어떻게 찾았어요", 0건·오류·소진 상태) | `apps/web/app/search` | — |

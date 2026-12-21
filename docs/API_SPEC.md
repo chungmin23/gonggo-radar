@@ -848,7 +848,7 @@ supabase.from('business_plans')
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
 | 모델 | `LLM_SMALL` (`gpt-6-luna`) |
-| 타임아웃 | 3초 |
+| 타임아웃 | 5초 (12/21 팀 회의에서 3초 → 5초) |
 | 출력 스키마 | `{ query_type: "keyword" \| "sentence" \| "question", keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
 
 ### 10-5. OpenAI 공고 분석
