@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     # LLM 호출 1회 상한 (TRD 7장). 기본값(600초 × 재시도 2)이면 걸린 호출이 큐를 10분 넘게 막는다
     LLM_TIMEOUT_SECONDS: float = 90
     LLM_MAX_RETRIES: int = 1
+    # 질문 해석 저장 (FR-SRC-10). 틀린 해석도 7일 굳어서 기본은 끈다 (eval/search-baseline.md)
+    SEARCH_INTERPRET_CACHE: bool = False
 
     # 로컬 시연·화면 확인용: true면 계획서 생성·평가에 가짜 LLM(plans/demo_llm.py)을 쓴다. 운영 금지
     PLAN_DEMO_LLM: bool = False

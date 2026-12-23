@@ -439,6 +439,7 @@ erDiagram
 | `model` / `prompt_version` | text | ❌ | 둘 중 하나가 바뀌면 새로 해석 |
 | `result` | jsonb | ❌ | 질문 해석 LLM 출력 그대로 (`{query_type, keywords, filters}`, API_SPEC 10-4) |
 | `created_at` | timestamptz | ❌ | 유효 기간 7일의 시작 |
+- `SEARCH_INTERPRET_CACHE=true`일 때만 씁니다. **기본은 꺼짐**이라 평소에는 빈 테이블입니다.
 - 성공한 해석만 저장합니다. 시간 초과·실패는 저장하지 않습니다.
 - 7일이 지난 행은 쓰지 않습니다. 새 해석을 저장할 때 지난 행을 지웁니다.
 - 질문 글은 있지만 사용자 id는 저장하지 않습니다. 모든 사용자가 같이 씁니다.

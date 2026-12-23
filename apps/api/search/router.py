@@ -29,6 +29,9 @@ def get_search_llm() -> Any:
 
 
 def get_search_cache() -> LLMCache | None:
+    """기본은 None (매번 새로 해석). SEARCH_INTERPRET_CACHE=true일 때만 저장해 다시 쓴다."""
+    if not get_settings().SEARCH_INTERPRET_CACHE:
+        return None
     return LLMCache(SupabaseCacheStore(get_db()))
 
 

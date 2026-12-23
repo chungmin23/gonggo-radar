@@ -6,7 +6,7 @@
 옵션
 - --runs N      같은 프로세스에서 N번 돌려 평균과 범위(최소~최대)를 낸다.
 - --timeout 초  질문 해석 제한 시간을 바꿔 잰다 (안 쓰면 코드 기본값).
-- --no-cache    저장해 둔 질문 해석을 쓰지도 저장하지도 않는다 (흔들림 측정용).
+- --cache       질문 해석을 저장해 다시 쓴다. 기본은 --no-cache (서비스 기본값과 같음).
 - --out 파일    결과를 json으로 저장한다 (문항별 순위·상위 10건 포함).
 
 정답 읽기 (정답 칸)
@@ -274,7 +274,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="검색 Eval")
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--timeout", type=float, default=None)
-    p.add_argument("--no-cache", action="store_true")
+    p.add_argument("--cache", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--out", type=Path, default=None)
     return p.parse_args(argv)
 
@@ -288,7 +288,7 @@ async def main() -> None:
     db = get_db()
     repo = RecordingRepo(db)
     llm = get_llm()
-    cache = None if args.no_cache else LLMCache(SupabaseCacheStore(db))
+    cache = LLMCache(SupabaseCacheStore(db)) if args.cache else None
     questions = load_questions()
     all_gold = sorted({k for q in questions for g in q["gold"] for k in g.keys})
     id_of: dict[str, int] = {}

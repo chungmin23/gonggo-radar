@@ -3,7 +3,7 @@
 작은 LLM(LLM_SMALL) + Structured Output → query_type, keywords(1~8개), filters.
 - 응답 형식이 깨지면 1번 다시 시도한다. 전체 5초 안에 끝나지 않거나 두 번 다 실패하면
   keywords = 질문 원문을 띄어쓰기로 나눈 단어(흔한 말·조사 제외), fallback = true (검색은 계속).
-- 성공한 해석만 저장해 두고 같은 질문에 다시 쓴다 (search/cache.py, 7일).
+- 캐시(search/cache.py)는 기본 꺼짐. SEARCH_INTERPRET_CACHE=true면 성공한 해석만 7일 저장한다.
 - 질문은 데이터로만 다룬다 (구분 표시 안에 넣고, 출력은 스키마로 제한).
 """
 

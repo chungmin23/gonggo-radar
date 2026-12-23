@@ -375,7 +375,8 @@ Browser
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
-     - 캐시: 같은 질문 + 같은 모델 + 같은 프롬프트 버전이면 저장한 해석을 씀 (search_interpretations, 7일).
+     - 캐시: 기본 꺼짐. SEARCH_INTERPRET_CACHE=true면
+       같은 질문 + 같은 모델 + 같은 프롬프트 버전일 때 저장한 해석을 씀 (search_interpretations, 7일).
        성공한 해석만 저장. 캐시 읽기·쓰기가 실패해도 검색은 계속
      - 실패·타임아웃 → keywords = 질문 원문을 띄어쓰기로 나눈 단어 (1글자·흔한 말·끝 조사 제외, 최대 8개,
        남는 단어가 없으면 원문 하나), 필터는 사용자 값만 (검색은 계속)
@@ -747,6 +748,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
+| `SEARCH_INTERPRET_CACHE` | `false` | 질문 해석 캐시를 다시 비교할 때. `true`면 같은 질문의 해석을 7일 저장해 다시 씀 |
 | `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
@@ -908,5 +910,5 @@ finalize    status = done, needs_info 모음 저장
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
 - [ ] 의미 검색 거리 기준선 (예: 0.5 넘으면 제외) — 검색 Eval 20문항으로 결정
 - [ ] Supabase에서 `pg_trgm`이 한글을 글자로 인식하는지 확인 (`select show_trgm('스마트팜')`). 안 되면 인덱스 없이 `ILIKE`만 사용 (약 1,200건이라 속도 문제 없음)
-- [x] 같은 질문 캐시: 질문 해석만 7일 저장 (12/22, 같은 질문의 결과가 흔들리지 않게). 임베딩은 매번 호출
+- [x] 같은 질문 캐시: 쓰지 않음 (12/24). 틀린 해석도 7일 굳고, 측정에서 Hit@3이 0.800 → 0.650으로 낮았음 (`eval/search-baseline.md`). 코드는 `SEARCH_INTERPRET_CACHE`(기본 꺼짐)로 남김
 - [ ] K-Startup 분야 전체 값 확인 후 매핑표 확정 (샘플 응답에는 3종만 있음)

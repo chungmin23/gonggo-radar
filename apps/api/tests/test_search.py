@@ -5,6 +5,7 @@ LLM·임베딩·DB는 모두 가짜. 외부 호출 없음.
 
 import asyncio
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -25,6 +26,7 @@ from search.interpret import TIMEOUT_SECONDS, interpret, search_keywords, split_
 from search.router import get_company_loader, get_search_cache, get_search_llm, get_search_repo
 from search.service import escape_like, precheck, run_search
 from shared.errors import not_found
+from shared.settings import Settings
 
 ME = CurrentUser(id=uuid4(), is_anonymous=True)
 NOW = datetime(2026, 12, 20, 3, 0, tzinfo=UTC)  # KST 12-20 12:00
@@ -362,6 +364,16 @@ def test_router_uses_cache(api):
     c = api(FakeRepo([_ann(1)], keyword_ids=[1]), llm=llm, cache=LLMCache(store))
     bodies = [c.post("/v1/search", json={"query": "농업"}).json() for _ in range(2)]
     assert llm.chat_calls == 1 and bodies[0] == bodies[1]
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_cache_is_used_only_when_turned_on(monkeypatch, on):
+    monkeypatch.setattr(
+        "search.router.get_settings", lambda: SimpleNamespace(SEARCH_INTERPRET_CACHE=on)
+    )
+    monkeypatch.setattr("search.router.get_db", lambda: None)
+    assert (get_search_cache() is not None) is on
+    assert Settings.model_fields["SEARCH_INTERPRET_CACHE"].default is False
 
 
 def test_tc_src_07_embedding_error_keyword_only():
