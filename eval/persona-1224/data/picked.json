@@ -1,0 +1,2640 @@
+{
+ "A": [
+  {
+   "id": 5,
+   "source": "kstartup",
+   "title": "2027년 서울 AI 초기창업 사업화 지원 참여기업 모집",
+   "organization": "○○창업진흥원",
+   "category_std": "창업·사업화",
+   "region": [
+    "서울"
+   ],
+   "apply_end": "2027-01-15",
+   "apply_period_text": "20261220 ~ 20270115",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175001",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(1위)",
+    "A3(1위)",
+    "A5(1위)"
+   ],
+   "rag": [
+    "A1(1순위)",
+    "A3(1순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 1156,
+   "source": "kstartup",
+   "title": "SK하이닉스청년창업파크 입주기업 모집(상시모집)",
+   "organization": "서원대학교 산학협력단",
+   "category_std": "시설·공간",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20251027 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175366",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(1위)",
+    "A3(3위)"
+   ],
+   "rag": [
+    "A2(1순위)",
+    "A3(2순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 1116,
+   "source": "kstartup",
+   "title": "서울창업허브 스타트업플러스 플랫폼 온라인 투자밋업 참가안내",
+   "organization": "서울경제진흥원",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260611 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178113",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(2위)",
+    "A5(2위)"
+   ],
+   "rag": [
+    "A5(3순위)"
+   ],
+   "best_rank": 2
+  },
+  {
+   "id": 812,
+   "source": "bizinfo",
+   "title": "[경기] 2026년 기술이전 창업지원사업 필요기술 발굴지원 공고",
+   "organization": "경기테크노파크",
+   "category_std": "창업·사업화",
+   "region": [
+    "경기"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-02-13 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118943",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A6(2위)"
+   ],
+   "rag": [
+    "A6(2순위)"
+   ],
+   "best_rank": 2
+  },
+  {
+   "id": 622,
+   "source": "bizinfo",
+   "title": "2026년 스타트업 법률지원사업 참여기업 모집 수정 공고",
+   "organization": "창업진흥원",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121175",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(3위)"
+   ],
+   "rag": [
+    "A5(1순위)"
+   ],
+   "best_rank": 3
+  },
+  {
+   "id": 820,
+   "source": "bizinfo",
+   "title": "2026년 경남 수도권 투자유치 거점센터 데모데이ㆍ멘토링 데이 참기기업 모집 공고",
+   "organization": "경남창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118858",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(4위)"
+   ],
+   "rag": [
+    "A4(1순위)"
+   ],
+   "best_rank": 4
+  },
+  {
+   "id": 462,
+   "source": "bizinfo",
+   "title": "[경기] 2026년 생애 최초 경영안정화 교육지원 모집 공고(경기도 중장년 최초 창업 지원)",
+   "organization": "경기도시장상권진흥원",
+   "category_std": "창업·사업화",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124471",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A6(4위)"
+   ],
+   "rag": [
+    "A6(1순위)"
+   ],
+   "best_rank": 4
+  },
+  {
+   "id": 59,
+   "source": "bizinfo",
+   "title": "[충남] 청양군 청년창업공간 누구나가게 본점ㆍ정산점 A구역 창업도전자 모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "창업·사업화",
+   "region": [
+    "충남"
+   ],
+   "apply_end": "2026-12-24",
+   "apply_period_text": "2026-12-14 ~ 2026-12-24",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128405",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(7위)"
+   ],
+   "rag": [
+    "A2(2순위)"
+   ],
+   "best_rank": 7
+  },
+  {
+   "id": 1108,
+   "source": "kstartup",
+   "title": "2026 하반기 스타트업·소상공인 언론홍보 무료 기사 배포 지원사업",
+   "organization": "(주)한국법률데이터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260826 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178990",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [],
+   "rag": [
+    "A5(2순위)"
+   ],
+   "best_rank": 99
+  },
+  {
+   "id": 248,
+   "source": "bizinfo",
+   "title": "2026년 서천 해양 블루바이오 신소재 기반 예비창업자 지원 프로그램 상시 모집 공고",
+   "organization": "건양대학교",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127466",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(5위)",
+    "A6(1위)"
+   ],
+   "rag": [],
+   "best_rank": 1
+  },
+  {
+   "id": 1058,
+   "source": "kstartup",
+   "title": "2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)",
+   "organization": "(사)한국중소기업발전협회",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20261216 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179996",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(1위)"
+   ],
+   "rag": [],
+   "best_rank": 1
+  },
+  {
+   "id": 300,
+   "source": "bizinfo",
+   "title": "[경기] 파주시 2026년 파주청년창업지원센터 청년창업 멘토링 지원 참여기업ㆍ팀 모집 공고",
+   "organization": "경기테크노파크",
+   "category_std": "창업·사업화",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126774",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(2위)",
+    "A6(5위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 1115,
+   "source": "kstartup",
+   "title": "한국폴리텍Ⅱ대학 창업보육센터 입주기업 상시 모집",
+   "organization": "한국폴리텍Ⅱ대학 창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "인천"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20261020 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178214",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 인천, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(2위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 553,
+   "source": "bizinfo",
+   "title": "[대구ㆍ경북] 경제자유구역기술 창업기업 맞춤형 멘토링 지원 공고",
+   "organization": "대구경북과학기술원",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "대구",
+    "경북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122332",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 대구, 경북, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(2위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 1038,
+   "source": "bizinfo",
+   "title": "2026년 중앙부처 및 지자체 창업지원사업 통합 공고",
+   "organization": "직접수행",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "추후 공지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116904",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(3위)",
+    "A5(9위)",
+    "A6(8위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 1128,
+   "source": "kstartup",
+   "title": "남서울대학교 창업보육센터 입주기업 모집(천안소재)",
+   "organization": "남서울대학교 창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "충남"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260427 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177357",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 826,
+   "source": "bizinfo",
+   "title": "[경남] 진주시 2026년 특허기술 해외 출원ㆍ등록 비용 지원사업 공고",
+   "organization": "기초자치단체",
+   "category_std": "수출·글로벌",
+   "region": [
+    "경남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118682",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 632,
+   "source": "bizinfo",
+   "title": "2026년 전남 창업BuS 프로그램 창업기업 모집 공고",
+   "organization": "전남창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "선착순 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120946",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A6(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 802,
+   "source": "bizinfo",
+   "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+   "organization": "대전창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119051",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(4위)",
+    "A6(9위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 354,
+   "source": "bizinfo",
+   "title": "[서울] 2026년 중소기업육성자금 융자지원 계획 변경공고",
+   "organization": "서울신용보증재단",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126214",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 1111,
+   "source": "kstartup",
+   "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
+   "organization": "안양대학교 창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "경기"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20261015 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178527",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 1063,
+   "source": "kstartup",
+   "title": "2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집",
+   "organization": "야탑유스센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "경기"
+   ],
+   "apply_end": "2026-12-28",
+   "apply_period_text": "20261214 ~ 20261228",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 1057,
+   "source": "kstartup",
+   "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+   "organization": "동작구청",
+   "category_std": "시설·공간",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-30",
+   "apply_period_text": "20261214 ~ 20261230",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(5위)",
+    "A6(10위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 1154,
+   "source": "kstartup",
+   "title": "[2026 창업지원사업 통합공고 요약본, 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법",
+   "organization": "(주)위커밋",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-02-07",
+   "apply_period_text": "20260208 ~ 20270207",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175817",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 1045,
+   "source": "bizinfo",
+   "title": "영세개인사업자의 체납액 징수특례 제도 안내",
+   "organization": "직접수행",
+   "category_std": "기타",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2020.01.01 ~ 2026.12.31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000092578",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 734,
+   "source": "bizinfo",
+   "title": "2026년 팁스(TIPS) 창업기업 지원계획 수정 공고",
+   "organization": "한국엔젤투자협회",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "추후 공지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119754",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 883,
+   "source": "bizinfo",
+   "title": "2026년 제주창조경제혁신센터 창업-BuS 프로그램(W-JOIN) 참여기업 모집 공고",
+   "organization": "제주창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117984",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(10위)",
+    "A6(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 865,
+   "source": "bizinfo",
+   "title": "[서울] 서초구 2026년 시중은행 협력자금 대출이자 지원 계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118093",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 1113,
+   "source": "kstartup",
+   "title": "[영산대학교 창업보육센터] 2026년 신규입주기업 모집 공고",
+   "organization": "영산대학교 그린창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "경남"
+   ],
+   "apply_end": "2026-12-30",
+   "apply_period_text": "20260707 ~ 20261230",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178453",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 1,
+   "source": "bizinfo",
+   "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "창업·사업화",
+   "region": [
+    "경북"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-12-11 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 652,
+   "source": "bizinfo",
+   "title": "[인천] 2026년 시제품제작 장비 (3D 프린팅) 공동활용 지원 공고",
+   "organization": "인천테크노파크",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-04-01 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120679",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 239,
+   "source": "bizinfo",
+   "title": "[경남] 스타트업 원스톱 지원센터 참여기업 모집 공고",
+   "organization": "경남창조경제혁신센터",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "경남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127549",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 864,
+   "source": "bizinfo",
+   "title": "[서울] 관악구 2026년 상반기 중소기업육성기금 융자지원 계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118094",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 769,
+   "source": "bizinfo",
+   "title": "[인천] 2026년 신개념 세대융합 청년창업 지원 멘티 상시모집 공고",
+   "organization": "인천창조경제혁신센터",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "인천"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119373",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 인천, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 918,
+   "source": "bizinfo",
+   "title": "[충북] 2026년 글로벌 IP스타기업 육성 해외등록비용 지원사업 모집 공고",
+   "organization": "충북지식재산센터",
+   "category_std": "수출·글로벌",
+   "region": [
+    "충북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117702",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 314,
+   "source": "bizinfo",
+   "title": "2026년 스타트업 원스톱 온라인 심화상담 지원 모집 공고",
+   "organization": "서울창조경제혁신센터",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126686",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 709,
+   "source": "bizinfo",
+   "title": "2026년 인천창조경제혁신센터 창업-BuS 프로그램 참여기업 모집 공고",
+   "organization": "인천창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119999",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A6(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 1114,
+   "source": "kstartup",
+   "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
+   "organization": "서울기후테크산업지원센터장",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "서울"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260707 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(8위)",
+    "A4(10위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 1090,
+   "source": "kstartup",
+   "title": "동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고",
+   "organization": "동국대학교 창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "서울"
+   ],
+   "apply_end": "2026-12-29",
+   "apply_period_text": "20261127 ~ 20261229",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179910",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 235,
+   "source": "bizinfo",
+   "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+   "organization": "직접수행",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-11-09 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127669",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 668,
+   "source": "bizinfo",
+   "title": "[경남] 김해시 2026년 창업기업 마케팅 역량강화 지원사업 디자인 멘토링 및 어워드 출품료 수혜기업 모집 공고",
+   "organization": "김해의생명산업진흥원",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "경남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120418",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 1129,
+   "source": "kstartup",
+   "title": "2026년 스타트업  원스톱 지원센터 참여기업 모집공고",
+   "organization": "중소벤처기업부장관",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260422 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177328",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A5(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 958,
+   "source": "bizinfo",
+   "title": "[서울] 2026년 중소기업육성기금 사회적경제계정 사회적경제기업 융자지원 계획 공고",
+   "organization": "서울신용보증재단",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117528",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 1097,
+   "source": "kstartup",
+   "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
+   "organization": "안양대학교 창업보육센터",
+   "category_std": "시설·공간",
+   "region": [
+    "경기"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20261123 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 1149,
+   "source": "kstartup",
+   "title": "[경기경영자총협회] 26년 청년일자리도약장려금 사업 참여 기업 모집 안내",
+   "organization": "(사)경기경영자총협회",
+   "category_std": "창업·사업화",
+   "region": [
+    "경기"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20260206 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176224",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 1007,
+   "source": "bizinfo",
+   "title": "[경기] 용인시 2026년 중소기업 수출멘토링 지원사업 참가기업 모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "수출·글로벌",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117153",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "A4(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 137,
+   "source": "bizinfo",
+   "title": "[서울] 광진구 식품진흥기금 융자계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128289",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A1(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  },
+  {
+   "id": 1074,
+   "source": "kstartup",
+   "title": "2027년 서울창업성장센터 운영사업 입주기업 모집 공고",
+   "organization": "키스트이노베이션",
+   "category_std": "시설·공간",
+   "region": [
+    "서울"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20261207 ~ 20261231",
+   "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179969",
+   "analysis_supported": false,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 서울, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A2(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  },
+  {
+   "id": 685,
+   "source": "bizinfo",
+   "title": "[광주] 2026년 청년창업특례보증 지원계획 공고",
+   "organization": "직접수행",
+   "category_std": "자금",
+   "region": [
+    "광주",
+    "전남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 광주, 전남, 기업: 경기)"
+   },
+   "duplicates": [],
+   "found": [
+    "A3(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  }
+ ],
+ "B": [
+  {
+   "id": 236,
+   "source": "bizinfo",
+   "title": "2027년 스마트 제조혁신 지원사업 통합 공고",
+   "organization": "중소기업기술정보진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "세부사업별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127589",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(1위)"
+   ],
+   "rag": [
+    "B1(2순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 559,
+   "source": "bizinfo",
+   "title": "[부산] 기계-부품산업 수출활성화 지원사업 해외전시회 개별참가 지원사업 공고",
+   "organization": "부산시기계공업협동조합",
+   "category_std": "수출·글로벌",
+   "region": [
+    "부산"
+   ],
+   "apply_end": null,
+   "apply_period_text": "선착순 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122247",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 부산, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(1위)"
+   ],
+   "rag": [
+    "B2(1순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 914,
+   "source": "bizinfo",
+   "title": "[경기] 포천시 2026년 중소기업 육성자금 융자지원 (이자차액 보전) 계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117711",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경기, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(1위)"
+   ],
+   "rag": [
+    "B4(1순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 48,
+   "source": "bizinfo",
+   "title": "2026년 바이오헬스 글로벌 수출부대비용 지원 신청 공고(지원 확대)",
+   "organization": "한국보건산업진흥원",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128418",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(1위)"
+   ],
+   "rag": [
+    "B5(3순위)"
+   ],
+   "best_rank": 1
+  },
+  {
+   "id": 17,
+   "source": "bizinfo",
+   "title": "2027년 중국 반려동물산업 수출컨소시엄(광저우 CIPS 전시회) 참가기업 모집 공고",
+   "organization": "한국펫산업수출협회",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128452",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(2위)",
+    "B5(10위)"
+   ],
+   "rag": [
+    "B2(2순위)"
+   ],
+   "best_rank": 2
+  },
+  {
+   "id": 68,
+   "source": "bizinfo",
+   "title": "2027년 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출컨소시엄 참여기업 모집 공고",
+   "organization": "전북특별자치도경제통상진흥원",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-27",
+   "apply_period_text": "2026-12-14 ~ 2026-12-27",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128396",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(2위)"
+   ],
+   "rag": [
+    "B5(1순위)"
+   ],
+   "best_rank": 2
+  },
+  {
+   "id": 386,
+   "source": "bizinfo",
+   "title": "[서울] 강남구 2026년 청년일자리도약장려금 참여기업 모집 공고(하이테커 강남지사)",
+   "organization": "이노비즈협회",
+   "category_std": "인력",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125810",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(2위)"
+   ],
+   "rag": [
+    "B6(3순위)"
+   ],
+   "best_rank": 2
+  },
+  {
+   "id": 192,
+   "source": "bizinfo",
+   "title": "2027년 스마트공장 구축지원사업 모집 공고",
+   "organization": "중소기업기술정보진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-01-06",
+   "apply_period_text": "2026-12-07 ~ 2027-01-06",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(5위)",
+    "B4(3위)"
+   ],
+   "rag": [
+    "B1(1순위)"
+   ],
+   "best_rank": 3
+  },
+  {
+   "id": 119,
+   "source": "bizinfo",
+   "title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회 (IT Week Spring) 한국관 참가기업 모집 공고",
+   "organization": "한국디지털컨버전스협회",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-12-09 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128331",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(3위)"
+   ],
+   "rag": [
+    "B2(3순위)"
+   ],
+   "best_rank": 3
+  },
+  {
+   "id": 118,
+   "source": "bizinfo",
+   "title": "2027년 중국 광저우 세라믹 공급망 체인 수출컨소시엄 참여기업 모집 공고",
+   "organization": "대한도자기타일공업협동조합",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-02-26",
+   "apply_period_text": "2027-01-04 ~ 2027-02-26",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128332",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(3위)"
+   ],
+   "rag": [
+    "B5(2순위)"
+   ],
+   "best_rank": 3
+  },
+  {
+   "id": 1037,
+   "source": "bizinfo",
+   "title": "2026년 중소기업 기술개발 지원사업 통합 공고",
+   "organization": "중소기업기술정보진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "추후 공지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116943",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(5위)"
+   ],
+   "rag": [
+    "B3(1순위)"
+   ],
+   "best_rank": 5
+  },
+  {
+   "id": 879,
+   "source": "bizinfo",
+   "title": "2026년 스마트공장 수준확인 사업 공고",
+   "organization": "중소기업기술정보진흥원",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118006",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(7위)"
+   ],
+   "rag": [
+    "B1(3순위)"
+   ],
+   "best_rank": 7
+  },
+  {
+   "id": 740,
+   "source": "bizinfo",
+   "title": "[서울] 2026년 시니어 인턴십(인건비 지원형ㆍ경상비 지원형) 기업 모집 공고",
+   "organization": "서울시50플러스재단",
+   "category_std": "인력",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119698",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(8위)"
+   ],
+   "rag": [
+    "B6(1순위)"
+   ],
+   "best_rank": 8
+  },
+  {
+   "id": 470,
+   "source": "bizinfo",
+   "title": "[경기] 수원시ㆍ용인시ㆍ화성시 2026년 청년일자리도약장려금(수도권형) 참여기업 모집 공고",
+   "organization": "경기경영자총협회",
+   "category_std": "인력",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124273",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경기, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(9위)"
+   ],
+   "rag": [
+    "B6(2순위)"
+   ],
+   "best_rank": 9
+  },
+  {
+   "id": 953,
+   "source": "bizinfo",
+   "title": "[충북] 2026년 일하는 기쁨 청년ㆍ여성 일자리 지원사업 공고",
+   "organization": "충청북도기업진흥원",
+   "category_std": "인력",
+   "region": [
+    "충북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117568",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(10위)"
+   ],
+   "rag": [
+    "B6(4순위)"
+   ],
+   "best_rank": 10
+  },
+  {
+   "id": 134,
+   "source": "bizinfo",
+   "title": "2027년 AX실증밸리조성(R&D) 사업 신규지원 대상과제 공고",
+   "organization": "인공지능산업융합사업단",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-01-06",
+   "apply_period_text": "2026-12-17 ~ 2027-01-06",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128296",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(1위)"
+   ],
+   "rag": [],
+   "best_rank": 1
+  },
+  {
+   "id": 905,
+   "source": "bizinfo",
+   "title": "[충북] 2026년 청년일자리도약장려금 사업 참여기업 모집 공고",
+   "organization": "청주상공회의소",
+   "category_std": "인력",
+   "region": [
+    "충북"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-01-26 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117891",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(1위)"
+   ],
+   "rag": [],
+   "best_rank": 1
+  },
+  {
+   "id": 1041,
+   "source": "bizinfo",
+   "title": "스마트 공장 수준 확인(2026년 스마트 제조혁신 지원사업 통합 공고)",
+   "organization": "스마트제조혁신추진단",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116004",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(2위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 505,
+   "source": "bizinfo",
+   "title": "[대구] 2026년 R&D 과제 발굴 및 기획 지원 공고",
+   "organization": "대구테크노파크",
+   "category_std": "기술개발",
+   "region": [
+    "대구"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123669",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 대구, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(2위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 980,
+   "source": "bizinfo",
+   "title": "[경북] 의성군 2026년 중소기업 운전자금 지원 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "경북"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-01-05 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117316",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(2위)"
+   ],
+   "rag": [],
+   "best_rank": 2
+  },
+  {
+   "id": 1042,
+   "source": "bizinfo",
+   "title": "2026년 스마트 제조혁신 지원사업 통합 공고",
+   "organization": "중소기업기술정보진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "세부사업별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000115994",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 385,
+   "source": "bizinfo",
+   "title": "[대구] 2026년 스타기업 육성사업 R&D 과제 발굴 및 기획 지원 공고",
+   "organization": "대구지역산업진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "대구"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125831",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 대구, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 225,
+   "source": "bizinfo",
+   "title": "[대전] 사회연대경제 청년 일경험사업 시범사업 4차 참여기업 추가 모집 공고",
+   "organization": "대전일자리경제진흥원",
+   "category_std": "인력",
+   "region": [
+    "대전"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-11-05 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127762",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 대전, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(3위)"
+   ],
+   "rag": [],
+   "best_rank": 3
+  },
+  {
+   "id": 141,
+   "source": "bizinfo",
+   "title": "[전북] 2027년 전북 지역특화형(농ㆍ식품기업) 스마트공장 구축지원 사업 공고",
+   "organization": "전북테크노파크",
+   "category_std": "기술개발",
+   "region": [
+    "전북"
+   ],
+   "apply_end": "2027-01-06",
+   "apply_period_text": "2026-12-07 ~ 2027-01-06",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128284",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 전북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 57,
+   "source": "bizinfo",
+   "title": "2027년 태국 방콕 호레카 전시회 (THAIFEX-HOREC Asia) 한국관 참가 모집 공고",
+   "organization": "한국조리기계공업협동조합",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-28",
+   "apply_period_text": "2026-12-15 ~ 2026-12-28",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128407",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 135,
+   "source": "bizinfo",
+   "title": "2027년 1차 농업과학기술 연구개발사업 신규과제 공고",
+   "organization": "직접수행",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-01-05",
+   "apply_period_text": "2026-12-07 ~ 2027-01-05",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128292",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 1012,
+   "source": "bizinfo",
+   "title": "[전남] 2026년 중소기업 육성자금(중소기업 경영안정자금) 지원계획 공고",
+   "organization": "전라남도중소기업일자리경제진흥원",
+   "category_std": "자금",
+   "region": [
+    "광주",
+    "전남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "분기별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117146",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 광주, 전남, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 628,
+   "source": "bizinfo",
+   "title": "2026년 수출패키징 지원사업 지원업체 모집 공고",
+   "organization": "한국수산회",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121003",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 340,
+   "source": "bizinfo",
+   "title": "[충북] 2026년 2차 미취업청년 취업연계 일경험 지원사업 참여기업 모집 연장 공고",
+   "organization": "충청북도기업진흥원",
+   "category_std": "인력",
+   "region": [
+    "충북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126362",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(4위)"
+   ],
+   "rag": [],
+   "best_rank": 4
+  },
+  {
+   "id": 1039,
+   "source": "bizinfo",
+   "title": "2026년 중소기업 수출지원사업 통합 공고",
+   "organization": "중소벤처기업진흥공단",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "세부사업별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116741",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 974,
+   "source": "bizinfo",
+   "title": "[경북] 칠곡군 2026년 설대비 중소기업 운전자금(이차보전) 지원 계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "경북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117340",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 535,
+   "source": "bizinfo",
+   "title": "2026년 수출기업 맞춤형 조사 지원사업 추가 모집 공고",
+   "organization": "한국농수산식품유통공사",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122801",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 819,
+   "source": "bizinfo",
+   "title": "2026년 현장실습 훈련(시니어인턴십) 지원사업 공고(지에스씨넷)",
+   "organization": "한국노인인력개발원",
+   "category_std": "인력",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118876",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(5위)"
+   ],
+   "rag": [],
+   "best_rank": 5
+  },
+  {
+   "id": 144,
+   "source": "bizinfo",
+   "title": "[경북] 2026년 2차 지역특화형(방산ㆍ모빌리티) 스마트공장 보급확산 사업(기초단계) 참여기업 모집 공고",
+   "organization": "경북테크노파크",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "경북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128277",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 962,
+   "source": "bizinfo",
+   "title": "[충남] 보령시 2026년 중소기업제품 국내ㆍ외 박람회(전시회) 참가업체 모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "판로·내수",
+   "region": [
+    "충남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117518",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충남, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 60,
+   "source": "bizinfo",
+   "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
+   "organization": "국가신약개발사업단",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-01-14",
+   "apply_period_text": "2027-01-02 ~ 2027-01-14",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128404",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 315,
+   "source": "bizinfo",
+   "title": "[충북] 충주시 2026년 2차 소상공인 이자비용 지원사업 공고",
+   "organization": "충북신용보증재단",
+   "category_std": "자금",
+   "region": [
+    "충북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126662",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 453,
+   "source": "bizinfo",
+   "title": "[서울] 글로벌 리스크 관리 지원사업 참가기업 2차 상시 모집 공고",
+   "organization": "서울경제진흥원",
+   "category_std": "수출·글로벌",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124651",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 584,
+   "source": "bizinfo",
+   "title": "[경기] 2026년 로봇직업교육센터 취업 연계 지원사업 참여기업 모집 공고",
+   "organization": "경기테크노파크",
+   "category_std": "인력",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121784",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경기, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(6위)"
+   ],
+   "rag": [],
+   "best_rank": 6
+  },
+  {
+   "id": 70,
+   "source": "bizinfo",
+   "title": "2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄 (CSPI 2027) 한국관 참가기업 모집 공고",
+   "organization": "한국건설기계산업협회",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-28",
+   "apply_period_text": "2026-12-14 ~ 2026-12-28",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128394",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 91,
+   "source": "bizinfo",
+   "title": "2027년 해양수산연구개발사업 신규과제 통합 공고",
+   "organization": "해양수산과학기술진흥원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "세부사업별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128371",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 702,
+   "source": "bizinfo",
+   "title": "[전북] 2026년 중동분쟁 대응 수출입기업 긴급 경영안정자금 지원계획 변경 공고",
+   "organization": "직접수행",
+   "category_std": "자금",
+   "region": [
+    "전북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120102",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 전북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 45,
+   "source": "bizinfo",
+   "title": "2027년 H-E-B Central Market 유통망 입점 지원 사업 공고",
+   "organization": "한국농수산식품유통공사",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-30",
+   "apply_period_text": "2026-12-15 ~ 2026-12-30",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128422",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 633,
+   "source": "bizinfo",
+   "title": "[광주] 2026년 소상공인 신규채용 인건비 지원사업 모집 공고",
+   "organization": "광주경제진흥상생일자리재단",
+   "category_std": "인력",
+   "region": [
+    "광주",
+    "전남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120944",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 광주, 전남, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B6(7위)"
+   ],
+   "rag": [],
+   "best_rank": 7
+  },
+  {
+   "id": 289,
+   "source": "bizinfo",
+   "title": "[경북] 포항시 2026년 3차 경북형(포항) 스마트공장(기초단계) 구축지원사업 모집 공고",
+   "organization": "포항테크노파크",
+   "category_std": "기술개발",
+   "region": [
+    "경북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126911",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 364,
+   "source": "bizinfo",
+   "title": "[충북] 진천군 2026년 국내 전시회 및 박람회 참가기업 지원사업 공고",
+   "organization": "기초자치단체",
+   "category_std": "판로·내수",
+   "region": [
+    "충북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126130",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 742,
+   "source": "bizinfo",
+   "title": "[경기] 2026년 중소기업 R&D 기획ㆍ컨설팅 사업 모집 공고",
+   "organization": "경기산학융합원",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119693",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경기, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 690,
+   "source": "bizinfo",
+   "title": "[경기] 2026년 중소기업육성자금 융자지원계획 변경 공고(경기도-IBK기업은행 협약)",
+   "organization": "경기신용보증재단",
+   "category_std": "자금",
+   "region": [
+    "경기"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120177",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경기, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 181,
+   "source": "bizinfo",
+   "title": "2026년 1차 베트남 글로벌 로봇센터(GRC) 구축사업 지원과제 모집 공고",
+   "organization": "한국로봇산업진흥원",
+   "category_std": "수출·글로벌",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-24",
+   "apply_period_text": "2026-12-15 ~ 2026-12-24",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128140",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(8위)"
+   ],
+   "rag": [],
+   "best_rank": 8
+  },
+  {
+   "id": 1040,
+   "source": "bizinfo",
+   "title": "제조 DX멘토단 활용지원(2026년 스마트 제조혁신 지원사업 통합 공고)",
+   "organization": "스마트제조혁신추진단",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "세부사업별 상이",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116008",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 1022,
+   "source": "bizinfo",
+   "title": "[인천] 남동구 2026년 해외수출 물류비 지원사업 참가 업체 모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "수출·글로벌",
+   "region": [
+    "인천"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117081",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 인천, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 11,
+   "source": "bizinfo",
+   "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+   "organization": "국방기술진흥연구소",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-02-02",
+   "apply_period_text": "2026-12-16 ~ 2027-02-02",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128458",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 404,
+   "source": "bizinfo",
+   "title": "2026년 산업재해예방시설자금 융자금 지원사업 수정 공고",
+   "organization": "한국산업안전보건공단",
+   "category_std": "인력",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-08-11 ~ 2026-12-31",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125569",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 689,
+   "source": "bizinfo",
+   "title": "[서울] 2026년 수출보험ㆍ보증료 지원사업 수정 공고",
+   "organization": "한국무역보험공사",
+   "category_std": "수출·글로벌",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120187",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B5(9위)"
+   ],
+   "rag": [],
+   "best_rank": 9
+  },
+  {
+   "id": 472,
+   "source": "bizinfo",
+   "title": "[전북] 무주군 2026년 3차 지역특화형(농식품기업) 스마트공장 구축지원사업 수시모집 공고",
+   "organization": "전북테크노파크",
+   "category_std": "경영·컨설팅·교육",
+   "region": [
+    "전북"
+   ],
+   "apply_end": null,
+   "apply_period_text": "모집 완료시",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124248",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 전북, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B1(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  },
+  {
+   "id": 665,
+   "source": "bizinfo",
+   "title": "[충남] 2026년 해외지사화 참가비 지원사업 공고",
+   "organization": "KOTRA대전세종충남지원본부",
+   "category_std": "수출·글로벌",
+   "region": [
+    "충남"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120443",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 충남, 기업: 서울)"
+   },
+   "duplicates": [],
+   "found": [
+    "B2(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  },
+  {
+   "id": 180,
+   "source": "bizinfo",
+   "title": "2026년 한-스페인 에너지국제공동연구사업 신규지원대상 연구개발과제 공고",
+   "organization": "한국에너지기술평가원",
+   "category_std": "기술개발",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2027-02-02",
+   "apply_period_text": "2026-12-03 ~ 2027-02-02",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128143",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B3(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  },
+  {
+   "id": 865,
+   "source": "bizinfo",
+   "title": "[서울] 서초구 2026년 시중은행 협력자금 대출이자 지원 계획 공고",
+   "organization": "기초자치단체",
+   "category_std": "자금",
+   "region": [
+    "서울"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118093",
+   "analysis_supported": true,
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   },
+   "duplicates": [],
+   "found": [
+    "B4(10위)"
+   ],
+   "rag": [],
+   "best_rank": 10
+  }
+ ]
+}

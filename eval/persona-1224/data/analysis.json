@@ -1,0 +1,410 @@
+{
+ "812": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 1,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "(붙임) 필요기술 발굴지원 공고문 및 신청서.hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "622": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 2,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "2026년_스타트업_법률지원사업_참여기업_모집_공고(수정).hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "2026년_스타트업_법률지원사업_참여기업_모집_공고(수정).pdf",
+    "parse": "done"
+   }
+  ]
+ },
+ "820": {
+  "status": "failed",
+  "new": true,
+  "for": "A",
+  "job_id": 3,
+  "error_code": "parse_failed_all",
+  "error": "첨부 문서를 하나도 읽지 못했습니다.",
+  "files": [
+   {
+    "name": "「경남 수도권 투자유치 거점센터 데모데이. 멘토링 데이」 참기기업 모집 공고.png",
+    "parse": "skipped"
+   }
+  ]
+ },
+ "462": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 4,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "2026년_생애_최초_경영안정화_교육지원_모집공고_및_신청서식 (52)+.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "2026년_생애_최초_경영안정화_교육지원_모집공고_및_신청서식 (52).hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "248": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 5,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "서천군 예비창업자 지원사업 프로그램 공고문(상시).hwp",
+    "parse": "done"
+   },
+   {
+    "name": "[붙임1] 서천군 예비창업자 지원사업 신청서.hwp",
+    "parse": "done"
+   },
+   {
+    "name": "[붙임2] 개인정보 이용 동의서 및 중복지원금지 확약서.hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "300": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 6,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "(붙임1)공고문.hwp",
+    "parse": "done"
+   },
+   {
+    "name": "(붙임2)청년창업 멘토링 신청서.hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "1038": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 7,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "(공고문)_2026년도_중앙부처_및_지자체_창업지원사업_통합공고문(제2025-648호_2025.12.19.).pdf",
+    "parse": "done"
+   }
+  ]
+ },
+ "632": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 8,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "붙임1. 「2026년 전남 창업 BuS」 참여기업 모집 공고문.hwp",
+    "parse": "done"
+   },
+   {
+    "name": "붙임2. 「2026년 전남 창업 BuS」 참여기업 참가 신청서 각 1부.hwp",
+    "parse": "failed"
+   }
+  ]
+ },
+ "802": {
+  "status": "failed",
+  "new": true,
+  "for": "A",
+  "job_id": 9,
+  "error_code": "parse_failed_all",
+  "error": "첨부 문서를 하나도 읽지 못했습니다.",
+  "files": [
+   {
+    "name": "2026년 StartupD 창업 BuS 참가자 사전 모집 공고.png",
+    "parse": "skipped"
+   }
+  ]
+ },
+ "1045": {
+  "status": "done",
+  "new": true,
+  "for": "A",
+  "job_id": 10,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "체납액 징수특례 제도.hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "236": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 11,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "2027년도_스마트제조혁신_지원사업_통합공고.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "2027년도_스마트제조혁신_지원사업_통합공고.hwpx",
+    "parse": "done"
+   }
+  ]
+ },
+ "48": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 12,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "2026년 바이오헬스 글로벌 수출부대비용 지원 신청 공고(지원 확대).pdf",
+    "parse": "failed"
+   },
+   {
+    "name": "(신청서)글로벌 수출 부대비용 지원 신청서.hwpx",
+    "parse": "done"
+   }
+  ]
+ },
+ "17": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 13,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "[모집공고]2027 중국광저우CIPS수출컨소시엄(전시회) 한국펫산업수출협회.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "7.참여기업평가기준_(업체명).hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "자료제출준비샘플.pdf",
+    "parse": "failed"
+   },
+   {
+    "name": "필수제출서류(양식).zip",
+    "parse": "skipped"
+   },
+   {
+    "name": "1.수출컨소시엄 참가신청서(기업명).hwp",
+    "parse": "done"
+   },
+   {
+    "name": "2.수출성장성평가표(기업명).hwp",
+    "parse": "done"
+   },
+   {
+    "name": "3.수출컨소시엄 참가동의서(기업명).hwp",
+    "parse": "done"
+   },
+   {
+    "name": "4.기업정보활용동의서(기업명).hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "68": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 14,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "[공고문] 2027 중국 상하이 화동 수출입상품교역회 참여기업 모집 안내.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[참고자료] 2027 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출컨소시엄 참여기업 참고자료.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[신청서] 2027 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출컨소시엄 참가 신청서류.hwpx",
+    "parse": "done"
+   }
+  ]
+ },
+ "386": {
+  "status": "failed",
+  "new": true,
+  "for": "B",
+  "job_id": 15,
+  "error_code": "parse_failed_all",
+  "error": "첨부 문서를 하나도 읽지 못했습니다.",
+  "files": [
+   {
+    "name": "2026 홍보메일 웹포스터.pdf",
+    "parse": "failed"
+   }
+  ]
+ },
+ "192": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 16,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "(공고_제2026-637호)_2027년_스마트공장_구축지원사업_모집공고.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨자료]_2027년_스마트공장_구축지원_사업관련.zip",
+    "parse": "skipped"
+   },
+   {
+    "name": "(공고_제2026-637호)_2027년_스마트공장_구축지원사업_모집공고.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-1] 지역성장 주관기관별 상세지원내역.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-1] 지역성장 주관기관별 상세지원내역.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-2] 업종특화 주관기관별 상세지원내역.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-2] 업종특화 주관기관별 상세지원내역.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-3] 상생형 AX선도모델 주관기관별 상세지원내역.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨1-3] 상생형 AX선도모델 주관기관별 상세지원내역.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨2] 성장성잠재력 확인체계 관련 안내사항.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨2] 성장성잠재력 확인체계 관련 안내사항.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨3] 자율형공장 구축수준, 가이던스 및 유즈케이스.hwpx",
+    "parse": "done"
+   },
+   {
+    "name": "[별첨3] 자율형공장 구축수준, 가이던스 및 유즈케이스.pdf",
+    "parse": "done"
+   }
+  ]
+ },
+ "119": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 17,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "[공고문]2027 IT WEEK SPRING_한국관참가기업 모집공고.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "[제출서류양식]2027 IT WEEK SPRING.hwpx",
+    "parse": "done"
+   }
+  ]
+ },
+ "118": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 18,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "[모집 공고문]2027 중국 광저우 세라믹 공급망 체인 수출컨소시엄 모집공고.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "2027 중국 광저우 세라믹 공급망 체인 수출컨소시엄 안내서.pdf",
+    "parse": "done"
+   },
+   {
+    "name": "별첨2. 필수서류 한글서식 각 1부 (1).hwpx",
+    "parse": "done"
+   }
+  ]
+ },
+ "1037": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 19,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "(중기부)_2026년_중소기업_기술개발_지원사업_통합_공고.hwp",
+    "parse": "done"
+   }
+  ]
+ },
+ "879": {
+  "status": "done",
+  "new": true,
+  "for": "B",
+  "job_id": 20,
+  "error_code": null,
+  "error": null,
+  "files": [
+   {
+    "name": "2026년도_스마트공장_수준확인_사업_공고.pdf",
+    "parse": "done"
+   }
+  ]
+ }
+}

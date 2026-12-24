@@ -1,0 +1,7728 @@
+{
+ "A": {
+  "17": {
+   "announcement_id": 17,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "한국 반려동물 산업 종사기업 및 제조·수출기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 28,
+       "line": null,
+       "page": 1,
+       "quote": "가. 신청대상 : 한국 반려동물 산업 종사기업 및 제조, 수출기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업의 업종은 소프트웨어 개발이고, 사업 아이템과 대상 고객은 일반 소매 소상공인 재고관리로 제시되어 있습니다. 반려동물 산업 종사, 제조 또는 수출과 관련된 정보는 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 2108,
+       "line": 23,
+       "page": null,
+       "quote": "당사는 중소기업기본법 제2조에 따른 중소기업으로서"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "48": {
+   "announcement_id": 48,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "68": {
+   "announcement_id": 68,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-27",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업기본법 제2조에 따른 대한민국 중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "중소기업기본법 제2조에 따른 대한민국 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "업체·제품 소개 및 제품 사진 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "업체 및 제품 소개 & 제품 사진을 보유한 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "AI 기반 재고관리 SaaS의 제품명과 기능 설명은 있어 제품 소개 자료가 있을 가능성은 있으나, 업체 소개 자료나 제품 사진 보유 여부는 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "영문 사업자등록증 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "영문 사업자등록증을 보유한 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 영문 사업자등록증 보유 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [],
+   "questions": [],
+   "preferences": [
+    {
+     "text": "혁신형 중소기업(이노비즈·메인비즈·벤처확인기업)",
+     "applies": null
+    },
+    {
+     "text": "여성기업",
+     "applies": null
+    },
+    {
+     "text": "장애인기업",
+     "applies": null
+    },
+    {
+     "text": "혁신 기술 보유기업(최근 3년 이내 CES 최고혁신상 수상기업, 예비·아기 유니콘 기업, 초격차 스타트업 등)",
+     "applies": null
+    },
+    {
+     "text": "우수 중소기업(납품대금 연동제 동행기업, 소부장경쟁력위원회 상생모델 지정기업 등)",
+     "applies": null
+    },
+    {
+     "text": "중소기업 수출 유공 포상(간접수출 우수) 기업 또는 서비스 수출 실적 보유기업",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "118": {
+   "announcement_id": 118,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2027-02-26",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "세라믹·첨단 소재·열관리 관련 품목을 생산 또는 취급",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "․ 세라믹, 첨단 소재 및 열관리(방열) 등 융복합 관련 품목을 생산"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업의 업종은 소프트웨어 개발이며, 사업계획상 품목도 소상공인용 재고관리 SaaS로 확인됩니다. 세라믹·첨단 소재·열관리 관련 품목을 생산하거나 취급한다는 근거가 없습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "해외시장 개척 및 수출 마케팅 활동 추진 가능",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "또는 취급하며, 해외시장 개척 및 수출 마케팅 활동을 추진할 수"
+      },
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "있는 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "AI 기반 재고관리 SaaS는 해외시장에 제공할 수 있는 소프트웨어 제품으로 보입니다. 다만 해외시장 진출 계획이나 수출 마케팅 활동 추진 역량에 관한 정보는 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "「중소기업기본법」 제2조 및 같은 법 시행령 제3조에 따른 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 체납 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "․ 국세·지방세 체납 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 연체·부도·법정관리·회생절차 중인 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "금융기관 연체·부도·법정관리·회생절차 중"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 금융기관 연체·부도·법정관리·회생절차 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "완전자본잠식 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "인 기업, 완전자본잠식 기업,"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "제공된 정보에는 완전자본잠식 여부를 판단할 자본금·자본총계 등의 재무정보가 없습니다. 매출액이 0이라는 사실만으로 완전자본잠식이라고 단정할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "not_started",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "휴·폐업 기업,"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "임직원 자금횡령 등 사회적 물의 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "임직원 자금횡령 등 사"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "제공된 기업 정보에는 임직원 자금횡령이나 사회적 물의 여부가 나타나 있지 않아 해당 제외 조건을 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "보조금법 위반 참여제한 기업(특수관계기업 포함)",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "회적 물의 기업, 보조금법 위반 참여제한 기업(특수관계기업 포함)"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r4"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "119": {
+   "announcement_id": 119,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-31",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업기본법상 중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 2,
+       "quote": "ㅇ 지원대상 : 중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "exclusion",
+     "text": "동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 3,
+       "quote": "ㅇ 「보조금 관리에 관한 법률」 제26조 제2항에 따라 참가기업은 동일한 사업에 대해 타 부처 또는 지자체 등으로부터 국고 또는 지방비를 중복으로 지원받을 수 없으며,"
+      },
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 3,
+       "quote": "을 수 없으며, 중복 수혜사실이 확인될 경우, 국고지원금 전액 환수 예정"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r2",
+      "label": "'동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "answers",
+     "key": "r2",
+     "label": "'동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r2"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "가점 부여 기업은 동점 시 우선 선정",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "192": {
+   "announcement_id": 192,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2027-01-06",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "제조업 기업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "◦ (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업 또는 중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "예비창업자로 표시되어 있어 현재 설립된 국내 기업인지 확인하기 어렵습니다. 경기 지역 정보는 있으나, 국내 기업으로 등록·운영 중이라는 근거는 제시되지 않았습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "eligibility",
+     "text": "주관기관 또는 컨소시엄별 추가 지원자격을 충족하는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "주관기관 또는 주관-상생기관 컨소시엄별로 지원자격(업종, 협력사"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "등)을 추가로 정한 경우(별첨1 확인), 해당조건 충족 기업만 참여 가능"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "공고에 주관기관 또는 컨소시엄별 추가 자격이 별첨에 정해질 수 있다고 하나, 해당 별첨의 자격 요건과 신청 대상 기관 정보가 없습니다. 기업 정보만으로는 업종·협력사 등 추가 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공급기업은 스마트공장 구축 역량을 보유하고 공급기업 Pool에 등록",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "◦ (공급기업) 스마트공장 구축 역량을 보유한 기업 및 협업체로서"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "스마트공장 사업관리시스템의 ‘공급기업 Pool’에 등록된 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "소프트웨어 개발 업종이며 재고관리 SaaS 계획이 있어 관련 개발 역량은 일부 시사됩니다. 다만 스마트공장 구축 역량과 공급기업 Pool 등록 여부를 확인할 정보가 없습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자율형공장 신청기업: 최근 3년간 고용 또는 매출 연평균성장률 5% 이상",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- “자율형공장”은 성장성 또는 성장잠재력 보유기업만 참여 가능"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- (성장성) 고용 또는 매출 5% 이상 증가(최근 3년 연평균성장률)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "최근 3년간 고용 또는 매출 자료가 없어 연평균성장률 5% 이상인지 판단하기 어렵습니다. 예비창업자 여부와 현재 매출 0원·직원 1명만으로는 성장률을 확인할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자율형공장 신청기업: K-TOP 또는 KOGPS 기준점수 이상",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- (성장잠재력) AI 기반 기업평가 모델인 코데이터KOGPS, 기보K-TOP 중 1개"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "이상에서 기준 점수* 이상"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 K-TOP 또는 KOGPS 평가 점수와 기준점수 충족 여부가 제시되어 있지 않습니다. 매출·인원·사업계획 정보만으로는 해당 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "not_started",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 휴·폐업중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 유흥·향락업, 숙박·음식점"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업 또는 불건전 오락용품 제조업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종은 소프트웨어 개발이며, 사업 아이템도 소상공인용 재고관리 SaaS입니다. 유흥·향락업이나 불건전 오락용품 제조업에 해당한다는 정보는 없습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "동일·유사한 사업계획서로 정부 지원을 받았거나 받고 있는 경우",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 동일‧유사한 사업계획서로 정부에서 지원을 받고 있거나 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "관련 스마트제조혁신 지원사업 참여제한 제재 중인 기업",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "◦ 다음 스마트제조혁신 지원사업에서 ‘참여제한’ 제재 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r14",
+     "group": null,
+     "kind": "exclusion",
+     "text": "2026년 자율형공장 참여 도입기업은 신청 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 11,
+       "quote": "** 기존 사업을 수행중인 기업도 신청 가능(’26년 자율형공장 참여 도입기업은 신청 불가)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 소상공인 재고관리 SaaS 사업계획만 확인되며, 2026년 자율형공장 참여 도입기업인지에 대한 내용은 없습니다. 따라서 해당 제외 조건에 해당하는지 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r6",
+      "r7"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    },
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r12"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r13"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "글로벌 강소기업 1,000+, 레전드50+(지역특화 프로젝트), 도약(Jump-Up) 프로그램 선정기업",
+     "applies": null
+    },
+    {
+     "text": "공고일 이전 연속 6개월간 스마트공장 솔루션 가동률 100%인 기업",
+     "applies": null
+    },
+    {
+     "text": "스마트공장 수준확인사업을 통해 스마트화 수준 확인을 받은 기업",
+     "applies": null
+    },
+    {
+     "text": "스마트제조기술 전문기업으로 지정된 공급기업과 스마트공장을 구축하고자 하는 기업",
+     "applies": null
+    },
+    {
+     "text": "제조AI 솔루션 공모전 선정 솔루션 도입 기업(2차 선정 2점, 최종 선정 3점)",
+     "applies": null
+    },
+    {
+     "text": "최근 3년 이내 국가 R&D 최종평가 성공 판정을 받고, 연구성과물과 신청과제 간 연계성이 인정된 공급기업",
+     "applies": null
+    },
+    {
+     "text": "스마트제조 표준(AAS, IEC 63278)을 적용한 스마트공장 구축 계획",
+     "applies": null
+    },
+    {
+     "text": "최근 3년 내 인공지능 관련 훈련을 실시한 기업",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "236": {
+   "announcement_id": 236,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 중소·중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국내 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 기업",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "경기",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국내 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업 제외",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "not_started",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "휴·폐업중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 기업 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업 제외",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "숙박·음식점"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업 및 불건전 오락용품 제조업 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종이 소프트웨어 개발이고, 사업 아이템도 소상공인용 재고관리 SaaS로 제시되어 유흥·향락업이나 불건전 오락용품 제조업에 해당하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트 제조혁신 지원사업 참여제한 중인 기업 제외",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "스마트 제조혁신 지원사업에서 ‘참여제한’ 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "개별 사업공고에서 ‘신청 제한’ 또는 ‘지원 제외’ 사항 등에 해당하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r4"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "248": {
+   "announcement_id": 248,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 사업자등록 및 법인 설립등기를 하지 않은 개인 또는 팀",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 39,
+       "page": null,
+       "quote": "공고일 기준 신청자 명의의 사업자등록 및 법인 설립등기를 하지 않은 자(개인 또는 팀)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "지원기간 이전까지 창업 가능한 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 40,
+       "page": null,
+       "quote": "공고 내 지원기간 이전까지 창업(사업자등록 또는 법인설립등기)이 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r2",
+      "label": "'지원기간 이전까지 창업 가능한 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 41,
+       "page": null,
+       "quote": "창업 후 최소 1년 이상 서천군 관내 사업장 소재지 유지가 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r3",
+      "label": "'창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "eligibility",
+     "text": "사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 42,
+       "page": null,
+       "quote": "지원 기간 내 KY 앵커사업단 요청 시 관련 보고회, 성과공유회, 전시회 등 참석 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r4",
+      "label": "'사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "eligibility",
+     "text": "서천군 해양자원·블루바이오를 활용한 기술 기반 창업 아이템 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 37,
+       "page": null,
+       "quote": "서천군의 해양자원과 블루바이오를 활용한 뷰티, 바이오, 식품 분야 등 다양한 우수 기술 기반의 창업 아이템 보유자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "아이템은 소상공인용 재고관리 SaaS로, 서천군 해양자원·블루바이오를 활용하는 내용이 확인되지 않습니다. 제공된 정보상 해양자원·블루바이오 기반 기술 창업 아이템 조건을 충족하지 못할 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 2년 이내 동일 창업 아이디어·제품으로 정부 창업지원사업 사업화 자금을 수혜한 자",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 47,
+       "page": null,
+       "quote": "최근 2년 이내 동일 창업 아이디어·제품으로 정부 창업지원사업 사업화 자금을 수혜받은 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국가연구개발사업 참여제한에 해당하는 자",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 48,
+       "page": null,
+       "quote": "국가연구개발사업 참여제한에 해당하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 등으로부터 채무불이행으로 규제 중인 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 49,
+       "page": null,
+       "quote": "금융기관 등으로부터 채무불이행으로 규제 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'금융기관 등으로부터 채무불이행으로 규제 중인 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중인 자",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 50,
+       "page": null,
+       "quote": "국세 또는 지방세 체납 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업창업 지원법 시행령 제4조의 지원 제외 업종을 영위하는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 51,
+       "page": null,
+       "quote": "「중소기업창업 지원법 시행령」 제4조의 지원 제외 업종을 영위하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "업종이 소프트웨어 개발이고 업종 코드가 J로 기재되어 있어, 지원 제외 업종에 해당할 가능성은 낮아 보입니다. 다만 세부 업종과 실제 영위 사업을 확인해야 합니다."
+     }
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "폐업 이력 보유 후 재창업한 기업",
+     "field": "custom",
+     "custom_key": "is_restart",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 100,
+       "page": null,
+       "quote": "재창업기업(폐업 이력 보유 후 재창업)은 본 공고의 지원 대상이 아님"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "is_restart",
+      "label": "재창업 기업인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "answers",
+     "key": "r2",
+     "label": "'지원기간 이전까지 창업 가능한 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r2"
+    },
+    {
+     "target": "answers",
+     "key": "r3",
+     "label": "'창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r3"
+    },
+    {
+     "target": "answers",
+     "key": "r4",
+     "label": "'사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r4"
+    },
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'금융기관 등으로부터 채무불이행으로 규제 중인 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    },
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    },
+    {
+     "target": "extra_fields",
+     "key": "is_restart",
+     "label": "재창업 기업인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r11"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "최근 3년 이내 중앙정부·지자체·공공기관 주최 해양·블루바이오·창업 경진대회 수상 기업 또는 팀",
+     "applies": null
+    },
+    {
+     "text": "지원 아이템 관련 지식재산권 보유",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "300": {
+   "announcement_id": 300,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "대표자 만 39세 이하",
+     "field": "founder_age",
+     "custom_key": null,
+     "company_value": 29,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "공고일 기준 만 39세 이하의 청년으로"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "대표자 거주지가 파주시",
+     "field": "founder_region",
+     "custom_key": null,
+     "company_value": "경기 성남시",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "거주지와 사업자등록증상 사업장 소재지가 모두 파주시로 되어 있는"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "사업장 소재지가 파주시",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "경기",
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "사업자등록증상 사업장 소재지가 모두 파주시로 되어 있는"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "column",
+      "key": "region_sigungu",
+      "label": "사업장 소재지 시군구는 어디인가요?",
+      "input": "select",
+      "options": [
+       "수원시",
+       "성남시",
+       "의정부시",
+       "안양시",
+       "부천시",
+       "광명시",
+       "평택시",
+       "동두천시",
+       "안산시",
+       "고양시",
+       "과천시",
+       "구리시",
+       "남양주시",
+       "오산시",
+       "시흥시",
+       "군포시",
+       "의왕시",
+       "하남시",
+       "용인시",
+       "파주시",
+       "이천시",
+       "안성시",
+       "김포시",
+       "화성시",
+       "광주시",
+       "양주시",
+       "포천시",
+       "여주시",
+       "연천군",
+       "가평군",
+       "양평군"
+      ]
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "3년 미만의 예비·초기창업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 3년 미만",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 0.0,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "3년 미만의 예비·초기창업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 체납 업체 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "국세, 지방세 체납업체"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업창업지원법 시행령 제4조의 지원제외 업종 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "중소기업창업지원법 시행령 제4조(창업에서 제외되는업종)의 지원제외 업종"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종은 정보통신업(J) 및 소프트웨어 개발로 기재되어 있고, 사업 아이템도 재고관리 SaaS입니다. 제공된 정보만으로는 시행령 제4조의 지원제외 업종에 해당할 가능성이 낮아 보입니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "주관기관이 참여제한 사유가 있다고 인정하는 기업·자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "기타 주관기관이 참여제한의 사유가 있다고 인정하는 기업(자) 등"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 주관기관이 참여제한 사유가 있다고 인정할 만한 구체적 내용이 없습니다. 다만 참여제한 여부를 판단할 정보도 충분하지 않아 확인이 필요합니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [
+    {
+     "target": "column",
+     "key": "region_sigungu",
+     "label": "사업장 소재지 시군구는 어디인가요?",
+     "input": "select",
+     "options": [
+      "수원시",
+      "성남시",
+      "의정부시",
+      "안양시",
+      "부천시",
+      "광명시",
+      "평택시",
+      "동두천시",
+      "안산시",
+      "고양시",
+      "과천시",
+      "구리시",
+      "남양주시",
+      "오산시",
+      "시흥시",
+      "군포시",
+      "의왕시",
+      "하남시",
+      "용인시",
+      "파주시",
+      "이천시",
+      "안성시",
+      "김포시",
+      "화성시",
+      "광주시",
+      "양주시",
+      "포천시",
+      "여주시",
+      "연천군",
+      "가평군",
+      "양평군"
+     ],
+     "rule_id": "r3"
+    },
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r6"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "462": {
+   "announcement_id": 462,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 만 40세 이상",
+     "field": "founder_age",
+     "custom_key": null,
+     "company_value": 29,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "만 40세 이상 중장년인 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 경기도 거주",
+     "field": "founder_region",
+     "custom_key": null,
+     "company_value": "경기 성남시",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "공고일 기준 경기도 거주하며"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "경기도 내 창업 희망",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "경기",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "도내 창업을 희망하는"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록 이력이 없는 예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록(법인·일반·간이 등) 등록 이력이 없는 자(예비창업자)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록 이력이 있어도 매출 발생 이력이 없는 경우",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록 이력이 있으나, 매출 발생 이력이 없는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "연간 매출이 0으로 기재되어 매출 발생 이력은 없을 가능성이 높습니다. 다만 예비창업자로 표시되어 있고 사업자등록 이력 여부는 확인되지 않아 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "직원을 고용하지 않고 부동산임대업만 영위한 개인사업자이며, 타 업종을 복수로 영위한 이력이 없는 경우",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "타 업종을 복수로 영위한 이력 없이 직원을 고용하지 않고 부동산임대업만을 영위한 개인사업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 정보에는 소프트웨어 개발 업종과 직원 수 1명이 기재되어 있어, 직원 없이 부동산임대업만 영위하는 개인사업자라는 조건과 맞지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "최초 사업개시일이 공고일 기준 이후인 사업자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록증상 최초 사업개시일이 공고일(’26. 5. 22.) 기준 이후인 사업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 사업자등록증상 최초 사업개시일이 없어 공고일(2026. 5. 22.) 이후인지 확인할 수 없습니다. 예비창업자 표시는 참고가 되지만 최초 사업개시일을 직접 확인해 주지는 않습니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "영리 목적 사업자등록 이력 없이 수익사업을 하지 않는 비영리단체 대표자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "영리 목적 사업자등록 이력 없이 수익사업을 하지 않는 고유번호증(또는 비영리단체등록) 소지 단체 대표자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "연매출이 0이고 예비창업자로 표시되어 있으나, 비영리단체 여부와 고유번호증·비영리단체등록 보유 여부는 확인되지 않습니다. 영리 목적 사업자등록 이력 및 수익사업 여부도 기업 정보만으로 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중이면 신청 제한",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "국세·지방세 체납 중"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "금융기관으로부터 여신거래가 불가능하거나 채무"
+      },
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "불이행 규제 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r10",
+      "label": "'금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "불건전 업종 또는 사업 취지에 맞지 않거나 정책자금 보증 제한 업종으로 창업하려는 경우 신청 제한",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "도박, 유흥 등 불건전 업종 또는 금융, 부동산업 등 사업 취지에 맞지"
+      },
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "않거나 「경기도 소상공인정책자금」 보증 제한 업종으로 창업하려는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "업종은 소프트웨어 개발로 기재되어 있고, 사업계획은 소상공인 대상 재고관리 SaaS를 제공하는 내용입니다. 제공된 정보만으로는 도박·유흥, 금융·부동산업 등 제외 대상 업종에 해당한다고 볼 근거가 없습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "기타 허위 또는 부정한 방법으로 신청한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r12",
+      "label": "'허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 4,
+       "quote": "프랜차이즈 직영점 또는 가맹점으로 창업하려는 자는 ‘사업화지원’ 대상에서 제외됨."
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r13",
+      "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r14",
+     "group": null,
+     "kind": "exclusion",
+     "text": "프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 4,
+       "quote": "프랜차이즈 직영점 또는 가맹점으로 창업하려는 자는 ‘홍보·마케팅지원’ 대상에서 제외됨."
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r14",
+      "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    },
+    {
+     "target": "answers",
+     "key": "r10",
+     "label": "'금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r10"
+    },
+    {
+     "target": "answers",
+     "key": "r12",
+     "label": "'허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r12"
+    },
+    {
+     "target": "answers",
+     "key": "r13",
+     "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r13"
+    },
+    {
+     "target": "answers",
+     "key": "r14",
+     "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r14"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "622": {
+   "announcement_id": 622,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "기술창업 기반이어야 함",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "「중소기업창업지원법 제2조제9호」에 따른 기술창업 (예비)창업기업을 대상으로 지원하며"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "AI 기반 재고관리 SaaS와 판매 데이터 분석·발주량 추천 기능을 계획하고 있어 기술창업에 해당할 가능성이 높습니다. 다만 실제 기술 구현 수준과 창업계획의 구체성은 추가 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "기술창업 기반 예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 46,
+       "page": null,
+       "quote": "신청자 명의의 사업자 등록 및 법인 설립 등기를 하지 않은 자 중 기술창업 기반의 창업을 준비하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "기술창업 기반 창업기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 36,
+       "page": null,
+       "quote": "□ 신청자격* : 기술창업기반 예비창업자 및 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "예비창업자로 기재되어 있고, AI 기반 재고관리 SaaS를 개발하는 계획과 소프트웨어 개발 업종 정보가 있어 기술창업 기반에 해당할 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "도·소매·유통 업종은 지원 불가",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "단순 카페 운영, 도·소매, 유통 등은 지원 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "단순 카페 운영은 지원 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "단순 카페 운영, 도·소매, 유통 등은 지원 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 업종은 소프트웨어 개발이며, 사업계획은 소상공인용 재고관리 SaaS 개발·제공에 관한 내용입니다. 단순 카페 운영에 해당할 가능성은 낮아 보입니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "632": {
+   "announcement_id": 632,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "에너지·AI·바이오·의료 등 스타트업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 16,
+       "page": null,
+       "quote": "- 에너지·AI·바이오·의료 등 스타트업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "사업 아이템이 ‘AI 기반’ 소상공인 재고관리 SaaS이며, 판매 데이터로 발주량을 추천하는 기능을 제시해 AI 분야 스타트업에 해당할 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "예비창업자(팀)",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 19,
+       "page": null,
+       "quote": "- 예비창업자(팀) 또는 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 7년 이내 기업",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 0.0,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 19,
+       "page": null,
+       "quote": "- 예비창업자(팀) 또는 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "812": {
+   "announcement_id": 812,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-02-13",
+    "source": "notice_date",
+    "label": "공고일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "필요기술 발굴을 희망하는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 8,
+       "page": null,
+       "quote": "필요기술 발굴을 희망하는 경기도내 창업 7년 이내 창업기업"
+      },
+      {
+       "file_id": 1740,
+       "line": 9,
+       "page": null,
+       "quote": "필요기술 발굴을 희망하는 경기도내 창업예정자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "경기도 소재 창업예정자로 보이고 AI 기반 재고관리 SaaS 사업계획이 확인됩니다. 다만 필요기술 발굴을 희망한다는 정보는 명시되어 있지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "경기도 내 창업기업",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "경기",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 8,
+       "page": null,
+       "quote": "경기도내 창업 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 7년 이내 기업",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 0.0,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "기준 사업 개시일로부터 7년 이내(공고일 기준) 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "7년 이내(공고일 기준) 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "공고일 기준 사업자등록이 없는 창업예정자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": true,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "창업예정자의 경우 공고일 기준 사업자등록(개인/법인)이 되어 있지 않아야 함"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록을 경기도 내에 새로 하여야 함",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "단 사업자등록은 경기도 내에 창업을 새로 하여야함"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "예비창업자이며 기업 정보상 지역이 경기로 기재되어 있어, 경기도 내 신규 사업자등록 조건을 충족할 가능성이 높아 보입니다. 실제 사업자등록 예정지가 경기도인지 확인이 필요합니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "879": {
+   "announcement_id": 879,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 제조기업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "◦ 국내 제조 중소·중견기업* 중 아래에 해당하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소·중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "◦ 국내 제조 중소·중견기업* 중 아래에 해당하는 경우"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "* “중소기업기본법” 및 “중견기업 성장촉진 및 경쟁력 강화에 관한 특별법”에 따른 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자체 역량으로 스마트공장을 구축하고 정부 스마트공장 사업에 참여하지 않은 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "Œ 자체 역량으로 스마트공장 구축기업(정부 스마트공장 사업 미참여)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "예비창업자이며 사업계획은 소상공인용 재고관리 SaaS 개발에 관한 내용으로, 자체 역량으로 스마트공장을 구축했다는 정보가 없습니다. 정부 스마트공장 사업 참여 여부도 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자발적 고도화를 추진하여 스마트화 수준 상승이 기대되는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": " 자발적 고도화를 추진하여 스마트화 수준상승이 기대되는 기업"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "* 정부 스마트공장 사업 참여이력이 있는 경우, 고도화 추진 관련 증빙자료(스마트공장 관련"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "설비, 솔루션, 유지보수 내역 등) 제출 필요"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "AI 기반 재고관리 SaaS를 계획하고 있어 스마트화와 관련된 사업 방향은 확인됩니다. 다만 기업 자체의 현재 스마트화 수준이나 이를 높이기 위한 구체적인 고도화 추진 내용은 기업 정보에 나타나지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "스마트공장 수준확인서 유효기간이 만료된 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "Ž 스마트공장 수준확인서 유효기간이 만료된 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 스마트공장 수준확인서 보유 여부나 유효기간이 기재되어 있지 않아, 유효기간 만료 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "not_started",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 휴·폐업중인 기업 ▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중인 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 휴·폐업중인 기업 ▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업에 해당하는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종은 소프트웨어 개발이며, 사업계획도 소상공인용 재고관리 SaaS로 제시되어 유흥·향락업에 해당하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "J",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "불건전 오락용품 제조업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종은 소프트웨어 개발이며, 사업계획도 소상공인 대상 재고관리 SaaS로 제시되어 있습니다. 불건전 오락용품 제조업에 해당하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트공장 구축사업에 참여 중이거나 자체 스마트공장을 구축 중인 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 스마트공장 구축사업에 참여 중이거나, ▷ 스마트공장 구축사업 참여제한 중인 기업"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "자체 스마트공장을 구축 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 스마트공장 구축사업 참여 여부나 자체 스마트공장 구축 여부가 기재되어 있지 않습니다. 예비창업자이고 계획 아이템이 재고관리 SaaS라는 점만으로 해당 제외 조건에 해당하지 않는다고 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트공장 구축사업 참여제한 중인 기업",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 스마트공장 구축사업에 참여 중이거나, ▷ 스마트공장 구축사업 참여제한 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "타 정부 지원 스마트공장 사업과 중복 수행 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 3,
+       "quote": "◦ 타 정부 지원 스마트공장 사업과 중복수행 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 타 정부 지원 스마트공장 사업의 수행 여부가 기재되어 있지 않아 중복 수행 여부를 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r12"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1037": {
+   "announcement_id": 1037,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "예비창업자 (기업 규모 해당 없음)",
+     "status": "unknown",
+     "reason": "ambiguous",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 75,
+       "page": null,
+       "quote": "◦ 중소기업 : ｢중소기업기본법｣ 제2조의 규정에 의한 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴·폐업 상태인 기업은 지원 제외",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "not_started",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 150,
+       "page": null,
+       "quote": "-기업이 휴‧폐업 상태인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국가연구개발사업 참여제한 중이면 지원 제외",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 142,
+       "page": null,
+       "quote": "-국가연구개발사업에 참여제한 중인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 등 체납 관련 정보가 등록된 경우 지원 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 156,
+       "page": null,
+       "quote": "-국세·지방세 체납 또는 종합신용정보집중기관에 과태료 체납, 관세 체납, 고용‧산재보험 체납, 임금체불 등 체납 관련 정보가 등록된 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 158,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 해소하거나 체납처분 유예를 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "tax_delinquent",
+      "label": "국세·지방세 체납이 있나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 137,
+       "page": null,
+       "quote": "-접수마감일 현재 사업별 의무사항[기술료 납부, 회수금, 환수금 및 제재부가금 납부, 성과 실적 입력(장비 구입실적 등) 등]을 불이행하고 있는 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 139,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 의무불이행 사유를 해소한 경우에는 예외"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r5",
+      "label": "'접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 152,
+       "page": null,
+       "quote": "-민사집행법에 의해 채무불이행자명부에 등재되거나, 종합신용정보집중기관에 연체, 대위변제‧대지급, 금융질서문란, 관련인 등의 정보가 등록된 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 154,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 채무 불이행 사유를 해소하거나 회생인가를 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r6",
+      "label": "'채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 164,
+       "page": null,
+       "quote": "-최근 재무제표 부채비율이 1,000% 이상 또는 자본전액잠식인 경우. 다만, 아래의 어느 하나에 해당하는 경우는 예외로 지원 가능"
+      },
+      {
+       "file_id": 2096,
+       "line": 166,
+       "page": null,
+       "quote": "① 창업 3년 미만의 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r7",
+      "label": "'최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 133,
+       "page": null,
+       "quote": "① 주관연구개발기관 등이 사업계획서 등 과제 신청ㆍ선정에 필요한 서류를 허위로 작성하여 제출한 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 178,
+       "page": null,
+       "quote": "⑦ 중소기업이 주관연구개발기관으로서 중소기업 R&D 졸업제 적용 사업을 `20년부터 3회 이상 수행한 경우 신청 불가"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r9",
+      "label": "'중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 182,
+       "page": null,
+       "quote": "⑧ `25년부터 중소기업이 주관연구개발기관으로 동시에 수행할 수 있는 과제 수는 최대 1개로 한정. 단, 졸업제 예외 사업까지 최대 2개 가능"
+      },
+      {
+       "file_id": 2096,
+       "line": 184,
+       "page": null,
+       "quote": "* 수행 중인 과제 수 산정 시 기술개발 과제의 잔여기간이 접수 마감일로부터 6개월 이내인 과제는 수행 중인 과제 수로 산정하지 않음"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r10",
+      "label": "'중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 167,
+       "page": null,
+       "quote": "-「보조금 관리에 관한 법률」제31조의2에 의해 보조사업 또는 간접보조사업 수행 대상 배제 중이거나, 보조금 또는 간접보조금 교부 제한 중인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r11",
+      "label": "'보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r3"
+    },
+    {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r4"
+    },
+    {
+     "target": "answers",
+     "key": "r5",
+     "label": "'접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r5"
+    },
+    {
+     "target": "answers",
+     "key": "r6",
+     "label": "'채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "answers",
+     "key": "r7",
+     "label": "'최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    },
+    {
+     "target": "answers",
+     "key": "r9",
+     "label": "'중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    },
+    {
+     "target": "answers",
+     "key": "r10",
+     "label": "'중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r10"
+    },
+    {
+     "target": "answers",
+     "key": "r11",
+     "label": "'보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r11"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "비수도권 중소기업은 가점 2점",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1038": {
+   "announcement_id": 1038,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1045": {
+   "announcement_id": 1045,
+   "company_id": 1,
+   "reference_date": {
+    "value": "2026-12-31",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "개인사업자",
+     "field": "custom",
+     "custom_key": "business_type",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "’22.12.31. 까지 모든 개인사업*을 폐업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "business_type",
+      "label": "법인사업자인가요, 개인사업자인가요?",
+      "input": "select",
+      "options": [
+       "corporation",
+       "individual"
+      ]
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "2022년 12월 31일까지 모든 개인사업 폐업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "’22.12.31. 까지 모든 개인사업*을 폐업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "예비창업자로 표시되어 있으나, 2022년 12월 31일까지 보유한 모든 개인사업을 폐업했는지는 확인할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "최종 폐업연도 포함 직전 3개년도 평균 사업소득 총수입금액 15억원 미만",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "최종 폐업년도를 포함하여 직전 3개년도 평균 사업소득 총수입금액이 15억원 미만"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 연간 매출액이 0원이고 예비창업자로 기재되어 있습니다. 다만 최종 폐업연도와 해당 연도 및 직전 2개년의 사업소득 총수입금액은 확인되지 않아 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "2020년 1월 1일~2025년 12월 31일 사업자등록 신청 후 1개월 이상 계속 사업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 7,
+       "page": null,
+       "quote": "’20.1.1.~’25.12.31. 사업자등록 신청하고 1개월 이상 계속 사업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 정보에 예비창업자(is_pre_founder=true)로 표시되어 있어 아직 사업자등록을 신청하지 않았을 가능성이 높습니다. 사업자등록 신청일이나 1개월 이상 계속 사업한 이력은 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "2020년 1월 1일~2025년 12월 31일 취업 후 3개월 이상 계속 근무",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 7,
+       "page": null,
+       "quote": "’20.1.1.~’25.12.31. 취업하고 3개월 이상 계속 근무하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 취업일이나 3개월 이상 계속 근무했는지에 대한 내용이 없습니다. 직원 수가 1명이라는 정보만으로는 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "eligibility",
+     "text": "신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 9,
+       "page": null,
+       "quote": "신청일 현재 종합소득세와 부가가치세 체납액(가산금‧납부지연가산세 제외)의 합계가 5천만원 이하"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r6",
+      "label": "'신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "eligibility",
+     "text": "기준일 현재 재산이 없는 등 징수가 곤란한 종합소득세·부가가치세 체납액",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 9,
+       "page": null,
+       "quote": "기준일* 현재 재산이 없는 등 징수곤란한 종합소득세, 부가가치세"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 종합소득세·부가가치세 체납 여부나 기준일 현재 재산 및 징수 가능성에 관한 내용이 없습니다. 따라서 해당 조건 충족 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 5년 내 조세범 처벌·처분 또는 관련 재판 진행 이력이 있거나 신청일 현재 범칙조사가 진행 중인 경우 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 8,
+       "page": null,
+       "quote": "5년내 조세범처벌법에 따른 처벌․처분 또는 관련 재판이 진행 중인 사실이 없을 것 (신청일 현재 범칙조사가 진행 중인 사실이 없는 자 포함)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 최근 5년 내 조세범 처벌·처분이나 관련 재판 이력, 신청일 현재 범칙조사 진행 여부가 기재되어 있지 않습니다. 이 정보만으로 해당 제외 조건에 해당하는지 판단할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "체납액 납부의무소멸 특례를 적용받은 경우 신청 불가",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 15,
+       "page": null,
+       "quote": "체납액 납부의무소멸 특례(조특법 제99조의5)를 적용받은 경우 신청불가"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "business_type",
+     "label": "법인사업자인가요, 개인사업자인가요?",
+     "input": "select",
+     "options": [
+      "corporation",
+      "individual"
+     ],
+     "rule_id": "r1"
+    },
+    {
+     "target": "answers",
+     "key": "r6",
+     "label": "'신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r9"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  }
+ },
+ "B": {
+  "17": {
+   "announcement_id": 17,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "한국 반려동물 산업 종사기업 및 제조·수출기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 28,
+       "line": null,
+       "page": 1,
+       "quote": "가. 신청대상 : 한국 반려동물 산업 종사기업 및 제조, 수출기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업을 영위하고 있어 제조기업에 해당할 가능성이 높습니다. 반려동물 산업과의 연관성은 확인되지 않지만, 공고의 제조기업 조건에 부합하는 것으로 보입니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2108,
+       "line": 23,
+       "page": null,
+       "quote": "당사는 중소기업기본법 제2조에 따른 중소기업으로서"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "48": {
+   "announcement_id": 48,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "68": {
+   "announcement_id": 68,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-27",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업기본법 제2조에 따른 대한민국 중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "중소기업기본법 제2조에 따른 대한민국 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "업체·제품 소개 및 제품 사진 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "업체 및 제품 소개 & 제품 사진을 보유한 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "산업용 센서 제조 기업이며 정밀 압력·온도 센서를 제품으로 소개하고 있습니다. 다만 업체·제품 소개 자료와 제품 사진을 보유했는지는 기업 정보에 명시되어 있지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "영문 사업자등록증 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 143,
+       "line": null,
+       "page": 2,
+       "quote": "영문 사업자등록증을 보유한 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 영문 사업자등록증 보유 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [],
+   "questions": [],
+   "preferences": [
+    {
+     "text": "혁신형 중소기업(이노비즈·메인비즈·벤처확인기업)",
+     "applies": null
+    },
+    {
+     "text": "여성기업",
+     "applies": null
+    },
+    {
+     "text": "장애인기업",
+     "applies": null
+    },
+    {
+     "text": "혁신 기술 보유기업(최근 3년 이내 CES 최고혁신상 수상기업, 예비·아기 유니콘 기업, 초격차 스타트업 등)",
+     "applies": null
+    },
+    {
+     "text": "우수 중소기업(납품대금 연동제 동행기업, 소부장경쟁력위원회 상생모델 지정기업 등)",
+     "applies": null
+    },
+    {
+     "text": "중소기업 수출 유공 포상(간접수출 우수) 기업 또는 서비스 수출 실적 보유기업",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "118": {
+   "announcement_id": 118,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2027-02-26",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "세라믹·첨단 소재·열관리 관련 품목을 생산 또는 취급",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "․ 세라믹, 첨단 소재 및 열관리(방열) 등 융복합 관련 품목을 생산"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 정보에는 산업용 압력·온도 센서 제조가 기재되어 있으나, 세라믹·첨단 소재 또는 방열 품목을 생산한다는 내용은 확인되지 않습니다. 센서와 해당 분야의 융복합 관련성도 제시되어 있지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "해외시장 개척 및 수출 마케팅 활동 추진 가능",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "또는 취급하며, 해외시장 개척 및 수출 마케팅 활동을 추진할 수"
+      },
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 7,
+       "quote": "있는 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "산업용 센서 제조업체로 제품과 사업 기반은 확인되지만, 해외시장 개척이나 수출 마케팅을 추진할 계획·실적에 관한 정보는 없습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "「중소기업기본법」 제2조 및 같은 법 시행령 제3조에 따른 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 체납 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "․ 국세·지방세 체납 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 연체·부도·법정관리·회생절차 중인 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "금융기관 연체·부도·법정관리·회생절차 중"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 금융기관 연체·부도·법정관리·회생절차 여부가 기재되어 있지 않습니다. 세금 체납이 없고 영업 중이라는 정보만으로 해당 조건에 해당하지 않는다고 판단하기는 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "완전자본잠식 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "인 기업, 완전자본잠식 기업,"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "매출과 직원 수 정보만으로는 자본금 및 자본총계의 상태를 확인할 수 없어 완전자본잠식 여부를 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "operating",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "휴·폐업 기업,"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "임직원 자금횡령 등 사회적 물의 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "임직원 자금횡령 등 사"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 임직원 자금횡령이나 그 밖의 사회적 물의 발생 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "보조금법 위반 참여제한 기업(특수관계기업 포함)",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 248,
+       "line": null,
+       "page": 8,
+       "quote": "회적 물의 기업, 보조금법 위반 참여제한 기업(특수관계기업 포함)"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "119": {
+   "announcement_id": 119,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-31",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업기본법상 중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 2,
+       "quote": "ㅇ 지원대상 : 중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "exclusion",
+     "text": "동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 3,
+       "quote": "ㅇ 「보조금 관리에 관한 법률」 제26조 제2항에 따라 참가기업은 동일한 사업에 대해 타 부처 또는 지자체 등으로부터 국고 또는 지방비를 중복으로 지원받을 수 없으며,"
+      },
+      {
+       "file_id": 251,
+       "line": null,
+       "page": 3,
+       "quote": "을 수 없으며, 중복 수혜사실이 확인될 경우, 국고지원금 전액 환수 예정"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r2",
+      "label": "'동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "answers",
+     "key": "r2",
+     "label": "'동일 사업에 대해 타 부처·지자체의 국고·지방비 중복 지원 불가'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r2"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "가점 부여 기업은 동점 시 우선 선정",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "192": {
+   "announcement_id": 192,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2027-01-06",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "제조업 기업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "◦ (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업 또는 중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "서울에 소재하고 사업 상태가 운영 중이며, 업종이 산업용 센서 제조업으로 기재되어 있어 국내 제조기업일 가능성이 높습니다. 다만 국내 법인·사업자 등록 여부는 제공된 정보만으로 직접 확인할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "eligibility",
+     "text": "주관기관 또는 컨소시엄별 추가 지원자격을 충족하는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "주관기관 또는 주관-상생기관 컨소시엄별로 지원자격(업종, 협력사"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "등)을 추가로 정한 경우(별첨1 확인), 해당조건 충족 기업만 참여 가능"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "추가 자격은 주관기관 또는 컨소시엄별로 다르지만, 어느 기관에 신청하는지와 해당 기관의 세부 자격 요건이 제시되지 않았습니다. 기업 정보에는 산업용 센서 제조업이라는 업종은 확인되지만, 이를 해당 요건과 대조할 근거가 부족합니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공급기업은 스마트공장 구축 역량을 보유하고 공급기업 Pool에 등록",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "◦ (공급기업) 스마트공장 구축 역량을 보유한 기업 및 협업체로서"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "스마트공장 사업관리시스템의 ‘공급기업 Pool’에 등록된 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 산업용 센서 제조 내용만 있어 스마트공장 구축 역량 보유 여부를 확인하기 어렵습니다. 공급기업 Pool 등록 여부도 기재되어 있지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자율형공장 신청기업: 최근 3년간 고용 또는 매출 연평균성장률 5% 이상",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- “자율형공장”은 성장성 또는 성장잠재력 보유기업만 참여 가능"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- (성장성) 고용 또는 매출 5% 이상 증가(최근 3년 연평균성장률)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "현재 매출액과 종업원 수는 확인되지만 최근 3년간의 매출 또는 고용 변화 정보가 없어 연평균성장률 5% 이상인지 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자율형공장 신청기업: K-TOP 또는 KOGPS 기준점수 이상",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "- (성장잠재력) AI 기반 기업평가 모델인 코데이터KOGPS, 기보K-TOP 중 1개"
+      },
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 8,
+       "quote": "이상에서 기준 점수* 이상"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "산업용 센서 제조기업이라는 정보는 확인되지만, K-TOP 또는 KOGPS 평가 점수와 기준점수 충족 여부는 제공되지 않았습니다. 해당 평가 결과 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "operating",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 휴·폐업중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 유흥·향락업, 숙박·음식점"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업 또는 불건전 오락용품 제조업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서를 제조하며, 유흥·향락업이나 불건전 오락용품 제조업에 해당한다는 내용은 없습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "동일·유사한 사업계획서로 정부 지원을 받았거나 받고 있는 경우",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "▷ 동일‧유사한 사업계획서로 정부에서 지원을 받고 있거나 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "관련 스마트제조혁신 지원사업 참여제한 제재 중인 기업",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 9,
+       "quote": "◦ 다음 스마트제조혁신 지원사업에서 ‘참여제한’ 제재 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r14",
+     "group": null,
+     "kind": "exclusion",
+     "text": "2026년 자율형공장 참여 도입기업은 신청 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 422,
+       "line": null,
+       "page": 11,
+       "quote": "** 기존 사업을 수행중인 기업도 신청 가능(’26년 자율형공장 참여 도입기업은 신청 불가)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 2026년 자율형공장 참여 도입기업 해당 여부가 기재되어 있지 않아 신청 불가 조건 해당 여부를 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r6",
+      "r7"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r12"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r13"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "글로벌 강소기업 1,000+, 레전드50+(지역특화 프로젝트), 도약(Jump-Up) 프로그램 선정기업",
+     "applies": null
+    },
+    {
+     "text": "공고일 이전 연속 6개월간 스마트공장 솔루션 가동률 100%인 기업",
+     "applies": null
+    },
+    {
+     "text": "스마트공장 수준확인사업을 통해 스마트화 수준 확인을 받은 기업",
+     "applies": null
+    },
+    {
+     "text": "스마트제조기술 전문기업으로 지정된 공급기업과 스마트공장을 구축하고자 하는 기업",
+     "applies": null
+    },
+    {
+     "text": "제조AI 솔루션 공모전 선정 솔루션 도입 기업(2차 선정 2점, 최종 선정 3점)",
+     "applies": null
+    },
+    {
+     "text": "최근 3년 이내 국가 R&D 최종평가 성공 판정을 받고, 연구성과물과 신청과제 간 연계성이 인정된 공급기업",
+     "applies": null
+    },
+    {
+     "text": "스마트제조 표준(AAS, IEC 63278)을 적용한 스마트공장 구축 계획",
+     "applies": null
+    },
+    {
+     "text": "최근 3년 내 인공지능 관련 훈련을 실시한 기업",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "236": {
+   "announcement_id": 236,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 중소·중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국내 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 기업",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "서울 금천구",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국내 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업 제외",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "operating",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "휴·폐업중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 기업 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업 제외",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "숙박·음식점"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업 및 불건전 오락용품 제조업 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업으로, 유흥·향락업이나 불건전 오락용품 제조업에 해당하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트 제조혁신 지원사업 참여제한 중인 기업 제외",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "스마트 제조혁신 지원사업에서 ‘참여제한’ 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 519,
+       "line": null,
+       "page": 2,
+       "quote": "개별 사업공고에서 ‘신청 제한’ 또는 ‘지원 제외’ 사항 등에 해당하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'개별 사업공고의 신청 제한 또는 지원 제외 해당 여부 확인'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "248": {
+   "announcement_id": 248,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 사업자등록 및 법인 설립등기를 하지 않은 개인 또는 팀",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 39,
+       "page": null,
+       "quote": "공고일 기준 신청자 명의의 사업자등록 및 법인 설립등기를 하지 않은 자(개인 또는 팀)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "지원기간 이전까지 창업 가능한 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 40,
+       "page": null,
+       "quote": "공고 내 지원기간 이전까지 창업(사업자등록 또는 법인설립등기)이 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r2",
+      "label": "'지원기간 이전까지 창업 가능한 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 41,
+       "page": null,
+       "quote": "창업 후 최소 1년 이상 서천군 관내 사업장 소재지 유지가 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r3",
+      "label": "'창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "eligibility",
+     "text": "사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 42,
+       "page": null,
+       "quote": "지원 기간 내 KY 앵커사업단 요청 시 관련 보고회, 성과공유회, 전시회 등 참석 가능한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r4",
+      "label": "'사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "eligibility",
+     "text": "서천군 해양자원·블루바이오를 활용한 기술 기반 창업 아이템 보유",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 37,
+       "page": null,
+       "quote": "서천군의 해양자원과 블루바이오를 활용한 뷰티, 바이오, 식품 분야 등 다양한 우수 기술 기반의 창업 아이템 보유자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업의 주력 제품은 공장 설비 관리용 정밀 압력·온도 센서로, 서천군 해양자원이나 블루바이오를 활용한다는 정보가 없습니다. 뷰티·바이오·식품 분야 등 해당 자원에 기반한 창업 아이템을 보유했다고 보기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 2년 이내 동일 창업 아이디어·제품으로 정부 창업지원사업 사업화 자금을 수혜한 자",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 47,
+       "page": null,
+       "quote": "최근 2년 이내 동일 창업 아이디어·제품으로 정부 창업지원사업 사업화 자금을 수혜받은 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국가연구개발사업 참여제한에 해당하는 자",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 48,
+       "page": null,
+       "quote": "국가연구개발사업 참여제한에 해당하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 등으로부터 채무불이행으로 규제 중인 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 49,
+       "page": null,
+       "quote": "금융기관 등으로부터 채무불이행으로 규제 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'금융기관 등으로부터 채무불이행으로 규제 중인 자'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중인 자",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 50,
+       "page": null,
+       "quote": "국세 또는 지방세 체납 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업창업 지원법 시행령 제4조의 지원 제외 업종을 영위하는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 51,
+       "page": null,
+       "quote": "「중소기업창업 지원법 시행령」 제4조의 지원 제외 업종을 영위하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업을 영위하고 있어, 지원 제외 업종에 해당하지 않을 가능성이 높습니다. 다만 업종 세부 내용과 실제 영위 사업의 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "폐업 이력 보유 후 재창업한 기업",
+     "field": "custom",
+     "custom_key": "is_restart",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 546,
+       "line": 100,
+       "page": null,
+       "quote": "재창업기업(폐업 이력 보유 후 재창업)은 본 공고의 지원 대상이 아님"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "is_restart",
+      "label": "재창업 기업인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "answers",
+     "key": "r2",
+     "label": "'지원기간 이전까지 창업 가능한 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r2"
+    },
+    {
+     "target": "answers",
+     "key": "r3",
+     "label": "'창업 후 최소 1년간 서천군 내 사업장 소재지를 유지할 수 있는 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r3"
+    },
+    {
+     "target": "answers",
+     "key": "r4",
+     "label": "'사업단 요청 시 관련 보고회·성과공유회·전시회 등에 참석 가능한 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r4"
+    },
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'금융기관 등으로부터 채무불이행으로 규제 중인 자'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    },
+    {
+     "target": "extra_fields",
+     "key": "is_restart",
+     "label": "재창업 기업인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r11"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "최근 3년 이내 중앙정부·지자체·공공기관 주최 해양·블루바이오·창업 경진대회 수상 기업 또는 팀",
+     "applies": null
+    },
+    {
+     "text": "지원 아이템 관련 지식재산권 보유",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "300": {
+   "announcement_id": 300,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "대표자 만 39세 이하",
+     "field": "founder_age",
+     "custom_key": null,
+     "company_value": 52,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "공고일 기준 만 39세 이하의 청년으로"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "대표자 거주지가 파주시",
+     "field": "founder_region",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "거주지와 사업자등록증상 사업장 소재지가 모두 파주시로 되어 있는"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "column",
+      "key": "founder_region",
+      "label": "대표자 주민등록상 주소(시도)는 어디인가요?",
+      "input": "select",
+      "options": [
+       "서울",
+       "부산",
+       "대구",
+       "인천",
+       "광주",
+       "대전",
+       "울산",
+       "세종",
+       "경기",
+       "강원",
+       "충북",
+       "충남",
+       "전북",
+       "전남",
+       "경북",
+       "경남",
+       "제주"
+      ]
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "사업장 소재지가 파주시",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "서울 금천구",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "사업자등록증상 사업장 소재지가 모두 파주시로 되어 있는"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "3년 미만의 예비·초기창업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 3년 미만",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 9.6,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 14,
+       "page": null,
+       "quote": "3년 미만의 예비·초기창업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 체납 업체 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "국세, 지방세 체납업체"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업창업지원법 시행령 제4조의 지원제외 업종 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "중소기업창업지원법 시행령 제4조(창업에서 제외되는업종)의 지원제외 업종"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업을 영위하고 있어, 시행령 제4조의 지원제외 업종에 해당하지 않을 가능성이 높습니다. 다만 업종 분류와 실제 사업 내용에 대한 확인은 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "주관기관이 참여제한 사유가 있다고 인정하는 기업·자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 658,
+       "line": 21,
+       "page": null,
+       "quote": "기타 주관기관이 참여제한의 사유가 있다고 인정하는 기업(자) 등"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에서 참여제한 사유를 확인할 만한 내용은 없지만, 해당 여부는 주관기관의 판단에 달려 있어 현재 정보만으로 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5"
+     ],
+     "status": "unmet"
+    }
+   ],
+   "questions": [
+    {
+     "target": "column",
+     "key": "founder_region",
+     "label": "대표자 주민등록상 주소(시도)는 어디인가요?",
+     "input": "select",
+     "options": [
+      "서울",
+      "부산",
+      "대구",
+      "인천",
+      "광주",
+      "대전",
+      "울산",
+      "세종",
+      "경기",
+      "강원",
+      "충북",
+      "충남",
+      "전북",
+      "전남",
+      "경북",
+      "경남",
+      "제주"
+     ],
+     "rule_id": "r2"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "462": {
+   "announcement_id": 462,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 만 40세 이상",
+     "field": "founder_age",
+     "custom_key": null,
+     "company_value": 52,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "만 40세 이상 중장년인 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "공고일 기준 경기도 거주",
+     "field": "founder_region",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "공고일 기준 경기도 거주하며"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "column",
+      "key": "founder_region",
+      "label": "대표자 주민등록상 주소(시도)는 어디인가요?",
+      "input": "select",
+      "options": [
+       "서울",
+       "부산",
+       "대구",
+       "인천",
+       "광주",
+       "대전",
+       "울산",
+       "세종",
+       "경기",
+       "강원",
+       "충북",
+       "충남",
+       "전북",
+       "전남",
+       "경북",
+       "경남",
+       "제주"
+      ]
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "경기도 내 창업 희망",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "서울 금천구",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "도내 창업을 희망하는"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록 이력이 없는 예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록(법인·일반·간이 등) 등록 이력이 없는 자(예비창업자)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록 이력이 있어도 매출 발생 이력이 없는 경우",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록 이력이 있으나, 매출 발생 이력이 없는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "연매출이 85억 원으로 기재되어 있어 매출 발생 이력이 없는 경우에 해당하지 않을 가능성이 높습니다. 2017년 설립 후 현재 영업 중인 것으로도 확인됩니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "직원을 고용하지 않고 부동산임대업만 영위한 개인사업자이며, 타 업종을 복수로 영위한 이력이 없는 경우",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "타 업종을 복수로 영위한 이력 없이 직원을 고용하지 않고 부동산임대업만을 영위한 개인사업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 형태가 개인사업자가 아닌 법인이며, 직원 40명을 고용하고 제조업을 영위하는 것으로 기재되어 있습니다. 부동산임대업만 영위한 조건과 부합하지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r7",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "최초 사업개시일이 공고일 기준 이후인 사업자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "사업자등록증상 최초 사업개시일이 공고일(’26. 5. 22.) 기준 이후인 사업자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업의 founded_at이 2017-06-01로 공고일(2026-05-22)보다 이전입니다. 다만 사업자등록증상 최초 사업개시일은 별도 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "영리 목적 사업자등록 이력 없이 수익사업을 하지 않는 비영리단체 대표자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "영리 목적 사업자등록 이력 없이 수익사업을 하지 않는 고유번호증(또는 비영리단체등록) 소지 단체 대표자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 형태가 법인이고 현재 영업 중이며 매출이 확인되어, 수익사업을 하지 않는 비영리단체 대표자 조건에 부합하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중이면 신청 제한",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "국세·지방세 체납 중"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "금융기관으로부터 여신거래가 불가능하거나 채무"
+      },
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "불이행 규제 중인 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r10",
+      "label": "'금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "불건전 업종 또는 사업 취지에 맞지 않거나 정책자금 보증 제한 업종으로 창업하려는 경우 신청 제한",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "도박, 유흥 등 불건전 업종 또는 금융, 부동산업 등 사업 취지에 맞지"
+      },
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "않거나 「경기도 소상공인정책자금」 보증 제한 업종으로 창업하려는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업을 영위하며, 사업계획도 공장 설비용 센서 제조로 제시되어 있습니다. 도박·유흥, 금융·부동산 등 제한 업종에 해당한다는 정보는 없습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 2,
+       "quote": "기타 허위 또는 부정한 방법으로 신청한 자"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r12",
+      "label": "'허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 4,
+       "quote": "프랜차이즈 직영점 또는 가맹점으로 창업하려는 자는 ‘사업화지원’ 대상에서 제외됨."
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r13",
+      "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r14",
+     "group": null,
+     "kind": "exclusion",
+     "text": "프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 997,
+       "line": null,
+       "page": 4,
+       "quote": "프랜차이즈 직영점 또는 가맹점으로 창업하려는 자는 ‘홍보·마케팅지원’ 대상에서 제외됨."
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r14",
+      "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "column",
+     "key": "founder_region",
+     "label": "대표자 주민등록상 주소(시도)는 어디인가요?",
+     "input": "select",
+     "options": [
+      "서울",
+      "부산",
+      "대구",
+      "인천",
+      "광주",
+      "대전",
+      "울산",
+      "세종",
+      "경기",
+      "강원",
+      "충북",
+      "충남",
+      "전북",
+      "전남",
+      "경북",
+      "경남",
+      "제주"
+     ],
+     "rule_id": "r2"
+    },
+    {
+     "target": "answers",
+     "key": "r10",
+     "label": "'금융기관 여신거래가 불가능하거나 채무불이행 규제 중이면 신청 제한'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r10"
+    },
+    {
+     "target": "answers",
+     "key": "r12",
+     "label": "'허위 또는 부정한 방법으로 신청한 경우 선정 제외·취소'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r12"
+    },
+    {
+     "target": "answers",
+     "key": "r13",
+     "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 사업화지원 대상에서 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r13"
+    },
+    {
+     "target": "answers",
+     "key": "r14",
+     "label": "'프랜차이즈 직영점 또는 가맹점 창업 예정자는 홍보·마케팅지원 대상에서 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r14"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "622": {
+   "announcement_id": 622,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "기술창업 기반이어야 함",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "「중소기업창업지원법 제2조제9호」에 따른 기술창업 (예비)창업기업을 대상으로 지원하며"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "산업용 정밀 압력·온도 센서를 제조하는 사업으로, 기술 기반 창업에 해당할 가능성이 높아 보입니다. 다만 실제 기술·사업 내용이 법령상 기술창업 요건을 충족하는지는 별도 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "기술창업 기반 예비창업자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 46,
+       "page": null,
+       "quote": "신청자 명의의 사업자 등록 및 법인 설립 등기를 하지 않은 자 중 기술창업 기반의 창업을 준비하는 자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "기술창업 기반 창업기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 36,
+       "page": null,
+       "quote": "□ 신청자격* : 기술창업기반 예비창업자 및 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "산업용 센서 제조업을 영위하며 정밀 압력·온도 센서를 사업 아이템으로 제시해 기술 기반 창업기업일 가능성이 높습니다. 다만 실제 기술 보유·사업화 내용은 추가 확인이 필요합니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "도·소매·유통 업종은 지원 불가",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "단순 카페 운영, 도·소매, 유통 등은 지원 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "단순 카페 운영은 지원 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1349,
+       "line": 38,
+       "page": null,
+       "quote": "단순 카페 운영, 도·소매, 유통 등은 지원 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업의 업종과 사업계획은 산업용 센서 제조에 관한 것으로, 단순 카페 운영에 해당하지 않을 가능성이 높습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "632": {
+   "announcement_id": 632,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "에너지·AI·바이오·의료 등 스타트업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 16,
+       "page": null,
+       "quote": "- 에너지·AI·바이오·의료 등 스타트업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 정보에는 산업용 센서 제조와 공장 설비 관리 기업 대상 솔루션이 확인되며, 에너지·AI·바이오·의료 분야와의 관련성은 드러나지 않습니다. 해당 분야의 스타트업이라고 보기에는 근거가 부족합니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "예비창업자(팀)",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 19,
+       "page": null,
+       "quote": "- 예비창업자(팀) 또는 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 7년 이내 기업",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 9.6,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1373,
+       "line": 19,
+       "page": null,
+       "quote": "- 예비창업자(팀) 또는 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3"
+     ],
+     "status": "unmet"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "812": {
+   "announcement_id": 812,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-02-13",
+    "source": "notice_date",
+    "label": "공고일 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "필요기술 발굴을 희망하는 자",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 8,
+       "page": null,
+       "quote": "필요기술 발굴을 희망하는 경기도내 창업 7년 이내 창업기업"
+      },
+      {
+       "file_id": 1740,
+       "line": 9,
+       "page": null,
+       "quote": "필요기술 발굴을 희망하는 경기도내 창업예정자"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 산업용 센서 제품과 사업 내용이 제시되어 있지만, 필요기술 발굴을 희망한다는 내용은 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r2",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "경기도 내 창업기업",
+     "field": "region",
+     "custom_key": null,
+     "company_value": "서울 금천구",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 8,
+       "page": null,
+       "quote": "경기도내 창업 7년 이내 창업기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "창업 7년 이내 기업",
+     "field": "business_age_years",
+     "custom_key": null,
+     "company_value": 8.7,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "기준 사업 개시일로부터 7년 이내(공고일 기준) 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "7년 이내(공고일 기준) 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "공고일 기준 사업자등록이 없는 창업예정자",
+     "field": "is_pre_founder",
+     "custom_key": null,
+     "company_value": false,
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "창업예정자의 경우 공고일 기준 사업자등록(개인/법인)이 되어 있지 않아야 함"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "사업자등록을 경기도 내에 새로 하여야 함",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1740,
+       "line": 10,
+       "page": null,
+       "quote": "단 사업자등록은 경기도 내에 창업을 새로 하여야함"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "현재 서울에 사업자등록이 되어 있고 2017년에 설립되어 운영 중인 기업으로 기재되어 있어, 경기도 내 신규 창업 요건을 충족하지 못할 가능성이 높습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "status": "met"
+    }
+   ],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "879": {
+   "announcement_id": 879,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "국내 제조기업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "◦ 국내 제조 중소·중견기업* 중 아래에 해당하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소·중견기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "◦ 국내 제조 중소·중견기업* 중 아래에 해당하는 경우"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "* “중소기업기본법” 및 “중견기업 성장촉진 및 경쟁력 강화에 관한 특별법”에 따른 중소·중견기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자체 역량으로 스마트공장을 구축하고 정부 스마트공장 사업에 참여하지 않은 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "Œ 자체 역량으로 스마트공장 구축기업(정부 스마트공장 사업 미참여)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 산업용 센서 제조업이라는 점만 확인되며, 자체 역량으로 스마트공장을 구축했는지와 정부 스마트공장 사업 참여 여부는 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "자발적 고도화를 추진하여 스마트화 수준 상승이 기대되는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": " 자발적 고도화를 추진하여 스마트화 수준상승이 기대되는 기업"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "* 정부 스마트공장 사업 참여이력이 있는 경우, 고도화 추진 관련 증빙자료(스마트공장 관련"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "설비, 솔루션, 유지보수 내역 등) 제출 필요"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "산업용 센서 제조 기업이라는 점은 확인되지만, 스마트화 수준을 높이기 위한 구체적인 고도화 추진 내용은 확인되지 않습니다. 스마트공장 사업 참여 이력이나 관련 설비·솔루션·유지보수 내역도 제시되지 않아 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "스마트공장 수준확인서 유효기간이 만료된 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "Ž 스마트공장 수준확인서 유효기간이 만료된 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에는 스마트공장 수준확인서 보유 여부나 유효기간 정보가 없어, 유효기간 만료 여부를 판단할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴업 또는 폐업 중인 기업",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "operating",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 휴·폐업중인 기업 ▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세 또는 지방세 체납 중인 기업",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 휴·폐업중인 기업 ▷ 국세 및 지방세 체납 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "유흥·향락업에 해당하는 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 센서 제조업으로 기재되어 있어 유흥·향락업에 해당하지 않을 가능성이 높습니다. 제공된 정보에는 숙박·음식점이나 불건전 오락용품 제조업을 영위한다는 내용도 없습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "숙박·음식점업",
+     "field": "industry",
+     "custom_key": null,
+     "company_value": "C",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "불건전 오락용품 제조업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_met",
+      "reason": "기업 정보상 산업용 정밀 센서와 공장 설비 관리 기업을 대상으로 한 제조업으로 확인됩니다. 불건전 오락용품을 제조한다는 정보는 없습니다."
+     }
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트공장 구축사업에 참여 중이거나 자체 스마트공장을 구축 중인 기업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 스마트공장 구축사업에 참여 중이거나, ▷ 스마트공장 구축사업 참여제한 중인 기업"
+      },
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "자체 스마트공장을 구축 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 스마트공장 구축사업 참여 여부·참여제한 여부나 자체 스마트공장 구축 여부가 기재되어 있지 않습니다. 제조업이라는 사실만으로는 해당 제외 조건에 해당하는지 판단하기 어렵습니다."
+     }
+    },
+    {
+     "rule_id": "r12",
+     "group": null,
+     "kind": "exclusion",
+     "text": "스마트공장 구축사업 참여제한 중인 기업",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 2,
+       "quote": "▷ 스마트공장 구축사업에 참여 중이거나, ▷ 스마트공장 구축사업 참여제한 중인 기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r13",
+     "group": null,
+     "kind": "exclusion",
+     "text": "타 정부 지원 스마트공장 사업과 중복 수행 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 1849,
+       "line": null,
+       "page": 3,
+       "quote": "◦ 타 정부 지원 스마트공장 사업과 중복수행 불가"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "기업 정보에 타 정부 지원 스마트공장 사업의 수행 여부가 기재되어 있지 않아 중복 수행 여부를 판단하기 어렵습니다."
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r12"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1037": {
+   "announcement_id": 1037,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "중소기업",
+     "field": "company_size",
+     "custom_key": null,
+     "company_value": "small",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 75,
+       "page": null,
+       "quote": "◦ 중소기업 : ｢중소기업기본법｣ 제2조의 규정에 의한 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "exclusion",
+     "text": "휴·폐업 상태인 기업은 지원 제외",
+     "field": "business_status",
+     "custom_key": null,
+     "company_value": "operating",
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 150,
+       "page": null,
+       "quote": "-기업이 휴‧폐업 상태인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국가연구개발사업 참여제한 중이면 지원 제외",
+     "field": "custom",
+     "custom_key": "participation_restricted",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 142,
+       "page": null,
+       "quote": "-국가연구개발사업에 참여제한 중인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "participation_restricted",
+      "label": "정부지원사업 참여 제한(제재) 중인가요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r4",
+     "group": null,
+     "kind": "exclusion",
+     "text": "국세·지방세 등 체납 관련 정보가 등록된 경우 지원 제외",
+     "field": "custom",
+     "custom_key": "tax_delinquent",
+     "company_value": false,
+     "status": "met",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 156,
+       "page": null,
+       "quote": "-국세·지방세 체납 또는 종합신용정보집중기관에 과태료 체납, 관세 체납, 고용‧산재보험 체납, 임금체불 등 체납 관련 정보가 등록된 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 158,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 해소하거나 체납처분 유예를 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r5",
+     "group": null,
+     "kind": "exclusion",
+     "text": "접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 137,
+       "page": null,
+       "quote": "-접수마감일 현재 사업별 의무사항[기술료 납부, 회수금, 환수금 및 제재부가금 납부, 성과 실적 입력(장비 구입실적 등) 등]을 불이행하고 있는 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 139,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 의무불이행 사유를 해소한 경우에는 예외"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r5",
+      "label": "'접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "exclusion",
+     "text": "채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 152,
+       "page": null,
+       "quote": "-민사집행법에 의해 채무불이행자명부에 등재되거나, 종합신용정보집중기관에 연체, 대위변제‧대지급, 금융질서문란, 관련인 등의 정보가 등록된 경우"
+      },
+      {
+       "file_id": 2096,
+       "line": 154,
+       "page": null,
+       "quote": "* 과제 선정을 위한 최초 평가 개시 전까지 채무 불이행 사유를 해소하거나 회생인가를 받은 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r6",
+      "label": "'채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 164,
+       "page": null,
+       "quote": "-최근 재무제표 부채비율이 1,000% 이상 또는 자본전액잠식인 경우. 다만, 아래의 어느 하나에 해당하는 경우는 예외로 지원 가능"
+      },
+      {
+       "file_id": 2096,
+       "line": 166,
+       "page": null,
+       "quote": "① 창업 3년 미만의 중소기업"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r7",
+      "label": "'최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 133,
+       "page": null,
+       "quote": "① 주관연구개발기관 등이 사업계획서 등 과제 신청ㆍ선정에 필요한 서류를 허위로 작성하여 제출한 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r8",
+      "label": "'과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 178,
+       "page": null,
+       "quote": "⑦ 중소기업이 주관연구개발기관으로서 중소기업 R&D 졸업제 적용 사업을 `20년부터 3회 이상 수행한 경우 신청 불가"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r9",
+      "label": "'중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r10",
+     "group": null,
+     "kind": "exclusion",
+     "text": "중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 182,
+       "page": null,
+       "quote": "⑧ `25년부터 중소기업이 주관연구개발기관으로 동시에 수행할 수 있는 과제 수는 최대 1개로 한정. 단, 졸업제 예외 사업까지 최대 2개 가능"
+      },
+      {
+       "file_id": 2096,
+       "line": 184,
+       "page": null,
+       "quote": "* 수행 중인 과제 수 산정 시 기술개발 과제의 잔여기간이 접수 마감일로부터 6개월 이내인 과제는 수행 중인 과제 수로 산정하지 않음"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r10",
+      "label": "'중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r11",
+     "group": null,
+     "kind": "exclusion",
+     "text": "보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2096,
+       "line": 167,
+       "page": null,
+       "quote": "-「보조금 관리에 관한 법률」제31조의2에 의해 보조사업 또는 간접보조사업 수행 대상 배제 중이거나, 보조금 또는 간접보조금 교부 제한 중인 경우"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r11",
+      "label": "'보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [],
+   "questions": [
+    {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r3"
+    },
+    {
+     "target": "answers",
+     "key": "r5",
+     "label": "'접수마감일 현재 사업별 의무사항을 불이행 중이면 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r5"
+    },
+    {
+     "target": "answers",
+     "key": "r6",
+     "label": "'채무불이행자명부 등재 또는 연체·대위변제 등 관련 정보가 등록된 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "answers",
+     "key": "r7",
+     "label": "'최근 재무제표 부채비율 1,000% 이상 또는 자본전액잠식이면 지원 제외(공고상 예외 있음)'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r7"
+    },
+    {
+     "target": "answers",
+     "key": "r8",
+     "label": "'과제 신청·선정에 필요한 서류를 허위로 작성하여 제출한 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r8"
+    },
+    {
+     "target": "answers",
+     "key": "r9",
+     "label": "'중소기업 R&D 졸업제 적용 사업을 2020년부터 주관기관으로 3회 이상 수행한 경우 신청 불가(예외 사업은 추가 수행 가능)'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r9"
+    },
+    {
+     "target": "answers",
+     "key": "r10",
+     "label": "'중소기업 주관연구개발기관의 동시 수행 과제 수 한도 초과 시 신청 불가'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r10"
+    },
+    {
+     "target": "answers",
+     "key": "r11",
+     "label": "'보조사업 수행 대상 배제 또는 보조금 교부 제한 중인 경우 지원 제외'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r11"
+    }
+   ],
+   "preferences": [
+    {
+     "text": "비수도권 중소기업은 가점 2점",
+     "applies": null
+    }
+   ],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1038": {
+   "announcement_id": 1038,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-24",
+    "source": "today",
+    "label": "판정일(오늘) 기준"
+   },
+   "overall": "unknown",
+   "conditions": [],
+   "groups": [],
+   "questions": [],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  },
+  "1045": {
+   "announcement_id": 1045,
+   "company_id": 2,
+   "reference_date": {
+    "value": "2026-12-31",
+    "source": "deadline",
+    "label": "마감일 기준"
+   },
+   "overall": "unmet",
+   "conditions": [
+    {
+     "rule_id": "r1",
+     "group": null,
+     "kind": "eligibility",
+     "text": "개인사업자",
+     "field": "custom",
+     "custom_key": "business_type",
+     "company_value": "corporation",
+     "status": "unmet",
+     "reason": null,
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "’22.12.31. 까지 모든 개인사업*을 폐업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": null
+    },
+    {
+     "rule_id": "r2",
+     "group": null,
+     "kind": "eligibility",
+     "text": "2022년 12월 31일까지 모든 개인사업 폐업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "’22.12.31. 까지 모든 개인사업*을 폐업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "법인으로 등록되어 있다는 정보는 있으나, 2022년 12월 31일까지 보유했던 모든 개인사업을 폐업했는지는 확인할 수 없습니다."
+     }
+    },
+    {
+     "rule_id": "r3",
+     "group": null,
+     "kind": "eligibility",
+     "text": "최종 폐업연도 포함 직전 3개년도 평균 사업소득 총수입금액 15억원 미만",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 6,
+       "page": null,
+       "quote": "최종 폐업년도를 포함하여 직전 3개년도 평균 사업소득 총수입금액이 15억원 미만"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업은 현재 영업 중이며, 제공된 연간 매출액이 85억원으로 조건의 15억원 기준을 크게 웃돕니다. 다만 폐업연도와 직전 3개년 사업소득 총수입금액은 확인되지 않았습니다."
+     }
+    },
+    {
+     "rule_id": "r4",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "2020년 1월 1일~2025년 12월 31일 사업자등록 신청 후 1개월 이상 계속 사업",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 7,
+       "page": null,
+       "quote": "’20.1.1.~’25.12.31. 사업자등록 신청하고 1개월 이상 계속 사업"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 설립일이 2017년 6월 1일로 조건의 사업자등록 신청 기간(2020년 1월 1일~2025년 12월 31일)보다 앞섭니다. 현재 영업 중이라는 정보는 있으나, 해당 기간 내 사업자등록 신청 사실은 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r5",
+     "group": "g1",
+     "kind": "eligibility",
+     "text": "2020년 1월 1일~2025년 12월 31일 취업 후 3개월 이상 계속 근무",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 7,
+       "page": null,
+       "quote": "’20.1.1.~’25.12.31. 취업하고 3개월 이상 계속 근무하는 경우"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "직원 수는 확인되지만, 해당 기간에 취업한 사람이 있는지와 3개월 이상 계속 근무했는지는 기업 정보에 나타나지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r6",
+     "group": null,
+     "kind": "eligibility",
+     "text": "신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 9,
+       "page": null,
+       "quote": "신청일 현재 종합소득세와 부가가치세 체납액(가산금‧납부지연가산세 제외)의 합계가 5천만원 이하"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "answers",
+      "key": "r6",
+      "label": "'신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하'에 해당하나요?",
+      "input": "boolean",
+      "options": null
+     },
+     "opinion": null
+    },
+    {
+     "rule_id": "r7",
+     "group": null,
+     "kind": "eligibility",
+     "text": "기준일 현재 재산이 없는 등 징수가 곤란한 종합소득세·부가가치세 체납액",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 9,
+       "page": null,
+       "quote": "기준일* 현재 재산이 없는 등 징수곤란한 종합소득세, 부가가치세"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "likely_unmet",
+      "reason": "기업 정보에는 세금 체납이 없다고 기재되어 있어, 기준일 현재 징수가 곤란한 종합소득세·부가가치세 체납액이 있는 조건에는 해당하지 않을 가능성이 높습니다."
+     }
+    },
+    {
+     "rule_id": "r8",
+     "group": null,
+     "kind": "exclusion",
+     "text": "최근 5년 내 조세범 처벌·처분 또는 관련 재판 진행 이력이 있거나 신청일 현재 범칙조사가 진행 중인 경우 제외",
+     "field": "custom",
+     "custom_key": null,
+     "company_value": null,
+     "status": "unknown",
+     "reason": "qualitative",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 8,
+       "page": null,
+       "quote": "5년내 조세범처벌법에 따른 처벌․처분 또는 관련 재판이 진행 중인 사실이 없을 것 (신청일 현재 범칙조사가 진행 중인 사실이 없는 자 포함)"
+      }
+     ],
+     "remediation": null,
+     "question": null,
+     "opinion": {
+      "leaning": "unclear",
+      "reason": "체납 사실이 없다는 정보는 있으나, 최근 5년 내 조세범 처벌·처분 또는 관련 재판 이력이나 신청일 현재 범칙조사 진행 여부는 확인되지 않습니다."
+     }
+    },
+    {
+     "rule_id": "r9",
+     "group": null,
+     "kind": "exclusion",
+     "text": "체납액 납부의무소멸 특례를 적용받은 경우 신청 불가",
+     "field": "custom",
+     "custom_key": "prior_support",
+     "company_value": null,
+     "status": "unknown",
+     "reason": "missing_info",
+     "evidence": [
+      {
+       "file_id": 2107,
+       "line": 15,
+       "page": null,
+       "quote": "체납액 납부의무소멸 특례(조특법 제99조의5)를 적용받은 경우 신청불가"
+      }
+     ],
+     "remediation": null,
+     "question": {
+      "target": "extra_fields",
+      "key": "prior_support",
+      "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+      "input": "text",
+      "options": null
+     },
+     "opinion": null
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "op": "OR",
+     "rule_ids": [
+      "r4",
+      "r5"
+     ],
+     "status": "unknown"
+    }
+   ],
+   "questions": [
+    {
+     "target": "answers",
+     "key": "r6",
+     "label": "'신청일 현재 종합소득세·부가가치세 체납액 합계 5천만원 이하'에 해당하나요?",
+     "input": "boolean",
+     "options": null,
+     "rule_id": "r6"
+    },
+    {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null,
+     "rule_id": "r9"
+    }
+   ],
+   "preferences": [],
+   "template_variant": null,
+   "stale_analysis": false,
+   "warnings": []
+  }
+ }
+}
