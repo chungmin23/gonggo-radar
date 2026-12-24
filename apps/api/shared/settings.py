@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     LLM_MAX_RETRIES: int = 1
     # 질문 해석 저장 (FR-SRC-10). 틀린 해석도 7일 굳어서 기본은 끈다 (eval/search-baseline.md)
     SEARCH_INTERPRET_CACHE: bool = False
+    # 아래 둘은 실험용이라 기본은 끈다 (eval/experiments-1225/)
+    # 짧은 단어 나열(3단어 이하)은 LLM 해석을 건너뛰고 원문 단어로만 검색
+    SEARCH_SKIP_INTERPRET_SHORT: bool = False
+    # 문장형 질문만 원문 단어 대신 해석 키워드를 기본으로 사용
+    SEARCH_KEYWORD_BASE_BY_TYPE: bool = False
 
     # 로컬 시연·화면 확인용: true면 계획서 생성·평가에 가짜 LLM(plans/demo_llm.py)을 쓴다. 운영 금지
     PLAN_DEMO_LLM: bool = False
