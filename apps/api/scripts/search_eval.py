@@ -207,6 +207,7 @@ async def run_once(
             req,
             small_model=s.LLM_SMALL,
             embedding_model=s.EMBEDDING_MODEL,
+            soft_category=s.SEARCH_SOFT_CATEGORY,
             cache=cache,
         )
         elapsed = int((time.perf_counter() - started) * 1000)

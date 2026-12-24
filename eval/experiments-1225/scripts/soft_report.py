@@ -89,7 +89,7 @@ for ax, s, title in zip(axes, ("20", "100"), ("기존 20문항 (3회 평균)", "
     ax.grid(axis="y", color=GRID, linewidth=1)
     ax.set_axisbelow(True)
     ax.tick_params(length=0, colors=MUTED)
-    for k, (arm, label, color) in enumerate((("off", "끔: 분야로 거름 (지금)", "#2a78d6"), ("on", "켬: 분야는 가산점만", "#eb6834"))):
+    for k, (arm, label, color) in enumerate((("off", "끔: 분야로 거름 (예전)", "#2a78d6"), ("on", "켬: 분야는 가산점만", "#eb6834"))):
         for i, m in enumerate(("hit1", "hit3", "rag1")):
             v, x = out["level"][f"{s}|{arm}|all|{m}"], i + (k - 0.5) * 0.36
             ax.vlines(x, v["lo"] * 100, v["hi"] * 100, color=color, alpha=0.35, linewidth=7)

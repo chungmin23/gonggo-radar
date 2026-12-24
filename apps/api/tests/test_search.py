@@ -520,7 +520,7 @@ def test_search_filters_model_defaults():
     assert SearchFilters().open_only is True
 
 
-# ---------- 분야 가산점 (실험용 SEARCH_SOFT_CATEGORY, 기본 꺼짐) ----------
+# ---------- 분야 가산점 (SEARCH_SOFT_CATEGORY, 기본 켜짐) ----------
 
 
 def _soft(on, category=("자금",), user=None, open_only=True):
@@ -542,8 +542,8 @@ def _soft(on, category=("자금",), user=None, open_only=True):
     return repo, res
 
 
-def test_soft_category_is_off_by_default():
-    assert Settings.model_fields["SEARCH_SOFT_CATEGORY"].default is False
+def test_soft_category_is_on_by_default():
+    assert Settings.model_fields["SEARCH_SOFT_CATEGORY"].default is True
 
 
 @pytest.mark.parametrize("on", [False, True])

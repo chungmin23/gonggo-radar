@@ -69,7 +69,7 @@ def merge_filters(user: SearchFilters, it: InterpretResult) -> SearchFilters:
 
 
 def soft_category_on() -> bool:
-    """실험용 설정 (기본 꺼짐). 라우터가 의존성으로 받는다."""
+    """AI가 고른 분야를 가산점으로만 쓸지 (기본 켜짐). 라우터가 의존성으로 받는다."""
     return get_settings().SEARCH_SOFT_CATEGORY
 
 
@@ -185,7 +185,7 @@ async def run_search(
     keywords = [escape_like(k) for k in search_keywords(query, it.keywords)]
 
     warnings: list[str] = []
-    # 실험용: AI가 고른 분야로는 거르지 않고 가산점만 준다. 사용자가 고른 분야는 그대로 거른다
+    # AI가 고른 분야로는 거르지 않고 가산점만 준다. 사용자가 고른 분야는 그대로 거른다
     liked: set[str] = set()
     if soft_category and req.filters.category_std is None and filters.category_std:
         liked = set(filters.category_std)

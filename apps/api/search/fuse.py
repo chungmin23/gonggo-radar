@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 RRF_K = 60
-# 분야가 맞는 공고의 가산점 (실험용 SEARCH_SOFT_CATEGORY). 한 검색에서 1등일 때 받는 점수의 1/4.
+# 분야가 맞는 공고의 가산점 (SEARCH_SOFT_CATEGORY). 한 검색에서 1등일 때 받는 점수의 1/4.
 # 두 검색에서 모두 10등쯤인 공고가 1등과 비슷해지는 크기다
 CATEGORY_BONUS = 0.25 / (RRF_K + 1)
 
