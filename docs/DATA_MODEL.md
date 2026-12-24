@@ -483,10 +483,10 @@ erDiagram
 | `rule_id` | text | ❌ | `eligibility_rules` 안의 조건 id (예: `r7`) |
 | `company_updated_at` | timestamptz | ❌ | 의견을 만들 때의 `company_profiles.updated_at` |
 | `analyzed_hash` | text | ❌ | 의견을 만들 때의 `announcement_analysis.analyzed_hash` |
-| `opinion` | jsonb | ❌ | `{leaning: likely_met / likely_unmet / unclear, reason, company_fields: [...], quote}` |
+| `opinion` | jsonb | ❌ | `{leaning: likely_met / likely_unmet / unclear, reason, company_fields: [...], quote, rule_key}`. `rule_key`는 조건 내용(종류·문구·원문)의 지문 |
 | `model` / `prompt_version` | text | ❌ | |
 | `created_at` | timestamptz | ❌ | |
-- `company_updated_at`이나 `analyzed_hash`가 현재 값과 다르면 다시 만듭니다.
+- `company_updated_at`이나 `analyzed_hash`가 현재 값과 다르면 다시 만듭니다. 공고가 그대로여도 다시 분석하면 같은 `rule_id`가 다른 조건이 될 수 있으므로, `opinion.rule_key`가 없거나 지금 조건과 다를 때도 다시 만듭니다.
 - 샘플 기업의 의견은 모든 사용자가 같이 씁니다 (비용 절약).
 
 ### 3-10. `business_plans` — 계획서 1개 = 1행 (기업·공고 조합당 1개, 작업 상태 포함)
