@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from eligibility.compare import support_history
 from schemas.analysis_v1 import PreferenceItem, TemplateVariant
 from schemas.eligibility import EligibilityStatus, PreferenceResult, TemplateVariantRef
 
@@ -51,7 +52,8 @@ def preference_applies(pref: PreferenceItem, company: dict[str, Any]) -> bool | 
     if key == "ip_count":
         return isinstance(value, int | float) and value > 0
     if key == "prior_support":
-        return bool(value)
+        history = support_history(value)
+        return None if history is None else bool(history)
     if isinstance(value, bool):
         return value
     return None

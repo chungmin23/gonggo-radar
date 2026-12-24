@@ -593,6 +593,8 @@ status = done, finished_at
    field = custom
      custom_key 있음    → extra_fields[custom_key]로 코드 비교
      qualitative       → ④로 (상태 판단 불가, reason = qualitative)
+                           prior_support는 "없음"만 이력 없음으로 비교하고, 이력이 있으면 같은 사업인지
+                           이름만으로 알 수 없어 판단 불가 (ambiguous, 사람 확인)
      그 외              → answers[announcement_id][rule_id] 있으면 그 답(자기 신고), 없으면 missing_info
    기업 값 null         → 판단 불가 (missing_info) + 추가 질문
    업종 조건이 KSIC로 정규화 안 됨 → 판단 불가 (ambiguous)
