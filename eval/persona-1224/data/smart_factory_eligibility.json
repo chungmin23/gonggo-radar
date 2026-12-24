@@ -1,0 +1,1297 @@
+{
+ "B사 원본": {
+  "announcement_id": 192,
+  "company_id": 2,
+  "reference_date": {
+   "value": "2027-01-06",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unknown",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "제조업 기업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "C",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "◦ (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "중소기업 또는 중견기업",
+    "field": "company_size",
+    "custom_key": null,
+    "company_value": "small",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "국내 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "서울에 소재하고 사업 상태가 운영 중이며, 업종이 산업용 센서 제조업으로 기재되어 있어 국내 제조기업일 가능성이 높습니다. 다만 국내 법인·사업자 등록 여부는 제공된 정보만으로 직접 확인할 수 없습니다."
+    }
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "주관기관 또는 컨소시엄별 추가 지원자격을 충족하는 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "주관기관 또는 주관-상생기관 컨소시엄별로 지원자격(업종, 협력사"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "등)을 추가로 정한 경우(별첨1 확인), 해당조건 충족 기업만 참여 가능"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "추가 자격은 주관기관 또는 컨소시엄별로 다르지만, 어느 기관에 신청하는지와 해당 기관의 세부 자격 요건이 제시되지 않았습니다. 기업 정보에는 산업용 센서 제조업이라는 업종은 확인되지만, 이를 해당 요건과 대조할 근거가 부족합니다."
+    }
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "eligibility",
+    "text": "공급기업은 스마트공장 구축 역량을 보유하고 공급기업 Pool에 등록",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ (공급기업) 스마트공장 구축 역량을 보유한 기업 및 협업체로서"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "스마트공장 사업관리시스템의 ‘공급기업 Pool’에 등록된 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 산업용 센서 제조 내용만 있어 스마트공장 구축 역량 보유 여부를 확인하기 어렵습니다. 공급기업 Pool 등록 여부도 기재되어 있지 않습니다."
+    }
+   },
+   {
+    "rule_id": "r6",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: 최근 3년간 고용 또는 매출 연평균성장률 5% 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- “자율형공장”은 성장성 또는 성장잠재력 보유기업만 참여 가능"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장성) 고용 또는 매출 5% 이상 증가(최근 3년 연평균성장률)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "현재 매출액과 종업원 수는 확인되지만 최근 3년간의 매출 또는 고용 변화 정보가 없어 연평균성장률 5% 이상인지 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r7",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: K-TOP 또는 KOGPS 기준점수 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장잠재력) AI 기반 기업평가 모델인 코데이터KOGPS, 기보K-TOP 중 1개"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "이상에서 기준 점수* 이상"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "산업용 센서 제조기업이라는 정보는 확인되지만, K-TOP 또는 KOGPS 평가 점수와 기준점수 충족 여부는 제공되지 않았습니다. 해당 평가 결과 확인이 필요합니다."
+    }
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "휴업 또는 폐업 중인 기업",
+    "field": "business_status",
+    "custom_key": null,
+    "company_value": "operating",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 휴·폐업중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "국세 또는 지방세 체납 기업",
+    "field": "custom",
+    "custom_key": "tax_delinquent",
+    "company_value": false,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 국세 및 지방세 체납 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "숙박·음식점업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "C",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "유흥·향락업 또는 불건전 오락용품 제조업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "기업 정보상 산업용 센서를 제조하며, 유흥·향락업이나 불건전 오락용품 제조업에 해당한다는 내용은 없습니다."
+    }
+   },
+   {
+    "rule_id": "r12",
+    "group": null,
+    "kind": "exclusion",
+    "text": "동일·유사한 사업계획서로 정부 지원을 받았거나 받고 있는 경우",
+    "field": "custom",
+    "custom_key": "prior_support",
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 동일‧유사한 사업계획서로 정부에서 지원을 받고 있거나 받은 경우"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r13",
+    "group": null,
+    "kind": "exclusion",
+    "text": "관련 스마트제조혁신 지원사업 참여제한 제재 중인 기업",
+    "field": "custom",
+    "custom_key": "participation_restricted",
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ 다음 스마트제조혁신 지원사업에서 ‘참여제한’ 제재 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r14",
+    "group": null,
+    "kind": "exclusion",
+    "text": "2026년 자율형공장 참여 도입기업은 신청 불가",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 11,
+      "quote": "** 기존 사업을 수행중인 기업도 신청 가능(’26년 자율형공장 참여 도입기업은 신청 불가)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에 2026년 자율형공장 참여 도입기업 해당 여부가 기재되어 있지 않아 신청 불가 조건 해당 여부를 판단하기 어렵습니다."
+    }
+   }
+  ],
+  "groups": [
+   {
+    "id": "g1",
+    "op": "OR",
+    "rule_ids": [
+     "r6",
+     "r7"
+    ],
+    "status": "unknown"
+   }
+  ],
+  "questions": [
+   {
+    "target": "extra_fields",
+    "key": "prior_support",
+    "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+    "input": "text",
+    "options": null,
+    "rule_id": "r12"
+   },
+   {
+    "target": "extra_fields",
+    "key": "participation_restricted",
+    "label": "정부지원사업 참여 제한(제재) 중인가요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r13"
+   }
+  ],
+  "preferences": [
+   {
+    "text": "글로벌 강소기업 1,000+, 레전드50+(지역특화 프로젝트), 도약(Jump-Up) 프로그램 선정기업",
+    "applies": null
+   },
+   {
+    "text": "공고일 이전 연속 6개월간 스마트공장 솔루션 가동률 100%인 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트공장 수준확인사업을 통해 스마트화 수준 확인을 받은 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조기술 전문기업으로 지정된 공급기업과 스마트공장을 구축하고자 하는 기업",
+    "applies": null
+   },
+   {
+    "text": "제조AI 솔루션 공모전 선정 솔루션 도입 기업(2차 선정 2점, 최종 선정 3점)",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 이내 국가 R&D 최종평가 성공 판정을 받고, 연구성과물과 신청과제 간 연계성이 인정된 공급기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조 표준(AAS, IEC 63278)을 적용한 스마트공장 구축 계획",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 내 인공지능 관련 훈련을 실시한 기업",
+    "applies": null
+   }
+  ],
+  "template_variant": null,
+  "stale_analysis": false,
+  "warnings": []
+ },
+ "B사 사본: 질문 2개에 답함 (AI 의견 없는 미리보기)": {
+  "announcement_id": 192,
+  "company_id": null,
+  "reference_date": {
+   "value": "2027-01-06",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unknown",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "제조업 기업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "C",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "◦ (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "중소기업 또는 중견기업",
+    "field": "company_size",
+    "custom_key": null,
+    "company_value": "small",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "국내 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "주관기관 또는 컨소시엄별 추가 지원자격을 충족하는 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "주관기관 또는 주관-상생기관 컨소시엄별로 지원자격(업종, 협력사"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "등)을 추가로 정한 경우(별첨1 확인), 해당조건 충족 기업만 참여 가능"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "eligibility",
+    "text": "공급기업은 스마트공장 구축 역량을 보유하고 공급기업 Pool에 등록",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ (공급기업) 스마트공장 구축 역량을 보유한 기업 및 협업체로서"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "스마트공장 사업관리시스템의 ‘공급기업 Pool’에 등록된 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r6",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: 최근 3년간 고용 또는 매출 연평균성장률 5% 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- “자율형공장”은 성장성 또는 성장잠재력 보유기업만 참여 가능"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장성) 고용 또는 매출 5% 이상 증가(최근 3년 연평균성장률)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r7",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: K-TOP 또는 KOGPS 기준점수 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장잠재력) AI 기반 기업평가 모델인 코데이터KOGPS, 기보K-TOP 중 1개"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "이상에서 기준 점수* 이상"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "휴업 또는 폐업 중인 기업",
+    "field": "business_status",
+    "custom_key": null,
+    "company_value": "operating",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 휴·폐업중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "국세 또는 지방세 체납 기업",
+    "field": "custom",
+    "custom_key": "tax_delinquent",
+    "company_value": false,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 국세 및 지방세 체납 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "숙박·음식점업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "C",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "유흥·향락업 또는 불건전 오락용품 제조업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r12",
+    "group": null,
+    "kind": "exclusion",
+    "text": "동일·유사한 사업계획서로 정부 지원을 받았거나 받고 있는 경우",
+    "field": "custom",
+    "custom_key": "prior_support",
+    "company_value": "없음",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 동일‧유사한 사업계획서로 정부에서 지원을 받고 있거나 받은 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r13",
+    "group": null,
+    "kind": "exclusion",
+    "text": "관련 스마트제조혁신 지원사업 참여제한 제재 중인 기업",
+    "field": "custom",
+    "custom_key": "participation_restricted",
+    "company_value": false,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ 다음 스마트제조혁신 지원사업에서 ‘참여제한’ 제재 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r14",
+    "group": null,
+    "kind": "exclusion",
+    "text": "2026년 자율형공장 참여 도입기업은 신청 불가",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 11,
+      "quote": "** 기존 사업을 수행중인 기업도 신청 가능(’26년 자율형공장 참여 도입기업은 신청 불가)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   }
+  ],
+  "groups": [
+   {
+    "id": "g1",
+    "op": "OR",
+    "rule_ids": [
+     "r6",
+     "r7"
+    ],
+    "status": "unknown"
+   }
+  ],
+  "questions": [],
+  "preferences": [
+   {
+    "text": "글로벌 강소기업 1,000+, 레전드50+(지역특화 프로젝트), 도약(Jump-Up) 프로그램 선정기업",
+    "applies": null
+   },
+   {
+    "text": "공고일 이전 연속 6개월간 스마트공장 솔루션 가동률 100%인 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트공장 수준확인사업을 통해 스마트화 수준 확인을 받은 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조기술 전문기업으로 지정된 공급기업과 스마트공장을 구축하고자 하는 기업",
+    "applies": null
+   },
+   {
+    "text": "제조AI 솔루션 공모전 선정 솔루션 도입 기업(2차 선정 2점, 최종 선정 3점)",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 이내 국가 R&D 최종평가 성공 판정을 받고, 연구성과물과 신청과제 간 연계성이 인정된 공급기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조 표준(AAS, IEC 63278)을 적용한 스마트공장 구축 계획",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 내 인공지능 관련 훈련을 실시한 기업",
+    "applies": null
+   }
+  ],
+  "template_variant": null,
+  "stale_analysis": false,
+  "warnings": [
+   "opinion_after_save"
+  ]
+ },
+ "A사 원본": {
+  "announcement_id": 192,
+  "company_id": 1,
+  "reference_date": {
+   "value": "2027-01-06",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unmet",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "제조업 기업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "J",
+    "status": "unmet",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "◦ (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "중소기업 또는 중견기업",
+    "field": "company_size",
+    "custom_key": null,
+    "company_value": "예비창업자 (기업 규모 해당 없음)",
+    "status": "unknown",
+    "reason": "ambiguous",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "국내 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "국내 제조기업 중「중소기업기본법」에 따른 중소기업 및"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_unmet",
+     "reason": "예비창업자로 표시되어 있어 현재 설립된 국내 기업인지 확인하기 어렵습니다. 경기 지역 정보는 있으나, 국내 기업으로 등록·운영 중이라는 근거는 제시되지 않았습니다."
+    }
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "주관기관 또는 컨소시엄별 추가 지원자격을 충족하는 기업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "주관기관 또는 주관-상생기관 컨소시엄별로 지원자격(업종, 협력사"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "등)을 추가로 정한 경우(별첨1 확인), 해당조건 충족 기업만 참여 가능"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "공고에 주관기관 또는 컨소시엄별 추가 자격이 별첨에 정해질 수 있다고 하나, 해당 별첨의 자격 요건과 신청 대상 기관 정보가 없습니다. 기업 정보만으로는 업종·협력사 등 추가 조건 충족 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "eligibility",
+    "text": "공급기업은 스마트공장 구축 역량을 보유하고 공급기업 Pool에 등록",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ (공급기업) 스마트공장 구축 역량을 보유한 기업 및 협업체로서"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "스마트공장 사업관리시스템의 ‘공급기업 Pool’에 등록된 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "소프트웨어 개발 업종이며 재고관리 SaaS 계획이 있어 관련 개발 역량은 일부 시사됩니다. 다만 스마트공장 구축 역량과 공급기업 Pool 등록 여부를 확인할 정보가 없습니다."
+    }
+   },
+   {
+    "rule_id": "r6",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: 최근 3년간 고용 또는 매출 연평균성장률 5% 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- “자율형공장”은 성장성 또는 성장잠재력 보유기업만 참여 가능"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장성) 고용 또는 매출 5% 이상 증가(최근 3년 연평균성장률)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "최근 3년간 고용 또는 매출 자료가 없어 연평균성장률 5% 이상인지 판단하기 어렵습니다. 예비창업자 여부와 현재 매출 0원·직원 1명만으로는 성장률을 확인할 수 없습니다."
+    }
+   },
+   {
+    "rule_id": "r7",
+    "group": "g1",
+    "kind": "eligibility",
+    "text": "자율형공장 신청기업: K-TOP 또는 KOGPS 기준점수 이상",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "- (성장잠재력) AI 기반 기업평가 모델인 코데이터KOGPS, 기보K-TOP 중 1개"
+     },
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 8,
+      "quote": "이상에서 기준 점수* 이상"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에 K-TOP 또는 KOGPS 평가 점수와 기준점수 충족 여부가 제시되어 있지 않습니다. 매출·인원·사업계획 정보만으로는 해당 조건 충족 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "휴업 또는 폐업 중인 기업",
+    "field": "business_status",
+    "custom_key": null,
+    "company_value": "not_started",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 휴·폐업중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "국세 또는 지방세 체납 기업",
+    "field": "custom",
+    "custom_key": "tax_delinquent",
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 국세 및 지방세 체납 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "extra_fields",
+     "key": "tax_delinquent",
+     "label": "국세·지방세 체납이 있나요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "숙박·음식점업",
+    "field": "industry",
+    "custom_key": null,
+    "company_value": "J",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "유흥·향락업 또는 불건전 오락용품 제조업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 유흥·향락업, 숙박·음식점 ▷ 불건전 오락용품 제조업"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "기업의 업종은 소프트웨어 개발이며, 사업 아이템도 소상공인용 재고관리 SaaS입니다. 유흥·향락업이나 불건전 오락용품 제조업에 해당한다는 정보는 없습니다."
+    }
+   },
+   {
+    "rule_id": "r12",
+    "group": null,
+    "kind": "exclusion",
+    "text": "동일·유사한 사업계획서로 정부 지원을 받았거나 받고 있는 경우",
+    "field": "custom",
+    "custom_key": "prior_support",
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "▷ 동일‧유사한 사업계획서로 정부에서 지원을 받고 있거나 받은 경우"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "extra_fields",
+     "key": "prior_support",
+     "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+     "input": "text",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r13",
+    "group": null,
+    "kind": "exclusion",
+    "text": "관련 스마트제조혁신 지원사업 참여제한 제재 중인 기업",
+    "field": "custom",
+    "custom_key": "participation_restricted",
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 9,
+      "quote": "◦ 다음 스마트제조혁신 지원사업에서 ‘참여제한’ 제재 중인 기업"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "extra_fields",
+     "key": "participation_restricted",
+     "label": "정부지원사업 참여 제한(제재) 중인가요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r14",
+    "group": null,
+    "kind": "exclusion",
+    "text": "2026년 자율형공장 참여 도입기업은 신청 불가",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 422,
+      "line": null,
+      "page": 11,
+      "quote": "** 기존 사업을 수행중인 기업도 신청 가능(’26년 자율형공장 참여 도입기업은 신청 불가)"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 소상공인 재고관리 SaaS 사업계획만 확인되며, 2026년 자율형공장 참여 도입기업인지에 대한 내용은 없습니다. 따라서 해당 제외 조건에 해당하는지 판단하기 어렵습니다."
+    }
+   }
+  ],
+  "groups": [
+   {
+    "id": "g1",
+    "op": "OR",
+    "rule_ids": [
+     "r6",
+     "r7"
+    ],
+    "status": "unknown"
+   }
+  ],
+  "questions": [
+   {
+    "target": "extra_fields",
+    "key": "tax_delinquent",
+    "label": "국세·지방세 체납이 있나요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r9"
+   },
+   {
+    "target": "extra_fields",
+    "key": "prior_support",
+    "label": "이전에 받은 정부지원사업이 있나요? (사업명)",
+    "input": "text",
+    "options": null,
+    "rule_id": "r12"
+   },
+   {
+    "target": "extra_fields",
+    "key": "participation_restricted",
+    "label": "정부지원사업 참여 제한(제재) 중인가요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r13"
+   }
+  ],
+  "preferences": [
+   {
+    "text": "글로벌 강소기업 1,000+, 레전드50+(지역특화 프로젝트), 도약(Jump-Up) 프로그램 선정기업",
+    "applies": null
+   },
+   {
+    "text": "공고일 이전 연속 6개월간 스마트공장 솔루션 가동률 100%인 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트공장 수준확인사업을 통해 스마트화 수준 확인을 받은 기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조기술 전문기업으로 지정된 공급기업과 스마트공장을 구축하고자 하는 기업",
+    "applies": null
+   },
+   {
+    "text": "제조AI 솔루션 공모전 선정 솔루션 도입 기업(2차 선정 2점, 최종 선정 3점)",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 이내 국가 R&D 최종평가 성공 판정을 받고, 연구성과물과 신청과제 간 연계성이 인정된 공급기업",
+    "applies": null
+   },
+   {
+    "text": "스마트제조 표준(AAS, IEC 63278)을 적용한 스마트공장 구축 계획",
+    "applies": null
+   },
+   {
+    "text": "최근 3년 내 인공지능 관련 훈련을 실시한 기업",
+    "applies": null
+   }
+  ],
+  "template_variant": null,
+  "stale_analysis": false,
+  "warnings": []
+ }
+}
