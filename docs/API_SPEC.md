@@ -303,13 +303,14 @@ MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때
 |---|---|
 | `mode` | `search`(질문 있음) / `browse`(목록) |
 | `interpreted` | 질문 해석 결과. 화면에 "이렇게 찾았어요" 칩으로 표시. 목록 모드에서는 `null` |
+| `interpreted.filters` | 실제로 거른 조건 (사용자 필터 + 질문에서 뽑은 지역·마감). 질문 해석이 고른 분야는 거르지 않고 순위 가산점으로만 써서 `category_std`에 나오지 않음. 사용자가 고른 분야는 거르고 여기에 나옴 (TRD 4-2 6단계) |
 | `interpreted.keywords` | 질문 해석이 뽑은 키워드 (화면 칩용). 실제 키워드 검색에는 **질문 원문을 나눈 단어를 먼저**, 그다음 이 값 중 겹치지 않는 것을 최대 8개까지 씀 |
 | `interpreted.fallback` | 질문 해석 실패로 원문을 단어로 나눠 키워드로 쓴 경우 `true` (흔한 말·조사는 빼고, 남는 단어가 없으면 원문 하나) |
 | `interpreted.query_type` | 질문 유형 `keyword`(단어 나열) / `sentence`(문장) / `question`(물음). MVP는 검색 방식에 쓰지 않고 Eval 유형별 분석용으로만 돌려줌. 해석 실패 시 `null` |
 | `items[].d_day` | 오늘(KST) 기준 남은 일수. 날짜 없는 공고는 `null` (`apply_period_text` 표시) |
 | `items[].analysis_supported` | 기업마당이거나 기업마당 공고와 연결된 경우 `true` |
 | `items[].duplicates` | 같은 공고로 묶인 다른 출처 행 |
-| `items[].match` | 검색 모드에서만. 두 검색의 순위와 RRF 점수 (디버그·Eval용) |
+| `items[].match` | 검색 모드에서만. 두 검색의 순위와 RRF 점수(분야 가산점 포함) (디버그·Eval용) |
 | `items[].precheck` | `company_id`를 준 경우만 (아니면 `null`). 사전 확인(참고) `{ status: ok \| check \| no, reason }` — 화면 표기 맞음 / 확인 필요 / 맞지 않음. MVP는 지역만 비교: 공고 지역에 기업 소재지나 `전국`이 있으면 `ok`, 없으면 `no`, 공고나 기업의 지역 정보가 없으면 `check`. 판정 4단계와 섞지 않음 |
 | `total` | 목록 모드: 전체 건수 / 검색 모드: 반환한 건수 |
 | `warnings` | `vector_skipped`(의미 검색 생략) 등 |

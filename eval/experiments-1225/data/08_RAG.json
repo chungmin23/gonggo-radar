@@ -1,0 +1,4450 @@
+{
+ "20": {
+  "off": [
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 1,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179910",
+      "kstartup:179965",
+      "kstartup:179997",
+      "kstartup:179969",
+      "kstartup:179976"
+     ],
+     "recommended": [
+      "kstartup:179997",
+      "kstartup:179976"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:175001",
+      "kstartup:180007",
+      "kstartup:179595"
+     ],
+     "recommended": [
+      "kstartup:179951"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000128398",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000126822"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000128359"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128308",
+      "bizinfo:PBLN_000000000128433"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000128331",
+      "bizinfo:PBLN_000000000125618"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000127749",
+      "kstartup:177072",
+      "bizinfo:PBLN_000000000122332"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179976",
+      "kstartup:179977",
+      "kstartup:179969",
+      "kstartup:179920",
+      "kstartup:179997"
+     ],
+     "recommended": [
+      "kstartup:179976",
+      "kstartup:179997"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "kstartup:179993",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:179993"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179267",
+      "bizinfo:PBLN_000000000119235",
+      "bizinfo:PBLN_000000000126910",
+      "bizinfo:PBLN_000000000128016",
+      "bizinfo:PBLN_000000000128331"
+     ],
+     "recommended": [
+      "kstartup:179267"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "bizinfo:PBLN_000000000119272",
+      "bizinfo:PBLN_000000000120083",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000117131"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:177072",
+      "kstartup:175230",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "recommended": [
+      "kstartup:178445",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000121799",
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000127805",
+      "bizinfo:PBLN_000000000121231",
+      "bizinfo:PBLN_000000000128327"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000121799",
+      "kstartup:177432"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "bizinfo:PBLN_000000000127684",
+      "bizinfo:PBLN_000000000120562"
+     ],
+     "recommended": [
+      "kstartup:179933"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000117481",
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000122297",
+      "bizinfo:PBLN_000000000125707",
+      "bizinfo:PBLN_000000000128169"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000117481",
+      "bizinfo:PBLN_000000000125707"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000127843",
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000127805",
+      "bizinfo:PBLN_000000000121593"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000128143",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000128415"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ],
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 1,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179910",
+      "kstartup:179969",
+      "kstartup:179997",
+      "kstartup:179965",
+      "kstartup:179976"
+     ],
+     "recommended": [
+      "kstartup:179997",
+      "kstartup:179910"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": 5,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:180007",
+      "kstartup:179595",
+      "kstartup:179985"
+     ],
+     "recommended": [
+      "kstartup:179951",
+      "kstartup:179985"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000118027",
+      "bizinfo:PBLN_000000000119692"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000120423"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:177957",
+      "kstartup:177970",
+      "kstartup:179896",
+      "kstartup:179577",
+      "kstartup:177844"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000128331",
+      "bizinfo:PBLN_000000000125618"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000122332",
+      "kstartup:177072",
+      "bizinfo:PBLN_000000000126188"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179976",
+      "kstartup:179977",
+      "kstartup:179969",
+      "kstartup:179920",
+      "kstartup:179997"
+     ],
+     "recommended": [
+      "kstartup:179976",
+      "kstartup:179997"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "kstartup:179993",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:179993"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000123108",
+      "bizinfo:PBLN_000000000123596",
+      "kstartup:179993",
+      "bizinfo:PBLN_000000000128368"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "bizinfo:PBLN_000000000119272",
+      "bizinfo:PBLN_000000000120083",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:177072",
+      "kstartup:175230",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "recommended": [
+      "kstartup:178445",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:178990",
+      "kstartup:180010",
+      "bizinfo:PBLN_000000000121799",
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000121676"
+     ],
+     "recommended": [
+      "kstartup:180010",
+      "kstartup:178990"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "bizinfo:PBLN_000000000127684",
+      "bizinfo:PBLN_000000000120562"
+     ],
+     "recommended": [
+      "kstartup:179933"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000119025",
+      "bizinfo:PBLN_000000000127029",
+      "bizinfo:PBLN_000000000126716",
+      "bizinfo:PBLN_000000000128455"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128423"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000127843",
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000127805",
+      "bizinfo:PBLN_000000000121593"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000128143",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000120673"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ],
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179997",
+      "kstartup:179976",
+      "kstartup:179910",
+      "kstartup:179969",
+      "kstartup:179965"
+     ],
+     "recommended": [
+      "kstartup:179910",
+      "kstartup:179997",
+      "kstartup:179976"
+     ],
+     "citations": 7,
+     "verified": 7,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": 5,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:180007",
+      "kstartup:179595",
+      "kstartup:179985"
+     ],
+     "recommended": [
+      "kstartup:179951",
+      "kstartup:179985"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000128398",
+      "bizinfo:PBLN_000000000128273"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000120423"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:177957",
+      "kstartup:177970",
+      "kstartup:179896",
+      "kstartup:179577",
+      "kstartup:177844"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000125618",
+      "bizinfo:PBLN_000000000128444"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000126188",
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000128288"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179976",
+      "kstartup:179977",
+      "kstartup:179969",
+      "kstartup:179920",
+      "kstartup:179997"
+     ],
+     "recommended": [
+      "kstartup:179976",
+      "kstartup:179997"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "kstartup:179993",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:179993"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000123108",
+      "bizinfo:PBLN_000000000123596",
+      "kstartup:179993",
+      "bizinfo:PBLN_000000000127812"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:176085",
+      "kstartup:179921",
+      "kstartup:175849",
+      "kstartup:176563",
+      "kstartup:179969"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "bizinfo:PBLN_000000000119272",
+      "bizinfo:PBLN_000000000120083",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:177072",
+      "kstartup:175230",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "recommended": [
+      "kstartup:178445"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000121799",
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000128327",
+      "bizinfo:PBLN_000000000121231",
+      "bizinfo:PBLN_000000000127805"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000121799"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "bizinfo:PBLN_000000000127684",
+      "bizinfo:PBLN_000000000120562"
+     ],
+     "recommended": [
+      "kstartup:179933"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": 2,
+     "rag_star_rank": 2,
+     "items": [
+      "bizinfo:PBLN_000000000119624",
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000121099",
+      "bizinfo:PBLN_000000000119025",
+      "bizinfo:PBLN_000000000126716"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119624",
+      "bizinfo:PBLN_000000000128423"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127843",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000127805",
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000121593"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000128143",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000120673"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ]
+  ],
+  "on": [
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179910",
+      "kstartup:179969",
+      "kstartup:179965",
+      "kstartup:179997",
+      "kstartup:179976"
+     ],
+     "recommended": [
+      "kstartup:179910",
+      "kstartup:179997",
+      "kstartup:179976"
+     ],
+     "citations": 9,
+     "verified": 9,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:180007",
+      "kstartup:175001",
+      "kstartup:179595"
+     ],
+     "recommended": [
+      "kstartup:179951"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000128398",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000126822"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000128359"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128308",
+      "bizinfo:PBLN_000000000128433"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000128331",
+      "bizinfo:PBLN_000000000125618"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000122247"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000119677",
+      "kstartup:180007",
+      "bizinfo:PBLN_000000000127749"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179977",
+      "kstartup:175001",
+      "kstartup:179969",
+      "kstartup:179976",
+      "bizinfo:PBLN_000000000123596"
+     ],
+     "recommended": [
+      "kstartup:179976"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000124471",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:177721",
+      "kstartup:179912"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179267",
+      "bizinfo:PBLN_000000000119235",
+      "bizinfo:PBLN_000000000126910",
+      "bizinfo:PBLN_000000000128016",
+      "bizinfo:PBLN_000000000128331"
+     ],
+     "recommended": [
+      "kstartup:179267"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "kstartup:179984",
+      "bizinfo:PBLN_000000000119272",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348",
+      "kstartup:179984"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:179978",
+      "bizinfo:PBLN_000000000127466",
+      "bizinfo:PBLN_000000000120946"
+     ],
+     "recommended": [
+      "kstartup:178445"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": 5,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000121799",
+      "bizinfo:PBLN_000000000121231",
+      "kstartup:178990",
+      "kstartup:180010"
+     ],
+     "recommended": [
+      "kstartup:180010",
+      "kstartup:178990"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:179925",
+      "bizinfo:PBLN_000000000117557"
+     ],
+     "recommended": [
+      "kstartup:179933",
+      "kstartup:179925"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117481",
+      "bizinfo:PBLN_000000000128423",
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000119025",
+      "bizinfo:PBLN_000000000127029"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000117481"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127843",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000121593",
+      "bizinfo:PBLN_000000000127805"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000127812",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000128415"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ],
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 1,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179910",
+      "kstartup:179969",
+      "kstartup:179997",
+      "kstartup:179965",
+      "kstartup:179976"
+     ],
+     "recommended": [
+      "kstartup:179997",
+      "kstartup:179910",
+      "kstartup:179976"
+     ],
+     "citations": 7,
+     "verified": 7,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:180007",
+      "kstartup:179595",
+      "kstartup:177721"
+     ],
+     "recommended": [
+      "kstartup:179951"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000118027",
+      "bizinfo:PBLN_000000000119692"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000120423"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128308",
+      "bizinfo:PBLN_000000000128433"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000125618",
+      "bizinfo:PBLN_000000000128331"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000119677",
+      "kstartup:180007",
+      "bizinfo:PBLN_000000000127749"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179977",
+      "kstartup:175001",
+      "kstartup:179969",
+      "kstartup:179976",
+      "bizinfo:PBLN_000000000123596"
+     ],
+     "recommended": [
+      "kstartup:179976"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000124471",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179267",
+      "bizinfo:PBLN_000000000119235",
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000123108",
+      "bizinfo:PBLN_000000000126910"
+     ],
+     "recommended": [
+      "kstartup:179267"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "bizinfo:PBLN_000000000119272",
+      "kstartup:179984",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348",
+      "kstartup:179984"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:179978",
+      "bizinfo:PBLN_000000000127466",
+      "bizinfo:PBLN_000000000120946"
+     ],
+     "recommended": [
+      "kstartup:178445"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:178990",
+      "kstartup:180010",
+      "bizinfo:PBLN_000000000121799",
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000121676"
+     ],
+     "recommended": [
+      "kstartup:180010",
+      "kstartup:178990"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:179925",
+      "bizinfo:PBLN_000000000117557"
+     ],
+     "recommended": [
+      "kstartup:179925",
+      "kstartup:179933"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000119025",
+      "bizinfo:PBLN_000000000127029",
+      "bizinfo:PBLN_000000000123666",
+      "bizinfo:PBLN_000000000126716"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000123666"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127843",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000121593",
+      "bizinfo:PBLN_000000000127805"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000127812",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000128415"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ],
+   [
+    {
+     "id": "K1",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179997",
+      "kstartup:179976",
+      "kstartup:179910",
+      "kstartup:179969",
+      "kstartup:179965"
+     ],
+     "recommended": [
+      "kstartup:179910",
+      "kstartup:179997",
+      "kstartup:179976"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K2",
+     "search_star_rank": 5,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179951",
+      "kstartup:179912",
+      "kstartup:180007",
+      "kstartup:179595",
+      "kstartup:179985"
+     ],
+     "recommended": [
+      "kstartup:179951",
+      "kstartup:179985"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000120822",
+      "bizinfo:PBLN_000000000128398",
+      "bizinfo:PBLN_000000000128273"
+     ],
+     "recommended": [
+      "kstartup:179996"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000120423"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K5",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128308",
+      "bizinfo:PBLN_000000000128433"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128359",
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K6",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128394",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000125618",
+      "bizinfo:PBLN_000000000128444"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128394"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K7",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000119677",
+      "bizinfo:PBLN_000000000127749",
+      "bizinfo:PBLN_000000000123338"
+     ],
+     "recommended": [
+      "kstartup:177721"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S1",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179977",
+      "kstartup:175001",
+      "kstartup:179969",
+      "kstartup:179976",
+      "bizinfo:PBLN_000000000123596"
+     ],
+     "recommended": [
+      "kstartup:179976"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S2",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:177922",
+      "kstartup:179912",
+      "kstartup:177721",
+      "bizinfo:PBLN_000000000124471",
+      "bizinfo:PBLN_000000000128454"
+     ],
+     "recommended": [
+      "kstartup:177721",
+      "kstartup:179912"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S3",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179267",
+      "bizinfo:PBLN_000000000119235",
+      "kstartup:178023",
+      "bizinfo:PBLN_000000000123108",
+      "bizinfo:PBLN_000000000126910"
+     ],
+     "recommended": [
+      "kstartup:179267"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S4",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128358",
+      "bizinfo:PBLN_000000000128338",
+      "bizinfo:PBLN_000000000120423",
+      "bizinfo:PBLN_000000000124081",
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128358"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S5",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000124300",
+      "bizinfo:PBLN_000000000119272",
+      "kstartup:179984",
+      "bizinfo:PBLN_000000000128016"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128348",
+      "kstartup:179984"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S6",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117131",
+      "bizinfo:PBLN_000000000127429",
+      "bizinfo:PBLN_000000000128411",
+      "bizinfo:PBLN_000000000128085",
+      "bizinfo:PBLN_000000000128301"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128411"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S7",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128414",
+      "bizinfo:PBLN_000000000121782",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000126100",
+      "bizinfo:PBLN_000000000127429"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128414"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q1",
+     "search_star_rank": 2,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:178445",
+      "kstartup:180002",
+      "kstartup:179978",
+      "bizinfo:PBLN_000000000127466",
+      "bizinfo:PBLN_000000000120946"
+     ],
+     "recommended": [
+      "kstartup:178445"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q2",
+     "search_star_rank": 5,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:177432",
+      "bizinfo:PBLN_000000000121799",
+      "bizinfo:PBLN_000000000121231",
+      "kstartup:178990",
+      "kstartup:180010"
+     ],
+     "recommended": [
+      "kstartup:180010"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q3",
+     "search_star_rank": 1,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:179933",
+      "bizinfo:PBLN_000000000117654",
+      "bizinfo:PBLN_000000000117118",
+      "kstartup:179925",
+      "bizinfo:PBLN_000000000117557"
+     ],
+     "recommended": [
+      "kstartup:179925",
+      "kstartup:179933"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q4",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119624",
+      "bizinfo:PBLN_000000000121099",
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000119025",
+      "bizinfo:PBLN_000000000127029"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128423",
+      "bizinfo:PBLN_000000000119624"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q5",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127843",
+      "bizinfo:PBLN_000000000121593",
+      "bizinfo:PBLN_000000000125997",
+      "kstartup:179258",
+      "bizinfo:PBLN_000000000127805"
+     ],
+     "recommended": [
+      "kstartup:179258"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q6",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000128296",
+      "bizinfo:PBLN_000000000127812",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000128415"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128458"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    }
+   ]
+  ]
+ },
+ "100": {
+  "off": [],
+  "on": [
+   [
+    {
+     "id": "K01",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119103",
+      "bizinfo:PBLN_000000000119436",
+      "bizinfo:PBLN_000000000122801",
+      "bizinfo:PBLN_000000000121003",
+      "bizinfo:PBLN_000000000128424"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119103"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K02",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128340",
+      "bizinfo:PBLN_000000000128374",
+      "bizinfo:PBLN_000000000121832",
+      "bizinfo:PBLN_000000000128439",
+      "bizinfo:PBLN_000000000125411"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128340"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K03",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128282",
+      "bizinfo:PBLN_000000000123769",
+      "bizinfo:PBLN_000000000117081",
+      "bizinfo:PBLN_000000000128218",
+      "bizinfo:PBLN_000000000128452"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128282"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K04",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000123842",
+      "bizinfo:PBLN_000000000124676",
+      "bizinfo:PBLN_000000000123844",
+      "bizinfo:PBLN_000000000118094",
+      "bizinfo:PBLN_000000000118093"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000118094"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K05",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117708",
+      "bizinfo:PBLN_000000000128461",
+      "bizinfo:PBLN_000000000128286",
+      "bizinfo:PBLN_000000000127686",
+      "bizinfo:PBLN_000000000124747"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128461"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K06",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000126877",
+      "bizinfo:PBLN_000000000119285",
+      "bizinfo:PBLN_000000000127314",
+      "bizinfo:PBLN_000000000128442",
+      "bizinfo:PBLN_000000000118750"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127314"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K07",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000092578",
+      "bizinfo:PBLN_000000000119017",
+      "bizinfo:PBLN_000000000119981",
+      "bizinfo:PBLN_000000000128336",
+      "bizinfo:PBLN_000000000128118"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000092578"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K08",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127736",
+      "bizinfo:PBLN_000000000117889",
+      "bizinfo:PBLN_000000000127939",
+      "bizinfo:PBLN_000000000125893",
+      "bizinfo:PBLN_000000000128268"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127736"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K09",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119051",
+      "bizinfo:PBLN_000000000127238",
+      "bizinfo:PBLN_000000000122229",
+      "kstartup:178113",
+      "bizinfo:PBLN_000000000116904"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127238",
+      "bizinfo:PBLN_000000000119051"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K10",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000121635",
+      "bizinfo:PBLN_000000000119739",
+      "bizinfo:PBLN_000000000128377",
+      "bizinfo:PBLN_000000000119235",
+      "bizinfo:PBLN_000000000121480"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000121635",
+      "bizinfo:PBLN_000000000119739"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K11",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000121231",
+      "bizinfo:PBLN_000000000128384",
+      "bizinfo:PBLN_000000000121799",
+      "bizinfo:PBLN_000000000125916",
+      "bizinfo:PBLN_000000000124747"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128384"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K12",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000128463",
+      "bizinfo:PBLN_000000000121799",
+      "bizinfo:PBLN_000000000117518",
+      "bizinfo:PBLN_000000000119038"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128463"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K13",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000124268",
+      "bizinfo:PBLN_000000000127434",
+      "bizinfo:PBLN_000000000128453",
+      "bizinfo:PBLN_000000000127748",
+      "bizinfo:PBLN_000000000120919"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127434"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K14",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127762",
+      "bizinfo:PBLN_000000000128455",
+      "bizinfo:PBLN_000000000128319",
+      "bizinfo:PBLN_000000000128379",
+      "bizinfo:PBLN_000000000118876"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127762"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K15",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128227",
+      "bizinfo:PBLN_000000000127843",
+      "bizinfo:PBLN_000000000121799",
+      "bizinfo:PBLN_000000000121231",
+      "bizinfo:PBLN_000000000127805"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128227"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K16",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122942",
+      "bizinfo:PBLN_000000000128231",
+      "bizinfo:PBLN_000000000128463",
+      "bizinfo:PBLN_000000000128424",
+      "bizinfo:PBLN_000000000126983"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122942"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K17",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128286",
+      "bizinfo:PBLN_000000000128273",
+      "bizinfo:PBLN_000000000126822",
+      "bizinfo:PBLN_000000000126626"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122247"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K18",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000121392",
+      "bizinfo:PBLN_000000000121195",
+      "bizinfo:PBLN_000000000117568",
+      "bizinfo:PBLN_000000000117891",
+      "bizinfo:PBLN_000000000126362"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000121392"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K19",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000120138",
+      "bizinfo:PBLN_000000000128098",
+      "bizinfo:PBLN_000000000126494",
+      "bizinfo:PBLN_000000000128351",
+      "bizinfo:PBLN_000000000117022"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000126494"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K20",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125890",
+      "bizinfo:PBLN_000000000128327",
+      "bizinfo:PBLN_000000000123202",
+      "bizinfo:PBLN_000000000118296",
+      "bizinfo:PBLN_000000000126068"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125890",
+      "bizinfo:PBLN_000000000123202"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K21",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119967",
+      "bizinfo:PBLN_000000000128388",
+      "bizinfo:PBLN_000000000124661",
+      "bizinfo:PBLN_000000000125775",
+      "bizinfo:PBLN_000000000119490"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119967"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K22",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000117287",
+      "bizinfo:PBLN_000000000126815",
+      "bizinfo:PBLN_000000000128118",
+      "bizinfo:PBLN_000000000128178",
+      "bizinfo:PBLN_000000000117022"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K23",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122254",
+      "bizinfo:PBLN_000000000117096",
+      "bizinfo:PBLN_000000000128319",
+      "bizinfo:PBLN_000000000117223",
+      "bizinfo:PBLN_000000000117221"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122254"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K24",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128454",
+      "bizinfo:PBLN_000000000122229",
+      "bizinfo:PBLN_000000000119754",
+      "bizinfo:PBLN_000000000128427",
+      "bizinfo:PBLN_000000000119321"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128427"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K25",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000122247",
+      "bizinfo:PBLN_000000000128273",
+      "bizinfo:PBLN_000000000116741",
+      "bizinfo:PBLN_000000000126822",
+      "bizinfo:PBLN_000000000126626"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122247"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K26",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000121832",
+      "bizinfo:PBLN_000000000128263",
+      "bizinfo:PBLN_000000000118393",
+      "bizinfo:PBLN_000000000128237",
+      "bizinfo:PBLN_000000000117891"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K27",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000119373",
+      "bizinfo:PBLN_000000000128321",
+      "bizinfo:PBLN_000000000128322",
+      "bizinfo:PBLN_000000000117150",
+      "bizinfo:PBLN_000000000126743"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119373"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K28",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000120159",
+      "bizinfo:PBLN_000000000123695",
+      "bizinfo:PBLN_000000000128417",
+      "bizinfo:PBLN_000000000123513",
+      "bizinfo:PBLN_000000000128320"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K29",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000128349",
+      "bizinfo:PBLN_000000000116741",
+      "bizinfo:PBLN_000000000128124",
+      "kstartup:175001",
+      "bizinfo:PBLN_000000000128368"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128349",
+      "bizinfo:PBLN_000000000128368"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K30",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179978",
+      "kstartup:177837",
+      "bizinfo:PBLN_000000000127545",
+      "kstartup:179656",
+      "kstartup:178113"
+     ],
+     "recommended": [
+      "kstartup:179656",
+      "bizinfo:PBLN_000000000127545"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K31",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:176497",
+      "bizinfo:PBLN_000000000127434",
+      "bizinfo:PBLN_000000000120805",
+      "bizinfo:PBLN_000000000119589",
+      "bizinfo:PBLN_000000000125618"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K32",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000128211",
+      "bizinfo:PBLN_000000000126504",
+      "bizinfo:PBLN_000000000122268",
+      "bizinfo:PBLN_000000000127116",
+      "bizinfo:PBLN_000000000126877"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127116"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K33",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179920",
+      "kstartup:179997",
+      "bizinfo:PBLN_000000000128405",
+      "bizinfo:PBLN_000000000127466",
+      "bizinfo:PBLN_000000000126422"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "K34",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000122229",
+      "bizinfo:PBLN_000000000119754",
+      "kstartup:179937",
+      "bizinfo:PBLN_000000000118943",
+      "bizinfo:PBLN_000000000120946"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122229",
+      "kstartup:179937"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S01",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117145",
+      "bizinfo:PBLN_000000000119255",
+      "bizinfo:PBLN_000000000117147",
+      "bizinfo:PBLN_000000000126835",
+      "bizinfo:PBLN_000000000123711"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119255"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S02",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127340",
+      "bizinfo:PBLN_000000000128276",
+      "bizinfo:PBLN_000000000128158",
+      "bizinfo:PBLN_000000000125567",
+      "bizinfo:PBLN_000000000125563"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127340"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S03",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125266",
+      "bizinfo:PBLN_000000000127426",
+      "bizinfo:PBLN_000000000121214",
+      "bizinfo:PBLN_000000000126053",
+      "bizinfo:PBLN_000000000128428"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127426"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S04",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000123790",
+      "bizinfo:PBLN_000000000121676",
+      "bizinfo:PBLN_000000000128405",
+      "kstartup:179920",
+      "kstartup:179896"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128405"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S05",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128286",
+      "bizinfo:PBLN_000000000125618",
+      "bizinfo:PBLN_000000000128393",
+      "bizinfo:PBLN_000000000128231",
+      "bizinfo:PBLN_000000000123138"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125618"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S06",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000126362",
+      "bizinfo:PBLN_000000000120863",
+      "bizinfo:PBLN_000000000117568",
+      "bizinfo:PBLN_000000000124501",
+      "bizinfo:PBLN_000000000121195"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000126362"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S07",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125061",
+      "bizinfo:PBLN_000000000123753",
+      "bizinfo:PBLN_000000000127870",
+      "bizinfo:PBLN_000000000120620",
+      "bizinfo:PBLN_000000000127685"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000123753"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S08",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119891",
+      "bizinfo:PBLN_000000000123513",
+      "bizinfo:PBLN_000000000128417",
+      "bizinfo:PBLN_000000000125838",
+      "kstartup:175849"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119891"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S09",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128202",
+      "bizinfo:PBLN_000000000120679",
+      "bizinfo:PBLN_000000000128311",
+      "bizinfo:PBLN_000000000117307",
+      "bizinfo:PBLN_000000000117668"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128311"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S10",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000118296",
+      "bizinfo:PBLN_000000000128362",
+      "bizinfo:PBLN_000000000123202",
+      "bizinfo:PBLN_000000000128327",
+      "bizinfo:PBLN_000000000128224"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000118296"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S11",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000122563",
+      "bizinfo:PBLN_000000000121771",
+      "bizinfo:PBLN_000000000120170",
+      "bizinfo:PBLN_000000000120113",
+      "bizinfo:PBLN_000000000118974"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000122563"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S12",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000128444",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000128457",
+      "bizinfo:PBLN_000000000123138",
+      "bizinfo:PBLN_000000000128286"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128444"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S13",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000121784",
+      "bizinfo:PBLN_000000000128093",
+      "bizinfo:PBLN_000000000125210",
+      "bizinfo:PBLN_000000000119309",
+      "bizinfo:PBLN_000000000117902"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000121784"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S14",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128302",
+      "kstartup:178113",
+      "bizinfo:PBLN_000000000119739",
+      "bizinfo:PBLN_000000000120474",
+      "bizinfo:PBLN_000000000128365"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128302",
+      "bizinfo:PBLN_000000000119739"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S15",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000126273",
+      "bizinfo:PBLN_000000000118876",
+      "bizinfo:PBLN_000000000119309",
+      "bizinfo:PBLN_000000000125210",
+      "bizinfo:PBLN_000000000123790"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000126273"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S16",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127399",
+      "bizinfo:PBLN_000000000118093",
+      "bizinfo:PBLN_000000000120170",
+      "bizinfo:PBLN_000000000118209",
+      "bizinfo:PBLN_000000000118094"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000118093"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S17",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117534",
+      "bizinfo:PBLN_000000000128406",
+      "bizinfo:PBLN_000000000128408",
+      "bizinfo:PBLN_000000000128263",
+      "bizinfo:PBLN_000000000119137"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128406"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S18",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128049",
+      "bizinfo:PBLN_000000000125496",
+      "bizinfo:PBLN_000000000125997",
+      "kstartup:178489",
+      "bizinfo:PBLN_000000000118744"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128049"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S19",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125089",
+      "bizinfo:PBLN_000000000123202",
+      "bizinfo:PBLN_000000000118122",
+      "bizinfo:PBLN_000000000126617",
+      "bizinfo:PBLN_000000000118296"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125089"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S20",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125770",
+      "kstartup:177721",
+      "kstartup:177922",
+      "bizinfo:PBLN_000000000128260",
+      "kstartup:179912"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125770"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S21",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125496",
+      "bizinfo:PBLN_000000000127812",
+      "bizinfo:PBLN_000000000125893",
+      "bizinfo:PBLN_000000000128049",
+      "bizinfo:PBLN_000000000118744"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125496"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S22",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127988",
+      "bizinfo:PBLN_000000000128401",
+      "bizinfo:PBLN_000000000128439",
+      "bizinfo:PBLN_000000000120838",
+      "bizinfo:PBLN_000000000119043"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127988"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S23",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000120187",
+      "bizinfo:PBLN_000000000124651",
+      "bizinfo:PBLN_000000000128286",
+      "bizinfo:PBLN_000000000128419",
+      "bizinfo:PBLN_000000000121221"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000120187",
+      "bizinfo:PBLN_000000000124651"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S24",
+     "search_star_rank": 5,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125838",
+      "bizinfo:PBLN_000000000127962",
+      "bizinfo:PBLN_000000000124484",
+      "bizinfo:PBLN_000000000126184",
+      "bizinfo:PBLN_000000000127748"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127748"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S25",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000126501",
+      "kstartup:177493",
+      "bizinfo:PBLN_000000000124346",
+      "kstartup:179930",
+      "kstartup:179890"
+     ],
+     "recommended": [
+      "kstartup:177493",
+      "kstartup:179930"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S26",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000127029",
+      "kstartup:177837",
+      "bizinfo:PBLN_000000000126941",
+      "kstartup:178990",
+      "kstartup:177328"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127029",
+      "bizinfo:PBLN_000000000126941"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S27",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117254",
+      "bizinfo:PBLN_000000000127285",
+      "kstartup:176810",
+      "kstartup:179937",
+      "bizinfo:PBLN_000000000126877"
+     ],
+     "recommended": [
+      "kstartup:176810"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S28",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:180007",
+      "bizinfo:PBLN_000000000122942",
+      "bizinfo:PBLN_000000000123790",
+      "bizinfo:PBLN_000000000122229",
+      "kstartup:179947"
+     ],
+     "recommended": [
+      "kstartup:180007"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S29",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000126349",
+      "bizinfo:PBLN_000000000120679",
+      "bizinfo:PBLN_000000000127238",
+      "bizinfo:PBLN_000000000128260",
+      "kstartup:179912"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000120679"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S30",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000124045",
+      "kstartup:178445",
+      "bizinfo:PBLN_000000000128137",
+      "kstartup:179969",
+      "bizinfo:PBLN_000000000126100"
+     ],
+     "recommended": [
+      "kstartup:178445",
+      "bizinfo:PBLN_000000000124045"
+     ],
+     "citations": 6,
+     "verified": 6,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S31",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:176085",
+      "kstartup:179991",
+      "bizinfo:PBLN_000000000117177",
+      "bizinfo:PBLN_000000000117188",
+      "bizinfo:PBLN_000000000125154"
+     ],
+     "recommended": [
+      "kstartup:179991"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S32",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000120679",
+      "bizinfo:PBLN_000000000117307",
+      "bizinfo:PBLN_000000000119999",
+      "bizinfo:PBLN_000000000127442",
+      "bizinfo:PBLN_000000000119373"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000120679"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "S33",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000117702",
+      "kstartup:179937",
+      "bizinfo:PBLN_000000000121771"
+     ],
+     "recommended": [
+      "kstartup:179937"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q01",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000124502",
+      "bizinfo:PBLN_000000000124379",
+      "bizinfo:PBLN_000000000123922",
+      "bizinfo:PBLN_000000000128199",
+      "bizinfo:PBLN_000000000128231"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000124502"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q02",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000120170",
+      "kstartup:179996",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000128343",
+      "bizinfo:PBLN_000000000117214"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128343"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q03",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000123695",
+      "bizinfo:PBLN_000000000128453",
+      "bizinfo:PBLN_000000000123701",
+      "bizinfo:PBLN_000000000128320",
+      "bizinfo:PBLN_000000000120919"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q04",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117298",
+      "bizinfo:PBLN_000000000117294",
+      "bizinfo:PBLN_000000000125738",
+      "bizinfo:PBLN_000000000128260",
+      "bizinfo:PBLN_000000000121197"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125738"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q05",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117071",
+      "bizinfo:PBLN_000000000126734",
+      "bizinfo:PBLN_000000000117191",
+      "bizinfo:PBLN_000000000126643",
+      "bizinfo:PBLN_000000000117890"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000117071"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q06",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125997",
+      "bizinfo:PBLN_000000000125095",
+      "bizinfo:PBLN_000000000128327",
+      "bizinfo:PBLN_000000000122716",
+      "bizinfo:PBLN_000000000121799"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125095"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q07",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128455",
+      "bizinfo:PBLN_000000000124917",
+      "bizinfo:PBLN_000000000120698",
+      "bizinfo:PBLN_000000000124915",
+      "bizinfo:PBLN_000000000127762"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128455"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q08",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125737",
+      "bizinfo:PBLN_000000000117889",
+      "bizinfo:PBLN_000000000125893",
+      "bizinfo:PBLN_000000000117935",
+      "bizinfo:PBLN_000000000117664"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000125893"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q09",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000118681",
+      "bizinfo:PBLN_000000000118786",
+      "bizinfo:PBLN_000000000118467",
+      "bizinfo:PBLN_000000000123863",
+      "bizinfo:PBLN_000000000119499"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q10",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000126983",
+      "bizinfo:PBLN_000000000119321",
+      "bizinfo:PBLN_000000000120170",
+      "bizinfo:PBLN_000000000118974",
+      "bizinfo:PBLN_000000000117549"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000126983"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q11",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000120107",
+      "bizinfo:PBLN_000000000127842",
+      "bizinfo:PBLN_000000000124248",
+      "bizinfo:PBLN_000000000128410",
+      "bizinfo:PBLN_000000000120102"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q12",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000128439",
+      "bizinfo:PBLN_000000000128082",
+      "bizinfo:PBLN_000000000124648",
+      "bizinfo:PBLN_000000000119879",
+      "bizinfo:PBLN_000000000122470"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q13",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000127399",
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128224",
+      "bizinfo:PBLN_000000000128433",
+      "bizinfo:PBLN_000000000128140"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000127399"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q14",
+     "search_star_rank": 3,
+     "rag_star_rank": 2,
+     "items": [
+      "kstartup:176286",
+      "bizinfo:PBLN_000000000127029",
+      "bizinfo:PBLN_000000000118430",
+      "bizinfo:PBLN_000000000126941",
+      "bizinfo:PBLN_000000000128311"
+     ],
+     "recommended": [
+      "kstartup:176286",
+      "bizinfo:PBLN_000000000118430"
+     ],
+     "citations": 5,
+     "verified": 5,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q15",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000119434",
+      "bizinfo:PBLN_000000000117067",
+      "bizinfo:PBLN_000000000128427",
+      "bizinfo:PBLN_000000000128301",
+      "bizinfo:PBLN_000000000128398"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000117067",
+      "bizinfo:PBLN_000000000119434"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q16",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000117081",
+      "bizinfo:PBLN_000000000123003",
+      "bizinfo:PBLN_000000000128282",
+      "bizinfo:PBLN_000000000126743",
+      "bizinfo:PBLN_000000000124484"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000123003"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q17",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000118974",
+      "bizinfo:PBLN_000000000118494",
+      "bizinfo:PBLN_000000000120170",
+      "bizinfo:PBLN_000000000125229",
+      "bizinfo:PBLN_000000000121945"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q18",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000125471",
+      "bizinfo:PBLN_000000000119235",
+      "bizinfo:PBLN_000000000121782",
+      "bizinfo:PBLN_000000000128348",
+      "bizinfo:PBLN_000000000121226"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119235"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q19",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000120102",
+      "bizinfo:PBLN_000000000124248",
+      "bizinfo:PBLN_000000000117480",
+      "bizinfo:PBLN_000000000127380",
+      "bizinfo:PBLN_000000000128284"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000117480"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q20",
+     "search_star_rank": 2,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000121214",
+      "bizinfo:PBLN_000000000119836",
+      "bizinfo:PBLN_000000000126053",
+      "bizinfo:PBLN_000000000126051",
+      "bizinfo:PBLN_000000000120234"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000119836"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q21",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000128437",
+      "bizinfo:PBLN_000000000128224",
+      "bizinfo:PBLN_000000000122168",
+      "bizinfo:PBLN_000000000126850",
+      "kstartup:179996"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128437"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q22",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000119764",
+      "kstartup:179937",
+      "bizinfo:PBLN_000000000128458",
+      "bizinfo:PBLN_000000000120113",
+      "bizinfo:PBLN_000000000125339"
+     ],
+     "recommended": [
+      "kstartup:179937"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q23",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000126349",
+      "bizinfo:PBLN_000000000128405",
+      "bizinfo:PBLN_000000000121677",
+      "bizinfo:PBLN_000000000128263",
+      "bizinfo:PBLN_000000000125271"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000128405",
+      "bizinfo:PBLN_000000000125271"
+     ],
+     "citations": 4,
+     "verified": 4,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q24",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000127669",
+      "bizinfo:PBLN_000000000122332",
+      "bizinfo:PBLN_000000000127778",
+      "bizinfo:PBLN_000000000128437",
+      "kstartup:177922"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q25",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000128339",
+      "bizinfo:PBLN_000000000128331",
+      "bizinfo:PBLN_000000000128407",
+      "bizinfo:PBLN_000000000128330",
+      "bizinfo:PBLN_000000000128218"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q26",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179995",
+      "bizinfo:PBLN_000000000119941",
+      "bizinfo:PBLN_000000000118682",
+      "bizinfo:PBLN_000000000128333",
+      "bizinfo:PBLN_000000000128419"
+     ],
+     "recommended": [
+      "kstartup:179995"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q27",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:179937",
+      "bizinfo:PBLN_000000000128393",
+      "bizinfo:PBLN_000000000128397",
+      "kstartup:179908",
+      "bizinfo:PBLN_000000000128351"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q28",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000124273",
+      "bizinfo:PBLN_000000000117902",
+      "bizinfo:PBLN_000000000123790",
+      "bizinfo:PBLN_000000000125210",
+      "bizinfo:PBLN_000000000120698"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000124273"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q29",
+     "search_star_rank": 1,
+     "rag_star_rank": 1,
+     "items": [
+      "kstartup:179995",
+      "bizinfo:PBLN_000000000120306",
+      "bizinfo:PBLN_000000000128212",
+      "bizinfo:PBLN_000000000128412",
+      "kstartup:180005"
+     ],
+     "recommended": [
+      "kstartup:179995"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q30",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "bizinfo:PBLN_000000000126265",
+      "bizinfo:PBLN_000000000117958",
+      "bizinfo:PBLN_000000000128231",
+      "bizinfo:PBLN_000000000126884",
+      "bizinfo:PBLN_000000000125592"
+     ],
+     "recommended": [
+      "bizinfo:PBLN_000000000126265"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q31",
+     "search_star_rank": 3,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000120673",
+      "kstartup:179896",
+      "kstartup:179921",
+      "bizinfo:PBLN_000000000128385",
+      "bizinfo:PBLN_000000000128432"
+     ],
+     "recommended": [
+      "kstartup:179921"
+     ],
+     "citations": 3,
+     "verified": 3,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q32",
+     "search_star_rank": 4,
+     "rag_star_rank": 1,
+     "items": [
+      "bizinfo:PBLN_000000000126263",
+      "bizinfo:PBLN_000000000127545",
+      "bizinfo:PBLN_000000000119051",
+      "kstartup:179951",
+      "bizinfo:PBLN_000000000125707"
+     ],
+     "recommended": [
+      "kstartup:179951"
+     ],
+     "citations": 2,
+     "verified": 2,
+     "not_found": false,
+     "answered": true,
+     "warnings": []
+    },
+    {
+     "id": "Q33",
+     "search_star_rank": null,
+     "rag_star_rank": null,
+     "items": [
+      "kstartup:180003",
+      "bizinfo:PBLN_000000000128450",
+      "bizinfo:PBLN_000000000128116",
+      "kstartup:176442",
+      "bizinfo:PBLN_000000000128177"
+     ],
+     "recommended": [],
+     "citations": 0,
+     "verified": 0,
+     "not_found": true,
+     "answered": true,
+     "warnings": []
+    }
+   ]
+  ]
+ }
+}

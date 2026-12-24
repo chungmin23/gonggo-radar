@@ -7,9 +7,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 RRF_K = 60
+# 분야가 맞는 공고의 가산점 (SEARCH_SOFT_CATEGORY). 한 검색에서 1등일 때 받는 점수의 1/4.
+# 두 검색에서 모두 10등쯤인 공고가 1등과 비슷해지는 크기다
+CATEGORY_BONUS = 0.25 / (RRF_K + 1)
 
 
 @dataclass
@@ -28,6 +31,18 @@ def rrf(keyword_ids: list[int], vector_ids: list[int], k: int = RRF_K) -> list[F
         s = (1 / (k + kr[i]) if i in kr else 0.0) + (1 / (k + vr[i]) if i in vr else 0.0)
         out.append(Fused(i, s, kr.get(i), vr.get(i)))
     out.sort(key=lambda f: (-f.score, min(f.keyword_rank or 10**6, f.vector_rank or 10**6)))
+    return out
+
+
+def boost_category(
+    fused: list[Fused], category_of: dict[int, str | None], wanted: set[str], bonus: float
+) -> list[Fused]:
+    """분야가 맞는 공고에 점수를 더해 다시 줄 세운다. 빼는 공고는 없다."""
+    out = [
+        replace(f, score=f.score + (bonus if category_of.get(f.id) in wanted else 0.0))
+        for f in fused
+    ]
+    out.sort(key=lambda f: -f.score)  # 동점은 원래 순서 그대로
     return out
 
 

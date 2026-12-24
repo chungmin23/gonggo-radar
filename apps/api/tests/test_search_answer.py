@@ -27,6 +27,7 @@ from search.router import (
     get_search_llm,
     get_search_repo,
 )
+from search.service import run_search, soft_category_on
 from shared.errors import not_found
 
 NOW = datetime(2026, 12, 20, 3, 0, tzinfo=UTC)
@@ -302,3 +303,20 @@ def test_router(client):
     for bad in ({"query": "  "}, {}, {"query": "가", "top_k": 9}):
         assert client.post("/v1/search/answer", json=bad).status_code == 400
     assert client.post("/v1/search/answer", json=body | {"company_id": 2}).status_code == 404
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_router_passes_soft_category_to_search(client, monkeypatch, on):
+    seen = {}
+
+    async def spy(*a, **kw):
+        seen.update(kw)
+        return await run_search(*a, **kw)
+
+    monkeypatch.setattr("search.answer.run_search", spy)
+    app.dependency_overrides |= {
+        get_current_user: lambda: CurrentUser(id=uuid4(), is_anonymous=True),
+        soft_category_on: lambda: on,
+    }
+    assert client.post("/v1/search/answer", json={"query": "경주 청년 창업"}).status_code == 200
+    assert seen["soft_category"] is on
