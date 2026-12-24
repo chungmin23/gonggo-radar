@@ -1,0 +1,319 @@
+[
+ {
+  "query": "서울에서 AI 재고관리로 창업하려는 예비창업자 지원사업",
+  "search": [
+   {
+    "id": 843,
+    "title": "2026년 장애인 창업 컨설팅지원 대상자 모집 공고",
+    "organization": "장애인기업종합지원센터",
+    "apply_end": null,
+    "apply_period_text": "예산 소진시까지",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 248,
+    "title": "2026년 서천 해양 블루바이오 신소재 기반 예비창업자 지원 프로그램 상시 모집 공고",
+    "organization": "건양대학교",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1154,
+    "title": "[2026 창업지원사업 통합공고 요약본, 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법",
+    "organization": "(주)위커밋",
+    "apply_end": "2027-02-07",
+    "apply_period_text": "20260208 ~ 20270207",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 632,
+    "title": "2026년 전남 창업BuS 프로그램 창업기업 모집 공고",
+    "organization": "전남창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "선착순 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 802,
+    "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+    "organization": "대전창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1038,
+    "title": "2026년 중앙부처 및 지자체 창업지원사업 통합 공고",
+    "organization": "직접수행",
+    "apply_end": null,
+    "apply_period_text": "추후 공지",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 561,
+    "title": "2026년 창업BuS in 세종 수요투자 라운드 참여기업 상시 모집 공고",
+    "organization": "세종창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 883,
+    "title": "2026년 제주창조경제혁신센터 창업-BuS 프로그램(W-JOIN) 참여기업 모집 공고",
+    "organization": "제주창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "예산 소진시까지",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1057,
+    "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+    "organization": "동작구청",
+    "apply_end": "2026-12-30",
+    "apply_period_text": "20261214 ~ 20261230",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 15,
+    "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+    "organization": "직접수행",
+    "apply_end": "2026-12-28",
+    "apply_period_text": "2026-12-17 ~ 2026-12-28",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   }
+  ],
+  "answer": {
+   "answer": "서울에서 AI 재고관리 분야로 창업을 준비하신다면, AI 스타트업을 대상으로 하는 창업 지원 프로그램을 우선 살펴보실 수 있습니다. 두 공고 모두 전국 대상이며 예비창업자를 포함하지만, 지역별 별도 요건이나 AI 재고관리 분야의 적합성은 공고에 구체적으로 적혀 있지 않습니다. 지원 내용은 창업 BuS 프로그램별로 확인해 주세요.",
+   "recommendations": [
+    {
+     "announcement_id": 802,
+     "rank": 1,
+     "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119051",
+     "reason": "AI 등 유망 스타트업을 발굴하며 예비창업자도 대상에 포함합니다. IR, 액셀러레이팅, 멘토링과 투자 연계 등을 지원합니다.",
+     "citations": [
+      {
+       "ref": "802:6",
+       "quote": "연중 상시 공공기술ㆍ우주항공ㆍ로봇ㆍAI 등 유망 스타트업을 상시 발굴"
+      },
+      {
+       "ref": "802:7",
+       "quote": "☞ 예비창업자 또는 7 년 이내 창업자"
+      },
+      {
+       "ref": "802:8",
+       "quote": "☞ 기업 IR (Open Window, Open Stage), 액셀러레이팅 (Build-UP, SET-UP), 멘토링"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 632,
+     "rank": 2,
+     "title": "2026년 전남 창업BuS 프로그램 창업기업 모집 공고",
+     "apply_end": null,
+     "apply_period_text": "선착순 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120946",
+     "reason": "AI 분야 스타트업을 대상으로 하며 예비창업자도 포함합니다. IR 피칭과 액셀러레이팅, 투자 검토 등을 지원합니다.",
+     "citations": [
+      {
+       "ref": "632:7",
+       "quote": "☞ 에너지ㆍAIㆍ바이오ㆍ의료 등 스타트업(예비창업자(팀) 또는 7년 이내 창업기업)"
+      },
+      {
+       "ref": "632:8",
+       "quote": "☞ IR 피칭기회 제공, 액셀러레이팅(멘토링, IR Batch 프로그램 등) 지원 검토"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": []
+  }
+ },
+ {
+  "query": "경북 경주 청년 창업",
+  "search": [
+   {
+    "id": 1,
+    "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+    "organization": "기초자치단체",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-12-11 ~ 2026-12-31",
+    "precheck": {
+     "status": "no",
+     "reason": "지역이 맞지 않음 (공고: 경북, 기업: 경기)"
+    }
+   },
+   {
+    "id": 162,
+    "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
+    "organization": "기초자치단체",
+    "apply_end": "2026-12-24",
+    "apply_period_text": "2026-12-01 ~ 2026-12-24",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 235,
+    "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+    "organization": "직접수행",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-11-09 ~ 2026-12-31",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1100,
+    "title": "2027년 청년농산업 창업지원센터 보육생  모집",
+    "organization": "경북대학교 상주캠퍼스 청년농산업 창업지원센터",
+    "apply_end": "2027-03-31",
+    "apply_period_text": "20261102 ~ 20270331",
+    "precheck": {
+     "status": "no",
+     "reason": "지역이 맞지 않음 (공고: 경북, 기업: 경기)"
+    }
+   },
+   {
+    "id": 632,
+    "title": "2026년 전남 창업BuS 프로그램 창업기업 모집 공고",
+    "organization": "전남창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "선착순 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1155,
+    "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
+    "organization": "중소벤처기업부장관",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "20251219 ~ 20261231",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 709,
+    "title": "2026년 인천창조경제혁신센터 창업-BuS 프로그램 참여기업 모집 공고",
+    "organization": "인천창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 1156,
+    "title": "SK하이닉스청년창업파크 입주기업 모집(상시모집)",
+    "organization": "서원대학교 산학협력단",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "20251027 ~ 20261231",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   },
+   {
+    "id": 481,
+    "title": "[대구ㆍ경북] 2026년 사회적가치형 청년 일경험 지원사업 참여기업 모집 공고",
+    "organization": "경북산학융합원",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "no",
+     "reason": "지역이 맞지 않음 (공고: 대구, 경북, 기업: 경기)"
+    }
+   },
+   {
+    "id": 802,
+    "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+    "organization": "대전창조경제혁신센터",
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "precheck": {
+     "status": "ok",
+     "reason": "지역이 맞음"
+    }
+   }
+  ],
+  "answer": {
+   "answer": "경북 경주에서 청년 창업을 준비하신다면 「경주시 2026년 2차 청년 新골든 창업특구 조성사업」을 추천드립니다. 주민등록상 주소지가 경주시인 예비 창업 청년 개인·팀을 대상으로 원도심 청년창업을 지원합니다. 공고에는 팀당 최대 3,000만 원 이내 지원과 홍보비·원재료 구매·시설 인테리어·기계 및 장비 구입 등이 안내되어 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1,
+     "rank": 1,
+     "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-11 ~ 2026-12-31",
+     "d_day": 7,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437",
+     "reason": "경주시 주소지의 예비 창업 청년을 대상으로 하며, 원도심 청년창업 지원사업이라 질문의 지역과 목적에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "1:7",
+       "quote": "☞ 주민등록상 주소지가 경주시인 (예비)창업 청년 참여자 개인 및 팀(단체)"
+      },
+      {
+       "ref": "1:10",
+       "quote": "☞ 원도심 내 청년창업 지원(팀당 최대 3,000만원 이내)"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": []
+  }
+ }
+]
