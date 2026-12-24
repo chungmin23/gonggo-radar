@@ -71,6 +71,7 @@ erDiagram
 | 자격 | `eligibility_opinions` | 시스템 (캐시) | ❌ (판정 API) |
 | 계획서 | `business_plans`, `plan_section_versions` | 사용자 | ✅ 내 것 (쓰기는 API 서버) |
 | 비용 | `llm_calls` | 시스템 | ❌ |
+| 검색 | `search_interpretations` | 시스템 (캐시) | ❌ (API 서버) |
 
 ### 2-2. 공고 수집
 ```mermaid
@@ -430,6 +431,19 @@ erDiagram
 | `created_at` | timestamptz | ❌ | |
 - 한도(횟수)는 `usage_events`로 세고, `llm_calls`는 비용 집계·상한에만 씁니다.
 
+### 3-8-1. `search_interpretations` — 질문 해석 캐시 (질문·모델·프롬프트 버전당 1행)
+| 컬럼 | 타입 | NULL | 설명 |
+|---|---|---|---|
+| `key` | text | ❌ | PK. `sha256(prompt_version + model + query_norm)` |
+| `query_norm` | text | ❌ | 정규화한 질문 (앞뒤·연속 공백 정리, 소문자) |
+| `model` / `prompt_version` | text | ❌ | 둘 중 하나가 바뀌면 새로 해석 |
+| `result` | jsonb | ❌ | 질문 해석 LLM 출력 그대로 (`{query_type, keywords, filters}`, API_SPEC 10-4) |
+| `created_at` | timestamptz | ❌ | 유효 기간 7일의 시작 |
+- `SEARCH_INTERPRET_CACHE=true`일 때만 씁니다. **기본은 꺼짐**이라 평소에는 빈 테이블입니다.
+- 성공한 해석만 저장합니다. 시간 초과·실패는 저장하지 않습니다.
+- 7일이 지난 행은 쓰지 않습니다. 새 해석을 저장할 때 지난 행을 지웁니다.
+- 질문 글은 있지만 사용자 id는 저장하지 않습니다. 모든 사용자가 같이 씁니다.
+
 ### 3-9. `company_profiles` — 기업 1개 = 1행 (샘플 + 사용자 기업)
 | 컬럼 | 타입 | NULL | 기본값 | 설명 |
 |---|---|---|---|---|
@@ -546,6 +560,7 @@ erDiagram
 | `announcement_analysis` | `announcement_analysis_announcement_uq` | UNIQUE (`announcement_id`) | 공고당 1행 |
 | `llm_calls` | `llm_calls_job_idx` | btree (`job_id`) | 작업별 비용 합계 |
 | `llm_calls` | `llm_calls_created_idx` | btree (`created_at`) | 일별 비용 집계 |
+| `search_interpretations` | `search_interpretations_created_idx` | btree (`created_at`) | 7일 지난 행 삭제 |
 | `company_profiles` | `company_profiles_copy_uq` | UNIQUE (`owner_id`, `based_on`) WHERE `based_on is not null` | 같은 샘플의 내 사본 1개 |
 | `company_profiles` | `company_profiles_owner_idx` | btree (`owner_id`) | 내 기업 목록 |
 | `company_profiles` | — | `check (industry_ksic ~ '^[A-U]$')`, `check (business_status in ('operating','suspended','closed'))`, `check (annual_revenue >= 0 and employee_count >= 0)` | |
@@ -575,6 +590,7 @@ erDiagram
 | `eligibility_opinions` | 정책 없음 → 판정 응답으로만 | 정책 없음 → service role만 |
 | `analysis_jobs` | 정책 없음 → 상태는 `GET /v1/analysis-jobs/{id}` | 정책 없음 → service role만 |
 | `llm_calls` | 정책 없음 | 정책 없음 → service role만 |
+| `search_interpretations` | 정책 없음 | 정책 없음 → service role만 |
 | `company_profiles` | `owner_id is null or owner_id = auth.uid()` | `owner_id = auth.uid()` (using + with check) |
 | `business_plans` | `owner_id = auth.uid()` | DELETE만 `owner_id = auth.uid()`, 나머지 쓰기는 service role만 |
 | `plan_section_versions` | 계획서가 내 것일 때 (`exists` 조인) | 정책 없음 → service role만 |
@@ -593,6 +609,7 @@ create policy "public read" on announcement_analysis for select using (true);
 alter table analysis_jobs enable row level security;  -- 정책 없음
 alter table eligibility_opinions enable row level security;  -- 정책 없음
 alter table llm_calls enable row level security;  -- 정책 없음
+alter table search_interpretations enable row level security;  -- 정책 없음
 alter table collect_runs enable row level security;  -- 정책 없음
 alter table usage_events enable row level security;  -- 정책 없음
 

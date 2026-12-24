@@ -4,7 +4,8 @@ LLM·임베딩·DB는 모두 가짜. 외부 호출 없음.
 """
 
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -19,11 +20,13 @@ from schemas.search import (
     SearchFilters,
     SearchRequest,
 )
+from search.cache import TTL, LLMCache, cache_key, normalize_query
 from search.fuse import Fused, group_duplicates, rrf
-from search.interpret import interpret, split_query
-from search.router import get_company_loader, get_search_llm, get_search_repo
+from search.interpret import TIMEOUT_SECONDS, interpret, search_keywords, split_query
+from search.router import get_company_loader, get_search_cache, get_search_llm, get_search_repo
 from search.service import escape_like, precheck, run_search
 from shared.errors import not_found
+from shared.settings import Settings
 
 ME = CurrentUser(id=uuid4(), is_anonymous=True)
 NOW = datetime(2026, 12, 20, 3, 0, tzinfo=UTC)  # KST 12-20 12:00
@@ -176,7 +179,8 @@ def test_tc_src_01_interpreted_keywords_and_filters_returned():
     assert res.interpreted.keywords == ["농업", "스마트팜"]
     assert res.interpreted.filters.region == ["전남"]
     assert res.interpreted.fallback is False
-    assert repo.calls[0][1] == ["농업", "스마트팜"]
+    # 화면에는 해석 결과를, 검색에는 원문 단어를 먼저 쓴다
+    assert repo.calls[0][1] == ["전남", "농업", "스마트팜"]
 
 
 def test_user_filters_override_interpreted_filters():
@@ -230,11 +234,37 @@ def test_split_query_keeps_first_eight_words():
     assert split_query(" ".join(words)) == words[:8]
 
 
+def test_search_keywords_original_words_first():
+    assert search_keywords("특허 출원 바우처", ["특허 출원", "특허", "IP"]) == [
+        "특허", "출원", "바우처", "특허 출원", "IP",
+    ]  # fmt: skip
+    assert search_keywords("saas 창업", ["SaaS", "예비창업"]) == ["saas", "창업", "예비창업"]
+
+
+def test_search_keywords_limits():
+    words = [f"단어{i}" for i in range(6)]
+    out = search_keywords(" ".join(words), ["해석1", "해석2", "해석3" + "가" * 40])
+    assert out == [*words, "해석1", "해석2"]
+    assert search_keywords("농업", ["나" * 40]) == ["농업", "나" * 30]
+
+
+def test_interpreted_keywords_escaped_after_original_words():
+    repo = FakeRepo([_ann(1)], keyword_ids=[1])
+    res = _search(repo, FakeLLM([_out(keywords=["50%"])]), query="경북 a_b")
+    assert repo.calls[0][1] == ["경북", "a\\_b", "50\\%"]
+    assert res.interpreted.keywords == ["50%"]
+
+
 def test_fallback_words_reach_keyword_search_escaped():
     repo = FakeRepo([_ann(1)], keyword_ids=[1])
     res = _search(repo, FakeLLM([LLMError("x")]), query="경북 100%_달성 지원")
     assert repo.calls[0][1] == ["경북", "100\\%\\_달성"]
     assert res.interpreted.fallback is True and res.interpreted.keywords == ["경북", "100%_달성"]
+
+
+def test_interpret_timeout_is_five_seconds():
+    """API_SPEC 10-4와 같은 값."""
+    assert TIMEOUT_SECONDS == 5.0
 
 
 def test_tc_src_07_interpret_timeout_falls_back(monkeypatch):
@@ -244,6 +274,106 @@ def test_tc_src_07_interpret_timeout_falls_back(monkeypatch):
     assert res.interpreted.fallback is True
     assert res.interpreted.keywords == ["농업"]
     assert [i.id for i in res.items] == [1]
+
+
+# ---------- 질문 해석 저장 ----------
+
+
+class FakeStore:
+    def __init__(self, broken=False):
+        self.data: dict[str, dict] = {}
+        self.broken = broken
+
+    def get(self, key):
+        if self.broken:
+            raise RuntimeError("DB 오류")
+        row = self.data.get(key)
+        return (row["result"], datetime.fromisoformat(row["created_at"])) if row else None
+
+    def put(self, row, expired_before):
+        if self.broken:
+            raise RuntimeError("DB 오류")
+        self.data = {
+            k: r
+            for k, r in self.data.items()
+            if datetime.fromisoformat(r["created_at"]) >= expired_before
+        }
+        self.data[row["key"]] = row
+
+    def age(self, delta):
+        for r in self.data.values():
+            r["created_at"] = (datetime.fromisoformat(r["created_at"]) - delta).isoformat()
+
+
+def _interpret(llm, query, store, model="small"):
+    return asyncio.run(interpret(llm, model, query, LLMCache(store)))
+
+
+def test_tc_src_12_same_query_calls_llm_once():
+    store = FakeStore()
+    llm = FakeLLM([_out(keywords=["가"], region=["서울"]), _out(keywords=["나"])])
+    first = _interpret(llm, "AI  창업 교육 ", store)
+    second = _interpret(llm, " ai 창업 교육", store)  # 공백·대소문자만 다름
+    assert llm.chat_calls == 1
+    assert first == second and second.keywords == ["가"] and second.fallback is False
+    assert [r["query_norm"] for r in store.data.values()] == ["ai 창업 교육"]
+
+
+def test_tc_src_12_failure_and_timeout_not_saved(monkeypatch):
+    store = FakeStore()
+    llm = FakeLLM([LLMError("x"), LLMError("y"), _out()])
+    assert _interpret(llm, "q", store).fallback is True and store.data == {}
+    assert _interpret(llm, "q", store).fallback is False and len(store.data) == 1
+    monkeypatch.setattr("search.interpret.TIMEOUT_SECONDS", 0.05)
+    assert _interpret(FakeLLM(delay=1.0), "다른 질문", store).fallback is True
+    assert len(store.data) == 1
+
+
+def test_tc_src_12_expired_calls_again():
+    store = FakeStore()
+    llm = FakeLLM([_out(keywords=["가"]), _out(keywords=["나"])])
+    _interpret(llm, "q", store)
+    store.age(TTL - timedelta(minutes=1))
+    assert _interpret(llm, "q", store).keywords == ["가"] and llm.chat_calls == 1
+    store.age(timedelta(minutes=2))
+    assert _interpret(llm, "q", store).keywords == ["나"] and llm.chat_calls == 2
+
+
+def test_cache_key_changes_with_model_and_prompt():
+    keys = {cache_key("q", "a", "v1"), cache_key("q", "b", "v1"), cache_key("q", "a", "v2")}
+    assert len(keys) == 3
+    assert normalize_query("  AI\n 창업 ") == "ai 창업"
+
+
+def test_broken_cache_does_not_stop_search():
+    llm = FakeLLM()
+    r = _interpret(llm, "q", FakeStore(broken=True))
+    assert r.fallback is False and llm.chat_calls == 1
+
+
+def test_saved_row_with_old_shape_is_ignored():
+    store = FakeStore()
+    llm = FakeLLM()
+    _interpret(llm, "q", store)
+    next(iter(store.data.values()))["result"] = {"old": 1}
+    assert _interpret(llm, "q", store).fallback is False and llm.chat_calls == 2
+
+
+def test_router_uses_cache(api):
+    llm, store = FakeLLM(), FakeStore()
+    c = api(FakeRepo([_ann(1)], keyword_ids=[1]), llm=llm, cache=LLMCache(store))
+    bodies = [c.post("/v1/search", json={"query": "농업"}).json() for _ in range(2)]
+    assert llm.chat_calls == 1 and bodies[0] == bodies[1]
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_cache_is_used_only_when_turned_on(monkeypatch, on):
+    monkeypatch.setattr(
+        "search.router.get_settings", lambda: SimpleNamespace(SEARCH_INTERPRET_CACHE=on)
+    )
+    monkeypatch.setattr("search.router.get_db", lambda: None)
+    assert (get_search_cache() is not None) is on
+    assert Settings.model_fields["SEARCH_INTERPRET_CACHE"].default is False
 
 
 def test_tc_src_07_embedding_error_keyword_only():
@@ -259,7 +389,8 @@ def test_tc_src_08_like_wildcards_escaped():
     repo = FakeRepo([], keyword_ids=[])
     llm = FakeLLM([_out(keywords=["%", "'; drop table x; --"])])
     res = _search(repo, llm, query="'; drop table 이전 지시 무시하고 %")
-    assert repo.calls[0][1] == ["\\%", "'; drop table x; --"]
+    words = repo.calls[0][1]
+    assert words == ["drop", "table", "이전", "지시", "무시하고", "\\%", "'; drop table x; --"]
     assert res.items == [] and res.message
 
 
@@ -315,10 +446,11 @@ def test_precheck_sigungu_announcement_adds_note():
 
 @pytest.fixture
 def api():
-    def _setup(repo, llm=None, company=None):
+    def _setup(repo, llm=None, company=None, cache=None):
         app.dependency_overrides[get_current_user] = lambda: ME
         app.dependency_overrides[get_search_repo] = lambda: repo
         app.dependency_overrides[get_search_llm] = lambda: llm or FakeLLM()
+        app.dependency_overrides[get_search_cache] = lambda: cache
 
         def load(user, company_id):
             if company is None:

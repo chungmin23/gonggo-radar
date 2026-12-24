@@ -6,6 +6,7 @@
 옵션
 - --runs N      같은 프로세스에서 N번 돌려 평균과 범위(최소~최대)를 낸다.
 - --timeout 초  질문 해석 제한 시간을 바꿔 잰다 (안 쓰면 코드 기본값).
+- --cache       질문 해석을 저장해 다시 쓴다. 기본은 --no-cache (서비스 기본값과 같음).
 - --out 파일    결과를 json으로 저장한다 (문항별 순위·상위 10건 포함).
 
 정답 읽기 (정답 칸)
@@ -44,6 +45,7 @@ from typing import Any
 import search.interpret
 from llm.client import get_llm
 from schemas.search import SearchFilters, SearchRequest
+from search.cache import LLMCache, SupabaseCacheStore
 from search.service import SupabaseSearchRepo, run_search
 from shared.db import get_db
 from shared.settings import get_settings
@@ -184,7 +186,11 @@ def _index(ids: list[int], wanted: set[int]) -> int | None:
 
 
 async def run_once(
-    repo: RecordingRepo, llm: Any, questions: list[dict[str, Any]], id_of: dict[str, int]
+    repo: RecordingRepo,
+    llm: Any,
+    questions: list[dict[str, Any]],
+    id_of: dict[str, int],
+    cache: LLMCache | None = None,
 ) -> list[dict[str, Any]]:
     s = get_settings()
     rows = []
@@ -196,7 +202,12 @@ async def run_once(
         repo.reset()
         started = time.perf_counter()
         res = await run_search(
-            repo, llm, req, small_model=s.LLM_SMALL, embedding_model=s.EMBEDDING_MODEL
+            repo,
+            llm,
+            req,
+            small_model=s.LLM_SMALL,
+            embedding_model=s.EMBEDDING_MODEL,
+            cache=cache,
         )
         elapsed = int((time.perf_counter() - started) * 1000)
         ids = [i.id for i in res.items] + [d.id for i in res.items for d in i.duplicates]
@@ -263,6 +274,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="검색 Eval")
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--timeout", type=float, default=None)
+    p.add_argument("--cache", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--out", type=Path, default=None)
     return p.parse_args(argv)
 
@@ -276,6 +288,7 @@ async def main() -> None:
     db = get_db()
     repo = RecordingRepo(db)
     llm = get_llm()
+    cache = LLMCache(SupabaseCacheStore(db)) if args.cache else None
     questions = load_questions()
     all_gold = sorted({k for q in questions for g in q["gold"] for k in g.keys})
     id_of: dict[str, int] = {}
@@ -290,7 +303,7 @@ async def main() -> None:
 
     runs = []
     for n in range(1, args.runs + 1):
-        rows = await run_once(repo, llm, questions, id_of)
+        rows = await run_once(repo, llm, questions, id_of, cache)
         runs.append({"summary": summarize(rows), "questions": rows})
         print(f"\n### {n}회차\n")
         print_run(rows)
@@ -306,6 +319,7 @@ async def main() -> None:
             "announcements": count,
             "runs": args.runs,
             "timeout_seconds": search.interpret.TIMEOUT_SECONDS,
+            "cache": cache is not None,
             "small_model": s.LLM_SMALL,
             "embedding_model": s.EMBEDDING_MODEL,
             "prompt_version": search.interpret.PROMPT_VERSION,

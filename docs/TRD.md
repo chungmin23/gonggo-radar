@@ -369,12 +369,15 @@ Browser
 1. 웹 → POST /v1/search { query: "농업 관련 지원사업", filters: { region: "전남" } }
 2. router: 토큰 검증 (질문 검색은 한도 없음)
 3. interpret ∥ embed_query (동시 실행. 임베딩은 원문 질문만 쓰므로 해석을 기다리지 않음)
-   3-a. interpret (작은 LLM, Structured Output, 타임아웃 3초)
+   3-a. interpret (작은 LLM, Structured Output, 타임아웃 5초)
      → { query_type: "sentence", keywords: ["농업","농식품","스마트팜","귀농","축산"],
          filters: { region: null, category_std: null, open_only: true } }
      - 사용자가 화면에서 고른 필터가 LLM이 뽑은 필터보다 우선
      - query_type(keyword / sentence / question)은 MVP에서 기록만. 검색 방식은 같음.
        MVP 이후 HyDE를 붙이면 question일 때만 코드가 경로를 나눔 (WORKFLOW 3장: 라우터는 코드)
+     - 캐시: 기본 꺼짐. SEARCH_INTERPRET_CACHE=true면
+       같은 질문 + 같은 모델 + 같은 프롬프트 버전일 때 저장한 해석을 씀 (search_interpretations, 7일).
+       성공한 해석만 저장. 캐시 읽기·쓰기가 실패해도 검색은 계속
      - 실패·타임아웃 → keywords = 질문 원문을 띄어쓰기로 나눈 단어 (1글자·흔한 말·끝 조사 제외, 최대 8개,
        남는 단어가 없으면 원문 하나), 필터는 사용자 값만 (검색은 계속)
    3-b. embed_query: 질문 원문을 EMBEDDING_MODEL로 임베딩
@@ -382,6 +385,8 @@ Browser
 4. 두 결과가 모두 오면 (해석의 필터가 두 검색에 다 필요) 다음 단계로
 5. retrieve (병렬, 같은 필터, 각 상위 50건)
      5-1. search_keyword(keywords, filters)
+          keywords = 질문 원문을 나눈 단어 + 3-a의 해석 키워드 중 겹치지 않는 것 (이 순서로 최대 8개, 30자)
+          (해석 키워드는 부를 때마다 달라서, 늘 같은 원문 단어를 기본으로 함. 해석이 실패해도 원문 단어는 그대로)
           점수 = 키워드마다 (제목 포함 2점 + 요약 포함 1점)의 합 → 점수순, 같으면 마감 임박순
      5-2. search_vector(query_embedding, model, filters)
           코사인 거리(<=>) 가까운 순
@@ -412,7 +417,7 @@ Browser
 
 | 단계 | 읽기 | 쓰기 |
 |---|---|---|
-| 3-a | — | `llm_calls` (purpose = `search_interpret`) |
+| 3-a | `search_interpretations` | `search_interpretations`, `llm_calls` (purpose = `search_interpret`) |
 | 3-b | — | `llm_calls` (purpose = `search_embed`) |
 | 5-1 | `announcements` | — |
 | 5-2 | `announcement_embeddings`, `announcements` | — |
@@ -743,6 +748,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
+| `SEARCH_INTERPRET_CACHE` | `false` | 질문 해석 캐시를 다시 비교할 때. `true`면 같은 질문의 해석을 7일 저장해 다시 씀 |
 | `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.
@@ -769,10 +775,10 @@ finalize    status = done, needs_info 모음 저장
 | 첫 방문 익명 로그인 | 화면 표시 전 대기 1초 이내 | 브라우저 성능 측정 |
 | API 서버 토큰 검증 | 요청당 10ms 이내 (JWKS 캐시, 외부 호출 없음) | API 서버 로그 |
 | 한도 확인 | 요청당 쿼리 1회 (`usage_events` 인덱스 사용) | 쿼리 계획 확인 |
-| 검색 전체 (질문 있음) | p95 3초 이내 (질문 해석 LLM 포함. 해석 타임아웃 3초와 맞춤, 해석과 질문 임베딩은 동시 실행) | API 서버 로그 단계별 소요 시간 |
+| 검색 전체 (질문 있음) | p95 3초 이내 (목표. 질문 해석 LLM 포함, 해석과 질문 임베딩은 동시 실행). 해석 타임아웃이 5초라 가장 느린 질문은 5초를 조금 넘을 수 있음 | API 서버 로그 단계별 소요 시간 |
 | 검색 DB 구간 | 두 RPC 합쳐 200ms 이내 (약 1,200건) | API 서버 로그 |
 | 질문 없는 목록 | p95 300ms 이내 | API 서버 로그 |
-| 질문 해석 | 타임아웃 3초, 넘으면 원문을 단어로 나눠 진행 | API 서버 로그 |
+| 질문 해석 | 타임아웃 5초, 넘으면 원문을 단어로 나눠 진행 | API 서버 로그 |
 | LLM 호출 (그 밖) | 호출당 타임아웃 90초, 재시도 1회 (`LLM_TIMEOUT_SECONDS`·`LLM_MAX_RETRIES`). 최악 약 3분으로 멈춤 기준(heartbeat 10분)보다 짧게 | `llm_calls` |
 | 공고 분석 1건 | p95 3분 이내 (요청부터 done까지, 대기 시간 제외) | `analysis_jobs.finished_at - started_at` |
 | 동시 분석 | 최대 2건, 초과분은 queued 대기 | `analysis_jobs` 상태별 건수 |
@@ -904,5 +910,5 @@ finalize    status = done, needs_info 모음 저장
 - [ ] KSIC 대분류 매핑: 공고 업종 문구 → 대분류 변환을 추출 LLM에 맡길지, 키워드 사전을 둘지
 - [ ] 의미 검색 거리 기준선 (예: 0.5 넘으면 제외) — 검색 Eval 20문항으로 결정
 - [ ] Supabase에서 `pg_trgm`이 한글을 글자로 인식하는지 확인 (`select show_trgm('스마트팜')`). 안 되면 인덱스 없이 `ILIKE`만 사용 (약 1,200건이라 속도 문제 없음)
-- [ ] 같은 질문 결과 캐시 여부 (질문 해석·임베딩 비용 절감)
+- [x] 같은 질문 캐시: 쓰지 않음 (12/24). 틀린 해석도 7일 굳고, 측정에서 Hit@3이 0.800 → 0.650으로 낮았음 (`eval/search-baseline.md`). 코드는 `SEARCH_INTERPRET_CACHE`(기본 꺼짐)로 남김
 - [ ] K-Startup 분야 전체 값 확인 후 매핑표 확정 (샘플 응답에는 3종만 있음)

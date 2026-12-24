@@ -1,8 +1,9 @@
 """질문 해석 (FR-SRC-03·08, TRD 4-2 3-a, API_SPEC 10-4, TC-SRC-01·07·08).
 
 작은 LLM(LLM_SMALL) + Structured Output → query_type, keywords(1~8개), filters.
-- 응답 형식이 깨지면 1번 다시 시도한다. 전체 3초 안에 끝나지 않거나 두 번 다 실패하면
+- 응답 형식이 깨지면 1번 다시 시도한다. 전체 5초 안에 끝나지 않거나 두 번 다 실패하면
   keywords = 질문 원문을 띄어쓰기로 나눈 단어(흔한 말·조사 제외), fallback = true (검색은 계속).
+- 캐시(search/cache.py)는 기본 꺼짐. SEARCH_INTERPRET_CACHE=true면 성공한 해석만 7일 저장한다.
 - 질문은 데이터로만 다룬다 (구분 표시 안에 넣고, 출력은 스키마로 제한).
 """
 
@@ -15,14 +16,15 @@ from typing import Any
 
 from llm.client import CallContext
 from schemas.search import InterpretOutput, QueryType
+from search.cache import LLMCache
 
 log = logging.getLogger(__name__)
 
-TIMEOUT_SECONDS = 3.0
+TIMEOUT_SECONDS = 5.0  # 12/21 팀 회의에서 3초 → 5초
 ATTEMPTS = 2
 PROMPT_VERSION = "search_interpret_v1"
 
-# 해석 실패 때만 쓴다. 거의 모든 공고에 있거나 뜻이 없는 말 (조사를 뗀 모양으로 비교)
+# 원문을 단어로 나눌 때 뺀다. 거의 모든 공고에 있거나 뜻이 없는 말 (조사를 뗀 모양으로 비교)
 STOPWORDS = frozenset(
     """
     지원 지원사업 사업 공고 모집 관련 대한 위한 위해
@@ -63,12 +65,12 @@ class InterpretResult:
 
 
 def _clean_keywords(words: list[str]) -> list[str]:
-    out: list[str] = []
+    out: dict[str, str] = {}  # 대소문자만 다른 말은 먼저 나온 것 하나로
     for w in words:
         w = w.strip()[:30]
-        if w and w not in out:
-            out.append(w)
-    return out[:8]
+        if w:
+            out.setdefault(w.lower(), w)
+    return list(out.values())[:8]
 
 
 def _strip_particles(word: str) -> str:
@@ -87,11 +89,25 @@ def split_query(query: str) -> list[str]:
     return _clean_keywords(words or [query])
 
 
+def search_keywords(query: str, interpreted: list[str]) -> list[str]:
+    """실제 검색 키워드 = 원문 단어 + 해석 키워드 중 겹치지 않는 것 (합쳐서 최대 8개).
+
+    해석 키워드는 부를 때마다 조금씩 달라서, 늘 같은 원문 단어를 먼저 둔다.
+    """
+    return _clean_keywords(split_query(query) + interpreted)
+
+
 def fallback(query: str) -> InterpretResult:
     return InterpretResult(None, split_query(query), None, None, None, True)
 
 
-async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
+async def interpret(
+    llm: Any, model: str, query: str, cache: LLMCache | None = None
+) -> InterpretResult:
+    if cache:
+        saved = await cache.get(query, model, PROMPT_VERSION, InterpretOutput)
+        if saved:
+            return _to_result(saved, query)
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"<질문>\n{query}\n</질문>"},
@@ -120,6 +136,12 @@ async def interpret(llm: Any, model: str, query: str) -> InterpretResult:
     except Exception as e:
         log.warning("질문 해석 대체 (원문을 단어로 나눔): %s", type(e).__name__)
         return fallback(query)
+    if cache:
+        await cache.put(query, model, PROMPT_VERSION, out)
+    return _to_result(out, query)
+
+
+def _to_result(out: InterpretOutput, query: str) -> InterpretResult:
     keywords = _clean_keywords(out.keywords) or [query.strip()]
     return InterpretResult(
         query_type=out.query_type,

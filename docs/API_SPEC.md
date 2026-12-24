@@ -302,6 +302,7 @@ MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때
 |---|---|
 | `mode` | `search`(질문 있음) / `browse`(목록) |
 | `interpreted` | 질문 해석 결과. 화면에 "이렇게 찾았어요" 칩으로 표시. 목록 모드에서는 `null` |
+| `interpreted.keywords` | 질문 해석이 뽑은 키워드 (화면 칩용). 실제 키워드 검색에는 **질문 원문을 나눈 단어를 먼저**, 그다음 이 값 중 겹치지 않는 것을 최대 8개까지 씀 |
 | `interpreted.fallback` | 질문 해석 실패로 원문을 단어로 나눠 키워드로 쓴 경우 `true` (흔한 말·조사는 빼고, 남는 단어가 없으면 원문 하나) |
 | `interpreted.query_type` | 질문 유형 `keyword`(단어 나열) / `sentence`(문장) / `question`(물음). MVP는 검색 방식에 쓰지 않고 Eval 유형별 분석용으로만 돌려줌. 해석 실패 시 `null` |
 | `items[].d_day` | 오늘(KST) 기준 남은 일수. 날짜 없는 공고는 `null` (`apply_period_text` 표시) |
@@ -848,7 +849,8 @@ supabase.from('business_plans')
 |---|---|
 | 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
 | 모델 | `LLM_SMALL` (`gpt-6-luna`) |
-| 타임아웃 | 3초 |
+| 타임아웃 | 5초 (12/21 팀 회의에서 3초 → 5초) |
+| 캐시 | 기본 꺼짐. `SEARCH_INTERPRET_CACHE=true`면 성공한 해석을 7일 저장해 같은 질문(공백·대소문자 차이는 같은 질문)이면 다시 부르지 않음 (DATA_MODEL 3-8-1) |
 | 출력 스키마 | `{ query_type: "keyword" \| "sentence" \| "question", keywords: string[] (1~8개), filters: { region: string[] \| null, category_std: string[] \| null, open_only: boolean } }` — `region`·`category_std`는 허용 목록 enum |
 
 ### 10-5. OpenAI 공고 분석

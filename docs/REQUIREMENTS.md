@@ -38,11 +38,12 @@
 | FR-SRC-02 | 질문이 없으면 필터만 적용해 마감 임박순으로 보여 준다. 날짜 없는 공고는 원문 기간을 표시하고 뒤로 보낸다 | P1 | F-SRC-02 |
 | FR-SRC-03 | 자연어 질문을 LLM으로 키워드 목록과 필터로 해석하고, 해석 결과를 화면에 보여 준다. 사용자가 고른 필터가 우선한다 | P0 | F-SRC-05 |
 | FR-SRC-04 | 두 출처의 분야를 공통 분야 `category_std`(9종)로 매핑해 저장하고 필터에 쓴다 | P1 | F-SRC-04 |
-| FR-SRC-05 | 키워드 검색: `pg_trgm` 기반 부분 일치로 제목·요약을 찾는다 (제목 2점, 요약 1점) | P0 | F-SRC-05 |
+| FR-SRC-05 | 키워드 검색: `pg_trgm` 기반 부분 일치로 제목·요약을 찾는다 (제목 2점, 요약 1점). 질문 원문의 단어를 먼저 쓰고 해석 키워드를 보탠다 (합쳐서 최대 8개) | P0 | F-SRC-05 |
 | FR-SRC-06 | 의미 검색: 질문 임베딩과 `announcement_embeddings`의 코사인 거리로 가까운 공고를 찾는다 | P0 | F-SRC-05 |
 | FR-SRC-07 | 키워드·의미 검색 결과를 RRF(k=60)로 합치고, `duplicate_of`로 같은 공고를 한 건으로 묶는다 | P0 | F-SRC-05 |
 | FR-SRC-08 | 질문 해석이나 질문 임베딩이 실패해도 남은 방법으로 검색 결과를 돌려준다 | P0 | — |
 | FR-SRC-09 | 선택한 기업으로 검색 결과마다 사전 확인(참고)을 표시한다 (맞음 / 확인 필요 / 맞지 않음). MVP는 **지역만** 비교한다 (업력·대상은 분석 전 비교 근거가 없어 자격 판정에서 확인). 비교 함수는 P3, API·화면은 P1 | P1 | F-SRC-03 |
+| FR-SRC-10 | (기본 꺼짐) 설정을 켜면 성공한 질문 해석을 7일 저장해, 같은 질문이면 같은 해석을 쓴다 | P1 | — |
 
 ### 1-3. 사용자 구분·기업 정보
 
@@ -291,6 +292,7 @@
 | US-SRC-05 | FR-SRC-07 | — | TC-SRC-10 | 구현 (API) |
 | — | — | NFR-SRC-04 | TC-SRC-08 | 구현 (API) |
 | — | FR-SRC-09 | — | TC-SRC-11 | 구현 (API, search/service.py) |
+| — | FR-SRC-10 | — | TC-SRC-12 | 구현 (API, search/cache.py, 기본 꺼짐) |
 | US-ANA-01 | FR-ANA-03~07, FR-ANA-13, FR-ANA-14 | NFR-ANA-01 | TC-ANA-02, TC-ANA-03, TC-ANA-04 | 미구현 |
 | US-ANA-02 | FR-ANA-08, FR-ANA-09 | NFR-ANA-02, NFR-ANA-07 | TC-ANA-05 | 미구현 |
 | US-ANA-03 | FR-ANA-02, FR-ANA-11, FR-ANA-16, FR-ANA-17 | — | TC-ANA-06, TC-ANA-07, TC-ANA-11 | 미구현 |
@@ -349,6 +351,7 @@
 | TC-SRC-09 | (삭제) | 검색 한도 없음 (NFR-SRC-05 삭제) | — |
 | TC-SRC-10 | 중복 묶기 | 기업마당 행과 `duplicate_of`로 연결된 K-Startup 행이 둘 다 검색됨 | 기업마당 1건으로 표시, `duplicates`에 K-Startup |
 | TC-SRC-11 | 사전 확인 | A사(경기)로 검색: 서울 공고 / 전국 공고 / 지역 정보 없는 공고 / 남의 기업 `company_id` | `precheck.status` = `no` / `ok` / `check` / 404 `NOT_FOUND` |
+| TC-SRC-12 | 해석 캐시 (켰을 때) | 같은 질문 두 번 / 해석 실패 후 다시 / 7일 지난 뒤 다시 | LLM 1번만 호출 / 실패는 저장 안 함 / 다시 호출 |
 | TC-ANA-01 | 재현성 기록 | 분석 1건 완료 | `models`, `prompt_version`, `schema_version`, `job_id` 저장, `llm_calls`에 `job_id` |
 | TC-ANA-02 | 구간 분류 | 공고문·신청서·양식 2종이 한 파일에 있는 HWPX (강릉 테스트 공고) | `doc_types`에 구간 4개 이상, 양식 `variant` 2종 |
 | TC-ANA-03 | 중복 구간 | 공고문 안 양식과 같은 내용의 별도 서식 파일 | 별도 파일이 대표, 공고문 쪽에 `duplicate_of` |
