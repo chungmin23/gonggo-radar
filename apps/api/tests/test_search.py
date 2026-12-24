@@ -20,11 +20,12 @@ from schemas.search import (
     SearchFilters,
     SearchRequest,
 )
+from search import fuse
 from search.cache import TTL, LLMCache, cache_key, normalize_query
 from search.fuse import Fused, group_duplicates, rrf
 from search.interpret import TIMEOUT_SECONDS, interpret, search_keywords, split_query
 from search.router import get_company_loader, get_search_cache, get_search_llm, get_search_repo
-from search.service import escape_like, precheck, run_search
+from search.service import escape_like, precheck, run_search, soft_category_on
 from shared.errors import not_found
 from shared.settings import Settings
 
@@ -517,3 +518,81 @@ def test_filters_endpoint(api):
 
 def test_search_filters_model_defaults():
     assert SearchFilters().open_only is True
+
+
+# ---------- 분야 가산점 (실험용 SEARCH_SOFT_CATEGORY, 기본 꺼짐) ----------
+
+
+def _soft(on, category=("자금",), user=None, open_only=True):
+    """공고 1은 창업·사업화(두 검색 1등), 공고 2는 자금(두 검색 2등)."""
+    anns = [_ann(1), _ann(2) | {"category_std": "자금"}]
+    repo = FakeRepo(anns, keyword_ids=[1, 2], vector_ids=[1, 2])
+    out = _out(region=["경북"], category=list(category) if category else None, open_only=open_only)
+    res = asyncio.run(
+        run_search(
+            repo,
+            FakeLLM([out]),
+            SearchRequest(query="농업", filters=SearchFilters(**(user or {}))),
+            small_model="small",
+            embedding_model="emb",
+            soft_category=on,
+            now=NOW,
+        )
+    )
+    return repo, res
+
+
+def test_soft_category_is_off_by_default():
+    assert Settings.model_fields["SEARCH_SOFT_CATEGORY"].default is False
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_soft_category_setting_is_read(monkeypatch, on):
+    monkeypatch.setattr(
+        "search.service.get_settings", lambda: SimpleNamespace(SEARCH_SOFT_CATEGORY=on)
+    )
+    assert soft_category_on() is on
+
+
+def test_soft_category_off_filters_as_before():
+    repo, res = _soft(False)
+    assert all(c[2].category_std == ["자금"] for c in repo.calls)
+    assert res.interpreted.filters.category_std == ["자금"]
+    assert [i.id for i in res.items] == [1, 2]  # 가산점 없음
+
+
+def test_soft_category_on_boosts_without_filtering():
+    repo, res = _soft(True, open_only=False)
+    for call in repo.calls:
+        assert call[2].category_std is None
+        assert call[2].region == ["경북"] and call[2].open_only is False  # 다른 필터는 그대로
+    assert res.interpreted.filters.category_std is None
+    assert [i.id for i in res.items] == [2, 1]  # 분야가 다른 1도 빠지지 않는다
+
+
+def test_soft_category_keeps_user_category_as_filter():
+    repo, res = _soft(True, user={"category_std": ["기술개발"]})
+    assert all(c[2].category_std == ["기술개발"] for c in repo.calls)
+    assert [i.id for i in res.items] == [1, 2]
+
+
+def test_soft_category_without_ai_category_changes_nothing():
+    assert _soft(True, category=None)[1] == _soft(False, category=None)[1]
+
+
+def test_category_bonus_does_not_beat_a_much_better_match():
+    """분야만 맞고 한쪽 검색 뒤쪽에 있는 공고가 두 검색 1등을 넘지 못한다."""
+    fused = rrf([1, *range(10, 40), 2], [1])
+    out = fuse.boost_category(fused, {1: "인력", 2: "자금"}, {"자금"}, fuse.CATEGORY_BONUS)
+    ids = [f.id for f in out]
+    assert ids[0] == 1 and ids.index(2) < [f.id for f in fused].index(2)
+    assert len(out) == len(fused)
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_router_passes_soft_category(api, on):
+    repo = FakeRepo([_ann(1)], keyword_ids=[1])
+    c = api(repo, llm=FakeLLM([_out(category=["자금"])]))
+    c.app.dependency_overrides[soft_category_on] = lambda: on
+    assert c.post("/v1/search", json={"query": "농업"}).status_code == 200
+    assert repo.calls[0][2].category_std == (None if on else ["자금"])

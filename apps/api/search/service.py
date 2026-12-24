@@ -22,10 +22,12 @@ from schemas.search import (
     SearchRequest,
     SearchResponse,
 )
+from search import fuse
 from search.cache import LLMCache
 from search.fuse import group_duplicates, rrf
 from search.interpret import InterpretResult, interpret, search_keywords
 from shared.ksic import NATIONWIDE, split_area
+from shared.settings import get_settings
 
 log = logging.getLogger(__name__)
 
@@ -64,6 +66,11 @@ def merge_filters(user: SearchFilters, it: InterpretResult) -> SearchFilters:
         category_std=user.category_std if user.category_std is not None else it.category_std,  # type: ignore[arg-type]
         source=user.source,
     )
+
+
+def soft_category_on() -> bool:
+    """실험용 설정 (기본 꺼짐). 라우터가 의존성으로 받는다."""
+    return get_settings().SEARCH_SOFT_CATEGORY
 
 
 SIGUNGU_NOTE = "시군구·다른 자격은 자격 판정에서 확인"
@@ -144,6 +151,7 @@ async def run_search(
     *,
     small_model: str,
     embedding_model: str,
+    soft_category: bool = False,
     company_region: str | None = None,
     with_precheck: bool = False,
     now: datetime | None = None,
@@ -177,6 +185,11 @@ async def run_search(
     keywords = [escape_like(k) for k in search_keywords(query, it.keywords)]
 
     warnings: list[str] = []
+    # 실험용: AI가 고른 분야로는 거르지 않고 가산점만 준다. 사용자가 고른 분야는 그대로 거른다
+    liked: set[str] = set()
+    if soft_category and req.filters.category_std is None and filters.category_std:
+        liked = set(filters.category_std)
+        filters = filters.model_copy(update={"category_std": None})
     kw_task = asyncio.to_thread(repo.keyword, keywords, filters, CANDIDATES)
     if vec is None:
         warnings.append("vector_skipped")
@@ -190,6 +203,9 @@ async def run_search(
     if fused:
         heads = await asyncio.to_thread(repo.rows, [f.id for f in fused])
         dup_of = {r["id"]: r.get("duplicate_of") for r in heads}
+        if liked:
+            category_of = {r["id"]: r["category_std"] for r in heads}
+            fused = fuse.boost_category(fused, category_of, liked, fuse.CATEGORY_BONUS)
     groups = group_duplicates(fused, dup_of)[: req.limit]
     matches = {
         g.id: Match(keyword_rank=g.keyword_rank, vector_rank=g.vector_rank, score=round(g.score, 4))

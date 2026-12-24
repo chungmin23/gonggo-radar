@@ -761,6 +761,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `SEARCH_ANSWER_TIMEOUT_SECONDS` | `20` | 근거 답변의 답 쓰기 시간 한도(초)를 바꿀 때 |
+| `SEARCH_SOFT_CATEGORY` | `false` | 실험용. `true`면 질문 해석이 고른 분야로 거르지 않고, 분야가 맞는 공고의 점수에 가산점(`0.25 / 61`)만 더함. 사용자가 고른 분야는 그대로 거름. 이때 응답의 `interpreted.filters.category_std`는 `null` (`eval/experiments-1225/08_분야필터_가산점.md`) |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_INTERPRET_CACHE` | `false` | 질문 해석 캐시를 다시 비교할 때. `true`면 같은 질문의 해석을 7일 저장해 다시 씀 |
 | `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |

@@ -24,7 +24,7 @@ from schemas.search import (
 )
 from search.answer import AnswerRepo, SupabaseAnswerRepo, run_answer
 from search.cache import LLMCache, SupabaseCacheStore
-from search.service import SearchRepo, SupabaseSearchRepo, run_search
+from search.service import SearchRepo, SupabaseSearchRepo, run_search, soft_category_on
 from shared.db import get_db
 from shared.settings import get_settings
 
@@ -67,6 +67,7 @@ async def search(
     llm: Annotated[Any, Depends(get_search_llm)],
     cache: Annotated[Any, Depends(get_search_cache)],
     load_company: Annotated[Any, Depends(get_company_loader)],
+    soft_category: Annotated[bool, Depends(soft_category_on)],
 ) -> SearchResponse:
     s = get_settings()
     company_region = None
@@ -78,6 +79,7 @@ async def search(
         req,
         small_model=s.LLM_SMALL,
         embedding_model=s.EMBEDDING_MODEL,
+        soft_category=soft_category,
         company_region=company_region,
         with_precheck=req.company_id is not None,
         cache=cache,
@@ -93,6 +95,7 @@ async def answer(
     llm: Annotated[Any, Depends(get_search_llm)],
     cache: Annotated[Any, Depends(get_search_cache)],
     load_company: Annotated[Any, Depends(get_company_loader)],
+    soft_category: Annotated[bool, Depends(soft_category_on)],
 ) -> AnswerResponse:
     s = get_settings()
     company_region = None
@@ -106,6 +109,7 @@ async def answer(
         small_model=s.LLM_SMALL,
         main_model=s.LLM_MAIN,
         embedding_model=s.EMBEDDING_MODEL,
+        soft_category=soft_category,
         timeout_seconds=s.SEARCH_ANSWER_TIMEOUT_SECONDS,
         company_region=company_region,
         cache=cache,
