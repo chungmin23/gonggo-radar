@@ -1,0 +1,227 @@
+{
+ "query": "경북 경주 청년 창업",
+ "response": {
+  "answer": "경북 경주에서 청년 창업을 준비하신다면 「경주시 2026년 2차 청년 新골든 창업특구 조성사업」을 추천드립니다. 공고상 대상은 주민등록상 주소지가 경주시인 예비 창업 청년 개인 또는 팀이며, 원도심 청년창업에 팀당 최대 3,000만 원 이내를 지원합니다. 자세한 지원내용은 공고문을 확인해 주세요.",
+  "recommendations": [
+   {
+    "announcement_id": 1,
+    "rank": 1,
+    "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-12-11 ~ 2026-12-31",
+    "d_day": 7,
+    "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437",
+    "reason": "경주시 청년 창업자를 대상으로 하는 사업으로, 원도심 창업 지원과 창업에 필요한 비용 지원이 명시되어 있어 질문에 가장 잘 맞습니다.",
+    "citations": [
+     {
+      "ref": "1:7",
+      "quote": "☞ 주민등록상 주소지가 경주시인 (예비)창업 청년 참여자 개인 및 팀(단체)"
+     },
+     {
+      "ref": "1:10",
+      "quote": "☞ 원도심 내 청년창업 지원(팀당 최대 3,000만원 이내)"
+     },
+     {
+      "ref": "1:11",
+      "quote": "- 홍보비 및 원재료 구매, 창업공간 시설 인테리어, 창업에 직접 필요한 기계ㆍ장비 구입 등 지원"
+     }
+    ],
+    "grounded": true
+   }
+  ],
+  "not_found": {
+   "value": false,
+   "reason": null
+  },
+  "warnings": [],
+  "interpreted": {
+   "query_type": "keyword",
+   "keywords": [
+    "청년 창업",
+    "경주",
+    "창업",
+    "사업화",
+    "청년창업"
+   ],
+   "filters": {
+    "open_only": true,
+    "region": [
+     "경북"
+    ],
+    "category_std": [
+     "창업·사업화"
+    ],
+    "source": null
+   },
+   "fallback": false
+  },
+  "items": [
+   {
+    "id": 1,
+    "source": "bizinfo",
+    "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+    "organization": "기초자치단체",
+    "category_std": "창업·사업화",
+    "region": [
+     "경북"
+    ],
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-12-11 ~ 2026-12-31",
+    "d_day": 7,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 1,
+     "vector_rank": 1,
+     "score": 0.0328
+    },
+    "precheck": null
+   },
+   {
+    "id": 162,
+    "source": "bizinfo",
+    "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
+    "organization": "기초자치단체",
+    "category_std": "창업·사업화",
+    "region": [
+     "전국"
+    ],
+    "apply_end": "2026-12-24",
+    "apply_period_text": "2026-12-01 ~ 2026-12-24",
+    "d_day": 0,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 2,
+     "vector_rank": 2,
+     "score": 0.0323
+    },
+    "precheck": null
+   },
+   {
+    "id": 235,
+    "source": "bizinfo",
+    "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+    "organization": "직접수행",
+    "category_std": "창업·사업화",
+    "region": [
+     "전국"
+    ],
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-11-09 ~ 2026-12-31",
+    "d_day": 7,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 3,
+     "vector_rank": 3,
+     "score": 0.0317
+    },
+    "precheck": null
+   },
+   {
+    "id": 1155,
+    "source": "kstartup",
+    "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
+    "organization": "중소벤처기업부장관",
+    "category_std": "창업·사업화",
+    "region": [
+     "전국"
+    ],
+    "apply_end": "2026-12-31",
+    "apply_period_text": "20251219 ~ 20261231",
+    "d_day": 7,
+    "analysis_supported": false,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 7,
+     "vector_rank": 6,
+     "score": 0.0301
+    },
+    "precheck": null
+   },
+   {
+    "id": 1038,
+    "source": "bizinfo",
+    "title": "2026년 중앙부처 및 지자체 창업지원사업 통합 공고",
+    "organization": "직접수행",
+    "category_std": "창업·사업화",
+    "region": [
+     "전국"
+    ],
+    "apply_end": null,
+    "apply_period_text": "추후 공지",
+    "d_day": null,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 4,
+     "vector_rank": 10,
+     "score": 0.0299
+    },
+    "precheck": null
+   }
+  ],
+  "elapsed_ms": {
+   "search": 3396,
+   "answer": 4314,
+   "total": 7711
+  }
+ },
+ "llm_output": {
+  "answer": "경북 경주에서 청년 창업을 준비하신다면 「경주시 2026년 2차 청년 新골든 창업특구 조성사업」을 추천드립니다. 공고상 대상은 주민등록상 주소지가 경주시인 예비 창업 청년 개인 또는 팀이며, 원도심 청년창업에 팀당 최대 3,000만 원 이내를 지원합니다. 자세한 지원내용은 공고문을 확인해 주세요.",
+  "recommendations": [
+   {
+    "announcement_id": 1,
+    "rank": 1,
+    "reason": "경주시 청년 창업자를 대상으로 하는 사업으로, 원도심 창업 지원과 창업에 필요한 비용 지원이 명시되어 있어 질문에 가장 잘 맞습니다.",
+    "citations": [
+     {
+      "ref": "1:7",
+      "quote": "☞ 주민등록상 주소지가 경주시인 (예비)창업 청년 참여자 개인 및 팀(단체)"
+     },
+     {
+      "ref": "1:10",
+      "quote": "☞ 원도심 내 청년창업 지원(팀당 최대 3,000만원 이내)"
+     },
+     {
+      "ref": "1:11",
+      "quote": "- 홍보비 및 원재료 구매, 창업공간 시설 인테리어, 창업에 직접 필요한 기계ㆍ장비 구입 등 지원"
+     }
+    ]
+   }
+  ],
+  "not_found": false,
+  "not_found_reason": null
+ },
+ "calls": [
+  {
+   "purpose": "search_embed",
+   "model": "text-embedding-3-small",
+   "prompt_version": "rag1225|embed",
+   "input_tokens": 13,
+   "output_tokens": 0,
+   "latency_ms": 1892,
+   "status": "ok"
+  },
+  {
+   "purpose": "search_interpret",
+   "model": "gpt-6-luna",
+   "prompt_version": "rag1225|search_interpret_v1",
+   "input_tokens": 894,
+   "output_tokens": 131,
+   "latency_ms": 3219,
+   "status": "ok"
+  },
+  {
+   "purpose": "search_interpret",
+   "model": "gpt-6-luna",
+   "prompt_version": "rag1225|search_answer_v1",
+   "input_tokens": 2312,
+   "output_tokens": 446,
+   "latency_ms": 4243,
+   "status": "ok"
+  }
+ ],
+ "cost_usd": 0.00060936
+}

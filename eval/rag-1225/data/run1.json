@@ -1,0 +1,4724 @@
+[
+ {
+  "id": "K1",
+  "search_star_rank": 3,
+  "rag_star_rank": 2,
+  "query": "서울 예비창업 입주",
+  "response": {
+   "answer": "서울에서 예비창업자 입주공간을 찾으신다면 청석창업지원센터 공유오피스 모집을 우선 살펴보세요. 플랫폼·AI 분야라면 동국대학교 창업보육센터도 해당하며, 한전KDN 서울본부 KDN 이음밸리는 공고에 제시된 업종·자격 요건을 확인해 보실 수 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1057,
+     "rank": 1,
+     "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+     "apply_end": "2026-12-30",
+     "apply_period_text": "20261214 ~ 20261230",
+     "d_day": 6,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
+     "reason": "동작구에서 운영하는 공유오피스 입주 모집으로, 예비창업자를 신청 대상으로 명시하고 공간과 창업보육 프로그램을 지원합니다.",
+     "citations": [
+      {
+       "ref": "1057:7",
+       "quote": "신청대상: 우수한 사업 아이템을 보유한 예비창업자 또는 창업 7년 이내 기업"
+      },
+      {
+       "ref": "1057:13",
+       "quote": "지원내용: 공유오피스 지정좌석 및 회의실 제공, 컨설팅 등 창업보육 프로그램 지원"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 1090,
+     "rank": 2,
+     "title": "동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고",
+     "apply_end": "2026-12-29",
+     "apply_period_text": "20261127 ~ 20261229",
+     "d_day": 5,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179910",
+     "reason": "서울 소재 창업보육센터의 입주 모집이며, 플랫폼·AI 분야 예비창업자를 대상으로 합니다. 본점 소재지를 센터로 이전할 수 있어야 한다고 안내합니다.",
+     "citations": [
+      {
+       "ref": "1090:7",
+       "quote": "신청대상: - 우수한 기술 또는 아이템을 보유한 플랫폼·AI 분야 예비창업자 또는 창업 7년 이내 초기 창업기업"
+      },
+      {
+       "ref": "1090:9",
+       "quote": "- 입주 확정 시, 본점 소재지를 창업보육센터로 이전 가능한 기업"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 1072,
+     "rank": 3,
+     "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261209 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
+     "reason": "서울본부의 창업지원공간 입주 모집으로, (예비)창업기업은 전국 소재를 대상으로 안내합니다. 다만 공고에 제시된 업종·자격 요건을 확인해야 합니다.",
+     "citations": [
+      {
+       "ref": "1072:19",
+       "quote": "- (예비)창업기업 및 벤처기업: 전국 소재"
+      },
+      {
+       "ref": "1072:23",
+       "quote": "○ 입주공간 및 시설 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "예비창업",
+     "입주",
+     "창업보육",
+     "창업공간",
+     "창업지원"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": [
+      "서울"
+     ],
+     "category_std": [
+      "시설·공간"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1057,
+     "source": "kstartup",
+     "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+     "organization": "동작구청",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-30",
+     "apply_period_text": "20261214 ~ 20261230",
+     "d_day": 6,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 1,
+      "score": 0.0323
+     },
+     "precheck": null
+    },
+    {
+     "id": 1072,
+     "source": "kstartup",
+     "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+     "organization": "한전KDN",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261209 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 4,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 1090,
+     "source": "kstartup",
+     "title": "동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고",
+     "organization": "동국대학교 창업보육센터",
+     "category_std": "시설·공간",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-29",
+     "apply_period_text": "20261127 ~ 20261229",
+     "d_day": 5,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 3,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 1074,
+     "source": "kstartup",
+     "title": "2027년 서울창업성장센터 운영사업 입주기업 모집 공고",
+     "organization": "키스트이노베이션",
+     "category_std": "시설·공간",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261207 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 2,
+      "score": 0.0311
+     },
+     "precheck": null
+    },
+    {
+     "id": 1075,
+     "source": "kstartup",
+     "title": "2026 서울그린바이오허브(구.서울먹거리창업센터) 19차 입주기업 신규 모집",
+     "organization": "서울그린바이오허브 센터장",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-21",
+     "apply_period_text": "20261207 ~ 20261221",
+     "d_day": -3,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 5,
+      "score": 0.031
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2588,
+    "answer": 8219,
+    "total": 10807
+   }
+  },
+  "llm_output": {
+   "answer": "서울에서 예비창업자 입주공간을 찾으신다면 청석창업지원센터 공유오피스 모집을 우선 살펴보세요. 플랫폼·AI 분야라면 동국대학교 창업보육센터도 해당하며, 한전KDN 서울본부 KDN 이음밸리는 공고에 제시된 업종·자격 요건을 확인해 보실 수 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1057,
+     "rank": 1,
+     "reason": "동작구에서 운영하는 공유오피스 입주 모집으로, 예비창업자를 신청 대상으로 명시하고 공간과 창업보육 프로그램을 지원합니다.",
+     "citations": [
+      {
+       "ref": "1057:7",
+       "quote": "신청대상: 우수한 사업 아이템을 보유한 예비창업자 또는 창업 7년 이내 기업"
+      },
+      {
+       "ref": "1057:13",
+       "quote": "지원내용: 공유오피스 지정좌석 및 회의실 제공, 컨설팅 등 창업보육 프로그램 지원"
+      }
+     ]
+    },
+    {
+     "announcement_id": 1090,
+     "rank": 2,
+     "reason": "서울 소재 창업보육센터의 입주 모집이며, 플랫폼·AI 분야 예비창업자를 대상으로 합니다. 본점 소재지를 센터로 이전할 수 있어야 한다고 안내합니다.",
+     "citations": [
+      {
+       "ref": "1090:7",
+       "quote": "신청대상: - 우수한 기술 또는 아이템을 보유한 플랫폼·AI 분야 예비창업자 또는 창업 7년 이내 초기 창업기업"
+      },
+      {
+       "ref": "1090:9",
+       "quote": "- 입주 확정 시, 본점 소재지를 창업보육센터로 이전 가능한 기업"
+      }
+     ]
+    },
+    {
+     "announcement_id": 1072,
+     "rank": 3,
+     "reason": "서울본부의 창업지원공간 입주 모집으로, (예비)창업기업은 전국 소재를 대상으로 안내합니다. 다만 공고에 제시된 업종·자격 요건을 확인해야 합니다.",
+     "citations": [
+      {
+       "ref": "1072:19",
+       "quote": "- (예비)창업기업 및 벤처기업: 전국 소재"
+      },
+      {
+       "ref": "1072:23",
+       "quote": "○ 입주공간 및 시설 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 11,
+    "output_tokens": 0,
+    "latency_ms": 1022,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 893,
+    "output_tokens": 190,
+    "latency_ms": 2538,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 3465,
+    "output_tokens": 1076,
+    "latency_ms": 8209,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00106902
+ },
+ {
+  "id": "K2",
+  "search_star_rank": null,
+  "rag_star_rank": null,
+  "query": "AI 창업 교육",
+  "response": {
+   "answer": "AI 창업 교육을 직접 명시한 공고는 없습니다. 창업교육을 찾으신다면 창업준비 아카데미가 가장 가깝지만, AI 분야 교육인지는 공고에 적혀 있지 않습니다. AI 분야 지원으로는 Startup:D 창업 BuS가 있으나, 교육보다는 액셀러레이팅과 멘토링 등을 지원합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1083,
+     "rank": 1,
+     "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
+     "apply_end": "2026-12-27",
+     "apply_period_text": "20261208 ~ 20261227",
+     "d_day": 3,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
+     "reason": "창업교육과 아이템 개발·비즈니스모델 전략 수립을 안내하는 공고입니다. 다만 AI 창업에 특화된 교육인지는 공고에서 확인되지 않습니다.",
+     "citations": [
+      {
+       "ref": "1083:6",
+       "quote": "창업역량을 강화하고 고도화된 아이템 개발 및 비즈니스모델 전략 수립을 위하여 『INU 창업준비 아카데미(2기)』 창업교육을 실시하오니"
+      },
+      {
+       "ref": "1083:7",
+       "quote": "신청대상: 창업을 준비하는 경인권(경기도, 인천) 예비창업자"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 802,
+     "rank": 2,
+     "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119051",
+     "reason": "AI를 유망 스타트업 발굴 분야로 명시하고 멘토링 등을 지원하지만, 창업교육 공고라고 명시되어 있지는 않습니다.",
+     "citations": [
+      {
+       "ref": "802:6",
+       "quote": "연중 상시 공공기술ㆍ우주항공ㆍ로봇ㆍAI 등 유망 스타트업을 상시 발굴하여"
+      },
+      {
+       "ref": "802:8",
+       "quote": "액셀러레이팅 (Build-UP, SET-UP), 멘토링"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "AI",
+     "인공지능",
+     "창업",
+     "창업교육",
+     "사업화",
+     "교육"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "창업·사업화"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 5,
+     "source": "kstartup",
+     "title": "2027년 서울 AI 초기창업 사업화 지원 참여기업 모집",
+     "organization": "○○창업진흥원",
+     "category_std": "창업·사업화",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2027-01-15",
+     "apply_period_text": "20261220 ~ 20270115",
+     "d_day": 22,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 5,
+      "score": 0.0318
+     },
+     "precheck": null
+    },
+    {
+     "id": 1083,
+     "source": "kstartup",
+     "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
+     "organization": "국립대학법인 인천대학교",
+     "category_std": "창업·사업화",
+     "region": [
+      "인천"
+     ],
+     "apply_end": "2026-12-27",
+     "apply_period_text": "20261208 ~ 20261227",
+     "d_day": 3,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 8,
+      "score": 0.0306
+     },
+     "precheck": null
+    },
+    {
+     "id": 1154,
+     "source": "kstartup",
+     "title": "[2026 창업지원사업 통합공고 요약본, 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법",
+     "organization": "(주)위커밋",
+     "category_std": "창업·사업화",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-02-07",
+     "apply_period_text": "20260208 ~ 20270207",
+     "d_day": 45,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 6,
+      "vector_rank": 7,
+      "score": 0.0301
+     },
+     "precheck": null
+    },
+    {
+     "id": 462,
+     "source": "bizinfo",
+     "title": "[경기] 2026년 생애 최초 경영안정화 교육지원 모집 공고(경기도 중장년 최초 창업 지원)",
+     "organization": "경기도시장상권진흥원",
+     "category_std": "창업·사업화",
+     "region": [
+      "경기"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집 완료시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 14,
+      "score": 0.0291
+     },
+     "precheck": null
+    },
+    {
+     "id": 802,
+     "source": "bizinfo",
+     "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+     "organization": "대전창조경제혁신센터",
+     "category_std": "창업·사업화",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 19,
+      "vector_rank": 1,
+      "score": 0.0291
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2315,
+    "answer": 7437,
+    "total": 9752
+   }
+  },
+  "llm_output": {
+   "answer": "AI 창업 교육을 직접 명시한 공고는 없습니다. 창업교육을 찾으신다면 창업준비 아카데미가 가장 가깝지만, AI 분야 교육인지는 공고에 적혀 있지 않습니다. AI 분야 지원으로는 Startup:D 창업 BuS가 있으나, 교육보다는 액셀러레이팅과 멘토링 등을 지원합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1083,
+     "rank": 1,
+     "reason": "창업교육과 아이템 개발·비즈니스모델 전략 수립을 안내하는 공고입니다. 다만 AI 창업에 특화된 교육인지는 공고에서 확인되지 않습니다.",
+     "citations": [
+      {
+       "ref": "1083:6",
+       "quote": "창업역량을 강화하고 고도화된 아이템 개발 및 비즈니스모델 전략 수립을 위하여 『INU 창업준비 아카데미(2기)』 창업교육을 실시하오니"
+      },
+      {
+       "ref": "1083:7",
+       "quote": "신청대상: 창업을 준비하는 경인권(경기도, 인천) 예비창업자"
+      }
+     ]
+    },
+    {
+     "announcement_id": 802,
+     "rank": 2,
+     "reason": "AI를 유망 스타트업 발굴 분야로 명시하고 멘토링 등을 지원하지만, 창업교육 공고라고 명시되어 있지는 않습니다.",
+     "citations": [
+      {
+       "ref": "802:6",
+       "quote": "연중 상시 공공기술ㆍ우주항공ㆍ로봇ㆍAI 등 유망 스타트업을 상시 발굴하여"
+      },
+      {
+       "ref": "802:8",
+       "quote": "액셀러레이팅 (Build-UP, SET-UP), 멘토링"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 10,
+    "output_tokens": 0,
+    "latency_ms": 920,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 890,
+    "output_tokens": 164,
+    "latency_ms": 2153,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2549,
+    "output_tokens": 897,
+    "latency_ms": 7415,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0008746
+ },
+ {
+  "id": "K3",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "특허 출원 바우처",
+  "response": {
+   "answer": "특허 관련 바우처로는 「2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)」가 가장 잘 맞습니다. 다만 공고에 명시된 지원내용은 특허 등록 1건 지원이며, 출원 비용 지원 여부는 제공된 내용만으로 확인하기 어렵습니다. 공고상 신청대상은 스타트업, 중소기업, 1인기업, 예비창업자 등입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1058,
+     "rank": 1,
+     "title": "2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261216 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179996",
+     "reason": "특허 출원·등록 비용 바우처 사업으로, 질문하신 특허 바우처와 가장 밀접합니다. 다만 안내된 지원내용은 특허 등록 1건입니다.",
+     "citations": [
+      {
+       "ref": "1058:7",
+       "quote": "신청대상: 스타트업, 중소기업, 1인기업, 예비창업자 등"
+      },
+      {
+       "ref": "1058:8",
+       "quote": "지원내용: 특허 1건을 등록"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "특허 출원",
+     "특허",
+     "지식재산권",
+     "IP",
+     "바우처"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1058,
+     "source": "kstartup",
+     "title": "2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)",
+     "organization": "(사)한국중소기업발전협회",
+     "category_std": "창업·사업화",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261216 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 826,
+     "source": "bizinfo",
+     "title": "[경남] 진주시 2026년 특허기술 해외 출원ㆍ등록 비용 지원사업 공고",
+     "organization": "기초자치단체",
+     "category_std": "수출·글로벌",
+     "region": [
+      "경남"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 16,
+      "score": 0.0288
+     },
+     "precheck": null
+    },
+    {
+     "id": 66,
+     "source": "bizinfo",
+     "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
+     "organization": "소상공인시장진흥공단",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 26,
+      "vector_rank": 2,
+      "score": 0.0278
+     },
+     "precheck": null
+    },
+    {
+     "id": 647,
+     "source": "bizinfo",
+     "title": "[경북] 영천시 2026년 영천기업 연구시설장비 바우처 지원사업 수혜기업 모집 공고",
+     "organization": "경북테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "경북"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 25,
+      "vector_rank": 3,
+      "score": 0.0276
+     },
+     "precheck": null
+    },
+    {
+     "id": 296,
+     "source": "bizinfo",
+     "title": "[부산] 2026년 수출입 애로 중소기업 바우처 지원사업 신청기업 모집 공고",
+     "organization": "부산경제진흥원",
+     "category_std": "수출·글로벌",
+     "region": [
+      "부산"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 31,
+      "vector_rank": 7,
+      "score": 0.0259
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1999,
+    "answer": 3824,
+    "total": 5824
+   }
+  },
+  "llm_output": {
+   "answer": "특허 관련 바우처로는 「2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)」가 가장 잘 맞습니다. 다만 공고에 명시된 지원내용은 특허 등록 1건 지원이며, 출원 비용 지원 여부는 제공된 내용만으로 확인하기 어렵습니다. 공고상 신청대상은 스타트업, 중소기업, 1인기업, 예비창업자 등입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1058,
+     "rank": 1,
+     "reason": "특허 출원·등록 비용 바우처 사업으로, 질문하신 특허 바우처와 가장 밀접합니다. 다만 안내된 지원내용은 특허 등록 1건입니다.",
+     "citations": [
+      {
+       "ref": "1058:7",
+       "quote": "신청대상: 스타트업, 중소기업, 1인기업, 예비창업자 등"
+      },
+      {
+       "ref": "1058:8",
+       "quote": "지원내용: 특허 1건을 등록"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 12,
+    "output_tokens": 0,
+    "latency_ms": 290,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 893,
+    "output_tokens": 170,
+    "latency_ms": 1848,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2172,
+    "output_tokens": 438,
+    "latency_ms": 3812,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00061074
+ },
+ {
+  "id": "K4",
+  "search_star_rank": 2,
+  "rag_star_rank": 1,
+  "query": "제조 로봇 도입",
+  "response": {
+   "answer": "제조 로봇 도입에는 「2027년 로봇활용 제조혁신 지원사업」이 가장 잘 맞습니다. 도입기업과 공급기업 컨소시엄을 대상으로 제조공정의 로봇자동화시스템 도입을 지원합니다. 공고상 지원은 과제당 총사업비의 50%, 최대 2.5억 원입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 100,
+     "rank": 1,
+     "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-11 ~ 2027-01-21",
+     "d_day": 28,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128358",
+     "reason": "제조공정에 로봇자동화시스템을 도입하려는 기업을 위한 전국 단위 지원사업입니다. 도입기업-공급기업 컨소시엄으로 신청하는 방식입니다.",
+     "citations": [
+      {
+       "ref": "100:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "100:10",
+       "quote": "☞ 제조공정의 로봇자동화시스템 도입, 엔지니어링 컨설팅 및 안전 컨설팅 등 패키지 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "제조 로봇",
+     "제조로봇",
+     "로봇 도입",
+     "스마트공장"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 114,
+     "source": "bizinfo",
+     "title": "[경남] 2026년 5차 뿌리기업 맞춤형 제조로봇 공정연구 및 보급사업 지원대상기업 모집 공고",
+     "organization": "경남테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "경남"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-10 ~ 2026-12-28",
+     "d_day": 4,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 2,
+      "score": 0.0325
+     },
+     "precheck": null
+    },
+    {
+     "id": 100,
+     "source": "bizinfo",
+     "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+     "organization": "한국로봇산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-11 ~ 2027-01-21",
+     "d_day": 28,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 1,
+      "score": 0.0323
+     },
+     "precheck": null
+    },
+    {
+     "id": 480,
+     "source": "bizinfo",
+     "title": "2026년 중고로봇 재제조 로봇리퍼브센터 기반구축 기업지원사업(기술지도) 모집 공고",
+     "organization": "경남테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집 마감시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 6,
+      "score": 0.0313
+     },
+     "precheck": null
+    },
+    {
+     "id": 666,
+     "source": "bizinfo",
+     "title": "2026년 로봇 재제조산업 기업지원사업(기술 자문) 공고",
+     "organization": "한국로봇사용자협회",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 7,
+      "score": 0.0306
+     },
+     "precheck": null
+    },
+    {
+     "id": 99,
+     "source": "bizinfo",
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고",
+     "organization": "한국생산기술연구원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-14 ~ 2027-01-21",
+     "d_day": 28,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 10,
+      "vector_rank": 9,
+      "score": 0.0288
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1865,
+    "answer": 3627,
+    "total": 5492
+   }
+  },
+  "llm_output": {
+   "answer": "제조 로봇 도입에는 「2027년 로봇활용 제조혁신 지원사업」이 가장 잘 맞습니다. 도입기업과 공급기업 컨소시엄을 대상으로 제조공정의 로봇자동화시스템 도입을 지원합니다. 공고상 지원은 과제당 총사업비의 50%, 최대 2.5억 원입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 100,
+     "rank": 1,
+     "reason": "제조공정에 로봇자동화시스템을 도입하려는 기업을 위한 전국 단위 지원사업입니다. 도입기업-공급기업 컨소시엄으로 신청하는 방식입니다.",
+     "citations": [
+      {
+       "ref": "100:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "100:10",
+       "quote": "☞ 제조공정의 로봇자동화시스템 도입, 엔지니어링 컨설팅 및 안전 컨설팅 등 패키지 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 9,
+    "output_tokens": 0,
+    "latency_ms": 292,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 893,
+    "output_tokens": 123,
+    "latency_ms": 1740,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2390,
+    "output_tokens": 448,
+    "latency_ms": 3617,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00061398
+ },
+ {
+  "id": "K5",
+  "search_star_rank": 2,
+  "rag_star_rank": 1,
+  "query": "공정자동화 설비",
+  "response": {
+   "answer": "공정자동화 설비 구축에는 「2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고」가 가장 잘 맞습니다. 신규 자동화 설비 구축과 기존 설비 고도화를 지원하며, 도입기업과 공급기업 컨소시엄 대상입니다. 원 공고도 관련 지원을 안내하고 있으니 함께 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 99,
+     "rank": 1,
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고",
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-14 ~ 2027-01-21",
+     "d_day": 28,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128359",
+     "reason": "중소제조기업의 신규 자동화 설비 구축과 기존 설비 고도화를 지원해 질문하신 공정자동화 설비와 직접 관련됩니다. 신청 대상은 도입기업-공급기업 컨소시엄입니다.",
+     "citations": [
+      {
+       "ref": "99:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "99:11",
+       "quote": "- 중소제조기업의 생산설비 디지털화 및 제조데이터 확보를 위한 신규 자동화 설비 구축과 기존 설비 고도화 지원(H/W 구축 지원)"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 2,
+     "rank": 2,
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 공고",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-10 ~ 2026-12-31",
+     "d_day": 7,
+     "detail_url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128301",
+     "reason": "제조기반 중소기업의 공정자동화 설비 구축을 지원하는 공고입니다. 기업당 최대 1억 원, 자부담 30% 이상으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "2:5",
+       "quote": "지원대상: 중소기업"
+      },
+      {
+       "ref": "2:6",
+       "quote": "제조기반 중소기업의 공정자동화 설비 구축과 기술개발을 지원합니다. 기업당 최대 1억 원, 자부담 30% 이상."
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "공정자동화 설비",
+     "공정자동화",
+     "자동화 설비",
+     "스마트공장"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 2,
+     "source": "bizinfo",
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 공고",
+     "organization": "○○테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-10 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 99,
+     "source": "bizinfo",
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고",
+     "organization": "한국생산기술연구원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-14 ~ 2027-01-21",
+     "d_day": 28,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 2,
+      "score": 0.0323
+     },
+     "precheck": null
+    },
+    {
+     "id": 132,
+     "source": "bizinfo",
+     "title": "[부산] 서구 2026년 수산식품 가공설비 지원사업 사업자 모집 공고(2차년도)",
+     "organization": "기초자치단체",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "부산"
+     ],
+     "apply_end": "2026-12-21",
+     "apply_period_text": "2026-12-07 ~ 2026-12-21",
+     "d_day": -3,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 37,
+      "score": 0.0259
+     },
+     "precheck": null
+    },
+    {
+     "id": 35,
+     "source": "bizinfo",
+     "title": "2026년 CCUS 설비ㆍ기자재 상용화 지원 수혜기업 1차년도 모집 공고",
+     "organization": "경남테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-10",
+     "apply_period_text": "2026-12-16 ~ 2027-01-10",
+     "d_day": 17,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 40,
+      "score": 0.0249
+     },
+     "precheck": null
+    },
+    {
+     "id": 100,
+     "source": "bizinfo",
+     "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+     "organization": "한국로봇산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-11 ~ 2027-01-21",
+     "d_day": 28,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 24,
+      "vector_rank": 27,
+      "score": 0.0234
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1645,
+    "answer": 4800,
+    "total": 6445
+   }
+  },
+  "llm_output": {
+   "answer": "공정자동화 설비 구축에는 「2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고」가 가장 잘 맞습니다. 신규 자동화 설비 구축과 기존 설비 고도화를 지원하며, 도입기업과 공급기업 컨소시엄 대상입니다. 원 공고도 관련 지원을 안내하고 있으니 함께 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 99,
+     "rank": 1,
+     "reason": "중소제조기업의 신규 자동화 설비 구축과 기존 설비 고도화를 지원해 질문하신 공정자동화 설비와 직접 관련됩니다. 신청 대상은 도입기업-공급기업 컨소시엄입니다.",
+     "citations": [
+      {
+       "ref": "99:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "99:11",
+       "quote": "- 중소제조기업의 생산설비 디지털화 및 제조데이터 확보를 위한 신규 자동화 설비 구축과 기존 설비 고도화 지원(H/W 구축 지원)"
+      }
+     ]
+    },
+    {
+     "announcement_id": 2,
+     "rank": 2,
+     "reason": "제조기반 중소기업의 공정자동화 설비 구축을 지원하는 공고입니다. 기업당 최대 1억 원, 자부담 30% 이상으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "2:5",
+       "quote": "지원대상: 중소기업"
+      },
+      {
+       "ref": "2:6",
+       "quote": "제조기반 중소기업의 공정자동화 설비 구축과 기술개발을 지원합니다. 기업당 최대 1억 원, 자부담 30% 이상."
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 7,
+    "output_tokens": 0,
+    "latency_ms": 280,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 892,
+    "output_tokens": 127,
+    "latency_ms": 1558,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2172,
+    "output_tokens": 660,
+    "latency_ms": 4791,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0007000400000000001
+ },
+ {
+  "id": "K6",
+  "search_star_rank": 2,
+  "rag_star_rank": 1,
+  "query": "건설기계 부품 해외 전시회",
+  "response": {
+   "answer": "건설기계 부품 해외 전시회 참가 지원으로는 ‘2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄’ 공고가 가장 잘 맞습니다. 건설기계 부품을 전시품목에 포함하고 부스비와 전시품 운송비를 지원합니다. 부산 소재 제조기업의 해외전시회 개별 참가를 찾으신다면 ‘기계-부품산업 수출활성화 지원사업’도 함께 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 70,
+     "rank": 1,
+     "title": "2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄 (CSPI 2027) 한국관 참가기업 모집 공고",
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-14 ~ 2026-12-28",
+     "d_day": 4,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128394",
+     "reason": "건설기계 및 건설기술 전시회 참가기업 모집으로, 전시품목에 건설기계 부품이 포함되어 질문과 직접 맞닿아 있습니다. 부스 임차료·등록비·장치비와 전시품 운송비 지원도 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "70:8",
+       "quote": "- 전시품목 : 건설기계 완성차, 어태치먼트, 부품 소프트웨어 등"
+      },
+      {
+       "ref": "70:9",
+       "quote": "☞ 부스 임차료ㆍ등록비ㆍ장치비 70%, 전시품 운송비(해상 1CBM 편도) 100%등"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 559,
+     "rank": 2,
+     "title": "[부산] 기계-부품산업 수출활성화 지원사업 해외전시회 개별참가 지원사업 공고",
+     "apply_end": null,
+     "apply_period_text": "선착순 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122247",
+     "reason": "기계·부품산업의 해외전시회 개별참가 지원 공고입니다. 지원대상은 사업자등록증상 부산광역시 소재 제조기업으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "559:7",
+       "quote": "☞ 사업자등록증상 부산광역시를 소재지로 하는 제조기업"
+      },
+      {
+       "ref": "559:9",
+       "quote": "- 참가 부스 임차료, 장치비, 화물탁송료, 통역료, 편도항공료(1사2인, 일반석), 전시부스 조성비(디자인, 홍보물 등), 온라인 플랫폼 입점 및 온라인 전시회 참가비용 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "건설기계 부품",
+     "해외 전시회",
+     "건설기계",
+     "수출",
+     "해외마케팅",
+     "국제전시회"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "수출·글로벌"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 559,
+     "source": "bizinfo",
+     "title": "[부산] 기계-부품산업 수출활성화 지원사업 해외전시회 개별참가 지원사업 공고",
+     "organization": "부산시기계공업협동조합",
+     "category_std": "수출·글로벌",
+     "region": [
+      "부산"
+     ],
+     "apply_end": null,
+     "apply_period_text": "선착순 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 2,
+      "score": 0.0325
+     },
+     "precheck": null
+    },
+    {
+     "id": 70,
+     "source": "bizinfo",
+     "title": "2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄 (CSPI 2027) 한국관 참가기업 모집 공고",
+     "organization": "한국건설기계산업협회",
+     "category_std": "수출·글로벌",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-14 ~ 2026-12-28",
+     "d_day": 4,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 1,
+      "score": 0.0325
+     },
+     "precheck": null
+    },
+    {
+     "id": 120,
+     "source": "bizinfo",
+     "title": "2027년 튀르키예 이스탄불 자동차부품 전시회 (Automechanika Istanbul 2027) 한국관 참가기업 모집 공고",
+     "organization": "대한무역투자진흥공사",
+     "category_std": "수출·글로벌",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-29",
+     "apply_period_text": "2026-12-09 ~ 2026-12-29",
+     "d_day": 5,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 3,
+      "score": 0.0317
+     },
+     "precheck": null
+    },
+    {
+     "id": 119,
+     "source": "bizinfo",
+     "title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회 (IT Week Spring) 한국관 참가기업 모집 공고",
+     "organization": "한국디지털컨버전스협회",
+     "category_std": "수출·글로벌",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-09 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 7,
+      "score": 0.0303
+     },
+     "precheck": null
+    },
+    {
+     "id": 401,
+     "source": "bizinfo",
+     "title": "[경북] 경주시 2026년 두바이 자동차부품전(Automechanika Dubai) 공동관 참가기업 추가 모집 공고",
+     "organization": "경상북도경제진흥원",
+     "category_std": "수출·글로벌",
+     "region": [
+      "경북"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집 완료시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 9,
+      "vector_rank": 4,
+      "score": 0.0301
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1967,
+    "answer": 5449,
+    "total": 7417
+   }
+  },
+  "llm_output": {
+   "answer": "건설기계 부품 해외 전시회 참가 지원으로는 ‘2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄’ 공고가 가장 잘 맞습니다. 건설기계 부품을 전시품목에 포함하고 부스비와 전시품 운송비를 지원합니다. 부산 소재 제조기업의 해외전시회 개별 참가를 찾으신다면 ‘기계-부품산업 수출활성화 지원사업’도 함께 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 70,
+     "rank": 1,
+     "reason": "건설기계 및 건설기술 전시회 참가기업 모집으로, 전시품목에 건설기계 부품이 포함되어 질문과 직접 맞닿아 있습니다. 부스 임차료·등록비·장치비와 전시품 운송비 지원도 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "70:8",
+       "quote": "- 전시품목 : 건설기계 완성차, 어태치먼트, 부품 소프트웨어 등"
+      },
+      {
+       "ref": "70:9",
+       "quote": "☞ 부스 임차료ㆍ등록비ㆍ장치비 70%, 전시품 운송비(해상 1CBM 편도) 100%등"
+      }
+     ]
+    },
+    {
+     "announcement_id": 559,
+     "rank": 2,
+     "reason": "기계·부품산업의 해외전시회 개별참가 지원 공고입니다. 지원대상은 사업자등록증상 부산광역시 소재 제조기업으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "559:7",
+       "quote": "☞ 사업자등록증상 부산광역시를 소재지로 하는 제조기업"
+      },
+      {
+       "ref": "559:9",
+       "quote": "- 참가 부스 임차료, 장치비, 화물탁송료, 통역료, 편도항공료(1사2인, 일반석), 전시부스 조성비(디자인, 홍보물 등), 온라인 플랫폼 입점 및 온라인 전시회 참가비용 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 17,
+    "output_tokens": 0,
+    "latency_ms": 271,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 896,
+    "output_tokens": 120,
+    "latency_ms": 1912,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2366,
+    "output_tokens": 741,
+    "latency_ms": 5426,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0007570400000000001
+ },
+ {
+  "id": "K7",
+  "search_star_rank": 2,
+  "rag_star_rank": 1,
+  "query": "IR 피칭 특강",
+  "response": {
+   "answer": "IR 피칭 특강을 찾으신다면 ‘27년 창업지원사업대비 IR피칭 역량강화 무료특강’을 추천드립니다. 사업계획서 발표와 설득 방법을 다루며, 예비창업자부터 창업 3년 미만인 사람을 신청 대상으로 안내하고 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1125,
+     "rank": 1,
+     "title": "27년  창업지원사업대비 IR피칭 역량강화 무료특강(비대면 줌)",
+     "apply_end": "2027-05-31",
+     "apply_period_text": "20261012 ~ 20270531",
+     "d_day": 158,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721",
+     "reason": "IR 피칭 역량강화 무료특강으로, 사업계획서 발표 방법을 교육합니다. 신청대상은 예비창업자부터 3년 미만 창업가까지입니다.",
+     "citations": [
+      {
+       "ref": "1125:6",
+       "quote": "창업아이템의 성공적인 IR발표방법 교육계획을 다음과 같이 공고하오니 참여를 희망하는 팀은 안내따라 신청하기 바랍니다."
+      },
+      {
+       "ref": "1125:7",
+       "quote": "신청대상: 본인의 사업계획서를 정말 잘 발표하고 설득하고 싶은 예비~3년 미만의 창업가"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "IR 피칭",
+     "특강",
+     "투자유치",
+     "사업계획 발표",
+     "창업"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "경영·컨설팅·교육"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1017,
+     "source": "bizinfo",
+     "title": "[광주] 2025년 지역기업 투자유치 역량강화를 위한 IR 참가기업 모집 공고",
+     "organization": "광주테크노파크",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "광주",
+      "전남"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 1,
+      "score": 0.0325
+     },
+     "precheck": null
+    },
+    {
+     "id": 1125,
+     "source": "kstartup",
+     "title": "27년  창업지원사업대비 IR피칭 역량강화 무료특강(비대면 줌)",
+     "organization": "디지플래닛",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-05-31",
+     "apply_period_text": "20261012 ~ 20270531",
+     "d_day": 158,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 4,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 553,
+     "source": "bizinfo",
+     "title": "[대구ㆍ경북] 경제자유구역기술 창업기업 맞춤형 멘토링 지원 공고",
+     "organization": "대구경북과학기술원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "대구",
+      "경북"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 6,
+      "vector_rank": 50,
+      "score": 0.0242
+     },
+     "precheck": null
+    },
+    {
+     "id": 1133,
+     "source": "kstartup",
+     "title": "2026년 보건의료빅데이터 창업 인큐베이팅 랩 모집 공고",
+     "organization": "건강보험심사평가원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260406 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 16,
+      "vector_rank": 36,
+      "score": 0.0236
+     },
+     "precheck": null
+    },
+    {
+     "id": 357,
+     "source": "bizinfo",
+     "title": "2026년 위치정보 맞춤형 컨설팅 참여기업 모집 공고",
+     "organization": "한국인터넷진흥원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 44,
+      "vector_rank": 14,
+      "score": 0.0231
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1839,
+    "answer": 3174,
+    "total": 5013
+   }
+  },
+  "llm_output": {
+   "answer": "IR 피칭 특강을 찾으신다면 ‘27년 창업지원사업대비 IR피칭 역량강화 무료특강’을 추천드립니다. 사업계획서 발표와 설득 방법을 다루며, 예비창업자부터 창업 3년 미만인 사람을 신청 대상으로 안내하고 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1125,
+     "rank": 1,
+     "reason": "IR 피칭 역량강화 무료특강으로, 사업계획서 발표 방법을 교육합니다. 신청대상은 예비창업자부터 3년 미만 창업가까지입니다.",
+     "citations": [
+      {
+       "ref": "1125:6",
+       "quote": "창업아이템의 성공적인 IR발표방법 교육계획을 다음과 같이 공고하오니 참여를 희망하는 팀은 안내따라 신청하기 바랍니다."
+      },
+      {
+       "ref": "1125:7",
+       "quote": "신청대상: 본인의 사업계획서를 정말 잘 발표하고 설득하고 싶은 예비~3년 미만의 창업가"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 11,
+    "output_tokens": 0,
+    "latency_ms": 280,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 891,
+    "output_tokens": 127,
+    "latency_ms": 1790,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2384,
+    "output_tokens": 406,
+    "latency_ms": 3149,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00059422
+ },
+ {
+  "id": "S1",
+  "search_star_rank": null,
+  "rag_star_rank": null,
+  "query": "서울에서 AI 재고관리 SaaS로 예비창업 중인데 사무실 공간을 지원받고 싶다",
+  "response": {
+   "answer": "서울에서 예비창업 중이시라면 공유오피스와 예비창업자 대상이 명시된 「동작구 청석창업지원센터 공유오피스 입주기업 모집 공고」를 먼저 살펴보세요. AI 기술 분야와 입주공간을 함께 고려하면 「한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집」도 관련성이 있습니다. 두 공고의 대상과 지원내용을 확인해 보시고, 실제 신청 가능 여부는 공고의 세부 요건을 확인하셔야 합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1057,
+     "rank": 1,
+     "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+     "apply_end": "2026-12-30",
+     "apply_period_text": "20261214 ~ 20261230",
+     "d_day": 6,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
+     "reason": "예비창업자가 신청대상에 포함되어 있고, 동작구의 공유오피스와 회의실 제공이 명시되어 있어 서울에서 사무공간을 찾는 목적에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "1057:7",
+       "quote": "신청대상: 우수한 사업 아이템을 보유한 예비창업자 또는 창업 7년 이내 기업"
+      },
+      {
+       "ref": "1057:13",
+       "quote": "지원내용: 공유오피스 지정좌석 및 회의실 제공, 컨설팅 등 창업보육 프로그램 지원"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 1072,
+     "rank": 2,
+     "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261209 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
+     "reason": "서울본부 입주공간 모집이며, ICT·인공지능 기술 보유 기업과 전국 소재 (예비)창업기업을 언급합니다. 창업·벤처기업에는 독립 사무실 등 공간과 임대료 지원이 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "1072:11",
+       "quote": "- 인터넷, 스마트폰, 인공지능(AI), 클라우드, 사물인터넷(IoT) 등 ICT 관련 기술 보유 기업"
+      },
+      {
+       "ref": "1072:19",
+       "quote": "- (예비)창업기업 및 벤처기업: 전국 소재"
+      },
+      {
+       "ref": "1072:24",
+       "quote": "- 독립 사무실 및 휴게(라운지) 공간 제공"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "AI 재고관리",
+     "SaaS",
+     "예비창업",
+     "사무실",
+     "창업공간",
+     "입주지원"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": [
+      "서울"
+     ],
+     "category_std": [
+      "시설·공간"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1072,
+     "source": "kstartup",
+     "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+     "organization": "한전KDN",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261209 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 4,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 1071,
+     "source": "kstartup",
+     "title": "2027년 1월 KICXUP 서울 입주기업 모집공고",
+     "organization": "한국산업단지공단,씨엔티테크",
+     "category_std": "시설·공간",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "20261209 ~ 20261228",
+     "d_day": 4,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 3,
+      "score": 0.0317
+     },
+     "precheck": null
+    },
+    {
+     "id": 1074,
+     "source": "kstartup",
+     "title": "2027년 서울창업성장센터 운영사업 입주기업 모집 공고",
+     "organization": "키스트이노베이션",
+     "category_std": "시설·공간",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261207 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 6,
+      "vector_rank": 1,
+      "score": 0.0315
+     },
+     "precheck": null
+    },
+    {
+     "id": 1088,
+     "source": "kstartup",
+     "title": "2027년 창업혁신공간 남서부권(안양) 신규 입주기업 모집",
+     "organization": "경기도경제과학진흥원",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-03",
+     "apply_period_text": "20261201 ~ 20270103",
+     "d_day": 10,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 5,
+      "score": 0.031
+     },
+     "precheck": null
+    },
+    {
+     "id": 1057,
+     "source": "kstartup",
+     "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+     "organization": "동작구청",
+     "category_std": "시설·공간",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-30",
+     "apply_period_text": "20261214 ~ 20261230",
+     "d_day": 6,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 8,
+      "vector_rank": 2,
+      "score": 0.0308
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2300,
+    "answer": 7627,
+    "total": 9928
+   }
+  },
+  "llm_output": {
+   "answer": "서울에서 예비창업 중이시라면 공유오피스와 예비창업자 대상이 명시된 「동작구 청석창업지원센터 공유오피스 입주기업 모집 공고」를 먼저 살펴보세요. AI 기술 분야와 입주공간을 함께 고려하면 「한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집」도 관련성이 있습니다. 두 공고의 대상과 지원내용을 확인해 보시고, 실제 신청 가능 여부는 공고의 세부 요건을 확인하셔야 합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1057,
+     "rank": 1,
+     "reason": "예비창업자가 신청대상에 포함되어 있고, 동작구의 공유오피스와 회의실 제공이 명시되어 있어 서울에서 사무공간을 찾는 목적에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "1057:7",
+       "quote": "신청대상: 우수한 사업 아이템을 보유한 예비창업자 또는 창업 7년 이내 기업"
+      },
+      {
+       "ref": "1057:13",
+       "quote": "지원내용: 공유오피스 지정좌석 및 회의실 제공, 컨설팅 등 창업보육 프로그램 지원"
+      }
+     ]
+    },
+    {
+     "announcement_id": 1072,
+     "rank": 2,
+     "reason": "서울본부 입주공간 모집이며, ICT·인공지능 기술 보유 기업과 전국 소재 (예비)창업기업을 언급합니다. 창업·벤처기업에는 독립 사무실 등 공간과 임대료 지원이 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "1072:11",
+       "quote": "- 인터넷, 스마트폰, 인공지능(AI), 클라우드, 사물인터넷(IoT) 등 ICT 관련 기술 보유 기업"
+      },
+      {
+       "ref": "1072:19",
+       "quote": "- (예비)창업기업 및 벤처기업: 전국 소재"
+      },
+      {
+       "ref": "1072:24",
+       "quote": "- 독립 사무실 및 휴게(라운지) 공간 제공"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 41,
+    "output_tokens": 0,
+    "latency_ms": 296,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 911,
+    "output_tokens": 138,
+    "latency_ms": 2263,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 3563,
+    "output_tokens": 1073,
+    "latency_ms": 7617,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00105372
+ },
+ {
+  "id": "S2",
+  "search_star_rank": 4,
+  "rag_star_rank": 1,
+  "query": "정부지원사업 사업계획서 쓰는 법을 배울 수 있는 창업 교육",
+  "response": {
+   "answer": "사업계획서 작성 교육으로는 「실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복」이 가장 잘 맞습니다. 사업계획서의 핵심 구성과 설득력을 높이는 작성 전략을 다룹니다. 다만 공고에는 정부지원사업 전용 사업계획서 작성법이라고 명시되어 있지는 않습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1061,
+     "rank": 1,
+     "title": "실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미)",
+     "apply_end": "2026-12-23",
+     "apply_period_text": "20261214 ~ 20261223",
+     "d_day": -1,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179993",
+     "reason": "사업계획서의 핵심 구성과 작성 전략을 직접 다루는 창업 특강이라 질문에 가장 가깝습니다.",
+     "citations": [
+      {
+       "ref": "1061:8",
+       "quote": "신혜림 대표(창업神내림)와 함께 사업계획서의 핵심 구성과 설득력을 높이는 작성 전략을 알아보세요."
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "창업 교육",
+     "사업계획서",
+     "정부지원사업",
+     "창업교육",
+     "사업화 교육"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "경영·컨설팅·교육"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1122,
+     "source": "kstartup",
+     "title": "[경기도 중장년 최초 창업 지원] 2026년 생애 최초 경영안정화 교육지원 사업",
+     "organization": "경기도시장상권진흥원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260522 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 2,
+      "score": 0.0323
+     },
+     "precheck": null
+    },
+    {
+     "id": 1089,
+     "source": "kstartup",
+     "title": "창업 초보를 위한 창업 A-Z 교육",
+     "organization": "하우그로우 원격평생교육원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-23",
+     "apply_period_text": "20261127 ~ 20261223",
+     "d_day": -1,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 4,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 1125,
+     "source": "kstartup",
+     "title": "27년  창업지원사업대비 IR피칭 역량강화 무료특강(비대면 줌)",
+     "organization": "디지플래닛",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-05-31",
+     "apply_period_text": "20261012 ~ 20270531",
+     "d_day": 158,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 10,
+      "vector_rank": 1,
+      "score": 0.0307
+     },
+     "precheck": null
+    },
+    {
+     "id": 1061,
+     "source": "kstartup",
+     "title": "실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미)",
+     "organization": "DDM 청년창업센터 유니콘",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-23",
+     "apply_period_text": "20261214 ~ 20261223",
+     "d_day": -1,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 8,
+      "score": 0.0296
+     },
+     "precheck": null
+    },
+    {
+     "id": 15,
+     "source": "bizinfo",
+     "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+     "organization": "직접수행",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-17 ~ 2026-12-28",
+     "d_day": 4,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 15,
+      "vector_rank": 3,
+      "score": 0.0292
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2751,
+    "answer": 3454,
+    "total": 6205
+   }
+  },
+  "llm_output": {
+   "answer": "사업계획서 작성 교육으로는 「실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복」이 가장 잘 맞습니다. 사업계획서의 핵심 구성과 설득력을 높이는 작성 전략을 다룹니다. 다만 공고에는 정부지원사업 전용 사업계획서 작성법이라고 명시되어 있지는 않습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1061,
+     "rank": 1,
+     "reason": "사업계획서의 핵심 구성과 작성 전략을 직접 다루는 창업 특강이라 질문에 가장 가깝습니다.",
+     "citations": [
+      {
+       "ref": "1061:8",
+       "quote": "신혜림 대표(창업神내림)와 함께 사업계획서의 핵심 구성과 설득력을 높이는 작성 전략을 알아보세요."
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 37,
+    "output_tokens": 0,
+    "latency_ms": 293,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 904,
+    "output_tokens": 225,
+    "latency_ms": 2693,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2296,
+    "output_tokens": 449,
+    "latency_ms": 3444,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00065774
+ },
+ {
+  "id": "S3",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "AI 서비스를 출시하기 전에 규제에 걸리는지 확인하고 싶은 스타트업",
+  "response": {
+   "answer": "AI 서비스를 출시하기 전에 규제를 확인하려는 목적에는 「ICT 규제샌드박스 AI 기반 규제확인 서비스」가 가장 잘 맞습니다. 사업 또는 서비스 내용을 입력하면 관련 규제를 확인해 사업 추진 전에 검토할 수 있도록 안내합니다. 공고상 신청대상은 ICT 기업이며, 무료 이용권은 선착순 300개 기업에 제공됩니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1106,
+     "rank": 1,
+     "title": "[무료제공] ICT 규제샌드박스 AI 기반 규제확인 서비스",
+     "apply_end": "2026-12-21",
+     "apply_period_text": "20260915 ~ 20261221",
+     "d_day": -3,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179267",
+     "reason": "사업·서비스와 관련된 규제를 사전에 확인하려는 목적에 맞는 서비스입니다. 공고상 신청대상은 ICT 기업이므로 해당 대상도 함께 확인해 주세요.",
+     "citations": [
+      {
+       "ref": "1106:9",
+       "quote": "본 서비스는 기업이 추진하고자 하는 사업 또는 서비스를 입력하면 AI를 통해 관련 규제를 확인할 수 있어, 사업 추진 전 규제 사항을 미리 검토하는데 활용할 수 있습니다."
+      },
+      {
+       "ref": "1106:12",
+       "quote": "신청대상: ICT 기업"
+      },
+      {
+       "ref": "1106:27",
+       "quote": "- 선착순 300개 기업(기업당 계정 1개 제공)"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "AI 서비스",
+     "인공지능",
+     "규제",
+     "규제샌드박스",
+     "스타트업",
+     "사업화"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1106,
+     "source": "kstartup",
+     "title": "[무료제공] ICT 규제샌드박스 AI 기반 규제확인 서비스",
+     "organization": "정보통신산업진흥원",
+     "category_std": "창업·사업화",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-21",
+     "apply_period_text": "20260915 ~ 20261221",
+     "d_day": -3,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 785,
+     "source": "bizinfo",
+     "title": "[부산] 2026년 AI실증지원센터 고성능 컴퓨터(HPC) 이용 지원사업 모집 공고",
+     "organization": "부산정보산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "부산"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-03-06 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [
+      {
+       "id": 1145,
+       "source": "kstartup",
+       "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176563"
+      }
+     ],
+     "match": {
+      "keyword_rank": 9,
+      "vector_rank": 8,
+      "score": 0.0292
+     },
+     "precheck": null
+    },
+    {
+     "id": 290,
+     "source": "bizinfo",
+     "title": "AI기반 슬립테크 국제협력 실증 확산 지원사업 기업지원 공고(국제공인시험 지원)",
+     "organization": "한국기계전기전자시험연구원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-09-29 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 32,
+      "vector_rank": 4,
+      "score": 0.0265
+     },
+     "precheck": null
+    },
+    {
+     "id": 198,
+     "source": "bizinfo",
+     "title": "AI융합 의료기기 신뢰성 강화 및 성능 평가ㆍ실증 통합지원 사업 재공고",
+     "organization": "충북테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 16,
+      "vector_rank": 15,
+      "score": 0.0265
+     },
+     "precheck": null
+    },
+    {
+     "id": 119,
+     "source": "bizinfo",
+     "title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회 (IT Week Spring) 한국관 참가기업 모집 공고",
+     "organization": "한국디지털컨버전스협회",
+     "category_std": "수출·글로벌",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-09 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 31,
+      "vector_rank": 10,
+      "score": 0.0253
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2315,
+    "answer": 4160,
+    "total": 6476
+   }
+  },
+  "llm_output": {
+   "answer": "AI 서비스를 출시하기 전에 규제를 확인하려는 목적에는 「ICT 규제샌드박스 AI 기반 규제확인 서비스」가 가장 잘 맞습니다. 사업 또는 서비스 내용을 입력하면 관련 규제를 확인해 사업 추진 전에 검토할 수 있도록 안내합니다. 공고상 신청대상은 ICT 기업이며, 무료 이용권은 선착순 300개 기업에 제공됩니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1106,
+     "rank": 1,
+     "reason": "사업·서비스와 관련된 규제를 사전에 확인하려는 목적에 맞는 서비스입니다. 공고상 신청대상은 ICT 기업이므로 해당 대상도 함께 확인해 주세요.",
+     "citations": [
+      {
+       "ref": "1106:9",
+       "quote": "본 서비스는 기업이 추진하고자 하는 사업 또는 서비스를 입력하면 AI를 통해 관련 규제를 확인할 수 있어, 사업 추진 전 규제 사항을 미리 검토하는데 활용할 수 있습니다."
+      },
+      {
+       "ref": "1106:12",
+       "quote": "신청대상: ICT 기업"
+      },
+      {
+       "ref": "1106:27",
+       "quote": "- 선착순 300개 기업(기업당 계정 1개 제공)"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "latency_ms": 332,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 903,
+    "output_tokens": 210,
+    "latency_ms": 2188,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2749,
+    "output_tokens": 477,
+    "latency_ms": 4136,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0007093800000000001
+ },
+ {
+  "id": "S4",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "센서 제조 공장에 로봇을 도입해 생산성을 높이려는 중소기업 지원",
+  "response": {
+   "answer": "센서 제조 공장의 생산성 향상을 위해 로봇 도입을 지원하는 공고로는 「2027년 로봇활용 제조혁신 지원사업 공고」가 가장 잘 맞습니다. 제조공정의 로봇자동화시스템 도입과 컨설팅을 패키지로 지원하며, 도입기업과 공급기업이 컨소시엄을 구성해야 합니다. 지원 규모는 과제당 총 사업비의 50%, 최대 2.5억 원입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 100,
+     "rank": 1,
+     "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-11 ~ 2027-01-21",
+     "d_day": 28,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128358",
+     "reason": "국내 중소 제조기업의 제조공정 로봇자동화시스템 도입을 지원해, 센서 제조 공장의 로봇 도입 목적에 가장 부합합니다. 도입기업-공급기업 컨소시엄으로 참여하는 사업입니다.",
+     "citations": [
+      {
+       "ref": "100:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "100:8",
+       "quote": "- (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+      },
+      {
+       "ref": "100:10",
+       "quote": "☞ 제조공정의 로봇자동화시스템 도입, 엔지니어링 컨설팅 및 안전 컨설팅 등 패키지 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "센서 제조",
+     "로봇 도입",
+     "생산성 향상",
+     "중소기업",
+     "스마트공장",
+     "공장자동화",
+     "제조혁신"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 100,
+     "source": "bizinfo",
+     "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+     "organization": "한국로봇산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-21",
+     "apply_period_text": "2026-12-11 ~ 2027-01-21",
+     "d_day": 28,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 114,
+     "source": "bizinfo",
+     "title": "[경남] 2026년 5차 뿌리기업 맞춤형 제조로봇 공정연구 및 보급사업 지원대상기업 모집 공고",
+     "organization": "경남테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "경남"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-10 ~ 2026-12-28",
+     "d_day": 4,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 4,
+      "score": 0.0318
+     },
+     "precheck": null
+    },
+    {
+     "id": 666,
+     "source": "bizinfo",
+     "title": "2026년 로봇 재제조산업 기업지원사업(기술 자문) 공고",
+     "organization": "한국로봇사용자협회",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 2,
+      "score": 0.0311
+     },
+     "precheck": null
+    },
+    {
+     "id": 480,
+     "source": "bizinfo",
+     "title": "2026년 중고로봇 재제조 로봇리퍼브센터 기반구축 기업지원사업(기술지도) 모집 공고",
+     "organization": "경남테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집 마감시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 10,
+      "vector_rank": 5,
+      "score": 0.0297
+     },
+     "precheck": null
+    },
+    {
+     "id": 584,
+     "source": "bizinfo",
+     "title": "[경기] 2026년 로봇직업교육센터 취업 연계 지원사업 참여기업 모집 공고",
+     "organization": "경기테크노파크",
+     "category_std": "인력",
+     "region": [
+      "경기"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 11,
+      "vector_rank": 9,
+      "score": 0.0286
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2853,
+    "answer": 3594,
+    "total": 6448
+   }
+  },
+  "llm_output": {
+   "answer": "센서 제조 공장의 생산성 향상을 위해 로봇 도입을 지원하는 공고로는 「2027년 로봇활용 제조혁신 지원사업 공고」가 가장 잘 맞습니다. 제조공정의 로봇자동화시스템 도입과 컨설팅을 패키지로 지원하며, 도입기업과 공급기업이 컨소시엄을 구성해야 합니다. 지원 규모는 과제당 총 사업비의 50%, 최대 2.5억 원입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 100,
+     "rank": 1,
+     "reason": "국내 중소 제조기업의 제조공정 로봇자동화시스템 도입을 지원해, 센서 제조 공장의 로봇 도입 목적에 가장 부합합니다. 도입기업-공급기업 컨소시엄으로 참여하는 사업입니다.",
+     "citations": [
+      {
+       "ref": "100:7",
+       "quote": "☞ 도입기업-공급기업 컨소시엄"
+      },
+      {
+       "ref": "100:8",
+       "quote": "- (도입기업) 국내 제조기업 중「중소기업기본법」에 따른 중소기업 및「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업"
+      },
+      {
+       "ref": "100:10",
+       "quote": "☞ 제조공정의 로봇자동화시스템 도입, 엔지니어링 컨설팅 및 안전 컨설팅 등 패키지 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 36,
+    "output_tokens": 0,
+    "latency_ms": 301,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 909,
+    "output_tokens": 231,
+    "latency_ms": 2733,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2453,
+    "output_tokens": 429,
+    "latency_ms": 3575,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0006669200000000001
+ },
+ {
+  "id": "S5",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "IoT 제품 개발과 제품 데이터 분석을 도와주는 지원사업",
+  "response": {
+   "answer": "IoT 제품 개발과 데이터 분석을 함께 지원하는 사업으로는 ‘2026년 IoT가전 개발 및 데이터분석 수요기업 모집 공고’를 추천드립니다. IoT가전 개발과 IoT 인프라 제공, 빅데이터 분석모델 개발 등을 지원합니다. 공고상 대상은 IoT 가전·가정용 제품 개발을 준비하거나 보유한 기업, 데이터 활용이 필요한 기업 등입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 108,
+     "rank": 1,
+     "title": "2026년 IoT가전 개발 및 데이터분석 수요기업 모집 공고",
+     "apply_end": "2026-12-30",
+     "apply_period_text": "2026-12-10 ~ 2026-12-30",
+     "d_day": 6,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128348",
+     "reason": "IoT 제품 개발부터 데이터 분석·활용까지 지원하며, IoT 인프라 제공과 빅데이터 분석 기획·시나리오 지원도 포함되어 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "108:11",
+       "quote": "☞ IoT가전개발 및 IoT인프라제공, 빅데이터 분석모델 개발, 가전 AI학습데이터 컨설팅 지원"
+      },
+      {
+       "ref": "108:13",
+       "quote": "- 빅데이터 분석모델 개발 : 빅데이터 분석 환경, 데이터 분석 기획 및 시나리오 지원"
+      },
+      {
+       "ref": "108:8",
+       "quote": "- IoT 가전ㆍ가정용 제품 개발을 준비중이거나 보유한 기업"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "IoT",
+     "제품 개발",
+     "제품 데이터 분석",
+     "사물인터넷",
+     "기술개발",
+     "데이터 활용"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "기술개발"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 108,
+     "source": "bizinfo",
+     "title": "2026년 IoT가전 개발 및 데이터분석 수요기업 모집 공고",
+     "organization": "한국전자정보통신산업진흥회",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-30",
+     "apply_period_text": "2026-12-10 ~ 2026-12-30",
+     "d_day": 6,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 468,
+     "source": "bizinfo",
+     "title": "AIoT융합부품 성능검증시스템 고도화사업 수혜기업모집 수시 공고",
+     "organization": "충북테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 2,
+      "score": 0.0315
+     },
+     "precheck": null
+    },
+    {
+     "id": 779,
+     "source": "bizinfo",
+     "title": "2026년 유니버설디자인리빙랩 제품 사용성조사 장비 공동활용 지원안내 공고",
+     "organization": "인천테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-03-06 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 8,
+      "score": 0.0306
+     },
+     "precheck": null
+    },
+    {
+     "id": 703,
+     "source": "bizinfo",
+     "title": "2026년 데이터 가치평가 지원사업 공고",
+     "organization": "한국데이터산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 16,
+      "vector_rank": 5,
+      "score": 0.0285
+     },
+     "precheck": null
+    },
+    {
+     "id": 198,
+     "source": "bizinfo",
+     "title": "AI융합 의료기기 신뢰성 강화 및 성능 평가ㆍ실증 통합지원 사업 재공고",
+     "organization": "충북테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 19,
+      "vector_rank": 3,
+      "score": 0.0285
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2541,
+    "answer": 3182,
+    "total": 5723
+   }
+  },
+  "llm_output": {
+   "answer": "IoT 제품 개발과 데이터 분석을 함께 지원하는 사업으로는 ‘2026년 IoT가전 개발 및 데이터분석 수요기업 모집 공고’를 추천드립니다. IoT가전 개발과 IoT 인프라 제공, 빅데이터 분석모델 개발 등을 지원합니다. 공고상 대상은 IoT 가전·가정용 제품 개발을 준비하거나 보유한 기업, 데이터 활용이 필요한 기업 등입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 108,
+     "rank": 1,
+     "reason": "IoT 제품 개발부터 데이터 분석·활용까지 지원하며, IoT 인프라 제공과 빅데이터 분석 기획·시나리오 지원도 포함되어 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "108:11",
+       "quote": "☞ IoT가전개발 및 IoT인프라제공, 빅데이터 분석모델 개발, 가전 AI학습데이터 컨설팅 지원"
+      },
+      {
+       "ref": "108:13",
+       "quote": "- 빅데이터 분석모델 개발 : 빅데이터 분석 환경, 데이터 분석 기획 및 시나리오 지원"
+      },
+      {
+       "ref": "108:8",
+       "quote": "- IoT 가전ㆍ가정용 제품 개발을 준비중이거나 보유한 기업"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 30,
+    "output_tokens": 0,
+    "latency_ms": 285,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 900,
+    "output_tokens": 228,
+    "latency_ms": 2490,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2194,
+    "output_tokens": 387,
+    "latency_ms": 3169,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0006175
+ },
+ {
+  "id": "S6",
+  "search_star_rank": 3,
+  "rag_star_rank": 1,
+  "query": "신산업 분야로 사업 구조를 바꾸려는 업력 4년 이상 제조기업 지원",
+  "response": {
+   "answer": "신산업 분야로 사업재편을 추진하려는 목적에는 「사업재편지원사업」이 가장 잘 맞습니다. 공고상 대상은 업력 4년 이상 중소·중견기업 등 법인사업자이며, 사업재편 전용자금과 컨설팅 등을 지원합니다. 다만 공고에는 제조기업으로 대상을 한정한다는 내용은 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 54,
+     "rank": 1,
+     "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
+     "apply_end": "2027-01-14",
+     "apply_period_text": "2026-12-15 ~ 2027-01-14",
+     "d_day": 21,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128411",
+     "reason": "신산업 분야 사업재편을 지원하며, 대상에 업력 4년 이상 기업이 명시되어 있습니다. 제조기업 한정 여부는 공고에서 확인되지 않습니다.",
+     "citations": [
+      {
+       "ref": "54:6",
+       "quote": "신산업ㆍ탄소중립ㆍ디지털 전환ㆍ공급망 안정 분야 사업의 사업재편을 지원하고자"
+      },
+      {
+       "ref": "54:7",
+       "quote": "구조변경과 사업혁신을 동시에 준비중인 업력 4년 이상 중소ㆍ중견기업 등(법인사업자)"
+      },
+      {
+       "ref": "54:8",
+       "quote": "사업재편 전용자금, 정부 R&D, 세제(법인세ㆍ등록면허세), 고용안정 지원, 규제특례, 사업재편 컨설팅 등 맞춤형 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "신산업",
+     "제조기업",
+     "사업구조 전환",
+     "사업재편",
+     "사업전환",
+     "업력 4년 이상"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1014,
+     "source": "bizinfo",
+     "title": "2026년 구조혁신지원사업 참여기업 모집 공고",
+     "organization": "중소벤처기업진흥공단",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 5,
+      "score": 0.0308
+     },
+     "precheck": null
+    },
+    {
+     "id": 251,
+     "source": "bizinfo",
+     "title": "[대구] 2026년 대학ㆍ기업 공동 기술ㆍ제품 기획지원 과제기업 모집 공고 (지산학연 협업기반 시장선도 제품화 지원)",
+     "organization": "경북대학교 지산학연협력기술연구소",
+     "category_std": "기술개발",
+     "region": [
+      "대구",
+      "대전"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 24,
+      "vector_rank": 7,
+      "score": 0.0268
+     },
+     "precheck": null
+    },
+    {
+     "id": 54,
+     "source": "bizinfo",
+     "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
+     "organization": "한국경영혁신중소기업협회",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-14",
+     "apply_period_text": "2026-12-15 ~ 2027-01-14",
+     "d_day": 21,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 48,
+      "score": 0.0257
+     },
+     "precheck": null
+    },
+    {
+     "id": 192,
+     "source": "bizinfo",
+     "title": "2027년 스마트공장 구축지원사업 모집 공고",
+     "organization": "중소기업기술정보진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-06",
+     "apply_period_text": "2026-12-07 ~ 2027-01-06",
+     "d_day": 13,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 44,
+      "vector_rank": 12,
+      "score": 0.0235
+     },
+     "precheck": null
+    },
+    {
+     "id": 2,
+     "source": "bizinfo",
+     "title": "2027년 제조기반기업 공정자동화 구축 지원사업 공고",
+     "organization": "○○테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-12-10 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": null,
+      "vector_rank": 1,
+      "score": 0.0164
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2372,
+    "answer": 4674,
+    "total": 7046
+   }
+  },
+  "llm_output": {
+   "answer": "신산업 분야로 사업재편을 추진하려는 목적에는 「사업재편지원사업」이 가장 잘 맞습니다. 공고상 대상은 업력 4년 이상 중소·중견기업 등 법인사업자이며, 사업재편 전용자금과 컨설팅 등을 지원합니다. 다만 공고에는 제조기업으로 대상을 한정한다는 내용은 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 54,
+     "rank": 1,
+     "reason": "신산업 분야 사업재편을 지원하며, 대상에 업력 4년 이상 기업이 명시되어 있습니다. 제조기업 한정 여부는 공고에서 확인되지 않습니다.",
+     "citations": [
+      {
+       "ref": "54:6",
+       "quote": "신산업ㆍ탄소중립ㆍ디지털 전환ㆍ공급망 안정 분야 사업의 사업재편을 지원하고자"
+      },
+      {
+       "ref": "54:7",
+       "quote": "구조변경과 사업혁신을 동시에 준비중인 업력 4년 이상 중소ㆍ중견기업 등(법인사업자)"
+      },
+      {
+       "ref": "54:8",
+       "quote": "사업재편 전용자금, 정부 R&D, 세제(법인세ㆍ등록면허세), 고용안정 지원, 규제특례, 사업재편 컨설팅 등 맞춤형 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 37,
+    "output_tokens": 0,
+    "latency_ms": 321,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 907,
+    "output_tokens": 187,
+    "latency_ms": 2250,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2430,
+    "output_tokens": 631,
+    "latency_ms": 4652,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0007434399999999999
+ },
+ {
+  "id": "S7",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "대기업 기술 수요에 맞춰 협업 기회를 찾는 비즈니스 밋업",
+  "response": {
+   "answer": "대기업의 기술 수요와 보유기술을 연결하는 비즈니스 밋업을 찾으신다면 「대ㆍ중견기업 오픈이노베이션 기술협업이음 프로그램 포스코 연계 비즈니스 밋업」을 추천합니다. 포스코와 참여기업·연구기관 간 1:1 밋업으로 기술 적용 가능성과 협력방안을 검토하고, 협업 가능성이 확인되면 공동 R&D 과제기획도 지원합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 52,
+     "rank": 1,
+     "title": "대ㆍ중견기업 오픈이노베이션 기술협업이음 프로그램 포스코 연계 비즈니스 밋업 참가기업ㆍ연구기관 모집 공고(4극3특 전북특별자치도지역자율R&D사업 오픈이노베이션 랩)",
+     "apply_end": "2027-01-04",
+     "apply_period_text": "2026-12-15 ~ 2027-01-04",
+     "d_day": 11,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128414",
+     "reason": "포스코의 기술수요와 기업·연구기관의 보유기술을 연계하는 프로그램이며, 1:1 밋업과 공동 R&D 과제기획 지원이 명시되어 있어 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "52:6",
+       "quote": "포스코의 기술수요와 기업ㆍ연구기관의 보유기술을 연계하는 비즈니스 밋업을 추진합니다."
+      },
+      {
+       "ref": "52:12",
+       "quote": "포스코와 참여기업ㆍ연구기관 간 보유기술 및 협업제안 등 기술 적용 가능성과 협력방안을 검토하는 1:1 밋업 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "keyword",
+    "keywords": [
+     "대기업",
+     "기술 수요",
+     "협업",
+     "비즈니스 밋업",
+     "기술협력",
+     "오픈이노베이션"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": null,
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 52,
+     "source": "bizinfo",
+     "title": "대ㆍ중견기업 오픈이노베이션 기술협업이음 프로그램 포스코 연계 비즈니스 밋업 참가기업ㆍ연구기관 모집 공고(4극3특 전북특별자치도지역자율R&D사업 오픈이노베이션 랩)",
+     "organization": "전북테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-04",
+     "apply_period_text": "2026-12-15 ~ 2027-01-04",
+     "d_day": 11,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 2,
+      "score": 0.0325
+     },
+     "precheck": null
+    },
+    {
+     "id": 585,
+     "source": "bizinfo",
+     "title": "[부산] 2026년 산업기술단지 거점기능강화사업 현장애로지원 기술닥터제 수요기업 모집 공고",
+     "organization": "부산테크노파크",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "부산"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-05-06 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 6,
+      "vector_rank": 3,
+      "score": 0.031
+     },
+     "precheck": null
+    },
+    {
+     "id": 1107,
+     "source": "kstartup",
+     "title": "[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집",
+     "organization": "와이앤아처 주식회사",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260914 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 4,
+      "score": 0.031
+     },
+     "precheck": null
+    },
+    {
+     "id": 366,
+     "source": "bizinfo",
+     "title": "2026년 3차 서울테크노파크 수요기술조사사업 참여기업 모집 공고",
+     "organization": "서울테크노파크",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-09-02 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 15,
+      "score": 0.029
+     },
+     "precheck": null
+    },
+    {
+     "id": 251,
+     "source": "bizinfo",
+     "title": "[대구] 2026년 대학ㆍ기업 공동 기술ㆍ제품 기획지원 과제기업 모집 공고 (지산학연 협업기반 시장선도 제품화 지원)",
+     "organization": "경북대학교 지산학연협력기술연구소",
+     "category_std": "기술개발",
+     "region": [
+      "대구",
+      "대전"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 8,
+      "vector_rank": 17,
+      "score": 0.0277
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2430,
+    "answer": 3167,
+    "total": 5598
+   }
+  },
+  "llm_output": {
+   "answer": "대기업의 기술 수요와 보유기술을 연결하는 비즈니스 밋업을 찾으신다면 「대ㆍ중견기업 오픈이노베이션 기술협업이음 프로그램 포스코 연계 비즈니스 밋업」을 추천합니다. 포스코와 참여기업·연구기관 간 1:1 밋업으로 기술 적용 가능성과 협력방안을 검토하고, 협업 가능성이 확인되면 공동 R&D 과제기획도 지원합니다.",
+   "recommendations": [
+    {
+     "announcement_id": 52,
+     "rank": 1,
+     "reason": "포스코의 기술수요와 기업·연구기관의 보유기술을 연계하는 프로그램이며, 1:1 밋업과 공동 R&D 과제기획 지원이 명시되어 있어 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "52:6",
+       "quote": "포스코의 기술수요와 기업ㆍ연구기관의 보유기술을 연계하는 비즈니스 밋업을 추진합니다."
+      },
+      {
+       "ref": "52:12",
+       "quote": "포스코와 참여기업ㆍ연구기관 간 보유기술 및 협업제안 등 기술 적용 가능성과 협력방안을 검토하는 1:1 밋업 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "latency_ms": 294,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 906,
+    "output_tokens": 224,
+    "latency_ms": 2313,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2825,
+    "output_tokens": 374,
+    "latency_ms": 3155,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00067278
+ },
+ {
+  "id": "Q1",
+  "search_star_rank": 2,
+  "rag_star_rank": null,
+  "query": "예비창업자도 받을 수 있는 서울 창업 멘토링 프로그램 있어?",
+  "response": {
+   "answer": "네, 서울에서 예비창업자가 받을 수 있는 멘토링 프로그램으로 「2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내」가 있습니다. 서울시 소재 녹색분야 예비창업자를 대상으로 전문가 매칭 멘토링을 기업당 최대 3회 무료로 지원합니다. 멘토링 분야에는 자금 조달, 마케팅, 기술 R&D 등이 포함됩니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1114,
+     "rank": 1,
+     "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260707 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
+     "reason": "서울시 소재 녹색분야 예비창업자를 신청 대상으로 명시하고, 전문가 멘토링을 무료로 지원해 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "1114:7",
+       "quote": "신청대상: 서울시 소재 녹색분야 중소기업 및 예비창업자"
+      },
+      {
+       "ref": "1114:12",
+       "quote": "② 지원 내용 : 전문가 매칭 후 멘토링 지원 (기업당 최대 3 회)"
+      },
+      {
+       "ref": "1114:14",
+       "quote": "③ 신청 비용 : 무료 (업체부담금 없음)"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "question",
+    "keywords": [
+     "예비창업자",
+     "창업",
+     "멘토링",
+     "창업교육",
+     "창업컨설팅",
+     "사업화"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": [
+      "서울"
+     ],
+     "category_std": [
+      "경영·컨설팅·교육"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1114,
+     "source": "kstartup",
+     "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
+     "organization": "서울기후테크산업지원센터장",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260707 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 1054,
+     "source": "kstartup",
+     "title": "중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집",
+     "organization": "주식회사 킹고스프링",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "20261215 ~ 20261228",
+     "d_day": 4,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 3,
+      "score": 0.032
+     },
+     "precheck": null
+    },
+    {
+     "id": 1133,
+     "source": "kstartup",
+     "title": "2026년 보건의료빅데이터 창업 인큐베이팅 랩 모집 공고",
+     "organization": "건강보험심사평가원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260406 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 5,
+      "score": 0.031
+     },
+     "precheck": null
+    },
+    {
+     "id": 4,
+     "source": "kstartup",
+     "title": "2027년 청년 창업 아카데미 입교생 모집",
+     "organization": "창업진흥원",
+     "category_std": "경영·컨설팅·교육",
+     "region": null,
+     "apply_end": "2027-01-20",
+     "apply_period_text": "20261214 ~ 20270120",
+     "d_day": 27,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 8,
+      "score": 0.0301
+     },
+     "precheck": null
+    },
+    {
+     "id": 15,
+     "source": "bizinfo",
+     "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+     "organization": "직접수행",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-28",
+     "apply_period_text": "2026-12-17 ~ 2026-12-28",
+     "d_day": 4,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 9,
+      "score": 0.0294
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2089,
+    "answer": 4109,
+    "total": 6199
+   }
+  },
+  "llm_output": {
+   "answer": "네, 서울에서 예비창업자가 받을 수 있는 멘토링 프로그램으로 「2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내」가 있습니다. 서울시 소재 녹색분야 예비창업자를 대상으로 전문가 매칭 멘토링을 기업당 최대 3회 무료로 지원합니다. 멘토링 분야에는 자금 조달, 마케팅, 기술 R&D 등이 포함됩니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1114,
+     "rank": 1,
+     "reason": "서울시 소재 녹색분야 예비창업자를 신청 대상으로 명시하고, 전문가 멘토링을 무료로 지원해 질문에 가장 잘 맞습니다.",
+     "citations": [
+      {
+       "ref": "1114:7",
+       "quote": "신청대상: 서울시 소재 녹색분야 중소기업 및 예비창업자"
+      },
+      {
+       "ref": "1114:12",
+       "quote": "② 지원 내용 : 전문가 매칭 후 멘토링 지원 (기업당 최대 3 회)"
+      },
+      {
+       "ref": "1114:14",
+       "quote": "③ 신청 비용 : 무료 (업체부담금 없음)"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "latency_ms": 313,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 904,
+    "output_tokens": 175,
+    "latency_ms": 2041,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2534,
+    "output_tokens": 490,
+    "latency_ms": 4096,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00067698
+ },
+ {
+  "id": "Q2",
+  "search_star_rank": null,
+  "rag_star_rank": null,
+  "query": "스타트업이 언론 홍보를 무료로 지원받을 수 있는 공고가 있나요?",
+  "response": {
+   "answer": "네, 조선일보와 연계해 제품 온라인 보도를 지원하는 공고가 있습니다. 지원대상은 중소기업·소상공인 중 B2C 판매가 가능한 유형의 제품을 판매하는 기업으로 안내되어 있습니다. 스타트업이 해당 대상에 포함되는지는 공고 내용만으로 판단할 수 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 581,
+     "rank": 1,
+     "title": "2026년 조선일보 연계 중소기업 홍보ㆍ판매 지원 상생협력 프로그램 참여기업 모집 공고",
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121799",
+     "reason": "언론사인 조선일보와 연계해 제품 온라인 보도를 지원하므로 언론 홍보를 원하는 경우 가장 잘 맞습니다. 공고는 중소기업·소상공인 중 B2C 판매 가능 제품을 판매하는 기업을 대상으로 안내합니다.",
+     "citations": [
+      {
+       "ref": "581:8",
+       "quote": "☞ 제품 홍보 온라인 보도 및 조선몰 입점 지원"
+      },
+      {
+       "ref": "581:7",
+       "quote": "☞ 중소기업, 소상공인(B2C 판매 가능한 유형의 제품을 판매하는 기업에 한함)"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "question",
+    "keywords": [
+     "스타트업",
+     "언론홍보",
+     "홍보지원",
+     "홍보",
+     "마케팅",
+     "창업기업"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "판로·내수"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 581,
+     "source": "bizinfo",
+     "title": "2026년 조선일보 연계 중소기업 홍보ㆍ판매 지원 상생협력 프로그램 참여기업 모집 공고",
+     "organization": "한국중소벤처기업유통원",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 1,
+      "score": 0.0318
+     },
+     "precheck": null
+    },
+    {
+     "id": 1127,
+     "source": "kstartup",
+     "title": "2026년 스타트업-중견/대기업 비즈니스 매칭 및 홍보 지원 공고",
+     "organization": "룩픽",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260719 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 4,
+      "vector_rank": 3,
+      "score": 0.0315
+     },
+     "precheck": null
+    },
+    {
+     "id": 218,
+     "source": "bizinfo",
+     "title": "[경기] 화성시 2026년 중소기업지원센터 제품 홍보관 참여기업 모집 공고",
+     "organization": "화성산업진흥원",
+     "category_std": "판로·내수",
+     "region": [
+      "경기"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시모집",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 8,
+      "vector_rank": 2,
+      "score": 0.0308
+     },
+     "precheck": null
+    },
+    {
+     "id": 614,
+     "source": "bizinfo",
+     "title": "[광주] 2026년 소상공인 SNSㆍ블로그 홍보지원 참여업체 모집 공고(디지털콘텐츠 홍보지원사업)",
+     "organization": "광주경제진흥상생일자리재단",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집규모 충족시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 8,
+      "score": 0.0306
+     },
+     "precheck": null
+    },
+    {
+     "id": 123,
+     "source": "bizinfo",
+     "title": "[울산] 2026년 첨단이차전지 특화단지 전주기 생태계 구축 사업 인터배터리 공동홍보관 참여기업 모집 공고",
+     "organization": "울산테크노파크",
+     "category_std": "판로·내수",
+     "region": [
+      "울산"
+     ],
+     "apply_end": "2026-12-24",
+     "apply_period_text": "2026-12-09 ~ 2026-12-24",
+     "d_day": 0,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 4,
+      "score": 0.0306
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2243,
+    "answer": 4236,
+    "total": 6480
+   }
+  },
+  "llm_output": {
+   "answer": "네, 조선일보와 연계해 제품 온라인 보도를 지원하는 공고가 있습니다. 지원대상은 중소기업·소상공인 중 B2C 판매가 가능한 유형의 제품을 판매하는 기업으로 안내되어 있습니다. 스타트업이 해당 대상에 포함되는지는 공고 내용만으로 판단할 수 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 581,
+     "rank": 1,
+     "reason": "언론사인 조선일보와 연계해 제품 온라인 보도를 지원하므로 언론 홍보를 원하는 경우 가장 잘 맞습니다. 공고는 중소기업·소상공인 중 B2C 판매 가능 제품을 판매하는 기업을 대상으로 안내합니다.",
+     "citations": [
+      {
+       "ref": "581:8",
+       "quote": "☞ 제품 홍보 온라인 보도 및 조선몰 입점 지원"
+      },
+      {
+       "ref": "581:7",
+       "quote": "☞ 중소기업, 소상공인(B2C 판매 가능한 유형의 제품을 판매하는 기업에 한함)"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "latency_ms": 323,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 907,
+    "output_tokens": 204,
+    "latency_ms": 2214,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2123,
+    "output_tokens": 498,
+    "latency_ms": 4226,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0006546799999999999
+ },
+ {
+  "id": "Q3",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "투자 받기 전에 벤처기업 인증을 준비하려면 어디서 도와줘?",
+  "response": {
+   "answer": "벤처기업 인증 준비를 위한 기업 진단과 맞춤형 자문은 「2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집」에서 지원합니다. 벤처인증을 준비 중인 기업을 대상으로 인증 전략 로드맵을 수립하고, 인증 이후 투자·자금 연계 방향도 안내합니다. 공고에는 투자유치를 희망하는 기업도 신청 대상으로 적혀 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1084,
+     "rank": 1,
+     "title": "2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261201 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179933",
+     "reason": "벤처기업 인증 준비와 재신청을 지원하며, 인증 전략 수립과 인증 이후 투자·자금 연계 방향까지 안내하는 공고입니다.",
+     "citations": [
+      {
+       "ref": "1084:9",
+       "quote": "- 벤처기업 인증을 준비 중이거나, 재도전이 필요한 기업 (신규 신청, 탈락 후 재신청, 유형 변경 등 포함)"
+      },
+      {
+       "ref": "1084:10",
+       "quote": "- 투자유치, 정책자금, 기술보증, 정부 R&D 연계를 희망하는 기업"
+      },
+      {
+       "ref": "1084:15",
+       "quote": "3. 벤처인증 전략 로드맵 수립"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "question",
+    "keywords": [
+     "벤처기업 인증",
+     "벤처확인",
+     "투자유치",
+     "인증 컨설팅",
+     "벤처기업 확인 준비"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "경영·컨설팅·교육"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1084,
+     "source": "kstartup",
+     "title": "2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집",
+     "organization": "박준범행정사사무소",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20261201 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 929,
+     "source": "bizinfo",
+     "title": "[강원] 2026년 중소ㆍ벤처기업 투자이음 강화 프로그램 참여기업 연중 상시접수 공고(강원 벤처투자 생태계 조성사업)",
+     "organization": "강원테크노파크",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "강원"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 2,
+      "score": 0.0323
+     },
+     "precheck": null
+    },
+    {
+     "id": 1017,
+     "source": "bizinfo",
+     "title": "[광주] 2025년 지역기업 투자유치 역량강화를 위한 IR 참가기업 모집 공고",
+     "organization": "광주테크노파크",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "광주",
+      "전남"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 4,
+      "score": 0.0315
+     },
+     "precheck": null
+    },
+    {
+     "id": 234,
+     "source": "bizinfo",
+     "title": "2026년 광명시 투자유치 보조금 지원 대상기업 모집 재공고",
+     "organization": "기초자치단체",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진 시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 7,
+      "vector_rank": 3,
+      "score": 0.0308
+     },
+     "precheck": null
+    },
+    {
+     "id": 660,
+     "source": "bizinfo",
+     "title": "2026년 지식재산경영인증 멘토링 신청 공고",
+     "organization": "한국발명진흥회",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-04-01 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 9,
+      "score": 0.0299
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2417,
+    "answer": 3538,
+    "total": 5955
+   }
+  },
+  "llm_output": {
+   "answer": "벤처기업 인증 준비를 위한 기업 진단과 맞춤형 자문은 「2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집」에서 지원합니다. 벤처인증을 준비 중인 기업을 대상으로 인증 전략 로드맵을 수립하고, 인증 이후 투자·자금 연계 방향도 안내합니다. 공고에는 투자유치를 희망하는 기업도 신청 대상으로 적혀 있습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1084,
+     "rank": 1,
+     "reason": "벤처기업 인증 준비와 재신청을 지원하며, 인증 전략 수립과 인증 이후 투자·자금 연계 방향까지 안내하는 공고입니다.",
+     "citations": [
+      {
+       "ref": "1084:9",
+       "quote": "- 벤처기업 인증을 준비 중이거나, 재도전이 필요한 기업 (신규 신청, 탈락 후 재신청, 유형 변경 등 포함)"
+      },
+      {
+       "ref": "1084:10",
+       "quote": "- 투자유치, 정책자금, 기술보증, 정부 R&D 연계를 희망하는 기업"
+      },
+      {
+       "ref": "1084:15",
+       "quote": "3. 벤처인증 전략 로드맵 수립"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 36,
+    "output_tokens": 0,
+    "latency_ms": 364,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 905,
+    "output_tokens": 228,
+    "latency_ms": 2347,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2623,
+    "output_tokens": 418,
+    "latency_ms": 3527,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00067652
+ },
+ {
+  "id": "Q4",
+  "search_star_rank": null,
+  "rag_star_rank": null,
+  "query": "직원 직무교육 훈련비를 지원받을 수 있을까?",
+  "response": {
+   "answer": "네, 직원 직무교육 관련 지원 공고가 있습니다. 다만 바이오·식품·건강기능식품 분야 재직자 교육과 충청권 중소기업의 AI 교육처럼 대상 분야나 지역이 정해져 있습니다. 아래 공고의 지원대상을 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 970,
+     "rank": 1,
+     "title": "전북바이오융합교육센터 재직자 교육 훈련생ㆍ기업 모집 공고(국가인적자원개발컨소시엄)",
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117481",
+     "reason": "바이오·식품·건강기능식품 분야 기업 재직자 교육이며, 교육에 드는 비용 전액 지원이 명시되어 있습니다.",
+     "citations": [
+      {
+       "ref": "970:9",
+       "quote": "☞ 바이오ㆍ식품ㆍ건강기능식품 분야 관련 기업 재직자"
+      },
+      {
+       "ref": "970:11",
+       "quote": "☞ 교육 강사료, 교재비, 중식 등 교육에 소요되는 비용 전액 지원​"
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "announcement_id": 394,
+     "rank": 2,
+     "title": "[충남ㆍ충북ㆍ대전ㆍ세종] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+     "apply_end": null,
+     "apply_period_text": "모집 완료시",
+     "d_day": null,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125707",
+     "reason": "충청권 중소기업을 대상으로 AI 훈련과 교육을 지원하며, 자체훈련 비용 지원도 명시되어 있습니다.",
+     "citations": [
+      {
+       "ref": "394:7",
+       "quote": "☞ (충청권) 충남, 충북, 대전, 세종 + 상시근로자 20인 이상인 중소기업"
+      },
+      {
+       "ref": "394:11",
+       "quote": "- AI 교육 : 외부 무료교육 연계, 자체훈련 비용(기업당 최대 783만원) 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "question",
+    "keywords": [
+     "직원",
+     "직무교육",
+     "직업훈련",
+     "훈련비",
+     "재직자 교육"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "경영·컨설팅·교육"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 970,
+     "source": "bizinfo",
+     "title": "전북바이오융합교육센터 재직자 교육 훈련생ㆍ기업 모집 공고(국가인적자원개발컨소시엄)",
+     "organization": "전북바이오융합산업진흥원",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전북"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 1117,
+     "source": "kstartup",
+     "title": "[정부지원] 2026년 중소기업 AI 역량 강화 및 실무 자동화 교육생 모집 (인재키움 프리미엄)",
+     "organization": "(주)메타코드에이치",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260608 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 12,
+      "score": 0.0298
+     },
+     "precheck": null
+    },
+    {
+     "id": 554,
+     "source": "bizinfo",
+     "title": "[서울] 2026년 직장 내 성희롱ㆍ성폭력 예방 컨설팅 참여기업 모집 공고",
+     "organization": "서울시여성가족재단",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "서울"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-05-13 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 2,
+      "vector_rank": 23,
+      "score": 0.0282
+     },
+     "precheck": null
+    },
+    {
+     "id": 394,
+     "source": "bizinfo",
+     "title": "[충남ㆍ충북ㆍ대전ㆍ세종] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+     "organization": "한국생산성본부",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "대전",
+      "세종",
+      "충북",
+      "충남"
+     ],
+     "apply_end": null,
+     "apply_period_text": "모집 완료시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": null,
+      "vector_rank": 2,
+      "score": 0.0161
+     },
+     "precheck": null
+    },
+    {
+     "id": 177,
+     "source": "bizinfo",
+     "title": "[경기] 화성시 2027년 유기농업자재 지원사업 신청 공고",
+     "organization": "기초자치단체",
+     "category_std": "경영·컨설팅·교육",
+     "region": [
+      "경기"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "2026-11-26 ~ 2026-12-31",
+     "d_day": 7,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": null,
+      "vector_rank": 3,
+      "score": 0.0159
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2235,
+    "answer": 5579,
+    "total": 7815
+   }
+  },
+  "llm_output": {
+   "answer": "네, 직원 직무교육 관련 지원 공고가 있습니다. 다만 바이오·식품·건강기능식품 분야 재직자 교육과 충청권 중소기업의 AI 교육처럼 대상 분야나 지역이 정해져 있습니다. 아래 공고의 지원대상을 확인해 보세요.",
+   "recommendations": [
+    {
+     "announcement_id": 970,
+     "rank": 1,
+     "reason": "바이오·식품·건강기능식품 분야 기업 재직자 교육이며, 교육에 드는 비용 전액 지원이 명시되어 있습니다.",
+     "citations": [
+      {
+       "ref": "970:9",
+       "quote": "☞ 바이오ㆍ식품ㆍ건강기능식품 분야 관련 기업 재직자"
+      },
+      {
+       "ref": "970:11",
+       "quote": "☞ 교육 강사료, 교재비, 중식 등 교육에 소요되는 비용 전액 지원​"
+      }
+     ]
+    },
+    {
+     "announcement_id": 394,
+     "rank": 2,
+     "reason": "충청권 중소기업을 대상으로 AI 훈련과 교육을 지원하며, 자체훈련 비용 지원도 명시되어 있습니다.",
+     "citations": [
+      {
+       "ref": "394:7",
+       "quote": "☞ (충청권) 충남, 충북, 대전, 세종 + 상시근로자 20인 이상인 중소기업"
+      },
+      {
+       "ref": "394:11",
+       "quote": "- AI 교육 : 외부 무료교육 연계, 자체훈련 비용(기업당 최대 783만원) 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 29,
+    "output_tokens": 0,
+    "latency_ms": 301,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 902,
+    "output_tokens": 203,
+    "latency_ms": 2189,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2239,
+    "output_tokens": 730,
+    "latency_ms": 5570,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.0007811799999999999
+ },
+ {
+  "id": "Q5",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "우리 제품을 대기업이나 공공기관에 납품할 판로를 찾고 싶어",
+  "response": {
+   "answer": "대기업이나 공공기관에 납품할 판로를 찾으신다면 「[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집」이 가장 잘 맞습니다. 자문위원 네트워크를 통한 B2B·B2G 비즈니스 연계와 대기업·공공기관 연결을 지원합니다. 공고상 신청 대상은 대기업·중견기업 또는 공공기관과 단순 PoC를 제외한 계약 실적이 1건 이상 있는 B2B·B2G 기업입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1107,
+     "rank": 1,
+     "title": "[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집",
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260914 ~ 20261231",
+     "d_day": 7,
+     "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179258",
+     "reason": "대기업·공공기관 판로 확대를 원하는 B2B·B2G 기업에 비즈니스 연결과 후속 협의를 지원해 질문의 목적에 가장 직접적으로 맞습니다.",
+     "citations": [
+      {
+       "ref": "1107:14",
+       "quote": "지원내용: BAN 자문위원 네트워크를 활용한 B2B·B2G 비즈니스 연계"
+      },
+      {
+       "ref": "1107:15",
+       "quote": "① 대기업·중견기업 연결: 기업별 희망 산업·고객을 기반으로 신규 판로 및 사업 기회 발굴"
+      },
+      {
+       "ref": "1107:16",
+       "quote": "② 공공기관·지자체 연결: 공공시장 진입 및 기관 협력 가능성 발굴"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "sentence",
+    "keywords": [
+     "판로",
+     "대기업",
+     "공공기관",
+     "납품",
+     "판로개척",
+     "구매상담"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "판로·내수"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 1107,
+     "source": "kstartup",
+     "title": "[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집",
+     "organization": "와이앤아처 주식회사",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2026-12-31",
+     "apply_period_text": "20260914 ~ 20261231",
+     "d_day": 7,
+     "analysis_supported": false,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 9,
+      "score": 0.0309
+     },
+     "precheck": null
+    },
+    {
+     "id": 213,
+     "source": "bizinfo",
+     "title": "[경기] 성남시 2026년 중소기업 온라인 판로지원 사업 누리성남 입점 기업 모집 공고",
+     "organization": "경기테크노파크",
+     "category_std": "판로·내수",
+     "region": [
+      "경기"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진 시",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 6,
+      "vector_rank": 4,
+      "score": 0.0308
+     },
+     "precheck": null
+    },
+    {
+     "id": 376,
+     "source": "bizinfo",
+     "title": "2026년 중소기업제품 전용판매장(면세장) 참여기업 모집 공고",
+     "organization": "한국중소벤처기업유통원",
+     "category_std": "판로·내수",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-06-30",
+     "apply_period_text": "2026-09-01 ~ 2027-06-30",
+     "d_day": 188,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 8,
+      "vector_rank": 3,
+      "score": 0.0306
+     },
+     "precheck": null
+    },
+    {
+     "id": 218,
+     "source": "bizinfo",
+     "title": "[경기] 화성시 2026년 중소기업지원센터 제품 홍보관 참여기업 모집 공고",
+     "organization": "화성산업진흥원",
+     "category_std": "판로·내수",
+     "region": [
+      "경기"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시모집",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 5,
+      "vector_rank": 7,
+      "score": 0.0303
+     },
+     "precheck": null
+    },
+    {
+     "id": 600,
+     "source": "bizinfo",
+     "title": "[충남] 2026년 공산품 온라인 판로지원 사업 참가기업 모집 공고",
+     "organization": "충남경제진흥원",
+     "category_std": "판로·내수",
+     "region": [
+      "충남"
+     ],
+     "apply_end": null,
+     "apply_period_text": "상시 접수",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 12,
+      "vector_rank": 2,
+      "score": 0.03
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 1866,
+    "answer": 4054,
+    "total": 5921
+   }
+  },
+  "llm_output": {
+   "answer": "대기업이나 공공기관에 납품할 판로를 찾으신다면 「[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집」이 가장 잘 맞습니다. 자문위원 네트워크를 통한 B2B·B2G 비즈니스 연계와 대기업·공공기관 연결을 지원합니다. 공고상 신청 대상은 대기업·중견기업 또는 공공기관과 단순 PoC를 제외한 계약 실적이 1건 이상 있는 B2B·B2G 기업입니다.",
+   "recommendations": [
+    {
+     "announcement_id": 1107,
+     "rank": 1,
+     "reason": "대기업·공공기관 판로 확대를 원하는 B2B·B2G 기업에 비즈니스 연결과 후속 협의를 지원해 질문의 목적에 가장 직접적으로 맞습니다.",
+     "citations": [
+      {
+       "ref": "1107:14",
+       "quote": "지원내용: BAN 자문위원 네트워크를 활용한 B2B·B2G 비즈니스 연계"
+      },
+      {
+       "ref": "1107:15",
+       "quote": "① 대기업·중견기업 연결: 기업별 희망 산업·고객을 기반으로 신규 판로 및 사업 기회 발굴"
+      },
+      {
+       "ref": "1107:16",
+       "quote": "② 공공기관·지자체 연결: 공공시장 진입 및 기관 협력 가능성 발굴"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 36,
+    "output_tokens": 0,
+    "latency_ms": 323,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 907,
+    "output_tokens": 136,
+    "latency_ms": 1836,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2522,
+    "output_tokens": 546,
+    "latency_ms": 4031,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00068462
+ },
+ {
+  "id": "Q6",
+  "search_star_rank": 1,
+  "rag_star_rank": 1,
+  "query": "우리가 만드는 센서 같은 부품을 국산화하는 R&D 자금을 받을 수 있을까?",
+  "response": {
+   "answer": "무기체계에 들어가는 부품을 국산화하는 R&D라면 「2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고」가 가장 관련 있습니다. 핵심부품국산화와 전략부품국산화 연구개발비를 지원한다고 안내합니다. 다만 센서 부품이 지원 대상에 해당하는지와 신청 자격 충족 여부는 공고문을 확인해야 하며, 지금 주신 내용만으로는 판단할 수 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 11,
+     "rank": 1,
+     "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+     "apply_end": "2027-02-02",
+     "apply_period_text": "2026-12-16 ~ 2027-02-02",
+     "d_day": 40,
+     "detail_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128458",
+     "reason": "국방 분야 무기체계 부품의 국산화개발을 대상으로 연구개발비를 지원하는 공고입니다. 지원대상은 중소기업으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "11:6",
+       "quote": "국방 분야 중소기업 육성과 무기체계 부품개발 활성화를 위해 정부가 개발자금을 지원하고 구매를 보장하는「무기체계 부품국산화개발 지원사업」의 연구개발기관을 모집하오니, 관련 기관의 많은 참여를 바랍니다."
+      },
+      {
+       "ref": "11:9",
+       "quote": "☞ 핵심부품국산화, 전략부품국산화 연구개발비 지원"
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "not_found": {
+    "value": false,
+    "reason": null
+   },
+   "warnings": [],
+   "interpreted": {
+    "query_type": "question",
+    "keywords": [
+     "센서",
+     "부품",
+     "국산화",
+     "소재·부품·장비",
+     "연구개발"
+    ],
+    "filters": {
+     "open_only": false,
+     "region": null,
+     "category_std": [
+      "기술개발"
+     ],
+     "source": null
+    },
+    "fallback": false
+   },
+   "items": [
+    {
+     "id": 11,
+     "source": "bizinfo",
+     "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+     "organization": "국방기술진흥연구소",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-02-02",
+     "apply_period_text": "2026-12-16 ~ 2027-02-02",
+     "d_day": 40,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "score": 0.0328
+     },
+     "precheck": null
+    },
+    {
+     "id": 134,
+     "source": "bizinfo",
+     "title": "2027년 AX실증밸리조성(R&D) 사업 신규지원 대상과제 공고",
+     "organization": "인공지능산업융합사업단",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-01-06",
+     "apply_period_text": "2026-12-17 ~ 2027-01-06",
+     "d_day": 13,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 9,
+      "vector_rank": 7,
+      "score": 0.0294
+     },
+     "precheck": null
+    },
+    {
+     "id": 180,
+     "source": "bizinfo",
+     "title": "2026년 한-스페인 에너지국제공동연구사업 신규지원대상 연구개발과제 공고",
+     "organization": "한국에너지기술평가원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": "2027-02-02",
+     "apply_period_text": "2026-12-03 ~ 2027-02-02",
+     "d_day": 40,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 20,
+      "vector_rank": 3,
+      "score": 0.0284
+     },
+     "precheck": null
+    },
+    {
+     "id": 131,
+     "source": "bizinfo",
+     "title": "[인천] 2027년 인천시ㆍ한국생산기술연구원 반도체 R&D 협력지원사업 모집 공고",
+     "organization": "한국생산기술연구원",
+     "category_std": "기술개발",
+     "region": [
+      "인천"
+     ],
+     "apply_end": "2026-12-24",
+     "apply_period_text": "2026-12-08 ~ 2026-12-24",
+     "d_day": 0,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 3,
+      "vector_rank": 32,
+      "score": 0.0267
+     },
+     "precheck": null
+    },
+    {
+     "id": 653,
+     "source": "bizinfo",
+     "title": "2026년 다공성 탄소소재 기반 환경소재 및 부품개발 기반구축 사업 수혜기업 지원(시제품 제작 및 기술지도) 사업 공고",
+     "organization": "한국탄소산업진흥원",
+     "category_std": "기술개발",
+     "region": [
+      "전국"
+     ],
+     "apply_end": null,
+     "apply_period_text": "예산 소진시까지",
+     "d_day": null,
+     "analysis_supported": true,
+     "duplicates": [],
+     "match": {
+      "keyword_rank": 22,
+      "vector_rank": 10,
+      "score": 0.0265
+     },
+     "precheck": null
+    }
+   ],
+   "elapsed_ms": {
+    "search": 2093,
+    "answer": 3574,
+    "total": 5667
+   }
+  },
+  "llm_output": {
+   "answer": "무기체계에 들어가는 부품을 국산화하는 R&D라면 「2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고」가 가장 관련 있습니다. 핵심부품국산화와 전략부품국산화 연구개발비를 지원한다고 안내합니다. 다만 센서 부품이 지원 대상에 해당하는지와 신청 자격 충족 여부는 공고문을 확인해야 하며, 지금 주신 내용만으로는 판단할 수 없습니다.",
+   "recommendations": [
+    {
+     "announcement_id": 11,
+     "rank": 1,
+     "reason": "국방 분야 무기체계 부품의 국산화개발을 대상으로 연구개발비를 지원하는 공고입니다. 지원대상은 중소기업으로 안내되어 있습니다.",
+     "citations": [
+      {
+       "ref": "11:6",
+       "quote": "국방 분야 중소기업 육성과 무기체계 부품개발 활성화를 위해 정부가 개발자금을 지원하고 구매를 보장하는「무기체계 부품국산화개발 지원사업」의 연구개발기관을 모집하오니, 관련 기관의 많은 참여를 바랍니다."
+      },
+      {
+       "ref": "11:9",
+       "quote": "☞ 핵심부품국산화, 전략부품국산화 연구개발비 지원"
+      }
+     ]
+    }
+   ],
+   "not_found": false,
+   "not_found_reason": null
+  },
+  "calls": [
+   {
+    "purpose": "search_embed",
+    "model": "text-embedding-3-small",
+    "prompt_version": "rag1225|embed",
+    "input_tokens": 36,
+    "output_tokens": 0,
+    "latency_ms": 291,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_interpret_v1",
+    "input_tokens": 907,
+    "output_tokens": 191,
+    "latency_ms": 2051,
+    "status": "ok"
+   },
+   {
+    "purpose": "search_interpret",
+    "model": "gpt-6-luna",
+    "prompt_version": "rag1225|search_answer_v1",
+    "input_tokens": 2295,
+    "output_tokens": 447,
+    "latency_ms": 3550,
+    "status": "ok"
+   }
+  ],
+  "cost_usd": 0.00063992
+ }
+]
