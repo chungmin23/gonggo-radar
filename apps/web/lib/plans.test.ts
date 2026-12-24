@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -100,6 +100,34 @@ describe("pendingCandidates (FR-PLN-10)", () => {
       { key: "s3", title: "해결", adopted: null, candidate: null },
     ];
     expect(pendingCandidates(sections)).toEqual([{ key: "s1", title: "개요", version: 3 }]);
+  });
+  it("이 화면에서 유지한 개선본은 빼고, 그 뒤 새 개선본은 다시 안내", () => {
+    const sections = [{ key: "s1", title: "개요", adopted: v(1), candidate: v(3, "improved") }];
+    expect(pendingCandidates(sections, new Set(["s1:3"]))).toEqual([]);
+    expect(pendingCandidates([{ ...sections[0], candidate: v(4, "improved") }], new Set(["s1:3"]))).toHaveLength(1);
+  });
+});
+
+describe("섹션 다시 개선 (FR-PLN-09·10)", () => {
+  const ver = (rubric: number | null) => ({ version: 1, source: "generated", text: "본문", scores: rubric == null ? null : { rubric_total: rubric, rubric_max: 100 }, code_checks: null });
+  it("scoreGain: 개선본 점수 − 지금 점수, 평가 전이면 null", () => {
+    expect(scoreGain({ adopted: ver(64), candidate: ver(72.5) })).toBe(8.5);
+    expect(scoreGain({ adopted: ver(null), candidate: ver(72) })).toBeNull();
+    expect(scoreGain({ adopted: ver(64), candidate: null })).toBeNull();
+  });
+  it("needsBySection: 섹션별로 묶음", () => {
+    const n = (section_key: string, key: string) => ({ section_key, key, label: key, scope: "plan" as const });
+    const map = needsBySection([n("s1", "a"), n("s2", "b"), n("s1", "c")]);
+    expect(map.get("s1")?.map((x) => x.key)).toEqual(["a", "c"]);
+    expect(map.get("s3")).toBeUndefined();
+  });
+  it("rewriteBody: 답한 것만 scope별로, 답이 없으면 빈 바디 (지금 버전으로 다시 개선)", () => {
+    const items = [
+      { section_key: "s1", key: "market", label: "시장 규모", scope: "plan" as const },
+      { section_key: "s1", key: "founder_career", label: "경력", scope: "profile" as const },
+    ];
+    expect(rewriteBody(items, { market: " 3조 원 (통계청) ", founder_career: "  " })).toEqual({ inputs: { market: "3조 원 (통계청)" }, profile: {} });
+    expect(rewriteBody(items, {})).toEqual({ inputs: {}, profile: {} });
   });
 });
 

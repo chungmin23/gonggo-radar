@@ -44,7 +44,7 @@ export const isBusy = (status: string) => status === "queued" || status === "run
 export const STEP_LABELS: Record<PlanStep, string> = {
   load: "정보 불러오기",
   generate: "초안 작성",
-  code_check: "자동 검증",
+  code_check: "작성 조건 확인",
   evaluate: "평가",
   improve: "개선",
   finalize: "마무리",
@@ -75,8 +75,39 @@ export const DEFAULT_TEMPLATE_NOTE =
   "공고가 계획서 양식이나 작성 지침을 주지 않아 창업 공고용 기본 양식(아이템 개요·문제·해결·성장·팀)을 씁니다. 기술개발·수출·판로 공고라면 공고문이 요구하는 목차와 다를 수 있으니 원문을 확인하세요.";
 
 /** 채택을 기다리는 AI 개선본. 고르지 않으면 결과물(문서·DOCX)에는 처음 작성본이 들어갑니다 (FR-PLN-10) */
-export function pendingCandidates(sections: Pick<PlanSection, "key" | "title" | "adopted" | "candidate">[]) {
-  return sections.flatMap((sec) => (sec.adopted && sec.candidate ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : []));
+export function pendingCandidates(sections: Pick<PlanSection, "key" | "title" | "adopted" | "candidate">[], kept: ReadonlySet<string> = new Set()) {
+  return sections.flatMap((sec) =>
+    sec.adopted && sec.candidate && !kept.has(`${sec.key}:${sec.candidate.version}`) ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : [],
+  );
+}
+
+/** 개선본을 쓰면 오르는 글 완성도 점수. 둘 중 하나라도 평가 전이면 null */
+export function scoreGain(sec: Pick<PlanSection, "adopted" | "candidate">): number | null {
+  const now = sec.adopted?.scores?.rubric_total;
+  const next = sec.candidate?.scores?.rubric_total;
+  if (now == null || next == null) return null;
+  return Math.round((next - now) * 10) / 10;
+}
+
+/** 추가 질문을 섹션별로 묶음 (섹션 카드 안에 보여 줌) */
+export function needsBySection(needs: NeedsInfo[]): Map<string, NeedsInfo[]> {
+  const map = new Map<string, NeedsInfo[]>();
+  for (const n of needs) map.set(n.section_key, [...(map.get(n.section_key) ?? []), n]);
+  return map;
+}
+
+/**
+ * 다시 개선 요청 바디 (API_SPEC 9-8). 답한 질문만 보내고, 하나도 답하지 않으면 빈 바디로
+ * 지금 버전(직접 고친 글 포함)을 다시 개선합니다. 표준 키(profile)는 서버가 기업 정보에 저장합니다.
+ */
+export function rewriteBody(items: NeedsInfo[], answers: Record<string, string>) {
+  const inputs: Record<string, string> = {};
+  const profile: Record<string, string> = {};
+  for (const n of items) {
+    const v = (answers[n.key] ?? "").trim();
+    if (v) (n.scope === "profile" ? profile : inputs)[n.key] = v;
+  }
+  return { inputs, profile };
 }
 
 /** AI 개선본 모두 쓰기: 섹션마다 채택 API를 차례로 부릅니다 (섹션당 채택 1개, API_SPEC 9-5) */

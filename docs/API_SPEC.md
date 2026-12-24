@@ -795,6 +795,7 @@ supabase.from('business_plans')
 ### 9-8. `POST /v1/plans/{id}/sections/{key}/rewrite`
 `needs_info` 답을 저장한 뒤 그 섹션만 개선 → 검증 → 평가 1회를 실행합니다.
 바디 `{ "inputs": { "hiring_plan_in_term": "…" }, "profile": { "founder_career": "…" } }` → 202. 결과는 새 `candidate` 버전. 한도 `reeval` 1회.
+- 개선의 바탕은 그 섹션의 채택 버전입니다 (직접 수정한 글 포함). 답이 없으면 `inputs`·`profile`을 비워 보내 지금 버전을 다시 개선합니다 (평가·개선 화면의 "AI로 다시 개선").
 - `inputs`(`scope: plan` 답)는 이 계획서의 `inputs`에, `profile`(`scope: profile` 답)은 API 서버가 기업 `plan_info`에 저장합니다. 웹이 직접 저장하지 않는 이유: 저장하면 기업 `updated_at`이 바뀌어 계획서가 "다시 생성 권장"이 되므로, 서버가 원래 최신이던 계획서의 `company_updated_at`을 함께 맞춥니다.
 - 샘플 기업이면 `plan_info`를 고치지 않고 `profile` 답을 이 계획서의 `inputs`에 넣습니다.
 - `profile` 답은 `plan_info` 형식(DATA_MODEL 6-9)으로 바꿔 저장합니다. 예: `budget_total: "50,000,000"` → `50000000`.

@@ -10,10 +10,21 @@ import s from "./plans.module.css";
  * 채택을 기다리는 AI 개선본 안내 (FR-PLN-10). 결정은 사용자가 하되, 비교 화면을 건너뛰어도
  * 개선본이 있다는 것을 놓치지 않게 평가·개선 화면과 문서 보기에 함께 보여 줍니다.
  */
-export function PendingBanner({ plan, reload, compareHref }: { plan: PlanDetail; reload: () => Promise<void>; compareHref?: string }) {
+export function PendingBanner({
+  plan,
+  reload,
+  compareHref,
+  kept,
+}: {
+  plan: PlanDetail;
+  reload: () => Promise<void>;
+  compareHref?: string;
+  /** 이 화면에서 '지금 버전 유지'를 고른 개선본 (`key:version`) */
+  kept?: ReadonlySet<string>;
+}) {
   const toast = useToast();
   const [adopting, setAdopting] = useState(false);
-  const pending = pendingCandidates(plan.sections);
+  const pending = pendingCandidates(plan.sections, kept);
   if (!pending.length) return null;
 
   async function adopt() {
