@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "analysis-v1.4"
+PROMPT_VERSION = "analysis-v1.5"
 
 COMMON = """너는 한국 정부지원사업 공고 첨부 문서에서 정보를 뽑아 정해진 JSON 형식으로만 답하는 도구다.
 
@@ -37,12 +37,22 @@ eligibility_rules에 신청 자격을 코드가 비교할 수 있게 정규화�
   예) "개인: 19~39세, 주민등록상 주소지 경주시 / 팀: 대표자 청년 + 팀원 50% 이상 청년"
   → founder_age between [19, 39], founder_region in ["경북 경주시"] (각각 최상위),
   "팀이면 팀원 50% 이상 청년" (custom)
+  "경기도내 7년 이내 중소기업 또는 경기도내 창업예정자"처럼 갈래마다 갖출 조건이 여럿이면 풀어서
+  하나의 OR에 늘어놓지 않는다. 공통 조건(region in ["경기"])은 최상위에, 기업 갈래의 조건은 조건마다
+  "예비창업자 또는 그 조건"인 OR 그룹으로 적는다 (예비창업자 OR 7년 이내, 예비창업자 OR 중소기업).
+- 신청 기업이 아닌 상대방의 조건은 넣지 않는다. 예) 도입기업이 신청하는 공고의 "(공급기업) Pool 등록".
+  공급기업도 직접 신청하는 공고면 "공급기업은 …"으로 시작하는 custom, qualitative=true로 넣는다.
+- 일부 신청 유형·세부 사업에만 해당하는 조건(팀, 컨소시엄, "자율형공장" 등)은 text를 그 유형으로
+  시작하고("팀 신청은 …", "자율형공장 신청 시 …") field=custom, qualitative=true로 넣는다.
+- "국내 제조기업"의 "국내"처럼 다른 조건을 꾸미기만 하는 말은 따로 조건으로 나누지 않는다.
 - kind: 지원 대상 조건(만족해야 함)은 eligibility, 신청 제외·제한 대상(해당하면 탈락)은 exclusion.
 - field는 아래 중 하나:
   business_age_years(업력, 년) / region(소재지) / annual_revenue(연매출, 원) /
   employee_count(상시근로자 수, 명) / founder_age(대표자 만 나이, 년) / industry(업종) /
   business_status(영업 상태) / is_pre_founder(예비창업자 여부) / company_size(기업 규모) /
   founder_region(대표자 주민등록상 주소) / custom
+- kind=exclusion의 op·value는 "제외되는 쪽"을 가리킨다. "도·소매업은 지원 불가" → industry in ["G"]
+  (not_in이 아니다). "제조업이 아닌 기업 제외" → industry not_in ["C"].
 - op: eq, neq, lte(이하), gte(이상), between([최소, 최대]), in, not_in
 - 값 정규화: 금액은 원 단위 숫자(10억 → 1000000000, 5천만 원 → 50000000), 업력·나이는 년, 인원은 명.
   unit 칸에 won / year / person. "3년 이내" → lte 3, "만 39세 이하" → founder_age lte 39.
@@ -71,7 +81,7 @@ eligibility_rules에 신청 자격을 코드가 비교할 수 있게 정규화�
   custom_key=certifications, op=in, value=["venture"] (각각 venture / innobiz / mainbiz / women / social)
 - 코드로 비교할 수 없는 정성 조건(예: "AI 기술 기반 혁신 아이템 보유")은 field=custom, custom_key=null,
   qualitative=true, op·value·unit은 null.
-- 신청자 본인 확인만 필요한 조건(예: "다른 정부사업과 중복 수혜 불가")은 field=custom, custom_key=null,
+- 신청자 본인 확인만 필요한 조건(예: "다른 정부사업과 중복 수혜 불가", "2026년 OO사업 참여기업은 신청 불가")은 field=custom, custom_key=null,
   qualitative=false.
 - "협약 전까지 서울로 이전하면 인정"처럼 나중에 갖추면 되는 조건은 remediable=true와
   remediation {text, deadline_type: date / before_deadline / before_agreement / text,

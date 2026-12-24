@@ -192,6 +192,9 @@ def evaluate_rule(
         return Condition(**base, status="unknown", reason="ambiguous")  # TC-ELG-05
     else:
         value = company_value(rule, company, on)
+        if rule.custom_key == "prior_support" and value:
+            # 받은 적은 있지만 이 조건이 말하는 사업·계획서인지는 이름만으로 모른다 → 사람 확인
+            return Condition(**base, company_value=value, status="unknown", reason="ambiguous")
         applies = rule_applies(rule, value)
         if applies is None:  # 모르면 판단 불가 + 질문 (NFR-ELG-03)
             return Condition(

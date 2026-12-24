@@ -2,7 +2,8 @@
 
 - 상태는 계속 판단 불가(qualitative). 의견은 표시용으로만 붙는다
 - eligibility_opinions (company_id, announcement_id, rule_id)에 캐시:
-  company_updated_at·analyzed_hash가 지금과 같으면 재사용, 다르면 다시 만든다
+  company_updated_at·analyzed_hash가 지금과 같고 조건 내용(opinion.rule_key)도 같으면 재사용,
+  다르면 다시 만든다. 공고가 그대로여도 다시 분석하면 같은 rule_id가 다른 조건일 수 있다
 - 요청 안에서 새 의견은 최대 5개(응답을 빨리 주려고). 나머지는 응답 뒤 백그라운드로 채우고
   warnings: opinion_partial (웹이 잠시 뒤 다시 불러 캐시로 보여 줌, E2E 12/20 N4)
 - 실패하면 의견 없이 warnings: opinion_failed
@@ -12,6 +13,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 from datetime import datetime
@@ -52,6 +54,12 @@ def _rules_by_id(analysis: AnnouncementAnalysisRow) -> dict[str, Rule]:
         for r in item.rules if isinstance(item, RuleGroup) else [item]:
             out[r.id] = r
     return out
+
+
+def rule_key(rule: Rule) -> str:
+    """조건 내용의 지문: LLM에 보내는 종류·문구·원문이 같으면 같다."""
+    content = [rule.kind, rule.text, [e.quote for e in rule.evidence[:3]]]
+    return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def _same_time(a: Any, b: Any) -> bool:
@@ -110,8 +118,11 @@ async def attach_opinions(
     fresh: list[Condition] = []
     for c in targets:
         row = cached.get(c.rule_id)
+        rule = rules.get(c.rule_id)
         if (
             row
+            and rule is not None
+            and row["opinion"].get("rule_key") == rule_key(rule)
             and row.get("analyzed_hash") == analysis.analyzed_hash
             and _same_time(row.get("company_updated_at"), company.get("updated_at"))
         ):
@@ -194,6 +205,7 @@ class _Generator:
             opinion={
                 **out.model_dump(),
                 "quote": rule.evidence[0].quote if rule.evidence else None,
+                "rule_key": rule_key(rule),
             },
             model=self.model,
             prompt_version=PROMPT_VERSION,

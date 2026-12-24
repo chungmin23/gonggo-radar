@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
@@ -30,6 +31,27 @@ AREA_FIELDS = {
 }
 
 
+_NO_HISTORY_RE = re.compile(
+    r"(?:해당\s*)?(?:없음|없습니다|없어요|없다|사항\s*없음)|아니[요오]|무|-|no|none", re.IGNORECASE
+)
+
+
+def support_history(value: Any) -> list[str] | None:
+    """이전에 받은 지원사업 이름 목록. 모르면 None, "없음"이면 빈 목록.
+
+    목록(DATA_MODEL 6-8)이 원칙이지만 판정 화면의 답은 글자로 저장된다.
+    """
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return ["있음"] if value else []
+    parts = value if isinstance(value, list) else re.split(r"[,\n]", str(value))
+    names = [str(p).strip() for p in parts if str(p).strip()]
+    if not names and not isinstance(value, list):
+        return None  # 빈 칸은 답이 아니다
+    return [n for n in names if not _NO_HISTORY_RE.fullmatch(n.rstrip("."))]
+
+
 def company_value(rule: Rule, company: dict[str, Any], on: date) -> Any:
     """조건 필드에 해당하는 기업 값. 모르면 None. 지역은 '시도' 또는 '시도 시군구' 글자."""
     f = rule.field
@@ -50,7 +72,8 @@ def company_value(rule: Rule, company: dict[str, Any], on: date) -> Any:
         return company.get(_COLUMN_FIELDS[f])
     if f == "custom" and rule.custom_key:
         extra = company.get("extra_fields") or {}
-        return extra.get(rule.custom_key)
+        value = extra.get(rule.custom_key)
+        return support_history(value) if rule.custom_key == "prior_support" else value
     return None
 
 

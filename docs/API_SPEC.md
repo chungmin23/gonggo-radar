@@ -631,7 +631,7 @@ supabase.from('announcement_analysis')
 | 필드 | 값 |
 |---|---|
 | `overall`, `status` | `met`(충족) / `remediable`(보완 가능) / `unmet`(극복 불가) / `unknown`(판단 불가) |
-| `reason` (unknown일 때) | `missing_info`(정보 없음 → `question`) / `ambiguous`(조건 모호·사람 확인: 업종 정규화 실패, 규모를 비운 예비창업자의 기업 규모 자격 조건 등) / `qualitative`(정성 조건 → `opinion`) |
+| `reason` (unknown일 때) | `missing_info`(정보 없음 → `question`) / `ambiguous`(조건 모호·사람 확인: 업종 정규화 실패, 규모를 비운 예비창업자의 기업 규모 자격 조건, 이전 지원 이력이 있는 기업의 `prior_support` 조건 등) / `qualitative`(정성 조건 → `opinion`) |
 | `reference_date.source` | `date` / `notice_date` / `deadline` / `today` |
 | `question.target` | `column`(고정 필드) / `extra_fields` / `planned_changes` / `answers` — 답을 저장할 위치 |
 | `preferences[].applies` | `true` / `false` / `null`(모름). 자격에는 영향 없음 |

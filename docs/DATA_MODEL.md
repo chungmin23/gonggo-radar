@@ -483,10 +483,10 @@ erDiagram
 | `rule_id` | text | ❌ | `eligibility_rules` 안의 조건 id (예: `r7`) |
 | `company_updated_at` | timestamptz | ❌ | 의견을 만들 때의 `company_profiles.updated_at` |
 | `analyzed_hash` | text | ❌ | 의견을 만들 때의 `announcement_analysis.analyzed_hash` |
-| `opinion` | jsonb | ❌ | `{leaning: likely_met / likely_unmet / unclear, reason, company_fields: [...], quote}` |
+| `opinion` | jsonb | ❌ | `{leaning: likely_met / likely_unmet / unclear, reason, company_fields: [...], quote, rule_key}`. `rule_key`는 조건 내용(종류·문구·원문)의 지문 |
 | `model` / `prompt_version` | text | ❌ | |
 | `created_at` | timestamptz | ❌ | |
-- `company_updated_at`이나 `analyzed_hash`가 현재 값과 다르면 다시 만듭니다.
+- `company_updated_at`이나 `analyzed_hash`가 현재 값과 다르면 다시 만듭니다. 공고가 그대로여도 다시 분석하면 같은 `rule_id`가 다른 조건이 될 수 있으므로, `opinion.rule_key`가 없거나 지금 조건과 다를 때도 다시 만듭니다.
 - 샘플 기업의 의견은 모든 사용자가 같이 씁니다 (비용 절약).
 
 ### 3-10. `business_plans` — 계획서 1개 = 1행 (기업·공고 조합당 1개, 작업 상태 포함)
@@ -690,7 +690,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 ]
 ```
 - `evidence_invalid`: 재추출 후에도 근거 인용이 원문에 없어 버린 값, 또는 근거 없이 `found`로 온 값 (FR-ANA-08)
-- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업 제외를 `not_in`으로 뽑은 것), 대표자 칸에 들어간 다른 사람(근로자 등) 조건, 서로 다른 필수 조건이나 신청 유형별(개인·팀) 조건이 섞인 OR 묶음을 풀거나 확인 경고를 단 경우, 또는 협약일 기준 조건을 보완 가능으로 바꾼 경우 (FR-ELG-09)
+- `rule_normalized`: 허용 필드·단위·표준값에 맞지 않아 `custom`으로 내린 조건, OR 묶음에서 꺼낸 제외 조건, 뒤집힌 비교를 바로잡은 조건(예: 휴·폐업이나 업종 제외를 `not_in`으로 뽑은 것), 겹쳐서 뺀 "국내 기업" 조건, 사람 확인으로 바꾼 팀·컨소시엄 조건, 대표자 칸에 들어간 다른 사람(근로자 등) 조건, 서로 다른 필수 조건이나 신청 유형별(개인·팀) 조건이 섞인 OR 묶음을 풀거나 확인 경고를 단 경우, 또는 협약일 기준 조건을 보완 가능으로 바꾼 경우 (FR-ELG-09)
 - `extract_failed`: 재추출까지 형식 오류로 실패한 그룹 (그 칸은 `not_found`/`unavailable`)
 - `exclusions_missing`: 원문에 "지원 제외·신청 불가·참여 제한" 같은 표현이 있는데 제외 조건이 0개라 1회 다시 뽑았지만 여전히 0개 (처음 결과를 둠)
 
@@ -738,6 +738,9 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 - `company_size` 조건의 `value`는 해당 범주 배열 (`in`/`not_in`): 중소기업 = `["micro","small","medium"]`, 소상공인 = `["micro"]`, 중소·중견 = `+ "midsize"`.
 - 중첩은 `root` 아래 1단계까지 (`items` 안의 `{id, op, rules}`). 그룹 `id`(예: `g1`)는 판정 응답(API_SPEC 8-1)의 `groups[].id`·`conditions[].group`과 연결됩니다.
 - OR 그룹은 "하나만 맞으면 되는 대안"만: 같은 필드끼리, 창업 단계(`is_pre_founder`·`business_age_years`·`business_status`)끼리, 또는 키 없는 `custom`이 섞인 경우. 서로 다른 필수 조건(예: `founder_age` OR `founder_region`)이 섞이면 정규화에서 각각 최상위로 꺼냅니다(`rule_normalized`). 창업 단계와 다른 필드가 섞이면 그대로 두고 경고만 남깁니다. 묶음의 조건이 모두 신청 유형으로 시작하고("개인 신청자는 …" / "팀 신청자는 …") 유형이 2개 이상이면, 키 없는 `custom`이 섞여도 대안이 아니라 유형별 조건이므로 각각 최상위로 꺼냅니다(`rule_normalized`, E2E 12/20 N15). "(개인: A 그리고 B) 또는 (팀: C 그리고 D)" 같은 2단계는 지금 형식으로 표현할 수 없어 Schema v1 합의 때 정합니다 (E2E 12/20 N6).
+- 기업 갈래를 펼친 OR: 예비창업자 조건이 있는 OR 묶음에 `region`과 다른 종류의 기업 조건(업력·규모 등)이 함께 있으면, 기업은 모두 갖춰야 하는 조건으로 보고 "예비창업자 또는 각 조건" 묶음 여러 개로 나눕니다(`g1`, `g1_2` …, 예비창업자 조건은 새 id로 복사). 묶음 안의 "…하여야 함" 조건은 `qualitative = true`로 최상위에 꺼냅니다(`rule_normalized`).
+- 업종 제외 조건이 `not_in`·`neq`인데 문구·근거에 "아닌·이외·외·…만 가능" 같은 표현이 없으면 `in`으로 바로잡습니다. 예: "도·소매업 지원 불가" → `in ["G"]`.
+- 팀·단체·컨소시엄으로 시작하는 키 없는 `custom` 자격 조건은 `qualitative = true`(사람 확인)로 둡니다. "국내 기업"은 같은 원문 줄을 근거로 한 다른 자격 조건이 있으면 뺍니다.
 - 협약일 기준 조건: 바꿀 수 있는 필드(`region`·`founder_region`·`business_status`)인데 근거·문구에 협약일 기준 표현("협약일 기준", "협약 체결 전까지" 등)이 있거나 공고의 `reference_date.type`이 `agreement_date`이면, LLM이 `remediable=false`로 내도 정규화에서 `remediable=true`, `remediation.deadline_type=before_agreement`로 바꿉니다(`rule_normalized`). 나이·업력처럼 바꿀 수 없는 조건은 그대로 둡니다 (E2E 12/20 N9).
 - 대표자 칸에 다른 사람 조건: `founder_age`·`founder_region`인데 `text`에 근로자·직원·종업원·재직자·채용·인턴·팀원 등이 있거나, 근거 `quote`에만 있고 `text`에 "대표"가 없으면 정규화에서 `custom`으로 내립니다(`rule_normalized`). 예: "기숙사 이용근로자 만 19~39세"가 `founder_age`로 추출된 경우 (E2E 12/20 N14).
 - 기창업자 대상 조건: `text`가 "기창업자는 …", "기창업자가 …", "기존 사업자는 …", "기창업자의 경우 …"처럼 기창업자로 대상을 한정하면(LLM이 문구에서 대상을 빼도 근거 `quote`가 그렇게 시작하면 같음. 단 인용에 "예비창업자"도 있으면 아님), 판정에서 예비창업자(`is_pre_founder = true`)에게는 충족(해당 없음, `company_value` "예비창업자 (기창업자 대상 조건 아님)")으로 둡니다. 질문·정성 의견을 만들지 않습니다. "기창업자만"·"기창업자에 한해"는 예비창업자를 막는 조건이라 해당하지 않습니다 (E2E 12/20 N11·N11-b).
@@ -758,6 +761,7 @@ JSONB 안의 값 하나마다 상태와 근거를 붙입니다. 구조 원본은
 // planned_changes — 보완 계획
 [ { "field": "region", "value": "서울", "by": "2027-02-28" } ]
 ```
+- `prior_support`는 사업명 배열이 원칙이며, 판정 화면의 답처럼 글자로 저장돼 있으면 쉼표·줄바꿈으로 나눠 읽습니다. "없음"은 빈 배열, 빈 글자는 모름입니다.
 - 지역 계획(`region`·`founder_region`)의 `value`는 `"서울"` 또는 `"경북 경주시"`처럼 시도·시군구를 함께 적습니다.
 
 ---
