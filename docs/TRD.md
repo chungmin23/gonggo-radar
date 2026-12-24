@@ -521,7 +521,8 @@ status = running, started_at
              대표자 칸(founder_age·founder_region)에 대표자가 아닌 사람(근로자·직원·채용자·팀원 등) 조건
              → 실패한 조건은 field = custom 으로 내림 (원문 보존)
              뒤집힌 조건 바로잡기: 휴·폐업 제외 조건이 휴·폐업을 제외하지 않으면(예: not_in [휴업, 폐업]) in으로,
-             체납·참여 제한은 제외 조건 = '참이면 제외', 자격 조건 = '거짓이어야 함'으로 맞춤 (그 밖의 필드는 그대로)
+             체납·참여 제한은 제외 조건 = '참이면 제외', 자격 조건 = '거짓이어야 함'으로 맞춤 (그 밖의 필드는 그대로).
+             업종 제외 조건이 not_in이면 "아닌·이외" 같은 표현이 없을 때 in으로
              실패 그룹만 1회 재추출 → 그래도 실패한 값은 버리고 warnings
              (근거가 아예 빈 found 값은 응답을 받을 때 거부하지 않고, 재추출 없이 여기서 not_found로 내림)
              자격 그룹: 원문에 제외·제한 대상 표현이 있는데 제외 조건이 0개면 그 줄을 알려 주고 1회 재추출
@@ -592,9 +593,9 @@ status = done, finished_at
                            조건이 시군구까지인데 기업 시군구 모름 → 판단 불가 (질문은 그 시도의 시군구 목록)
    field = custom
      custom_key 있음    → extra_fields[custom_key]로 코드 비교
-     qualitative       → ④로 (상태 판단 불가, reason = qualitative)
                            prior_support는 "없음"만 이력 없음으로 비교하고, 이력이 있으면 같은 사업인지
                            이름만으로 알 수 없어 판단 불가 (ambiguous, 사람 확인)
+     qualitative       → ④로 (상태 판단 불가, reason = qualitative)
      그 외              → answers[announcement_id][rule_id] 있으면 그 답(자기 신고), 없으면 missing_info
    기업 값 null         → 판단 불가 (missing_info) + 추가 질문
    업종 조건이 KSIC로 정규화 안 됨 → 판단 불가 (ambiguous)

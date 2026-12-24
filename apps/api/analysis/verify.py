@@ -10,7 +10,9 @@
 from __future__ import annotations
 
 import bisect
+import copy
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -486,7 +488,10 @@ def normalize_rules(root: dict, report: VerifyReport, *, agreement_ref: bool = F
                 fix(r)
         else:
             fix(item)
+    _split_pre_founder_or(root, report, lambda: unique("r", None, seen_rules))
     _split_mixed_or(root, report)
+    _drop_redundant_domestic(root, report)
+    _scoped_custom_to_review(root, report)
 
 
 # ---- OR 묶음 오용 (E2E 12/20 N6) ----
@@ -533,6 +538,109 @@ def _applicant_scopes(rules: list[dict]) -> list[str]:
         scopes.append(_SCOPE_ALIASES.get(scope, scope))
     unique = list(dict.fromkeys(scopes))
     return unique if len(unique) > 1 else []
+
+
+# 기업 갈래의 필수 조건을 OR로 펼침 (페르소나 확인 12/24, 공고 118943):
+# "경기도내 7년 이내 중소기업" 또는 "경기도내 창업예정자"를 [경기, 7년 이내, 중소기업, 예비창업자]
+# 중 하나로 뽑으면 서울의 9년 차 기업도 통과한다. 소재지는 업력·규모의 대안이 아니므로, 소재지가
+# 다른 종류의 기업 조건과 함께 있으면 기업 갈래는 "모두 만족"이다. 2단계를 못 담으므로
+# 예비 OR (A 그리고 B) = (예비 OR A) 그리고 (예비 OR B)로 나눈다.
+
+_DUTY_RE = re.compile(r"(?:하여|해|되어|돼|이어|여)야\s*(?:함|한다|합니다|하며|하고|됨|된다)")
+
+
+def _is_pre_founder_rule(rule: dict) -> bool:
+    return (
+        rule.get("field") == "is_pre_founder"
+        and rule.get("op") in ("eq", "neq")
+        and (rule["op"] == "eq") == (rule.get("value") is True)
+    )
+
+
+def _split_pre_founder_or(root: dict, report: VerifyReport, new_rule_id: Callable[[], str]) -> None:
+    items: list[dict] = []
+    for item in root.get("items") or []:
+        rules = item.get("rules") or []
+        pre = [r for r in rules if _is_pre_founder_rule(r)]
+        rest = [r for r in rules if not _is_pre_founder_rule(r)]
+        by_family: dict[str, list[dict]] = {}
+        for r in rest:
+            if family := _family(r):
+                by_family.setdefault(family, []).append(r)
+        if not (item.get("op") == "OR" and pre and "region" in by_family and len(by_family) > 1):
+            items.append(item)
+            continue
+        loose = [r for r in rest if _family(r) is None]
+        # "…하여야 함"은 고를 수 있는 대안이 아니라 의무 → 따로, 사람 확인으로 (탈락시키지 않음)
+        duties = [r for r in loose if _DUTY_RE.search(r.get("text") or "")]
+        options = pre + [r for r in loose if r not in duties]
+        for n, rules_of_family in enumerate(by_family.values()):
+            shared = options
+            if n:  # 조건 id는 공고 안에서 유일해야 한다
+                shared = [{**copy.deepcopy(r), "id": new_rule_id()} for r in options]
+            gid = item["id"] if n == 0 else f"{item['id']}_{n + 1}"
+            items.append({**item, "id": gid, "rules": [*shared, *rules_of_family]})
+        items.extend({**r, "qualitative": True} for r in duties)
+        report.downgraded.append(
+            f"그룹 {item.get('id')}: 기업이 모두 갖춰야 하는 조건이 '또는'으로 묶여 "
+            "'예비창업자 또는 각 조건'으로 나눔"
+        )
+    root["items"] = items
+
+
+# "국내 제조기업"을 제조업과 "국내 기업"으로 나누면 답할 수 없는 조건이 하나 남는다
+# (페르소나 확인 12/24, 공고 128085). 같은 원문 줄을 근거로 한 다른 자격 조건이 있을 때만 뺀다.
+_DOMESTIC_RE = re.compile(r"^\s*국내\s*(?:소재\s*)?(?:기업|사업자|업체)\s*$")
+
+
+def _drop_redundant_domestic(root: dict, report: VerifyReport) -> None:
+    def places(rule: dict) -> set[tuple]:
+        return {
+            (e.get("file_id"), e.get("page"), e.get("line"))
+            for e in rule.get("evidence") or []
+            if "국내" in (e.get("quote") or "")
+        }
+
+    items = root.get("items") or []
+    kept = []
+    for item in items:
+        if (
+            item.get("kind") == "eligibility"
+            and _family(item) is None
+            and _DOMESTIC_RE.match(item.get("text") or "")
+            and any(
+                o is not item and o.get("kind") == "eligibility" and places(o) & places(item)
+                for o in items
+            )
+        ):
+            report.downgraded.append(f"조건 '{item.get('text')}': 같은 문장의 다른 조건과 겹쳐 뺌")
+            continue
+        kept.append(item)
+    root["items"] = kept
+
+
+# 팀·컨소시엄 등 특정 신청 유형에만 해당하는 직접 확인 조건 (페르소나 확인 12/24, 공고 128437):
+# 예/아니오로 물으면 개인 신청자가 "아니요"라고 답했을 때 공고 전체가 극복 불가가 된다.
+# 기업 정보에 신청 유형이 없으므로 사람 확인으로 둔다.
+_SCOPED_TEXT_RE = re.compile(
+    r"^\s*[\[(<]?\s*(?:팀|단체|컨소시엄)\s*(?:신청자|신청|참여자|지원자|구성)?\s*"
+    r"(?:는|은|이면|인\s*경우|일\s*경우|의\s*경우|시(?=\s|에)|[:：])"
+)
+
+
+def _scoped_custom_to_review(root: dict, report: VerifyReport) -> None:
+    for item in root.get("items") or []:
+        for r in item.get("rules", [item]):
+            if (
+                r.get("kind") == "eligibility"
+                and _family(r) is None
+                and not r.get("qualitative")
+                and _SCOPED_TEXT_RE.match(r.get("text") or "")
+            ):
+                r["qualitative"] = True
+                report.downgraded.append(
+                    f"조건 '{r.get('text')}': 특정 신청 유형에만 해당해 사람 확인으로"
+                )
 
 
 def _split_mixed_or(root: dict, report: VerifyReport) -> None:
@@ -582,6 +690,8 @@ def _fix_inverted(rule: dict, report: VerifyReport) -> None:
     before = (rule.get("op"), rule.get("value"))
     if rule["field"] == "business_status" and rule["kind"] == "exclusion":
         _fix_status_exclusion(rule)
+    elif rule["field"] == "industry" and rule["kind"] == "exclusion":
+        _fix_industry_exclusion(rule)
     elif rule["field"] == "custom" and rule.get("custom_key") in _BAD_WHEN_TRUE:
         _fix_bad_flag(rule)
     if (rule.get("op"), rule.get("value")) != before:
@@ -610,6 +720,22 @@ def _fix_status_exclusion(rule: dict) -> None:
     if excluded & set(named):
         return  # 이미 휴·폐업을 제외하고 있음
     rule["op"], rule["value"] = "in", named
+
+
+# "제조업이 아닌 기업 제외", "제조업 외 업종 제외"는 not_in이 맞다
+_EXCEPT_RE = re.compile(
+    r"아닌|아니|않는|않은|이외|(?:업|업종|기업)\s*외(?:의|에|\s|$)|[을를]\s*제외한|만\s*(?:지원|신청|참여|가능)"
+)
+
+
+def _fix_industry_exclusion(rule: dict) -> None:
+    """도·소매업 제외를 not_in [G]로 뽑으면 다른 업종이 모두 탈락한다 (공고 121175)."""
+    if rule.get("op") not in ("not_in", "neq"):
+        return
+    texts = [rule.get("text") or ""] + [e.get("quote") or "" for e in rule.get("evidence") or []]
+    if any(_EXCEPT_RE.search(t) for t in texts):
+        return
+    rule["op"], rule["value"] = "in", _as_list(rule.get("value"))
 
 
 def _fix_bad_flag(rule: dict) -> None:
