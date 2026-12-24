@@ -749,7 +749,7 @@ finalize    status = done, needs_info 모음 저장
 |---|---|---|---|
 | apps/web | Vercel | main 병합 시 | 필수 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_URL` · 선택 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (CAPTCHA) |
 | apps/api | **Railway** (Serverless 끔, 인스턴스 1대, 리전 Singapore). `apps/api/Dockerfile`로 빌드. 설정 순서는 [DEPLOY.md](DEPLOY.md). 프로세스도 1개 (`uvicorn --workers 1`) | main 병합 시 | 필수 `DATA_GO_KR_KEY`, `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `WEB_ORIGIN`(웹 Vercel 주소) · 그 외는 6-1 선택 설정 |
-| DB 마이그레이션 | Supabase (CLI `supabase db push`) | main 병합 시 CI 작업 (수동 승인 단계 포함) | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` (GitHub Secrets) |
+| DB 마이그레이션 | Supabase (CLI `supabase db push`) | main 병합 시 CI 작업 (수동 승인 단계 포함) | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` (GitHub Secrets) · `SUPABASE_PROJECT_REF` (Variable). `.github/workflows/migrate.yml`, `production` 환경 승인 |
 | Supabase Storage | 대시보드 또는 마이그레이션 | 최초 1회 | 비공개 버킷 `announcement-files` 생성 (public 끔) |
 | Supabase Auth 설정 | 대시보드 (수동) | 최초 1회 | Anonymous sign-ins 켜기, 익명 로그인 IP 제한, CAPTCHA(선택) |
 |  |  |  |  |
