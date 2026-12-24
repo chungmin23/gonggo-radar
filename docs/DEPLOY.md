@@ -111,7 +111,30 @@ NEXT_PUBLIC_API_URL=https://xxx.up.railway.app   # 끝에 / 없이
 
 ---
 
-## 5. 배포 후 확인
+## 5. 자동 배포
+
+| 대상 | `main` 병합 시 | 조건 |
+|---|---|---|
+| 웹 (Vercel) | 자동 배포 | Production Branch `main` |
+| API 서버 (Railway) | 자동 배포 | `apps/api/**`가 바뀐 커밋만 (Watch Paths) |
+| DB 마이그레이션 | GitHub Actions `DB 마이그레이션`(`.github/workflows/migrate.yml`)이 승인 후 적용 | `supabase/migrations/**`가 바뀐 커밋만. Actions 탭에서 수동 실행도 가능 |
+
+### 5-1. 마이그레이션 자동 적용 설정 (최초 1회, GitHub 저장소 Settings)
+1. **Environments → New environment → `production`** → Required reviewers에 승인할 팀원 추가
+2. 같은 `production` 환경에 값 넣기
+
+| 종류 | 이름 | 값 |
+|---|---|---|
+| Secret | `SUPABASE_ACCESS_TOKEN` | Supabase 대시보드 → Account → Access Tokens에서 발급 |
+| Secret | `SUPABASE_DB_PASSWORD` | 1-1에서 정한 DB 비밀번호 |
+| Variable | `SUPABASE_PROJECT_REF` | 프로젝트 ref (대시보드 URL의 `project/` 뒤) |
+
+- 승인하기 전에 로그의 "적용할 마이그레이션 확인" 단계(`--dry-run`)에서 적용될 파일을 봅니다.
+- 웹·API 서버 배포는 승인을 기다리지 않습니다. 새 테이블·컬럼을 쓰는 코드가 먼저 올라가면 그 기능이 잠시 오류가 나니, 마이그레이션이 든 PR은 병합 직후 바로 승인합니다. Railway **Wait for CI**를 켜면 그 커밋의 GitHub Actions가 모두 끝난 뒤에 API 서버를 배포하므로, 승인 전에 서버가 먼저 바뀌는 일을 막을 수 있습니다.
+
+---
+
+## 6. 배포 후 확인
 
 - [ ] 웹 접속 시 익명 로그인 (개발자도구 → Application에 Supabase 세션 생성)
 - [ ] 검색 요청이 CORS 오류 없이 응답 (Network 탭)
