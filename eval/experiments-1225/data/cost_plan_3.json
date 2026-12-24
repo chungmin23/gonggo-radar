@@ -1,0 +1,290 @@
+{
+ "case": 3,
+ "name": "총 사업비 5천만 원 + 항목별 금액",
+ "sections": "5/5",
+ "iterations": 2,
+ "rubric": 42.0,
+ "failed": null,
+ "elapsed_ms": 72353,
+ "calls": [
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 1064,
+   "output_tokens": 164,
+   "latency_ms": 2542,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 1061,
+   "output_tokens": 445,
+   "latency_ms": 4537,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 1070,
+   "output_tokens": 476,
+   "latency_ms": 4601,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 1066,
+   "output_tokens": 634,
+   "latency_ms": 6145,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 1088,
+   "output_tokens": 617,
+   "latency_ms": 6706,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2150,
+   "output_tokens": 1207,
+   "latency_ms": 9443,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2223,
+   "output_tokens": 1242,
+   "latency_ms": 10348,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2167,
+   "output_tokens": 1312,
+   "latency_ms": 10593,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2329,
+   "output_tokens": 1363,
+   "latency_ms": 10665,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2180,
+   "output_tokens": 1472,
+   "latency_ms": 11730,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2150,
+   "output_tokens": 1070,
+   "latency_ms": 8610,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1482,
+   "output_tokens": 404,
+   "latency_ms": 4680,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1733,
+   "output_tokens": 590,
+   "latency_ms": 5809,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1749,
+   "output_tokens": 750,
+   "latency_ms": 7421,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1701,
+   "output_tokens": 938,
+   "latency_ms": 8616,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1668,
+   "output_tokens": 1396,
+   "latency_ms": 12151,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2210,
+   "output_tokens": 1190,
+   "latency_ms": 10047,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2249,
+   "output_tokens": 1277,
+   "latency_ms": 10615,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2148,
+   "output_tokens": 1361,
+   "latency_ms": 10668,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2327,
+   "output_tokens": 1370,
+   "latency_ms": 10707,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2164,
+   "output_tokens": 1468,
+   "latency_ms": 12135,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1458,
+   "output_tokens": 589,
+   "latency_ms": 6257,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1734,
+   "output_tokens": 882,
+   "latency_ms": 7295,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1604,
+   "output_tokens": 791,
+   "latency_ms": 7517,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1749,
+   "output_tokens": 1375,
+   "latency_ms": 12104,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1710,
+   "output_tokens": 1525,
+   "latency_ms": 12444,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2143,
+   "output_tokens": 1255,
+   "latency_ms": 9486,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2253,
+   "output_tokens": 1201,
+   "latency_ms": 9514,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2131,
+   "output_tokens": 1205,
+   "latency_ms": 10278,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2359,
+   "output_tokens": 1346,
+   "latency_ms": 10339,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2297,
+   "output_tokens": 1405,
+   "latency_ms": 10649,
+   "status": "ok",
+   "announcement_id": null
+  }
+ ]
+}

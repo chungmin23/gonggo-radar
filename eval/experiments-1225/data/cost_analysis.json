@@ -1,0 +1,1552 @@
+[
+ {
+  "source_id": "PBLN_000000000128358",
+  "title": "2027년 로봇활용 제조혁신 지원사업 공고",
+  "files": 2,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 35504,
+  "calls": [
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 18585,
+    "output_tokens": 1276,
+    "latency_ms": 8805,
+    "status": "ok",
+    "announcement_id": 100
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 18742,
+    "output_tokens": 2553,
+    "latency_ms": 15273,
+    "status": "ok",
+    "announcement_id": 100
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 18520,
+    "output_tokens": 2556,
+    "latency_ms": 16982,
+    "status": "ok",
+    "announcement_id": 100
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 19327,
+    "output_tokens": 169,
+    "latency_ms": 2394,
+    "status": "ok",
+    "announcement_id": 100
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 21121,
+    "output_tokens": 5068,
+    "latency_ms": 28744,
+    "status": "ok",
+    "announcement_id": 100
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unmet",
+    "wait_ms": 2546,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 517,
+      "output_tokens": 137,
+      "latency_ms": 1590,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 526,
+      "output_tokens": 124,
+      "latency_ms": 1634,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 516,
+      "output_tokens": 126,
+      "latency_ms": 1781,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 523,
+      "output_tokens": 187,
+      "latency_ms": 2293,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 561,
+      "output_tokens": 199,
+      "latency_ms": 2526,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 549,
+      "output_tokens": 115,
+      "latency_ms": 1590,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 545,
+      "output_tokens": 146,
+      "latency_ms": 1683,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 530,
+      "output_tokens": 116,
+      "latency_ms": 1703,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 529,
+      "output_tokens": 211,
+      "latency_ms": 2271,
+      "status": "ok",
+      "announcement_id": 100
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unknown",
+    "wait_ms": 2326,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 540,
+      "output_tokens": 75,
+      "latency_ms": 1220,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 539,
+      "output_tokens": 128,
+      "latency_ms": 1684,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 546,
+      "output_tokens": 141,
+      "latency_ms": 1711,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 584,
+      "output_tokens": 139,
+      "latency_ms": 1946,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 549,
+      "output_tokens": 204,
+      "latency_ms": 2308,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 553,
+      "output_tokens": 115,
+      "latency_ms": 1421,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 572,
+      "output_tokens": 132,
+      "latency_ms": 1660,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 568,
+      "output_tokens": 164,
+      "latency_ms": 1866,
+      "status": "ok",
+      "announcement_id": 100
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 552,
+      "output_tokens": 144,
+      "latency_ms": 2082,
+      "status": "ok",
+      "announcement_id": 100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128365",
+  "title": "2026년 6차 상세페이지 제작지원사업 참여기업 모집 공고",
+  "files": 1,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 48085,
+  "calls": [
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8132,
+    "output_tokens": 1195,
+    "latency_ms": 7103,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 7975,
+    "output_tokens": 1309,
+    "latency_ms": 9109,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 7910,
+    "output_tokens": 1310,
+    "latency_ms": 9312,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8738,
+    "output_tokens": 167,
+    "latency_ms": 2255,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 10511,
+    "output_tokens": 3825,
+    "latency_ms": 23881,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_reextract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8058,
+    "output_tokens": 1825,
+    "latency_ms": 10967,
+    "status": "ok",
+    "announcement_id": 96
+   },
+   {
+    "purpose": "analysis_reextract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8191,
+    "output_tokens": 1303,
+    "latency_ms": 7465,
+    "status": "ok",
+    "announcement_id": 96
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unknown",
+    "wait_ms": 3875,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 555,
+      "output_tokens": 171,
+      "latency_ms": 1855,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 524,
+      "output_tokens": 187,
+      "latency_ms": 2121,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 521,
+      "output_tokens": 170,
+      "latency_ms": 2180,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 531,
+      "output_tokens": 282,
+      "latency_ms": 2806,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 539,
+      "output_tokens": 176,
+      "latency_ms": 3856,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 533,
+      "output_tokens": 115,
+      "latency_ms": 1535,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 571,
+      "output_tokens": 126,
+      "latency_ms": 1692,
+      "status": "ok",
+      "announcement_id": 96
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unknown",
+    "wait_ms": 2423,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 562,
+      "output_tokens": 163,
+      "latency_ms": 1786,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 544,
+      "output_tokens": 122,
+      "latency_ms": 1791,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 554,
+      "output_tokens": 184,
+      "latency_ms": 2181,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 547,
+      "output_tokens": 167,
+      "latency_ms": 2185,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 578,
+      "output_tokens": 248,
+      "latency_ms": 2401,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 594,
+      "output_tokens": 119,
+      "latency_ms": 1741,
+      "status": "ok",
+      "announcement_id": 96
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 556,
+      "output_tokens": 151,
+      "latency_ms": 2192,
+      "status": "ok",
+      "announcement_id": 96
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128410",
+  "title": "[전북] 정읍시 2026년 중소기업육성기금 지원계획 변경 공고",
+  "files": 1,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 28596,
+  "calls": [
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 6194,
+    "output_tokens": 784,
+    "latency_ms": 6772,
+    "status": "ok",
+    "announcement_id": 55
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 6351,
+    "output_tokens": 2249,
+    "latency_ms": 13618,
+    "status": "ok",
+    "announcement_id": 55
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 6129,
+    "output_tokens": 2007,
+    "latency_ms": 13647,
+    "status": "ok",
+    "announcement_id": 55
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 7155,
+    "output_tokens": 1833,
+    "latency_ms": 12658,
+    "status": "ok",
+    "announcement_id": 55
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8730,
+    "output_tokens": 4515,
+    "latency_ms": 28013,
+    "status": "ok",
+    "announcement_id": 55
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unmet",
+    "wait_ms": 2545,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 529,
+      "output_tokens": 107,
+      "latency_ms": 1597,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 529,
+      "output_tokens": 170,
+      "latency_ms": 1751,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 524,
+      "output_tokens": 160,
+      "latency_ms": 1899,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 514,
+      "output_tokens": 205,
+      "latency_ms": 1980,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 524,
+      "output_tokens": 317,
+      "latency_ms": 2518,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 542,
+      "output_tokens": 133,
+      "latency_ms": 1540,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 530,
+      "output_tokens": 148,
+      "latency_ms": 1915,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 516,
+      "output_tokens": 153,
+      "latency_ms": 2040,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 521,
+      "output_tokens": 179,
+      "latency_ms": 2039,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 508,
+      "output_tokens": 226,
+      "latency_ms": 2423,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 531,
+      "output_tokens": 127,
+      "latency_ms": 1678,
+      "status": "ok",
+      "announcement_id": 55
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unmet",
+    "wait_ms": 1971,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 547,
+      "output_tokens": 151,
+      "latency_ms": 1695,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 552,
+      "output_tokens": 105,
+      "latency_ms": 1705,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 537,
+      "output_tokens": 142,
+      "latency_ms": 1871,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 547,
+      "output_tokens": 171,
+      "latency_ms": 1899,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 552,
+      "output_tokens": 194,
+      "latency_ms": 1957,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 553,
+      "output_tokens": 66,
+      "latency_ms": 1245,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 565,
+      "output_tokens": 66,
+      "latency_ms": 1279,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 539,
+      "output_tokens": 106,
+      "latency_ms": 1698,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 531,
+      "output_tokens": 125,
+      "latency_ms": 1870,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 544,
+      "output_tokens": 138,
+      "latency_ms": 2003,
+      "status": "ok",
+      "announcement_id": 55
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 554,
+      "output_tokens": 71,
+      "latency_ms": 1394,
+      "status": "ok",
+      "announcement_id": 55
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128419",
+  "title": "2027년 스마트팜 컨소시엄 해외 수주지원사업 참가기업 모집 공고",
+  "files": 2,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 44981,
+  "calls": [
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 670,
+    "output_tokens": 17,
+    "latency_ms": 2507,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 468,
+    "output_tokens": 233,
+    "latency_ms": 2058,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 585,
+    "output_tokens": 75,
+    "latency_ms": 1159,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4500,
+    "output_tokens": 1094,
+    "latency_ms": 6368,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4343,
+    "output_tokens": 1309,
+    "latency_ms": 7308,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 5655,
+    "output_tokens": 1337,
+    "latency_ms": 9040,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8256,
+    "output_tokens": 2279,
+    "latency_ms": 14707,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 5496,
+    "output_tokens": 1871,
+    "latency_ms": 13704,
+    "status": "ok",
+    "announcement_id": 47
+   },
+   {
+    "purpose": "analysis_reextract",
+    "model": "gpt-6-luna",
+    "input_tokens": 5558,
+    "output_tokens": 2264,
+    "latency_ms": 17554,
+    "status": "ok",
+    "announcement_id": 47
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unknown",
+    "wait_ms": 2213,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 538,
+      "output_tokens": 93,
+      "latency_ms": 1475,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 547,
+      "output_tokens": 115,
+      "latency_ms": 1588,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 530,
+      "output_tokens": 138,
+      "latency_ms": 1747,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 550,
+      "output_tokens": 153,
+      "latency_ms": 2127,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 546,
+      "output_tokens": 179,
+      "latency_ms": 2200,
+      "status": "ok",
+      "announcement_id": 47
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unknown",
+    "wait_ms": 2688,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 553,
+      "output_tokens": 92,
+      "latency_ms": 1557,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 570,
+      "output_tokens": 105,
+      "latency_ms": 1581,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 561,
+      "output_tokens": 159,
+      "latency_ms": 1970,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 573,
+      "output_tokens": 190,
+      "latency_ms": 2118,
+      "status": "ok",
+      "announcement_id": 47
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 569,
+      "output_tokens": 283,
+      "latency_ms": 2678,
+      "status": "ok",
+      "announcement_id": 47
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128437",
+  "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+  "files": 3,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 78986,
+  "calls": [
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 988,
+    "output_tokens": 77,
+    "latency_ms": 1306,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 676,
+    "output_tokens": 92,
+    "latency_ms": 1378,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_segment",
+    "model": "gpt-6-luna",
+    "input_tokens": 597,
+    "output_tokens": 49,
+    "latency_ms": 1135,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8440,
+    "output_tokens": 1167,
+    "latency_ms": 8031,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8767,
+    "output_tokens": 1305,
+    "latency_ms": 9507,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8597,
+    "output_tokens": 2665,
+    "latency_ms": 13352,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 10515,
+    "output_tokens": 1456,
+    "latency_ms": 11852,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 11368,
+    "output_tokens": 3941,
+    "latency_ms": 26039,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_reextract",
+    "model": "gpt-6-luna",
+    "input_tokens": 11437,
+    "output_tokens": 3669,
+    "latency_ms": 23972,
+    "status": "ok",
+    "announcement_id": 1
+   },
+   {
+    "purpose": "analysis_reextract",
+    "model": "gpt-6-luna",
+    "input_tokens": 8680,
+    "output_tokens": 4106,
+    "latency_ms": 21011,
+    "status": "ok",
+    "announcement_id": 1
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unknown",
+    "wait_ms": 2718,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 565,
+      "output_tokens": 166,
+      "latency_ms": 2055,
+      "status": "ok",
+      "announcement_id": 1
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 589,
+      "output_tokens": 209,
+      "latency_ms": 2695,
+      "status": "ok",
+      "announcement_id": 1
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unmet",
+    "wait_ms": 2533,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 588,
+      "output_tokens": 103,
+      "latency_ms": 1519,
+      "status": "ok",
+      "announcement_id": 1
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 572,
+      "output_tokens": 153,
+      "latency_ms": 1964,
+      "status": "ok",
+      "announcement_id": 1
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 580,
+      "output_tokens": 160,
+      "latency_ms": 1996,
+      "status": "ok",
+      "announcement_id": 1
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 612,
+      "output_tokens": 224,
+      "latency_ms": 2514,
+      "status": "ok",
+      "announcement_id": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128453",
+  "title": "[대구] 동구 2027년 중소기업 청년근로자 기숙사 임차비 지원사업 참여기업 모집 공고",
+  "files": 2,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 28349,
+  "calls": [
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 5145,
+    "output_tokens": 500,
+    "latency_ms": 3784,
+    "status": "ok",
+    "announcement_id": 16
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 5654,
+    "output_tokens": 191,
+    "latency_ms": 2636,
+    "status": "ok",
+    "announcement_id": 16
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4988,
+    "output_tokens": 1210,
+    "latency_ms": 8010,
+    "status": "ok",
+    "announcement_id": 16
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 7282,
+    "output_tokens": 2687,
+    "latency_ms": 18274,
+    "status": "ok",
+    "announcement_id": 16
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 9883,
+    "output_tokens": 4231,
+    "latency_ms": 23810,
+    "status": "ok",
+    "announcement_id": 16
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unmet",
+    "wait_ms": 1984,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 522,
+      "output_tokens": 93,
+      "latency_ms": 1446,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 534,
+      "output_tokens": 106,
+      "latency_ms": 1451,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 573,
+      "output_tokens": 139,
+      "latency_ms": 1674,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 548,
+      "output_tokens": 162,
+      "latency_ms": 1887,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 541,
+      "output_tokens": 117,
+      "latency_ms": 1973,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 572,
+      "output_tokens": 144,
+      "latency_ms": 1692,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 525,
+      "output_tokens": 97,
+      "latency_ms": 1834,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 524,
+      "output_tokens": 127,
+      "latency_ms": 1864,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 527,
+      "output_tokens": 127,
+      "latency_ms": 2178,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 517,
+      "output_tokens": 183,
+      "latency_ms": 2240,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 544,
+      "output_tokens": 116,
+      "latency_ms": 1438,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 515,
+      "output_tokens": 136,
+      "latency_ms": 1705,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 551,
+      "output_tokens": 128,
+      "latency_ms": 1800,
+      "status": "ok",
+      "announcement_id": 16
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unmet",
+    "wait_ms": 2260,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 571,
+      "output_tokens": 65,
+      "latency_ms": 1355,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 596,
+      "output_tokens": 95,
+      "latency_ms": 1412,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 557,
+      "output_tokens": 103,
+      "latency_ms": 1461,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 564,
+      "output_tokens": 135,
+      "latency_ms": 1606,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 545,
+      "output_tokens": 108,
+      "latency_ms": 2243,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 550,
+      "output_tokens": 138,
+      "latency_ms": 1638,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 595,
+      "output_tokens": 145,
+      "latency_ms": 1677,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 548,
+      "output_tokens": 134,
+      "latency_ms": 1873,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 547,
+      "output_tokens": 139,
+      "latency_ms": 1969,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 540,
+      "output_tokens": 184,
+      "latency_ms": 2288,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 567,
+      "output_tokens": 111,
+      "latency_ms": 1522,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 574,
+      "output_tokens": 59,
+      "latency_ms": 1425,
+      "status": "ok",
+      "announcement_id": 16
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 538,
+      "output_tokens": 173,
+      "latency_ms": 2024,
+      "status": "ok",
+      "announcement_id": 16
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_id": "PBLN_000000000128454",
+  "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+  "files": 2,
+  "status": "done",
+  "error_code": null,
+  "elapsed_ms": 16928,
+  "calls": [
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4162,
+    "output_tokens": 653,
+    "latency_ms": 4406,
+    "status": "ok",
+    "announcement_id": 15
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4319,
+    "output_tokens": 1140,
+    "latency_ms": 7416,
+    "status": "ok",
+    "announcement_id": 15
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 11326,
+    "output_tokens": 1163,
+    "latency_ms": 8825,
+    "status": "ok",
+    "announcement_id": 15
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 4915,
+    "output_tokens": 101,
+    "latency_ms": 1654,
+    "status": "ok",
+    "announcement_id": 15
+   },
+   {
+    "purpose": "analysis_extract",
+    "model": "gpt-6-luna",
+    "input_tokens": 13927,
+    "output_tokens": 1880,
+    "latency_ms": 12968,
+    "status": "ok",
+    "announcement_id": 15
+   }
+  ],
+  "judgements": [
+   {
+    "company": "A사",
+    "overall": "unknown",
+    "wait_ms": 2685,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 559,
+      "output_tokens": 118,
+      "latency_ms": 1746,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 535,
+      "output_tokens": 128,
+      "latency_ms": 1933,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 539,
+      "output_tokens": 145,
+      "latency_ms": 2003,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 527,
+      "output_tokens": 182,
+      "latency_ms": 2427,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 514,
+      "output_tokens": 263,
+      "latency_ms": 2672,
+      "status": "ok",
+      "announcement_id": 15
+     }
+    ]
+   },
+   {
+    "company": "B사",
+    "overall": "unknown",
+    "wait_ms": 3166,
+    "calls": [
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 558,
+      "output_tokens": 65,
+      "latency_ms": 1257,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 562,
+      "output_tokens": 144,
+      "latency_ms": 2002,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 537,
+      "output_tokens": 105,
+      "latency_ms": 2006,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 582,
+      "output_tokens": 196,
+      "latency_ms": 2448,
+      "status": "ok",
+      "announcement_id": 15
+     },
+     {
+      "purpose": "eligibility_opinion",
+      "model": "gpt-6-luna",
+      "input_tokens": 550,
+      "output_tokens": 323,
+      "latency_ms": 3154,
+      "status": "ok",
+      "announcement_id": 15
+     }
+    ]
+   }
+  ]
+ }
+]

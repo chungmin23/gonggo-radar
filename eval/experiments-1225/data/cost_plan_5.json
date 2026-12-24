@@ -1,0 +1,146 @@
+{
+ "case": 5,
+ "name": "공식 평가 기준(배점)이 있는 공고",
+ "sections": "2/2",
+ "iterations": 2,
+ "rubric": 61.0,
+ "failed": null,
+ "elapsed_ms": 99204,
+ "calls": [
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 900,
+   "output_tokens": 668,
+   "latency_ms": 6118,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_generate",
+   "model": "gpt-6-luna",
+   "input_tokens": 899,
+   "output_tokens": 1170,
+   "latency_ms": 10296,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2215,
+   "output_tokens": 1477,
+   "latency_ms": 11793,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2256,
+   "output_tokens": 1589,
+   "latency_ms": 13308,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2215,
+   "output_tokens": 1392,
+   "latency_ms": 11778,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1343,
+   "output_tokens": 894,
+   "latency_ms": 8488,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1205,
+   "output_tokens": 1277,
+   "latency_ms": 10983,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2234,
+   "output_tokens": 1389,
+   "latency_ms": 10004,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2255,
+   "output_tokens": 1399,
+   "latency_ms": 11189,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2234,
+   "output_tokens": 1497,
+   "latency_ms": 11162,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1237,
+   "output_tokens": 624,
+   "latency_ms": 5640,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_improve",
+   "model": "gpt-6-luna",
+   "input_tokens": 1595,
+   "output_tokens": 1370,
+   "latency_ms": 11140,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2234,
+   "output_tokens": 1378,
+   "latency_ms": 10560,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2279,
+   "output_tokens": 1526,
+   "latency_ms": 11191,
+   "status": "ok",
+   "announcement_id": null
+  },
+  {
+   "purpose": "plan_evaluate",
+   "model": "gpt-6-sol",
+   "input_tokens": 2279,
+   "output_tokens": 1501,
+   "latency_ms": 10652,
+   "status": "ok",
+   "announcement_id": null
+  }
+ ]
+}

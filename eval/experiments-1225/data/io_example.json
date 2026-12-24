@@ -1,0 +1,412 @@
+{
+ "input": {
+  "query": "경북 경주 청년 창업",
+  "filters": {
+   "open_only": true,
+   "region": null,
+   "category_std": null,
+   "source": null
+  },
+  "company": {
+   "name": "A사",
+   "region": "경기"
+  }
+ },
+ "interpreted": {
+  "query_type": "keyword",
+  "keywords": [
+   "청년 창업",
+   "창업",
+   "사업화",
+   "청년창업 지원"
+  ],
+  "filters": {
+   "open_only": true,
+   "region": [
+    "경북"
+   ],
+   "category_std": [
+    "창업·사업화"
+   ],
+   "source": null
+  },
+  "fallback": false
+ },
+ "searched_keywords": [
+  "경북",
+  "경주",
+  "청년",
+  "창업",
+  "청년 창업",
+  "사업화",
+  "청년창업 지원"
+ ],
+ "keyword_count": 26,
+ "vector_count": 36,
+ "keyword_top5": [
+  {
+   "id": 1,
+   "source": "bizinfo",
+   "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+   "organization": "기초자치단체",
+   "region": [
+    "경북"
+   ],
+   "apply_end": "2026-12-31"
+  },
+  {
+   "id": 162,
+   "source": "bizinfo",
+   "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
+   "organization": "기초자치단체",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-24"
+  },
+  {
+   "id": 235,
+   "source": "bizinfo",
+   "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+   "organization": "직접수행",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31"
+  },
+  {
+   "id": 1038,
+   "source": "bizinfo",
+   "title": "2026년 중앙부처 및 지자체 창업지원사업 통합 공고",
+   "organization": "직접수행",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null
+  },
+  {
+   "id": 561,
+   "source": "bizinfo",
+   "title": "2026년 창업BuS in 세종 수요투자 라운드 참여기업 상시 모집 공고",
+   "organization": "세종창조경제혁신센터",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null
+  }
+ ],
+ "vector_top5": [
+  {
+   "id": 1,
+   "source": "bizinfo",
+   "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+   "organization": "기초자치단체",
+   "region": [
+    "경북"
+   ],
+   "apply_end": "2026-12-31"
+  },
+  {
+   "id": 162,
+   "source": "bizinfo",
+   "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
+   "organization": "기초자치단체",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-24"
+  },
+  {
+   "id": 235,
+   "source": "bizinfo",
+   "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+   "organization": "직접수행",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31"
+  },
+  {
+   "id": 802,
+   "source": "bizinfo",
+   "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+   "organization": "대전창조경제혁신센터",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null
+  },
+  {
+   "id": 709,
+   "source": "bizinfo",
+   "title": "2026년 인천창조경제혁신센터 창업-BuS 프로그램 참여기업 모집 공고",
+   "organization": "인천창조경제혁신센터",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null
+  }
+ ],
+ "output_top10": [
+  {
+   "id": 1,
+   "source": "bizinfo",
+   "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "창업·사업화",
+   "region": [
+    "경북"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-12-11 ~ 2026-12-31",
+   "d_day": 7,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 1,
+    "vector_rank": 1,
+    "score": 0.0328
+   },
+   "precheck": {
+    "status": "no",
+    "reason": "지역이 맞지 않음 (공고: 경북, 기업: 경기)"
+   }
+  },
+  {
+   "id": 162,
+   "source": "bizinfo",
+   "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
+   "organization": "기초자치단체",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-24",
+   "apply_period_text": "2026-12-01 ~ 2026-12-24",
+   "d_day": 0,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 2,
+    "vector_rank": 2,
+    "score": 0.0323
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 235,
+   "source": "bizinfo",
+   "title": "2027년 충북 청년농업인 스마트팜 창업 지원사업 공모",
+   "organization": "직접수행",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "2026-11-09 ~ 2026-12-31",
+   "d_day": 7,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 3,
+    "vector_rank": 3,
+    "score": 0.0317
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 1155,
+   "source": "kstartup",
+   "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
+   "organization": "중소벤처기업부장관",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": "2026-12-31",
+   "apply_period_text": "20251219 ~ 20261231",
+   "d_day": 7,
+   "analysis_supported": false,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 7,
+    "vector_rank": 6,
+    "score": 0.0301
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 1038,
+   "source": "bizinfo",
+   "title": "2026년 중앙부처 및 지자체 창업지원사업 통합 공고",
+   "organization": "직접수행",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "추후 공지",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 4,
+    "vector_rank": 10,
+    "score": 0.0299
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 561,
+   "source": "bizinfo",
+   "title": "2026년 창업BuS in 세종 수요투자 라운드 참여기업 상시 모집 공고",
+   "organization": "세종창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 5,
+    "vector_rank": 14,
+    "score": 0.0289
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 709,
+   "source": "bizinfo",
+   "title": "2026년 인천창조경제혁신센터 창업-BuS 프로그램 참여기업 모집 공고",
+   "organization": "인천창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 14,
+    "vector_rank": 5,
+    "score": 0.0289
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 883,
+   "source": "bizinfo",
+   "title": "2026년 제주창조경제혁신센터 창업-BuS 프로그램(W-JOIN) 참여기업 모집 공고",
+   "organization": "제주창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "예산 소진시까지",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 12,
+    "vector_rank": 7,
+    "score": 0.0288
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 248,
+   "source": "bizinfo",
+   "title": "2026년 서천 해양 블루바이오 신소재 기반 예비창업자 지원 프로그램 상시 모집 공고",
+   "organization": "건양대학교",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 11,
+    "vector_rank": 8,
+    "score": 0.0288
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  },
+  {
+   "id": 802,
+   "source": "bizinfo",
+   "title": "2026년 Startup:D 창업 BuS 참가자 사전 모집 공고(대전창조경제혁신센터)",
+   "organization": "대전창조경제혁신센터",
+   "category_std": "창업·사업화",
+   "region": [
+    "전국"
+   ],
+   "apply_end": null,
+   "apply_period_text": "상시 접수",
+   "d_day": null,
+   "analysis_supported": true,
+   "duplicates": [],
+   "match": {
+    "keyword_rank": 16,
+    "vector_rank": 4,
+    "score": 0.0288
+   },
+   "precheck": {
+    "status": "ok",
+    "reason": "지역이 맞음"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "purpose": "search_embed",
+   "model": "text-embedding-3-small",
+   "prompt_version": "exp1225-example",
+   "input_tokens": 13,
+   "output_tokens": 0,
+   "latency_ms": 403,
+   "status": "ok"
+  },
+  {
+   "purpose": "search_interpret",
+   "model": "gpt-6-luna",
+   "prompt_version": "exp1225-example|search_interpret_v1",
+   "input_tokens": 894,
+   "output_tokens": 121,
+   "latency_ms": 1701,
+   "status": "ok"
+  }
+ ]
+}
