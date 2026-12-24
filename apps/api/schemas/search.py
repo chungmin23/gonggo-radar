@@ -1,11 +1,11 @@
-"""공고 검색 요청·응답 (API_SPEC 4-1, 4-2, 10-4)."""
+"""공고 검색 요청·응답 (API_SPEC 4-1~4-3, 10-4, 10-9)."""
 
 from __future__ import annotations
 
 from datetime import date
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from schemas.announcement import CategoryStd, Source
 from schemas.common import Schema
@@ -95,6 +95,75 @@ class SearchResponse(Schema):
     total: int
     warnings: list[str] = Field(default_factory=list)
     message: str | None = None  # 0건일 때 안내 문구
+
+
+class AnswerRequest(Schema):
+    query: str = Field(min_length=1, max_length=200)
+    filters: SearchFilters = Field(default_factory=SearchFilters)
+    top_k: int = Field(5, ge=1, le=8)
+    company_id: int | None = None
+
+    @field_validator("query")
+    @classmethod
+    def _not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("질문이 비어 있음")
+        return v
+
+
+class Citation(Schema):
+    ref: str  # "공고번호:줄번호"
+    quote: str
+
+
+class RecommendationOutput(Schema):
+    announcement_id: int
+    rank: int
+    reason: str
+    citations: list[Citation]
+
+
+class AnswerOutput(Schema):
+    """근거 답변 Structured Output (API_SPEC 10-9). search/answer.py가 확인한 뒤 쓴다."""
+
+    answer: str
+    recommendations: list[RecommendationOutput]
+    not_found: bool
+    not_found_reason: str | None
+
+
+class Recommendation(Schema):
+    announcement_id: int
+    rank: int
+    title: str
+    apply_end: date | None
+    apply_period_text: str | None
+    d_day: int | None
+    detail_url: str
+    reason: str
+    citations: list[Citation]  # 원문에 있는 것이 확인된 인용만
+    grounded: bool  # false = 근거 부족 (남은 인용 없음)
+
+
+class NotFound(Schema):
+    value: bool
+    reason: str | None
+
+
+class AnswerElapsed(Schema):
+    search: int
+    answer: int
+    total: int
+
+
+class AnswerResponse(Schema):
+    answer: str | None  # 답 쓰기 실패·시간 초과면 null
+    recommendations: list[Recommendation]
+    not_found: NotFound
+    warnings: list[str] = Field(default_factory=list)
+    interpreted: Interpreted | None
+    items: list[SearchItem]  # 근거로 쓴 검색 결과
+    elapsed_ms: AnswerElapsed
 
 
 class SourceOption(Schema):

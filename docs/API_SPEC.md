@@ -71,6 +71,7 @@
 | GET | `/internal/collect/runs/{run_id}` | 수집 실행 1건 상세 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/v1/me` | 내 사용자 정보와 오늘 남은 횟수 | 사용자 토큰 | 웹 | FR-USR-06 |
 | POST | `/v1/search` | 공고 검색 (질문 있음 / 질문 없는 목록) | 사용자 토큰 | 웹 | FR-SRC-01~08 |
+| POST | `/v1/search/answer` | 검색 결과에 근거를 붙인 답 (RAG) | 사용자 토큰 | 웹 (화면은 아직 없음) | FR-SRC-12 |
 | POST | `/v1/announcements/{id}/analysis` | 공고 분석 요청 (재사용·합류·새 작업) | 사용자 토큰 | 웹 | FR-ANA-01, FR-ANA-19 |
 | GET | `/v1/analysis-jobs/{job_id}` | 분석 작업 진행 상태 | 사용자 토큰 | 웹 (폴링) | FR-ANA-02 |
 | GET | `/v1/announcements/{id}/analysis` | 분석 결과 | 사용자 토큰 | 웹 | FR-ANA-10 |
@@ -332,6 +333,57 @@ MVP에서는 하루 한도를 두지 않습니다. 아래는 P1에서 만들 때
   "source": [ { "value": "bizinfo", "label": "기업마당" }, { "value": "kstartup", "label": "K-Startup" } ]
 }
 ```
+
+### 4-3. `POST /v1/search/answer`
+4-1의 검색을 그대로 실행한 뒤, 찾은 공고의 본문만 근거로 짧은 답과 추천을 만듭니다. `POST /v1/search`의 동작은 바뀌지 않습니다.
+
+**요청 바디**
+| 필드 | 타입 | 기본값 | 설명 |
+|---|---|---|---|
+| `query` | string | (필수) | 1~200자. 공백만 있으면 400 |
+| `filters` | object | 4-1과 같음 | 4-1과 같음 |
+| `top_k` | int | 5 | 근거로 쓸 공고 수. 1~8 |
+| `company_id` | bigint | `null` | 4-1과 같음 (`items[].precheck`만 계산. LLM에는 기업 정보를 주지 않음) |
+
+**응답 200**
+```json
+{
+  "answer": "경주에서 창업하려는 청년이라면 경주시 청년 新골든 창업특구 공고를 먼저 보세요. …",
+  "recommendations": [
+    {
+      "announcement_id": 1,
+      "rank": 1,
+      "title": "[경북] 경주시 청년 新골든 창업특구 6차년도 추가모집",
+      "apply_end": "2026-12-31",
+      "apply_period_text": "2026-12-11 ~ 2026-12-31",
+      "d_day": 7,
+      "detail_url": "https://www.bizinfo.go.kr/...",
+      "reason": "경주시의 청년 예비 창업자를 대상으로 해요.",
+      "citations": [ { "ref": "1:7", "quote": "주민등록상 주소지가 경주시인 (예비)창업 청년" } ],
+      "grounded": true
+    }
+  ],
+  "not_found": { "value": false, "reason": null },
+  "warnings": [],
+  "interpreted": { "…": "4-1과 같음" },
+  "items": [ { "…": "4-1의 items와 같음" } ],
+  "elapsed_ms": { "search": 2100, "answer": 4200, "total": 6300 }
+}
+```
+
+| 응답 필드 | 설명 |
+|---|---|
+| `answer` | 짧은 답. 답 쓰기 실패·시간 초과·검색 0건·근거 밖 공고를 추천한 경우 `null` |
+| `recommendations[].citations` | 그 공고의 근거 묶음에 있는 것이 확인된 인용만. `ref` = `공고번호:줄번호` |
+| `recommendations[].grounded` | `false`면 확인된 인용이 없음. 화면에 "근거 부족"으로 표시 |
+| `not_found` | 맞는 공고가 없으면 `value: true`와 이유 |
+| `warnings` | 4-1의 값 + `answer_timeout`, `answer_failed`, `citation_removed:{공고}`, `recommendation_removed:{공고}`, `answer_removed`, `recommendations_dropped:not_found` |
+| `items` | 근거로 쓴 검색 결과 (순서는 검색 순위) |
+
+- 코드가 확인하는 것은 인용과 공고 번호입니다. `answer`·`reason` 문장은 AI가 쓴 것이므로 화면에서 인용과 함께 보여 줍니다.
+- 자격 판정은 하지 않습니다 (6장).
+
+**오류**: 4-1과 같음
 
 ## 5. 공고 상세
 
@@ -888,3 +940,11 @@ supabase.from('business_plans')
 | 입력 | 계획서 목차 + 공고 평가표 전체(이 섹션 연결 항목 표시) + 섹션 정의 + 허용 사실 + (개선 시) 기존 텍스트·suggestion·검증 실패 내용 | 섹션 텍스트 + 공식 기준 + 루브릭 기준 문장 + 고정 예시 18개 (생성 맥락 없음) |
 | 출력 | `{ text, needs_info[] }` | `{ official[], rubric[ {item, grade, quote, reason, suggestion} ], needs_info[] }` |
 | 기록 | `llm_calls` purpose `plan_generate` / `plan_improve`, `plan_id` | `llm_calls` purpose `plan_evaluate`, `plan_id` |
+
+### 10-9. OpenAI 근거 답변 (검색)
+| 항목 | 값 |
+|---|---|
+| 주소 | `POST https://api.openai.com/v1/chat/completions` (Structured Output) |
+| 모델 | `LLM_MAIN` (`gpt-6-luna`) |
+| 타임아웃 | 20초 (`SEARCH_ANSWER_TIMEOUT_SECONDS`) |
+| 출력 스키마 | `{ answer: string, recommendations: [{ announcement_id, rank, reason, citations: [{ ref, quote }] }], not_found: boolean, not_found_reason: string \| null }` |

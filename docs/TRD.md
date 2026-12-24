@@ -407,6 +407,19 @@ Browser
 4. 중복 묶기 → company_id가 있으면 precheck 계산 → 응답 (offset 페이지네이션)
 ```
 
+**근거 답변 (RAG, FR-SRC-12)**
+```
+1. POST /v1/search/answer { query, filters, top_k: 5 }
+2. 검색: 위 "질문이 있는 검색"을 그대로 실행 (상위 top_k, 중복 묶음은 대표 1건). 0건이면 LLM 없이 not_found
+3. 근거 묶음(search/evidence.py): 공고마다 제목·기관·마감일·지역·지원대상·본문을 줄로 나누고 [공고번호:줄번호]
+     본문 = summary (K-Startup은 원본의 신청대상·제외대상·지원내용을 더함), 공고당 1,500자
+     담당자 연락처가 있는 칸(contact, apply_method)은 넣지 않음. 꺾쇠를 바꿔 구분자를 흉내 내지 못하게 함
+4. 답 쓰기(search/answer.py): LLM_MAIN, Structured Output, 한도 SEARCH_ANSWER_TIMEOUT_SECONDS(20초)
+     실패·시간 초과 → answer = null, 검색 결과는 그대로
+5. 확인(코드): 근거 묶음 밖 공고 추천 삭제(answer도 비움), 원문에 없는 인용 삭제(공백·기호 무시), 인용이 없으면 근거 부족
+```
+`llm_calls`에는 purpose = `search_interpret`, prompt_version = `search_answer_v1`로 기록합니다 (`purpose` 허용 목록을 바꾸려면 마이그레이션이 필요해 이번에는 두지 않음).
+
 **필터 규칙 (두 RPC 공통)**
 | 필터 | 조건 |
 |---|---|
@@ -747,6 +760,7 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_SMALL` | `gpt-6-luna` (가장 작고 빠른 등급) | 질문 해석 · 구간 분류 보조 · 정성 의견 |
 | `LLM_MAIN` | `gpt-6-luna` (D8 Eval 점수가 낮으면 계획서 생성만 Sol로 올림) | 조건 추출 · 계획서 생성 · 개선 |
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
+| `SEARCH_ANSWER_TIMEOUT_SECONDS` | `20` | 근거 답변의 답 쓰기 시간 한도(초)를 바꿀 때 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_INTERPRET_CACHE` | `false` | 질문 해석 캐시를 다시 비교할 때. `true`면 같은 질문의 해석을 7일 저장해 다시 씀 |
 | `SEARCH_SKIP_INTERPRET_SHORT` | `false` | 실험용. `true`면 3단어 이하 단어 나열은 질문 해석을 건너뛰고 원문 단어로만 검색 (`eval/experiments-1225/`) |

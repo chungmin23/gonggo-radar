@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/search/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer */
+        post: operations["answer_v1_search_answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search/filters": {
         parameters: {
             query?: never;
@@ -506,6 +523,42 @@ export interface components {
             /** File Ids */
             file_ids?: number[];
         };
+        /** AnswerElapsed */
+        AnswerElapsed: {
+            /** Search */
+            search: number;
+            /** Answer */
+            answer: number;
+            /** Total */
+            total: number;
+        };
+        /** AnswerRequest */
+        AnswerRequest: {
+            /** Query */
+            query: string;
+            filters?: components["schemas"]["SearchFilters"];
+            /**
+             * Top K
+             * @default 5
+             */
+            top_k: number;
+            /** Company Id */
+            company_id?: number | null;
+        };
+        /** AnswerResponse */
+        AnswerResponse: {
+            /** Answer */
+            answer: string | null;
+            /** Recommendations */
+            recommendations: components["schemas"]["Recommendation"][];
+            not_found: components["schemas"]["NotFound"];
+            /** Warnings */
+            warnings?: string[];
+            interpreted: components["schemas"]["Interpreted"] | null;
+            /** Items */
+            items: components["schemas"]["SearchItem"][];
+            elapsed_ms: components["schemas"]["AnswerElapsed"];
+        };
         /** BasicInfo */
         BasicInfo: {
             /** Amount */
@@ -526,6 +579,13 @@ export interface components {
              * @default true
              */
             items_required: boolean;
+        };
+        /** Citation */
+        Citation: {
+            /** Ref */
+            ref: string;
+            /** Quote */
+            quote: string;
         };
         /** CodeCheck */
         CodeCheck: {
@@ -981,6 +1041,13 @@ export interface components {
              */
             scope: "profile" | "plan";
         };
+        /** NotFound */
+        NotFound: {
+            /** Value */
+            value: boolean;
+            /** Reason */
+            reason: string | null;
+        };
         /** OfficialCriterionRef */
         OfficialCriterionRef: {
             /** Id */
@@ -1229,6 +1296,29 @@ export interface components {
             options?: string[] | null;
             /** Rule Id */
             rule_id: string;
+        };
+        /** Recommendation */
+        Recommendation: {
+            /** Announcement Id */
+            announcement_id: number;
+            /** Rank */
+            rank: number;
+            /** Title */
+            title: string;
+            /** Apply End */
+            apply_end: string | null;
+            /** Apply Period Text */
+            apply_period_text: string | null;
+            /** D Day */
+            d_day: number | null;
+            /** Detail Url */
+            detail_url: string;
+            /** Reason */
+            reason: string;
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /** Grounded */
+            grounded: boolean;
         };
         /** ReevaluateRequest */
         ReevaluateRequest: {
@@ -1729,6 +1819,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_v1_search_answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerResponse"];
                 };
             };
             /** @description Validation Error */

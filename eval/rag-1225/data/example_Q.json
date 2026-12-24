@@ -1,0 +1,226 @@
+{
+ "query": "투자 받기 전에 벤처기업 인증을 준비하려면 어디서 도와줘?",
+ "response": {
+  "answer": "벤처기업 인증 준비 상담은 ‘2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집’에서 지원합니다. 기업 진단과 벤처인증 전략 수립, 평가 대응 전략 교육을 제공하며, 인증을 준비 중인 중소기업과 투자유치를 희망하는 기업을 대상으로 안내하고 있습니다. 투자 연계 방향도 함께 상담할 수 있습니다.",
+  "recommendations": [
+   {
+    "announcement_id": 1084,
+    "rank": 1,
+    "title": "2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집",
+    "apply_end": "2026-12-31",
+    "apply_period_text": "20261201 ~ 20261231",
+    "d_day": 7,
+    "detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179933",
+    "reason": "벤처기업 인증 준비를 위한 진단과 전략 수립을 직접 지원하며, 투자유치를 희망하는 기업도 신청 대상으로 안내합니다.",
+    "citations": [
+     {
+      "ref": "1084:9",
+      "quote": "- 벤처기업 인증을 준비 중이거나, 재도전이 필요한 기업 (신규 신청, 탈락 후 재신청, 유형 변경 등 포함)"
+     },
+     {
+      "ref": "1084:15",
+      "quote": "3. 벤처인증 전략 로드맵 수립"
+     },
+     {
+      "ref": "1084:17",
+      "quote": "5. 인증 이후 투자·자금 연계 방향 제시"
+     }
+    ],
+    "grounded": true
+   }
+  ],
+  "not_found": {
+   "value": false,
+   "reason": null
+  },
+  "warnings": [],
+  "interpreted": {
+   "query_type": "question",
+   "keywords": [
+    "벤처기업 인증",
+    "벤처기업 확인",
+    "투자유치",
+    "인증 컨설팅",
+    "창업기업"
+   ],
+   "filters": {
+    "open_only": true,
+    "region": null,
+    "category_std": [
+     "경영·컨설팅·교육"
+    ],
+    "source": null
+   },
+   "fallback": false
+  },
+  "items": [
+   {
+    "id": 1084,
+    "source": "kstartup",
+    "title": "2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집",
+    "organization": "박준범행정사사무소",
+    "category_std": "경영·컨설팅·교육",
+    "region": [
+     "전국"
+    ],
+    "apply_end": "2026-12-31",
+    "apply_period_text": "20261201 ~ 20261231",
+    "d_day": 7,
+    "analysis_supported": false,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 1,
+     "vector_rank": 1,
+     "score": 0.0328
+    },
+    "precheck": null
+   },
+   {
+    "id": 929,
+    "source": "bizinfo",
+    "title": "[강원] 2026년 중소ㆍ벤처기업 투자이음 강화 프로그램 참여기업 연중 상시접수 공고(강원 벤처투자 생태계 조성사업)",
+    "organization": "강원테크노파크",
+    "category_std": "경영·컨설팅·교육",
+    "region": [
+     "강원"
+    ],
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "d_day": null,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 2,
+     "vector_rank": 2,
+     "score": 0.0323
+    },
+    "precheck": null
+   },
+   {
+    "id": 1017,
+    "source": "bizinfo",
+    "title": "[광주] 2025년 지역기업 투자유치 역량강화를 위한 IR 참가기업 모집 공고",
+    "organization": "광주테크노파크",
+    "category_std": "경영·컨설팅·교육",
+    "region": [
+     "광주",
+     "전남"
+    ],
+    "apply_end": null,
+    "apply_period_text": "상시 접수",
+    "d_day": null,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 3,
+     "vector_rank": 4,
+     "score": 0.0315
+    },
+    "precheck": null
+   },
+   {
+    "id": 234,
+    "source": "bizinfo",
+    "title": "2026년 광명시 투자유치 보조금 지원 대상기업 모집 재공고",
+    "organization": "기초자치단체",
+    "category_std": "경영·컨설팅·교육",
+    "region": [
+     "전국"
+    ],
+    "apply_end": null,
+    "apply_period_text": "예산 소진 시",
+    "d_day": null,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 8,
+     "vector_rank": 3,
+     "score": 0.0306
+    },
+    "precheck": null
+   },
+   {
+    "id": 660,
+    "source": "bizinfo",
+    "title": "2026년 지식재산경영인증 멘토링 신청 공고",
+    "organization": "한국발명진흥회",
+    "category_std": "경영·컨설팅·교육",
+    "region": [
+     "전국"
+    ],
+    "apply_end": "2026-12-31",
+    "apply_period_text": "2026-04-01 ~ 2026-12-31",
+    "d_day": 7,
+    "analysis_supported": true,
+    "duplicates": [],
+    "match": {
+     "keyword_rank": 4,
+     "vector_rank": 9,
+     "score": 0.0301
+    },
+    "precheck": null
+   }
+  ],
+  "elapsed_ms": {
+   "search": 2345,
+   "answer": 4044,
+   "total": 6389
+  }
+ },
+ "llm_output": {
+  "answer": "벤처기업 인증 준비 상담은 ‘2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집’에서 지원합니다. 기업 진단과 벤처인증 전략 수립, 평가 대응 전략 교육을 제공하며, 인증을 준비 중인 중소기업과 투자유치를 희망하는 기업을 대상으로 안내하고 있습니다. 투자 연계 방향도 함께 상담할 수 있습니다.",
+  "recommendations": [
+   {
+    "announcement_id": 1084,
+    "rank": 1,
+    "reason": "벤처기업 인증 준비를 위한 진단과 전략 수립을 직접 지원하며, 투자유치를 희망하는 기업도 신청 대상으로 안내합니다.",
+    "citations": [
+     {
+      "ref": "1084:9",
+      "quote": "- 벤처기업 인증을 준비 중이거나, 재도전이 필요한 기업 (신규 신청, 탈락 후 재신청, 유형 변경 등 포함)"
+     },
+     {
+      "ref": "1084:15",
+      "quote": "3. 벤처인증 전략 로드맵 수립"
+     },
+     {
+      "ref": "1084:17",
+      "quote": "5. 인증 이후 투자·자금 연계 방향 제시"
+     }
+    ]
+   }
+  ],
+  "not_found": false,
+  "not_found_reason": null
+ },
+ "calls": [
+  {
+   "purpose": "search_embed",
+   "model": "text-embedding-3-small",
+   "prompt_version": "rag1225|embed",
+   "input_tokens": 36,
+   "output_tokens": 0,
+   "latency_ms": 743,
+   "status": "ok"
+  },
+  {
+   "purpose": "search_interpret",
+   "model": "gpt-6-luna",
+   "prompt_version": "rag1225|search_interpret_v1",
+   "input_tokens": 905,
+   "output_tokens": 175,
+   "latency_ms": 2289,
+   "status": "ok"
+  },
+  {
+   "purpose": "search_interpret",
+   "model": "gpt-6-luna",
+   "prompt_version": "rag1225|search_answer_v1",
+   "input_tokens": 2623,
+   "output_tokens": 484,
+   "latency_ms": 4030,
+   "status": "ok"
+  }
+ ],
+ "cost_usd": 0.00068302
+}

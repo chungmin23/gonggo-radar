@@ -1,0 +1,3279 @@
+[
+ {
+  "id": "K01",
+  "star_rank": 1,
+  "elapsed_ms": 2426,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "식품업체",
+   "해외판매",
+   "검사비",
+   "수출",
+   "식품",
+   "해외인증"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119103",
+   "bizinfo:PBLN_000000000119436",
+   "bizinfo:PBLN_000000000122801",
+   "bizinfo:PBLN_000000000121003",
+   "bizinfo:PBLN_000000000128424",
+   "bizinfo:PBLN_000000000121392",
+   "bizinfo:PBLN_000000000128369",
+   "bizinfo:PBLN_000000000128389",
+   "bizinfo:PBLN_000000000128452",
+   "bizinfo:PBLN_000000000128432"
+  ]
+ },
+ {
+  "id": "K02",
+  "star_rank": 1,
+  "elapsed_ms": 2054,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "폐광마을",
+   "폐광지역",
+   "빈공간",
+   "유휴공간",
+   "사업비",
+   "도시재생"
+  ],
+  "region": [
+   "강원"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128340",
+   "bizinfo:PBLN_000000000128374",
+   "bizinfo:PBLN_000000000128439",
+   "bizinfo:PBLN_000000000119106",
+   "bizinfo:PBLN_000000000128401",
+   "bizinfo:PBLN_000000000127868",
+   "bizinfo:PBLN_000000000117654",
+   "bizinfo:PBLN_000000000119879",
+   "bizinfo:PBLN_000000000127575",
+   "bizinfo:PBLN_000000000128451"
+  ]
+ },
+ {
+  "id": "K03",
+  "star_rank": 1,
+  "elapsed_ms": 2015,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "제조업체",
+   "해외매장",
+   "온라인판매",
+   "해외진출",
+   "수출",
+   "온라인수출"
+  ],
+  "region": [
+   "인천"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128282",
+   "bizinfo:PBLN_000000000123769",
+   "bizinfo:PBLN_000000000117081",
+   "bizinfo:PBLN_000000000128218",
+   "bizinfo:PBLN_000000000128452",
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000120138",
+   "bizinfo:PBLN_000000000117307",
+   "bizinfo:PBLN_000000000127442",
+   "bizinfo:PBLN_000000000117668"
+  ]
+ },
+ {
+  "id": "K04",
+  "star_rank": null,
+  "elapsed_ms": 2017,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "소상공인",
+   "대출",
+   "융자",
+   "정책자금",
+   "경영안정자금"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000123842",
+   "bizinfo:PBLN_000000000124676",
+   "bizinfo:PBLN_000000000123844",
+   "bizinfo:PBLN_000000000125511",
+   "bizinfo:PBLN_000000000119356",
+   "bizinfo:PBLN_000000000118094",
+   "bizinfo:PBLN_000000000119017",
+   "bizinfo:PBLN_000000000118093",
+   "bizinfo:PBLN_000000000126232",
+   "bizinfo:PBLN_000000000121478"
+  ]
+ },
+ {
+  "id": "K05",
+  "star_rank": 2,
+  "elapsed_ms": 2991,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "남양주",
+   "먹거리",
+   "식품제조업체",
+   "박람회",
+   "전시회",
+   "부스비",
+   "참가비"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117708",
+   "bizinfo:PBLN_000000000128461",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000127686",
+   "bizinfo:PBLN_000000000128393",
+   "bizinfo:PBLN_000000000128452",
+   "bizinfo:PBLN_000000000128424",
+   "bizinfo:PBLN_000000000124747",
+   "kstartup:179965",
+   "bizinfo:PBLN_000000000128389"
+  ]
+ },
+ {
+  "id": "K06",
+  "star_rank": 3,
+  "elapsed_ms": 2384,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "제품검사비",
+   "검사비 환급",
+   "시험분석비",
+   "생명공학기업",
+   "바이오기업"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126877",
+   "bizinfo:PBLN_000000000119285",
+   "bizinfo:PBLN_000000000127314",
+   "bizinfo:PBLN_000000000128442",
+   "bizinfo:PBLN_000000000118750",
+   "bizinfo:PBLN_000000000128016",
+   "bizinfo:PBLN_000000000128251",
+   "bizinfo:PBLN_000000000126343",
+   "bizinfo:PBLN_000000000128441",
+   "bizinfo:PBLN_000000000119272"
+  ]
+ },
+ {
+  "id": "K07",
+  "star_rank": 1,
+  "elapsed_ms": 2191,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "폐업",
+   "재창업",
+   "체납세금",
+   "분할납부",
+   "재도전",
+   "세금 납부유예"
+  ],
+  "region": null,
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000092578",
+   "bizinfo:PBLN_000000000119017",
+   "bizinfo:PBLN_000000000119981",
+   "bizinfo:PBLN_000000000128336",
+   "bizinfo:PBLN_000000000117711",
+   "bizinfo:PBLN_000000000119155",
+   "bizinfo:PBLN_000000000128118",
+   "bizinfo:PBLN_000000000117298",
+   "bizinfo:PBLN_000000000117676",
+   "bizinfo:PBLN_000000000122057"
+  ]
+ },
+ {
+  "id": "K08",
+  "star_rank": 1,
+  "elapsed_ms": 2519,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "자영업자",
+   "소상공인",
+   "건강검진",
+   "검진비",
+   "3년 이상"
+  ],
+  "region": [
+   "제주"
+  ],
+  "category_std": [
+   "기타"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127736",
+   "bizinfo:PBLN_000000000117889",
+   "bizinfo:PBLN_000000000127939",
+   "bizinfo:PBLN_000000000125893",
+   "bizinfo:PBLN_000000000128268",
+   "bizinfo:PBLN_000000000125737",
+   "bizinfo:PBLN_000000000117879",
+   "bizinfo:PBLN_000000000128373",
+   "bizinfo:PBLN_000000000128049",
+   "bizinfo:PBLN_000000000117022"
+  ]
+ },
+ {
+  "id": "K09",
+  "star_rank": 2,
+  "elapsed_ms": 1863,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "예비창업자",
+   "법인설립",
+   "투자유치",
+   "창업",
+   "사업화"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119051",
+   "bizinfo:PBLN_000000000127238",
+   "bizinfo:PBLN_000000000128445",
+   "bizinfo:PBLN_000000000122229",
+   "kstartup:180005",
+   "bizinfo:PBLN_000000000124915",
+   "kstartup:178113",
+   "bizinfo:PBLN_000000000116904",
+   "bizinfo:PBLN_000000000127545",
+   "kstartup:179997"
+  ]
+ },
+ {
+  "id": "K10",
+  "star_rank": 1,
+  "elapsed_ms": 2117,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "소상공인",
+   "인터넷 판촉",
+   "온라인 판로",
+   "온라인 마케팅"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000121635",
+   "bizinfo:PBLN_000000000128377",
+   "bizinfo:PBLN_000000000119235",
+   "bizinfo:PBLN_000000000118467",
+   "bizinfo:PBLN_000000000119739",
+   "bizinfo:PBLN_000000000126209",
+   "bizinfo:PBLN_000000000128336",
+   "bizinfo:PBLN_000000000121480",
+   "bizinfo:PBLN_000000000121782",
+   "bizinfo:PBLN_000000000121231"
+  ]
+ },
+ {
+  "id": "K11",
+  "star_rank": 1,
+  "elapsed_ms": 2919,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "식당",
+   "외식업",
+   "유모차",
+   "편의시설",
+   "홍보",
+   "마케팅",
+   "소상공인"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128384",
+   "bizinfo:PBLN_000000000121231",
+   "bizinfo:PBLN_000000000125916",
+   "bizinfo:PBLN_000000000117971",
+   "kstartup:178990",
+   "bizinfo:PBLN_000000000121799",
+   "bizinfo:PBLN_000000000124747",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000128224",
+   "bizinfo:PBLN_000000000125592"
+  ]
+ },
+ {
+  "id": "K12",
+  "star_rank": null,
+  "elapsed_ms": 1883,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "중소기업",
+   "공동브랜드",
+   "공공구매",
+   "공공조달",
+   "판로지원"
+  ],
+  "region": null,
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000128463",
+   "bizinfo:PBLN_000000000121799",
+   "bizinfo:PBLN_000000000120113",
+   "bizinfo:PBLN_000000000117518",
+   "bizinfo:PBLN_000000000119038",
+   "bizinfo:PBLN_000000000116943",
+   "bizinfo:PBLN_000000000128349",
+   "bizinfo:PBLN_000000000117928",
+   "bizinfo:PBLN_000000000119272"
+  ]
+ },
+ {
+  "id": "K13",
+  "star_rank": 4,
+  "elapsed_ms": 1844,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "중소기업",
+   "해외영업",
+   "수출",
+   "해외마케팅",
+   "해외영업 대행비",
+   "수출비용 환급"
+  ],
+  "region": [
+   "대구"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124268",
+   "bizinfo:PBLN_000000000128453",
+   "bizinfo:PBLN_000000000127748",
+   "bizinfo:PBLN_000000000127434",
+   "bizinfo:PBLN_000000000120919",
+   "bizinfo:PBLN_000000000123695",
+   "bizinfo:PBLN_000000000126184",
+   "bizinfo:PBLN_000000000123701",
+   "bizinfo:PBLN_000000000125838",
+   "bizinfo:PBLN_000000000128320"
+  ]
+ },
+ {
+  "id": "K14",
+  "star_rank": 1,
+  "elapsed_ms": 2203,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "협동조합",
+   "미취업자",
+   "인건비",
+   "신규채용",
+   "고용지원"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127762",
+   "bizinfo:PBLN_000000000128319",
+   "bizinfo:PBLN_000000000128455",
+   "bizinfo:PBLN_000000000128379",
+   "bizinfo:PBLN_000000000126263",
+   "bizinfo:PBLN_000000000120054",
+   "bizinfo:PBLN_000000000127238",
+   "bizinfo:PBLN_000000000127545",
+   "bizinfo:PBLN_000000000117221",
+   "bizinfo:PBLN_000000000118876"
+  ]
+ },
+ {
+  "id": "K15",
+  "star_rank": 1,
+  "elapsed_ms": 1710,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "제조업체",
+   "인터넷판매",
+   "온라인 판로",
+   "홍보",
+   "마케팅"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128227",
+   "bizinfo:PBLN_000000000127843",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000125061",
+   "bizinfo:PBLN_000000000121799",
+   "bizinfo:PBLN_000000000121231",
+   "bizinfo:PBLN_000000000127805",
+   "bizinfo:PBLN_000000000125916",
+   "kstartup:178990",
+   "bizinfo:PBLN_000000000124747"
+  ]
+ },
+ {
+  "id": "K16",
+  "star_rank": 1,
+  "elapsed_ms": 1926,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "제조업체",
+   "공공납품",
+   "상품등록",
+   "공공조달",
+   "나라장터",
+   "판로",
+   "컨설팅"
+  ],
+  "region": [
+   "세종"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122942",
+   "bizinfo:PBLN_000000000128231",
+   "bizinfo:PBLN_000000000128424",
+   "bizinfo:PBLN_000000000126983",
+   "bizinfo:PBLN_000000000109049",
+   "bizinfo:PBLN_000000000128463",
+   "bizinfo:PBLN_000000000124379",
+   "bizinfo:PBLN_000000000128422",
+   "bizinfo:PBLN_000000000119321",
+   "bizinfo:PBLN_000000000128332"
+  ]
+ },
+ {
+  "id": "K17",
+  "star_rank": 1,
+  "elapsed_ms": 1903,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "제조업",
+   "해외박람회",
+   "해외전시회",
+   "참가비",
+   "수출",
+   "글로벌 판로"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122247",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000128273",
+   "bizinfo:PBLN_000000000126822",
+   "bizinfo:PBLN_000000000126626",
+   "bizinfo:PBLN_000000000124849",
+   "bizinfo:PBLN_000000000122249",
+   "bizinfo:PBLN_000000000128418",
+   "bizinfo:PBLN_000000000126282",
+   "bizinfo:PBLN_000000000125356"
+  ]
+ },
+ {
+  "id": "K18",
+  "star_rank": 1,
+  "elapsed_ms": 1850,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "음식제조업체",
+   "중장년",
+   "채용지원금",
+   "식품제조",
+   "고용장려금",
+   "중장년 고용"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000121392",
+   "bizinfo:PBLN_000000000119436",
+   "bizinfo:PBLN_000000000121195",
+   "bizinfo:PBLN_000000000117568",
+   "bizinfo:PBLN_000000000117891",
+   "bizinfo:PBLN_000000000126362",
+   "bizinfo:PBLN_000000000128382",
+   "bizinfo:PBLN_000000000118033",
+   "bizinfo:PBLN_000000000119103",
+   "bizinfo:PBLN_000000000117579"
+  ]
+ },
+ {
+  "id": "K19",
+  "star_rank": 10,
+  "elapsed_ms": 2602,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "자영업자",
+   "대출 이자지원",
+   "소상공인",
+   "융자",
+   "이차보전"
+  ],
+  "region": [
+   "인천"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117022",
+   "bizinfo:PBLN_000000000128343",
+   "bizinfo:PBLN_000000000120138",
+   "bizinfo:PBLN_000000000128098",
+   "bizinfo:PBLN_000000000128398",
+   "bizinfo:PBLN_000000000126494",
+   "bizinfo:PBLN_000000000126423",
+   "bizinfo:PBLN_000000000128351",
+   "bizinfo:PBLN_000000000125569",
+   "bizinfo:PBLN_000000000128129"
+  ]
+ },
+ {
+  "id": "K20",
+  "star_rank": 2,
+  "elapsed_ms": 2427,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "자영업자",
+   "인터넷 광고비",
+   "온라인 광고",
+   "광고비 지원",
+   "소상공인"
+  ],
+  "region": [
+   "울산"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000123202",
+   "bizinfo:PBLN_000000000125890",
+   "bizinfo:PBLN_000000000118296",
+   "bizinfo:PBLN_000000000126068",
+   "bizinfo:PBLN_000000000120829",
+   "bizinfo:PBLN_000000000128327",
+   "bizinfo:PBLN_000000000128362",
+   "bizinfo:PBLN_000000000121231",
+   "bizinfo:PBLN_000000000117985",
+   "bizinfo:PBLN_000000000128224"
+  ]
+ },
+ {
+  "id": "K21",
+  "star_rank": 1,
+  "elapsed_ms": 2217,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "디지털오락업체",
+   "청년채용",
+   "인건비",
+   "청년고용",
+   "고용지원",
+   "디지털콘텐츠"
+  ],
+  "region": [
+   "전북"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119967",
+   "bizinfo:PBLN_000000000128388",
+   "bizinfo:PBLN_000000000124661",
+   "bizinfo:PBLN_000000000125775",
+   "bizinfo:PBLN_000000000123383",
+   "bizinfo:PBLN_000000000126776",
+   "bizinfo:PBLN_000000000121239",
+   "bizinfo:PBLN_000000000125119",
+   "bizinfo:PBLN_000000000119490",
+   "bizinfo:PBLN_000000000119137"
+  ]
+ },
+ {
+  "id": "K22",
+  "star_rank": null,
+  "elapsed_ms": 2131,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "신규개업",
+   "자영업자",
+   "월세지원",
+   "소상공인",
+   "창업",
+   "임차료"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117287",
+   "bizinfo:PBLN_000000000128118",
+   "bizinfo:PBLN_000000000126815",
+   "bizinfo:PBLN_000000000128178",
+   "bizinfo:PBLN_000000000117022",
+   "bizinfo:PBLN_000000000128177",
+   "bizinfo:PBLN_000000000128120",
+   "bizinfo:PBLN_000000000128251",
+   "kstartup:179920",
+   "bizinfo:PBLN_000000000128260"
+  ]
+ },
+ {
+  "id": "K23",
+  "star_rank": 1,
+  "elapsed_ms": 1817,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "시장상인",
+   "전통시장",
+   "배달앱",
+   "배달료 지원",
+   "배송비",
+   "소상공인"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122254",
+   "bizinfo:PBLN_000000000117096",
+   "bizinfo:PBLN_000000000128319",
+   "bizinfo:PBLN_000000000117223",
+   "bizinfo:PBLN_000000000117221",
+   "bizinfo:PBLN_000000000124917",
+   "bizinfo:PBLN_000000000117972",
+   "bizinfo:PBLN_000000000119420",
+   "bizinfo:PBLN_000000000120054",
+   "bizinfo:PBLN_000000000126263"
+  ]
+ },
+ {
+  "id": "K24",
+  "star_rank": 4,
+  "elapsed_ms": 2114,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "세종",
+   "주민",
+   "법인",
+   "사업비",
+   "창업",
+   "사업화"
+  ],
+  "region": [
+   "세종"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128454",
+   "bizinfo:PBLN_000000000122229",
+   "bizinfo:PBLN_000000000119754",
+   "bizinfo:PBLN_000000000128427",
+   "bizinfo:PBLN_000000000116904",
+   "bizinfo:PBLN_000000000122942",
+   "bizinfo:PBLN_000000000119321",
+   "kstartup:176076",
+   "kstartup:177721",
+   "bizinfo:PBLN_000000000119051"
+  ]
+ },
+ {
+  "id": "K25",
+  "star_rank": null,
+  "elapsed_ms": 2031,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "기술창업",
+   "해외전시회",
+   "참가비",
+   "수출",
+   "글로벌"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122247",
+   "bizinfo:PBLN_000000000128273",
+   "bizinfo:PBLN_000000000116741",
+   "bizinfo:PBLN_000000000126822",
+   "bizinfo:PBLN_000000000126626",
+   "bizinfo:PBLN_000000000122249",
+   "bizinfo:PBLN_000000000128452",
+   "bizinfo:PBLN_000000000128418",
+   "bizinfo:PBLN_000000000128339",
+   "bizinfo:PBLN_000000000125471"
+  ]
+ },
+ {
+  "id": "K26",
+  "star_rank": null,
+  "elapsed_ms": 2230,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "첨단산업단지",
+   "청년",
+   "직원",
+   "전세자금",
+   "무이자",
+   "주거지원",
+   "산업단지 근로자"
+  ],
+  "region": null,
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000121832",
+   "bizinfo:PBLN_000000000128263",
+   "bizinfo:PBLN_000000000118393",
+   "bizinfo:PBLN_000000000128237",
+   "bizinfo:PBLN_000000000117891",
+   "kstartup:176224",
+   "kstartup:176856",
+   "bizinfo:PBLN_000000000124273",
+   "bizinfo:PBLN_000000000127762",
+   "bizinfo:PBLN_000000000128236"
+  ]
+ },
+ {
+  "id": "K27",
+  "star_rank": null,
+  "elapsed_ms": 2170,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "사업아이디어",
+   "사업자등록 전",
+   "예비창업",
+   "창업교육",
+   "창업",
+   "사업화"
+  ],
+  "region": [
+   "경기",
+   "인천"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124471",
+   "bizinfo:PBLN_000000000119373",
+   "bizinfo:PBLN_000000000128321",
+   "bizinfo:PBLN_000000000128322",
+   "bizinfo:PBLN_000000000119624",
+   "bizinfo:PBLN_000000000122346",
+   "bizinfo:PBLN_000000000117150",
+   "bizinfo:PBLN_000000000126743",
+   "bizinfo:PBLN_000000000119999",
+   "bizinfo:PBLN_000000000124861"
+  ]
+ },
+ {
+  "id": "K28",
+  "star_rank": null,
+  "elapsed_ms": 2238,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "직장인 권리",
+   "근로자 권리",
+   "노동법",
+   "근로기준법",
+   "노동교육",
+   "무료강의"
+  ],
+  "region": [
+   "대구"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120159",
+   "bizinfo:PBLN_000000000123695",
+   "bizinfo:PBLN_000000000126184",
+   "bizinfo:PBLN_000000000118064",
+   "bizinfo:PBLN_000000000126580",
+   "bizinfo:PBLN_000000000128417",
+   "kstartup:175849",
+   "bizinfo:PBLN_000000000123701",
+   "bizinfo:PBLN_000000000128456",
+   "bizinfo:PBLN_000000000123513"
+  ]
+ },
+ {
+  "id": "K29",
+  "star_rank": null,
+  "elapsed_ms": 1764,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "기술기업",
+   "해외진출",
+   "수출",
+   "글로벌",
+   "창업기업",
+   "초기창업"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "kstartup:175001",
+   "bizinfo:PBLN_000000000128349",
+   "bizinfo:PBLN_000000000128368",
+   "bizinfo:PBLN_000000000116741",
+   "bizinfo:PBLN_000000000128124",
+   "bizinfo:PBLN_000000000124651",
+   "bizinfo:PBLN_000000000128424",
+   "bizinfo:PBLN_000000000128339",
+   "bizinfo:PBLN_000000000128452",
+   "bizinfo:PBLN_000000000121221"
+  ]
+ },
+ {
+  "id": "K30",
+  "star_rank": null,
+  "elapsed_ms": 2293,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "스타트업",
+   "창업",
+   "사무실",
+   "창업공간",
+   "임대료",
+   "입주지원"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127545",
+   "kstartup:178113",
+   "kstartup:179978",
+   "kstartup:177837",
+   "bizinfo:PBLN_000000000128372",
+   "bizinfo:PBLN_000000000128319",
+   "kstartup:179656",
+   "kstartup:179953",
+   "kstartup:180000",
+   "bizinfo:PBLN_000000000128445"
+  ]
+ },
+ {
+  "id": "K31",
+  "star_rank": null,
+  "elapsed_ms": 2351,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "창업지원기관",
+   "해외교류행사",
+   "운영비",
+   "국제교류",
+   "글로벌 교류"
+  ],
+  "region": null,
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "kstartup:176497",
+   "bizinfo:PBLN_000000000128450",
+   "bizinfo:PBLN_000000000128319",
+   "kstartup:179997",
+   "bizinfo:PBLN_000000000128455",
+   "bizinfo:PBLN_000000000127434",
+   "bizinfo:PBLN_000000000128379",
+   "bizinfo:PBLN_000000000127762",
+   "bizinfo:PBLN_000000000120805",
+   "bizinfo:PBLN_000000000125890"
+  ]
+ },
+ {
+  "id": "K32",
+  "star_rank": 2,
+  "elapsed_ms": 1818,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "생명과학",
+   "공동개발",
+   "협력기관",
+   "바이오",
+   "기술개발"
+  ],
+  "region": null,
+  "category_std": [
+   "기술개발"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128211",
+   "kstartup:173424",
+   "bizinfo:PBLN_000000000126504",
+   "bizinfo:PBLN_000000000122268",
+   "bizinfo:PBLN_000000000127116",
+   "bizinfo:PBLN_000000000126877",
+   "bizinfo:PBLN_000000000126343",
+   "bizinfo:PBLN_000000000119124",
+   "bizinfo:PBLN_000000000128385",
+   "bizinfo:PBLN_000000000121239"
+  ]
+ },
+ {
+  "id": "K33",
+  "star_rank": null,
+  "elapsed_ms": 3254,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "예비창업자",
+   "창업공간",
+   "특허비용",
+   "지식재산권",
+   "창업지원"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": null,
+  "top": [
+   "kstartup:179920",
+   "kstartup:179997",
+   "bizinfo:PBLN_000000000128405",
+   "bizinfo:PBLN_000000000127466",
+   "bizinfo:PBLN_000000000126422",
+   "bizinfo:PBLN_000000000116904",
+   "bizinfo:PBLN_000000000122563",
+   "bizinfo:PBLN_000000000128431",
+   "bizinfo:PBLN_000000000118350",
+   "kstartup:177721"
+  ]
+ },
+ {
+  "id": "K34",
+  "star_rank": null,
+  "elapsed_ms": 1963,
+  "fallback": false,
+  "query_type": "keyword",
+  "keywords": [
+   "기술창업",
+   "투자유치",
+   "이전예정",
+   "창업기업",
+   "사업화"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122229",
+   "bizinfo:PBLN_000000000119754",
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000118943",
+   "bizinfo:PBLN_000000000128454",
+   "bizinfo:PBLN_000000000120946",
+   "bizinfo:PBLN_000000000116904",
+   "bizinfo:PBLN_000000000127684",
+   "bizinfo:PBLN_000000000126100",
+   "bizinfo:PBLN_000000000126686"
+  ]
+ },
+ {
+  "id": "S01",
+  "star_rank": 1,
+  "elapsed_ms": 2454,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "키오스크",
+   "무인주문기",
+   "테이블오더",
+   "주문접수기",
+   "소상공인",
+   "스마트상점",
+   "디지털 전환"
+  ],
+  "region": [
+   "전남"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119255",
+   "bizinfo:PBLN_000000000126835",
+   "bizinfo:PBLN_000000000117145",
+   "bizinfo:PBLN_000000000128290",
+   "bizinfo:PBLN_000000000118381",
+   "bizinfo:PBLN_000000000128341",
+   "bizinfo:PBLN_000000000128272",
+   "bizinfo:PBLN_000000000117240",
+   "bizinfo:PBLN_000000000117147",
+   "bizinfo:PBLN_000000000117139"
+  ]
+ },
+ {
+  "id": "S02",
+  "star_rank": 1,
+  "elapsed_ms": 2170,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "산업단지 안전",
+   "중소기업 안전관리",
+   "안전관리 도구",
+   "현장 감시",
+   "안전 모니터링",
+   "산업재해 예방"
+  ],
+  "region": [
+   "경북"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127340",
+   "bizinfo:PBLN_000000000128276",
+   "bizinfo:PBLN_000000000128158",
+   "bizinfo:PBLN_000000000125567",
+   "bizinfo:PBLN_000000000125563",
+   "bizinfo:PBLN_000000000122104",
+   "bizinfo:PBLN_000000000122968",
+   "bizinfo:PBLN_000000000119064",
+   "bizinfo:PBLN_000000000120604",
+   "bizinfo:PBLN_000000000121849"
+  ]
+ },
+ {
+  "id": "S03",
+  "star_rank": 2,
+  "elapsed_ms": 2765,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "전남",
+   "청년",
+   "기업 대표",
+   "대출 이자",
+   "이차보전",
+   "판로",
+   "내수"
+  ],
+  "region": [
+   "전남"
+  ],
+  "category_std": [
+   "자금",
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125266",
+   "bizinfo:PBLN_000000000127426",
+   "bizinfo:PBLN_000000000128428",
+   "bizinfo:PBLN_000000000125582",
+   "bizinfo:PBLN_000000000127946",
+   "bizinfo:PBLN_000000000121214",
+   "bizinfo:PBLN_000000000126053",
+   "bizinfo:PBLN_000000000126473",
+   "bizinfo:PBLN_000000000119274",
+   "bizinfo:PBLN_000000000126273"
+  ]
+ },
+ {
+  "id": "S04",
+  "star_rank": 3,
+  "elapsed_ms": 2526,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "창업공간",
+   "청년창업",
+   "입주공간",
+   "공공요금",
+   "전기요금",
+   "수도요금",
+   "홍보지원"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000123790",
+   "bizinfo:PBLN_000000000121676",
+   "bizinfo:PBLN_000000000128405",
+   "bizinfo:PBLN_000000000119137",
+   "kstartup:179947",
+   "kstartup:176076",
+   "bizinfo:PBLN_000000000121231",
+   "kstartup:179992",
+   "bizinfo:PBLN_000000000124747",
+   "bizinfo:PBLN_000000000128286"
+  ]
+ },
+ {
+  "id": "S05",
+  "star_rank": 2,
+  "elapsed_ms": 2195,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "차량 정비용 제품",
+   "자동차부품",
+   "수출",
+   "해외전시회",
+   "부스 임차료",
+   "통역",
+   "중소기업"
+  ],
+  "region": [
+   "경북"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000125618",
+   "bizinfo:PBLN_000000000128393",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000128368",
+   "bizinfo:PBLN_000000000128231",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000128332",
+   "bizinfo:PBLN_000000000128328",
+   "bizinfo:PBLN_000000000126850"
+  ]
+ },
+ {
+  "id": "S06",
+  "star_rank": 1,
+  "elapsed_ms": 2092,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "청년 일경험",
+   "현장실습",
+   "청년 취업",
+   "인건비",
+   "채용 지원"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126362",
+   "bizinfo:PBLN_000000000120863",
+   "bizinfo:PBLN_000000000126501",
+   "bizinfo:PBLN_000000000117568",
+   "bizinfo:PBLN_000000000124501",
+   "bizinfo:PBLN_000000000121195",
+   "bizinfo:PBLN_000000000121392",
+   "bizinfo:PBLN_000000000118047",
+   "bizinfo:PBLN_000000000117891",
+   "bizinfo:PBLN_000000000128382"
+  ]
+ },
+ {
+  "id": "S07",
+  "star_rank": 1,
+  "elapsed_ms": 2335,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "소프트웨어",
+   "창업",
+   "멘토링",
+   "전문가 자문",
+   "경영컨설팅",
+   "창업자"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000123753",
+   "bizinfo:PBLN_000000000125061",
+   "bizinfo:PBLN_000000000127870",
+   "bizinfo:PBLN_000000000120620",
+   "bizinfo:PBLN_000000000128412",
+   "bizinfo:PBLN_000000000127685",
+   "kstartup:179978",
+   "kstartup:179995",
+   "kstartup:179908",
+   "bizinfo:PBLN_000000000128288"
+  ]
+ },
+ {
+  "id": "S08",
+  "star_rank": 1,
+  "elapsed_ms": 2399,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "먹거리",
+   "식품",
+   "전시회",
+   "박람회",
+   "참가비",
+   "부스 임차료",
+   "소상공인",
+   "중소기업"
+  ],
+  "region": [
+   "대구"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119891",
+   "bizinfo:PBLN_000000000123513",
+   "bizinfo:PBLN_000000000128417",
+   "bizinfo:PBLN_000000000125838",
+   "kstartup:175849",
+   "bizinfo:PBLN_000000000117893",
+   "bizinfo:PBLN_000000000124560",
+   "bizinfo:PBLN_000000000128453",
+   "bizinfo:PBLN_000000000126186",
+   "bizinfo:PBLN_000000000117168"
+  ]
+ },
+ {
+  "id": "S09",
+  "star_rank": 3,
+  "elapsed_ms": 1748,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "칩 조립 장비",
+   "반도체 장비",
+   "기술개발",
+   "공동개발",
+   "현장실증",
+   "사업화"
+  ],
+  "region": [
+   "인천"
+  ],
+  "category_std": [
+   "기술개발"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128202",
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000128311",
+   "bizinfo:PBLN_000000000117307",
+   "bizinfo:PBLN_000000000117668",
+   "bizinfo:PBLN_000000000117688",
+   "bizinfo:PBLN_000000000117671",
+   "bizinfo:PBLN_000000000123769",
+   "bizinfo:PBLN_000000000119272",
+   "bizinfo:PBLN_000000000128137"
+  ]
+ },
+ {
+  "id": "S10",
+  "star_rank": 1,
+  "elapsed_ms": 3774,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "청년",
+   "소상공인",
+   "점포",
+   "할인혜택",
+   "홍보",
+   "판촉",
+   "창업교육"
+  ],
+  "region": [
+   "울산"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000118296",
+   "bizinfo:PBLN_000000000128327",
+   "bizinfo:PBLN_000000000128224",
+   "bizinfo:PBLN_000000000128362",
+   "bizinfo:PBLN_000000000125077",
+   "bizinfo:PBLN_000000000125890",
+   "bizinfo:PBLN_000000000126068",
+   "bizinfo:PBLN_000000000120829",
+   "bizinfo:PBLN_000000000123202",
+   "bizinfo:PBLN_000000000117768"
+  ]
+ },
+ {
+  "id": "S11",
+  "star_rank": 1,
+  "elapsed_ms": 2391,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "특허",
+   "지식재산",
+   "기술가치평가",
+   "기술평가",
+   "중소기업",
+   "전략산업"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000122563",
+   "bizinfo:PBLN_000000000121771",
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000120113",
+   "bizinfo:PBLN_000000000118974",
+   "bizinfo:PBLN_000000000122564",
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000119124",
+   "bizinfo:PBLN_000000000128443",
+   "bizinfo:PBLN_000000000116943"
+  ]
+ },
+ {
+  "id": "S12",
+  "star_rank": null,
+  "elapsed_ms": 2211,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "의료기기",
+   "미용제품",
+   "중소기업",
+   "해외전시회",
+   "수출",
+   "전시부스",
+   "부스 임차료",
+   "통역"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128444",
+   "bizinfo:PBLN_000000000118682",
+   "bizinfo:PBLN_000000000128457",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000128393",
+   "bizinfo:PBLN_000000000128339",
+   "bizinfo:PBLN_000000000128407",
+   "bizinfo:PBLN_000000000128330"
+  ]
+ },
+ {
+  "id": "S13",
+  "star_rank": null,
+  "elapsed_ms": 2148,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "전기",
+   "중소기업",
+   "실습생",
+   "현장실습",
+   "급여",
+   "인건비",
+   "인력양성"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128093",
+   "bizinfo:PBLN_000000000122900",
+   "bizinfo:PBLN_000000000121784",
+   "bizinfo:PBLN_000000000119693",
+   "bizinfo:PBLN_000000000120252",
+   "bizinfo:PBLN_000000000117153",
+   "bizinfo:PBLN_000000000122896",
+   "bizinfo:PBLN_000000000117965",
+   "bizinfo:PBLN_000000000125210",
+   "bizinfo:PBLN_000000000119309"
+  ]
+ },
+ {
+  "id": "S14",
+  "star_rank": 1,
+  "elapsed_ms": 2228,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "온라인 홍보",
+   "온라인마케팅",
+   "판로",
+   "전자상거래",
+   "청년창업"
+  ],
+  "region": [
+   "강원"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128302",
+   "kstartup:178113",
+   "bizinfo:PBLN_000000000126686",
+   "bizinfo:PBLN_000000000119739",
+   "bizinfo:PBLN_000000000120474",
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000127513",
+   "bizinfo:PBLN_000000000128365",
+   "bizinfo:PBLN_000000000124940",
+   "bizinfo:PBLN_000000000128364"
+  ]
+ },
+ {
+  "id": "S15",
+  "star_rank": 1,
+  "elapsed_ms": 2194,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "중장년",
+   "채용",
+   "계속고용",
+   "인건비",
+   "고용장려금",
+   "중소기업"
+  ],
+  "region": [
+   "전남"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126273",
+   "bizinfo:PBLN_000000000118876",
+   "bizinfo:PBLN_000000000119309",
+   "bizinfo:PBLN_000000000125210",
+   "kstartup:177922",
+   "bizinfo:PBLN_000000000128428",
+   "bizinfo:PBLN_000000000123383",
+   "bizinfo:PBLN_000000000123790",
+   "bizinfo:PBLN_000000000117902",
+   "bizinfo:PBLN_000000000128454"
+  ]
+ },
+ {
+  "id": "S16",
+  "star_rank": 2,
+  "elapsed_ms": 1817,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "중소기업",
+   "운영자금",
+   "이자지원",
+   "이차보전",
+   "융자"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127399",
+   "bizinfo:PBLN_000000000118093",
+   "bizinfo:PBLN_000000000118209",
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000118974",
+   "bizinfo:PBLN_000000000119131",
+   "bizinfo:PBLN_000000000120113",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000119201",
+   "bizinfo:PBLN_000000000128288"
+  ]
+ },
+ {
+  "id": "S17",
+  "star_rank": 1,
+  "elapsed_ms": 1993,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "양식업",
+   "수산업",
+   "어업",
+   "창업자금",
+   "정책자금",
+   "청년"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128406",
+   "bizinfo:PBLN_000000000128408",
+   "bizinfo:PBLN_000000000128263",
+   "bizinfo:PBLN_000000000117534",
+   "bizinfo:PBLN_000000000119137",
+   "bizinfo:PBLN_000000000119490",
+   "bizinfo:PBLN_000000000128370",
+   "bizinfo:PBLN_000000000128378",
+   "kstartup:176129",
+   "bizinfo:PBLN_000000000117956"
+  ]
+ },
+ {
+  "id": "S18",
+  "star_rank": 1,
+  "elapsed_ms": 2044,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "제품전시",
+   "홍보영상",
+   "중소기업",
+   "판로",
+   "전시홍보"
+  ],
+  "region": [
+   "제주"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128049",
+   "bizinfo:PBLN_000000000125496",
+   "kstartup:178489",
+   "bizinfo:PBLN_000000000118744",
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000117984",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000119589",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000119587"
+  ]
+ },
+ {
+  "id": "S19",
+  "star_rank": 1,
+  "elapsed_ms": 2108,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "디지털 작품",
+   "디지털 콘텐츠",
+   "초기창업",
+   "일대일 멘토링",
+   "제작",
+   "판매",
+   "판로개척"
+  ],
+  "region": [
+   "울산"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125089",
+   "bizinfo:PBLN_000000000126617",
+   "bizinfo:PBLN_000000000121478",
+   "bizinfo:PBLN_000000000118556",
+   "bizinfo:PBLN_000000000128327",
+   "bizinfo:PBLN_000000000122442",
+   "bizinfo:PBLN_000000000125890",
+   "bizinfo:PBLN_000000000123202",
+   "bizinfo:PBLN_000000000122906",
+   "bizinfo:PBLN_000000000118122"
+  ]
+ },
+ {
+  "id": "S20",
+  "star_rank": 1,
+  "elapsed_ms": 1803,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "창업",
+   "인테리어",
+   "점포",
+   "시설개선",
+   "창업교육",
+   "소상공인"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125770",
+   "kstartup:177721",
+   "kstartup:177922",
+   "bizinfo:PBLN_000000000128260",
+   "kstartup:179912",
+   "bizinfo:PBLN_000000000128251",
+   "bizinfo:PBLN_000000000128178",
+   "bizinfo:PBLN_000000000128186",
+   "bizinfo:PBLN_000000000128120",
+   "bizinfo:PBLN_000000000128177"
+  ]
+ },
+ {
+  "id": "S21",
+  "star_rank": 1,
+  "elapsed_ms": 3205,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "우수제품",
+   "중소기업",
+   "인증유지",
+   "검사",
+   "시험성적서",
+   "검사비용"
+  ],
+  "region": [
+   "제주"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125496",
+   "bizinfo:PBLN_000000000128049",
+   "bizinfo:PBLN_000000000127812",
+   "bizinfo:PBLN_000000000125893",
+   "bizinfo:PBLN_000000000119272",
+   "bizinfo:PBLN_000000000118027",
+   "bizinfo:PBLN_000000000118744",
+   "bizinfo:PBLN_000000000128373",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000119587"
+  ]
+ },
+ {
+  "id": "S22",
+  "star_rank": 1,
+  "elapsed_ms": 1979,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "보안점검",
+   "사이버보안",
+   "정보보호",
+   "보안프로그램",
+   "해킹",
+   "공장"
+  ],
+  "region": [
+   "강원"
+  ],
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000127988",
+   "bizinfo:PBLN_000000000128401",
+   "bizinfo:PBLN_000000000128439",
+   "bizinfo:PBLN_000000000120838",
+   "bizinfo:PBLN_000000000119043",
+   "bizinfo:PBLN_000000000120839",
+   "bizinfo:PBLN_000000000121702",
+   "bizinfo:PBLN_000000000120303",
+   "bizinfo:PBLN_000000000117654",
+   "bizinfo:PBLN_000000000128340"
+  ]
+ },
+ {
+  "id": "S23",
+  "star_rank": 1,
+  "elapsed_ms": 2054,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "해외 거래 위험",
+   "수출보험",
+   "수출보험료",
+   "수출",
+   "중소기업",
+   "수출실적"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120187",
+   "bizinfo:PBLN_000000000124651",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000118094",
+   "bizinfo:PBLN_000000000128419",
+   "bizinfo:PBLN_000000000128368",
+   "bizinfo:PBLN_000000000121221",
+   "bizinfo:PBLN_000000000128333",
+   "bizinfo:PBLN_000000000123138",
+   "bizinfo:PBLN_000000000127200"
+  ]
+ },
+ {
+  "id": "S24",
+  "star_rank": null,
+  "elapsed_ms": 2101,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "소상공인",
+   "대출이자",
+   "이차보전",
+   "융자",
+   "경영안정자금"
+  ],
+  "region": [
+   "대구"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125838",
+   "bizinfo:PBLN_000000000127962",
+   "bizinfo:PBLN_000000000124484",
+   "bizinfo:PBLN_000000000128231",
+   "kstartup:175849",
+   "bizinfo:PBLN_000000000123695",
+   "bizinfo:PBLN_000000000127434",
+   "bizinfo:PBLN_000000000128453",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000126184"
+  ]
+ },
+ {
+  "id": "S25",
+  "star_rank": null,
+  "elapsed_ms": 1975,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "의료",
+   "건강",
+   "보건",
+   "대학",
+   "연구기관",
+   "산학협력",
+   "공동사업"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000126501",
+   "kstartup:177493",
+   "bizinfo:PBLN_000000000124346",
+   "kstartup:179930",
+   "kstartup:179890",
+   "bizinfo:PBLN_000000000128415",
+   "bizinfo:PBLN_000000000128137",
+   "bizinfo:PBLN_000000000128385",
+   "bizinfo:PBLN_000000000120618",
+   "bizinfo:PBLN_000000000128419"
+  ]
+ },
+ {
+  "id": "S26",
+  "star_rank": null,
+  "elapsed_ms": 2297,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "대학생",
+   "IT",
+   "현장실습",
+   "인턴십",
+   "일경험",
+   "실습 운영비",
+   "인건비"
+  ],
+  "region": null,
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "kstartup:177837",
+   "kstartup:178990",
+   "kstartup:177328",
+   "kstartup:176741",
+   "kstartup:180010",
+   "bizinfo:PBLN_000000000127029",
+   "kstartup:179978",
+   "kstartup:179971",
+   "bizinfo:PBLN_000000000126941",
+   "kstartup:179953"
+  ]
+ },
+ {
+  "id": "S27",
+  "star_rank": 1,
+  "elapsed_ms": 2243,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "투자유치",
+   "투자사",
+   "IR",
+   "투자상담",
+   "개별상담",
+   "기술창업",
+   "사업소개"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "kstartup:176810",
+   "bizinfo:PBLN_000000000117254",
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000126877",
+   "bizinfo:PBLN_000000000127285",
+   "bizinfo:PBLN_000000000126286",
+   "bizinfo:PBLN_000000000123982",
+   "kstartup:180003",
+   "bizinfo:PBLN_000000000128137",
+   "bizinfo:PBLN_000000000126100"
+  ]
+ },
+ {
+  "id": "S28",
+  "star_rank": 1,
+  "elapsed_ms": 2136,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "청년",
+   "창업",
+   "사업 아이디어",
+   "사업계획",
+   "창업캠프",
+   "창업경진대회",
+   "대학생"
+  ],
+  "region": [
+   "세종"
+  ],
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "kstartup:180007",
+   "bizinfo:PBLN_000000000122942",
+   "bizinfo:PBLN_000000000123790",
+   "kstartup:177721",
+   "bizinfo:PBLN_000000000128427",
+   "bizinfo:PBLN_000000000122893",
+   "kstartup:175230",
+   "bizinfo:PBLN_000000000117067",
+   "kstartup:179853",
+   "bizinfo:PBLN_000000000119321"
+  ]
+ },
+ {
+  "id": "S29",
+  "star_rank": null,
+  "elapsed_ms": 1951,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "시제품",
+   "제품 설계",
+   "3D프린팅",
+   "입체 출력",
+   "후가공",
+   "창업",
+   "제품 개발"
+  ],
+  "region": null,
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000126349",
+   "kstartup:179912",
+   "bizinfo:PBLN_000000000122332",
+   "bizinfo:PBLN_000000000127238",
+   "bizinfo:PBLN_000000000127502",
+   "bizinfo:PBLN_000000000128463",
+   "bizinfo:PBLN_000000000128260",
+   "kstartup:179997",
+   "kstartup:179910"
+  ]
+ },
+ {
+  "id": "S30",
+  "star_rank": 2,
+  "elapsed_ms": 2662,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "에너지 절감",
+   "에너지효율",
+   "창업",
+   "자금",
+   "특허",
+   "지식재산권",
+   "무료 상담",
+   "전문가 상담"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124045",
+   "kstartup:178445",
+   "bizinfo:PBLN_000000000128137",
+   "kstartup:179969",
+   "bizinfo:PBLN_000000000126100",
+   "bizinfo:PBLN_000000000120946",
+   "bizinfo:PBLN_000000000128463",
+   "bizinfo:PBLN_000000000119850",
+   "bizinfo:PBLN_000000000117984",
+   "bizinfo:PBLN_000000000125810"
+  ]
+ },
+ {
+  "id": "S31",
+  "star_rank": 2,
+  "elapsed_ms": 2536,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "청년창업",
+   "카페",
+   "커피",
+   "바리스타",
+   "창업자금",
+   "창업공간",
+   "창업장비"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "창업·사업화",
+   "자금",
+   "시설·공간"
+  ],
+  "top": [
+   "kstartup:176085",
+   "kstartup:179991",
+   "bizinfo:PBLN_000000000117177",
+   "bizinfo:PBLN_000000000125154",
+   "bizinfo:PBLN_000000000127843",
+   "bizinfo:PBLN_000000000117188",
+   "bizinfo:PBLN_000000000127227",
+   "bizinfo:PBLN_000000000128403",
+   "kstartup:179920",
+   "bizinfo:PBLN_000000000128169"
+  ]
+ },
+ {
+  "id": "S32",
+  "star_rank": null,
+  "elapsed_ms": 2081,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "창업",
+   "창업공간",
+   "창업보육",
+   "시제품 제작",
+   "제작 장비",
+   "메이커스페이스"
+  ],
+  "region": [
+   "인천"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000117307",
+   "bizinfo:PBLN_000000000119999",
+   "bizinfo:PBLN_000000000127442",
+   "bizinfo:PBLN_000000000119373",
+   "bizinfo:PBLN_000000000118879",
+   "bizinfo:PBLN_000000000120673",
+   "bizinfo:PBLN_000000000128218",
+   "bizinfo:PBLN_000000000127466",
+   "bizinfo:PBLN_000000000128321"
+  ]
+ },
+ {
+  "id": "S33",
+  "star_rank": 4,
+  "elapsed_ms": 2693,
+  "fallback": false,
+  "query_type": "sentence",
+  "keywords": [
+   "중소기업",
+   "특허",
+   "사업 확장",
+   "정부지원금",
+   "정책자금",
+   "투자유치",
+   "경영컨설팅"
+  ],
+  "region": null,
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "kstartup:179996",
+   "bizinfo:PBLN_000000000118682",
+   "bizinfo:PBLN_000000000117702",
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000121771",
+   "bizinfo:PBLN_000000000122332",
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000126576",
+   "bizinfo:PBLN_000000000128463",
+   "bizinfo:PBLN_000000000119356"
+  ]
+ },
+ {
+  "id": "Q01",
+  "star_rank": 1,
+  "elapsed_ms": 3331,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "무역",
+   "자유무역지역",
+   "입주기업",
+   "사업진단",
+   "경영진단",
+   "기업진단",
+   "경영컨설팅"
+  ],
+  "region": [
+   "전북"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124502",
+   "bizinfo:PBLN_000000000124379",
+   "bizinfo:PBLN_000000000128231",
+   "bizinfo:PBLN_000000000128397",
+   "bizinfo:PBLN_000000000123922",
+   "bizinfo:PBLN_000000000128199",
+   "bizinfo:PBLN_000000000126265",
+   "bizinfo:PBLN_000000000123291",
+   "bizinfo:PBLN_000000000117510",
+   "bizinfo:PBLN_000000000128011"
+  ]
+ },
+ {
+  "id": "Q02",
+  "star_rank": 3,
+  "elapsed_ms": 1840,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "특허",
+   "특허가치평가",
+   "지식재산 금융",
+   "특허담보대출",
+   "기술금융",
+   "중소기업"
+  ],
+  "region": null,
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "kstartup:179996",
+   "bizinfo:PBLN_000000000118682",
+   "bizinfo:PBLN_000000000128343",
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000117214",
+   "bizinfo:PBLN_000000000123923",
+   "bizinfo:PBLN_000000000117340",
+   "bizinfo:PBLN_000000000124917",
+   "bizinfo:PBLN_000000000117074",
+   "bizinfo:PBLN_000000000126822"
+  ]
+ },
+ {
+  "id": "Q03",
+  "star_rank": null,
+  "elapsed_ms": 3020,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "근로기준 준수",
+   "50인 미만 사업장",
+   "소규모 사업장",
+   "현판",
+   "직원 격려품",
+   "노사문화"
+  ],
+  "region": [
+   "대구"
+  ],
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000123695",
+   "bizinfo:PBLN_000000000128453",
+   "bizinfo:PBLN_000000000123701",
+   "bizinfo:PBLN_000000000128320",
+   "bizinfo:PBLN_000000000120919",
+   "bizinfo:PBLN_000000000119493",
+   "bizinfo:PBLN_000000000120159",
+   "bizinfo:PBLN_000000000123513",
+   "bizinfo:PBLN_000000000124560",
+   "bizinfo:PBLN_000000000125838"
+  ]
+ },
+ {
+  "id": "Q04",
+  "star_rank": 3,
+  "elapsed_ms": 2912,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "직원 숙소",
+   "근로자 기숙사",
+   "월세 지원",
+   "주거 지원",
+   "중소기업"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000117298",
+   "bizinfo:PBLN_000000000117294",
+   "bizinfo:PBLN_000000000125738",
+   "bizinfo:PBLN_000000000128260",
+   "bizinfo:PBLN_000000000121197",
+   "kstartup:179997",
+   "bizinfo:PBLN_000000000119409",
+   "bizinfo:PBLN_000000000117943",
+   "bizinfo:PBLN_000000000126877",
+   "bizinfo:PBLN_000000000126188"
+  ]
+ },
+ {
+  "id": "Q05",
+  "star_rank": 1,
+  "elapsed_ms": 2201,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "보증료",
+   "보증수수료",
+   "대출",
+   "소상공인",
+   "자영업"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117071",
+   "bizinfo:PBLN_000000000126734",
+   "bizinfo:PBLN_000000000117890",
+   "bizinfo:PBLN_000000000125356",
+   "bizinfo:PBLN_000000000128377",
+   "bizinfo:PBLN_000000000117191",
+   "bizinfo:PBLN_000000000126643",
+   "bizinfo:PBLN_000000000128273",
+   "bizinfo:PBLN_000000000123385",
+   "bizinfo:PBLN_000000000122247"
+  ]
+ },
+ {
+  "id": "Q06",
+  "star_rank": 3,
+  "elapsed_ms": 2839,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "재해 예방",
+   "사고 예방",
+   "안전제품",
+   "중소기업",
+   "전시회",
+   "전시공간",
+   "부스 임차료",
+   "설치비"
+  ],
+  "region": [
+   "울산"
+  ],
+  "category_std": [
+   "판로·내수"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122716",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000125095",
+   "bizinfo:PBLN_000000000128327",
+   "bizinfo:PBLN_000000000126607",
+   "bizinfo:PBLN_000000000119733",
+   "bizinfo:PBLN_000000000120829",
+   "bizinfo:PBLN_000000000121799",
+   "bizinfo:PBLN_000000000126068",
+   "bizinfo:PBLN_000000000120512"
+  ]
+ },
+ {
+  "id": "Q07",
+  "star_rank": 3,
+  "elapsed_ms": 3064,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "방산 중소기업",
+   "현장실습",
+   "직업계고",
+   "특성화고",
+   "고교생",
+   "인력양성",
+   "실습비"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124917",
+   "bizinfo:PBLN_000000000124915",
+   "bizinfo:PBLN_000000000128455",
+   "bizinfo:PBLN_000000000120698",
+   "bizinfo:PBLN_000000000120054",
+   "bizinfo:PBLN_000000000127762",
+   "bizinfo:PBLN_000000000119309",
+   "bizinfo:PBLN_000000000119201",
+   "bizinfo:PBLN_000000000125210",
+   "kstartup:179890"
+  ]
+ },
+ {
+  "id": "Q08",
+  "star_rank": 2,
+  "elapsed_ms": 2880,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "보험료",
+   "사회보험료",
+   "소상공인",
+   "자영업자",
+   "고용보험료",
+   "채무",
+   "제주"
+  ],
+  "region": [
+   "제주"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117889",
+   "bizinfo:PBLN_000000000125893",
+   "bizinfo:PBLN_000000000117664",
+   "bizinfo:PBLN_000000000117879",
+   "bizinfo:PBLN_000000000125737",
+   "bizinfo:PBLN_000000000127736",
+   "bizinfo:PBLN_000000000128268",
+   "bizinfo:PBLN_000000000119212",
+   "bizinfo:PBLN_000000000127939",
+   "bizinfo:PBLN_000000000117935"
+  ]
+ },
+ {
+  "id": "Q09",
+  "star_rank": null,
+  "elapsed_ms": 2319,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "지식재산경영인증",
+   "지식재산권",
+   "특허",
+   "중소기업",
+   "심사우대",
+   "등록료 감면"
+  ],
+  "region": null,
+  "category_std": null,
+  "top": [
+   "bizinfo:PBLN_000000000118681",
+   "bizinfo:PBLN_000000000118786",
+   "bizinfo:PBLN_000000000118467",
+   "bizinfo:PBLN_000000000123863",
+   "bizinfo:PBLN_000000000119499",
+   "bizinfo:PBLN_000000000119454",
+   "bizinfo:PBLN_000000000118494",
+   "bizinfo:PBLN_000000000122024",
+   "bizinfo:PBLN_000000000128343",
+   "bizinfo:PBLN_000000000121980"
+  ]
+ },
+ {
+  "id": "Q10",
+  "star_rank": 1,
+  "elapsed_ms": 2426,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "세종 중소기업",
+   "제품 결함",
+   "제조물책임보험",
+   "PL보험",
+   "보험료 지원"
+  ],
+  "region": [
+   "세종"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126983",
+   "bizinfo:PBLN_000000000118974",
+   "bizinfo:PBLN_000000000119321",
+   "bizinfo:PBLN_000000000124792",
+   "bizinfo:PBLN_000000000118494",
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000122942",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000119764",
+   "bizinfo:PBLN_000000000117549"
+  ]
+ },
+ {
+  "id": "Q11",
+  "star_rank": null,
+  "elapsed_ms": 2030,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "생명과학",
+   "바이오",
+   "식품",
+   "건강식품",
+   "중소기업",
+   "직무교육",
+   "재직자교육",
+   "무료교육"
+  ],
+  "region": [
+   "전북"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120107",
+   "bizinfo:PBLN_000000000128410",
+   "bizinfo:PBLN_000000000120102",
+   "bizinfo:PBLN_000000000127842",
+   "bizinfo:PBLN_000000000119253",
+   "bizinfo:PBLN_000000000124248",
+   "bizinfo:PBLN_000000000128414",
+   "bizinfo:PBLN_000000000128199",
+   "bizinfo:PBLN_000000000118377",
+   "bizinfo:PBLN_000000000121804"
+  ]
+ },
+ {
+  "id": "Q12",
+  "star_rank": 8,
+  "elapsed_ms": 2479,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "수출",
+   "중소기업",
+   "해외 상표 선점",
+   "상표권",
+   "지식재산권",
+   "해외진출"
+  ],
+  "region": [
+   "강원"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128439",
+   "bizinfo:PBLN_000000000128082",
+   "bizinfo:PBLN_000000000124648",
+   "bizinfo:PBLN_000000000128446",
+   "bizinfo:PBLN_000000000119879",
+   "bizinfo:PBLN_000000000122470",
+   "bizinfo:PBLN_000000000128286",
+   "bizinfo:PBLN_000000000120653",
+   "bizinfo:PBLN_000000000120838",
+   "bizinfo:PBLN_000000000121832"
+  ]
+ },
+ {
+  "id": "Q13",
+  "star_rank": 1,
+  "elapsed_ms": 1862,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "소상공인",
+   "중소기업",
+   "운전자금",
+   "시설자금",
+   "융자",
+   "대출"
+  ],
+  "region": [
+   "서울"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127399",
+   "bizinfo:PBLN_000000000128301",
+   "bizinfo:PBLN_000000000128224",
+   "bizinfo:PBLN_000000000128433",
+   "bizinfo:PBLN_000000000128140",
+   "bizinfo:PBLN_000000000128211",
+   "bizinfo:PBLN_000000000125210",
+   "bizinfo:PBLN_000000000128454",
+   "bizinfo:PBLN_000000000118093",
+   "bizinfo:PBLN_000000000117985"
+  ]
+ },
+ {
+  "id": "Q14",
+  "star_rank": 3,
+  "elapsed_ms": 1961,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "우수인재",
+   "특별귀화",
+   "복수국적",
+   "기업인",
+   "국적취득"
+  ],
+  "region": null,
+  "category_std": null,
+  "top": [
+   "kstartup:176286",
+   "bizinfo:PBLN_000000000127029",
+   "bizinfo:PBLN_000000000118430",
+   "bizinfo:PBLN_000000000126941",
+   "bizinfo:PBLN_000000000128311",
+   "bizinfo:PBLN_000000000126279",
+   "bizinfo:PBLN_000000000126501",
+   "bizinfo:PBLN_000000000119261",
+   "bizinfo:PBLN_000000000128339",
+   "bizinfo:PBLN_000000000118682"
+  ]
+ },
+ {
+  "id": "Q15",
+  "star_rank": 2,
+  "elapsed_ms": 1873,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "사회적기업",
+   "운영비",
+   "시설비",
+   "융자",
+   "이자지원",
+   "이차보전"
+  ],
+  "region": [
+   "세종"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119434",
+   "bizinfo:PBLN_000000000117067",
+   "bizinfo:PBLN_000000000128427",
+   "bizinfo:PBLN_000000000128301",
+   "bizinfo:PBLN_000000000128398",
+   "bizinfo:PBLN_000000000122893",
+   "kstartup:175817",
+   "bizinfo:PBLN_000000000119490",
+   "bizinfo:PBLN_000000000117016",
+   "bizinfo:PBLN_000000000122145"
+  ]
+ },
+ {
+  "id": "Q16",
+  "star_rank": 3,
+  "elapsed_ms": 2295,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "해산물",
+   "수산물",
+   "수산식품",
+   "수산물 가공",
+   "전시회",
+   "행사 부스비",
+   "부스 임차료",
+   "판로 개척"
+  ],
+  "region": [
+   "인천"
+  ],
+  "category_std": [
+   "판로·내수",
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000117081",
+   "bizinfo:PBLN_000000000126743",
+   "bizinfo:PBLN_000000000123003",
+   "bizinfo:PBLN_000000000128282",
+   "bizinfo:PBLN_000000000124484",
+   "bizinfo:PBLN_000000000127442",
+   "bizinfo:PBLN_000000000128393",
+   "bizinfo:PBLN_000000000128218",
+   "bizinfo:PBLN_000000000124159",
+   "bizinfo:PBLN_000000000117336"
+  ]
+ },
+ {
+  "id": "Q17",
+  "star_rank": null,
+  "elapsed_ms": 2466,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "전기차",
+   "수소차",
+   "미래차",
+   "자동차 부품",
+   "안전·편의 장치",
+   "시제품 제작",
+   "기술개발",
+   "기술자문"
+  ],
+  "region": null,
+  "category_std": [
+   "기술개발"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120170",
+   "bizinfo:PBLN_000000000118974",
+   "bizinfo:PBLN_000000000118494",
+   "bizinfo:PBLN_000000000125229",
+   "bizinfo:PBLN_000000000121945",
+   "bizinfo:PBLN_000000000124975",
+   "bizinfo:PBLN_000000000120113",
+   "bizinfo:PBLN_000000000125778",
+   "bizinfo:PBLN_000000000128093",
+   "bizinfo:PBLN_000000000128353"
+  ]
+ },
+ {
+  "id": "Q18",
+  "star_rank": 2,
+  "elapsed_ms": 2835,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "인공지능",
+   "AI 모델",
+   "연산 장비",
+   "GPU",
+   "컴퓨팅 자원",
+   "클라우드",
+   "중소기업"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000125471",
+   "bizinfo:PBLN_000000000119235",
+   "bizinfo:PBLN_000000000121782",
+   "bizinfo:PBLN_000000000128348",
+   "bizinfo:PBLN_000000000121226",
+   "bizinfo:PBLN_000000000126209",
+   "bizinfo:PBLN_000000000127373",
+   "bizinfo:PBLN_000000000119957",
+   "bizinfo:PBLN_000000000128436",
+   "bizinfo:PBLN_000000000124975"
+  ]
+ },
+ {
+  "id": "Q19",
+  "star_rank": 6,
+  "elapsed_ms": 1957,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "수출",
+   "해외규격인증",
+   "국제인증",
+   "인증비용",
+   "제조기업",
+   "중소기업"
+  ],
+  "region": [
+   "전북"
+  ],
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120102",
+   "bizinfo:PBLN_000000000124248",
+   "bizinfo:PBLN_000000000127380",
+   "bizinfo:PBLN_000000000128284",
+   "bizinfo:PBLN_000000000128449",
+   "bizinfo:PBLN_000000000117480",
+   "bizinfo:PBLN_000000000128388",
+   "bizinfo:PBLN_000000000124502",
+   "bizinfo:PBLN_000000000121003",
+   "bizinfo:PBLN_000000000124661"
+  ]
+ },
+ {
+  "id": "Q20",
+  "star_rank": 3,
+  "elapsed_ms": 2067,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "제조업",
+   "중소기업",
+   "공장 임차",
+   "설비투자",
+   "운영자금",
+   "시설자금"
+  ],
+  "region": [
+   "광주"
+  ],
+  "category_std": [
+   "자금"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000121214",
+   "bizinfo:PBLN_000000000121614",
+   "bizinfo:PBLN_000000000119836",
+   "bizinfo:PBLN_000000000126053",
+   "bizinfo:PBLN_000000000117371",
+   "bizinfo:PBLN_000000000126051",
+   "bizinfo:PBLN_000000000120234",
+   "bizinfo:PBLN_000000000120318",
+   "bizinfo:PBLN_000000000118131",
+   "bizinfo:PBLN_000000000127258"
+  ]
+ },
+ {
+  "id": "Q21",
+  "star_rank": 2,
+  "elapsed_ms": 2103,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "청년 창업",
+   "구도심",
+   "인테리어",
+   "장비",
+   "창업비용",
+   "사업화"
+  ],
+  "region": [
+   "경북"
+  ],
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000122168",
+   "bizinfo:PBLN_000000000128437",
+   "bizinfo:PBLN_000000000126850",
+   "bizinfo:PBLN_000000000128224",
+   "kstartup:175230",
+   "bizinfo:PBLN_000000000125618",
+   "kstartup:179996",
+   "bizinfo:PBLN_000000000120964",
+   "bizinfo:PBLN_000000000126941",
+   "bizinfo:PBLN_000000000128350"
+  ]
+ },
+ {
+  "id": "Q22",
+  "star_rank": null,
+  "elapsed_ms": 3781,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "디스플레이",
+   "산업단지",
+   "중소기업",
+   "연구개발",
+   "연구과제",
+   "과제기획",
+   "사업계획서",
+   "정부과제"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": [
+   "기술개발"
+  ],
+  "top": [
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000119764",
+   "bizinfo:PBLN_000000000128458",
+   "bizinfo:PBLN_000000000118209",
+   "bizinfo:PBLN_000000000119201",
+   "bizinfo:PBLN_000000000121799",
+   "bizinfo:PBLN_000000000125707",
+   "bizinfo:PBLN_000000000120113",
+   "bizinfo:PBLN_000000000125997",
+   "bizinfo:PBLN_000000000125271"
+  ]
+ },
+ {
+  "id": "Q23",
+  "star_rank": null,
+  "elapsed_ms": 3083,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "청년",
+   "중장년",
+   "지역창업",
+   "창업",
+   "사업화",
+   "경영교육"
+  ],
+  "region": [
+   "충남"
+  ],
+  "category_std": [
+   "창업·사업화",
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126349",
+   "bizinfo:PBLN_000000000128405",
+   "bizinfo:PBLN_000000000120509",
+   "bizinfo:PBLN_000000000121677",
+   "bizinfo:PBLN_000000000121676",
+   "bizinfo:PBLN_000000000128263",
+   "bizinfo:PBLN_000000000125271",
+   "bizinfo:PBLN_000000000126984",
+   "bizinfo:PBLN_000000000120246",
+   "bizinfo:PBLN_000000000128408"
+  ]
+ },
+ {
+  "id": "Q24",
+  "star_rank": 2,
+  "elapsed_ms": 2670,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "농업",
+   "청년농업인",
+   "농업 창업",
+   "창업 교육",
+   "농식품"
+  ],
+  "region": [
+   "경북"
+  ],
+  "category_std": [
+   "창업·사업화",
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127669",
+   "kstartup:179685",
+   "bizinfo:PBLN_000000000117162",
+   "bizinfo:PBLN_000000000122332",
+   "bizinfo:PBLN_000000000127778",
+   "bizinfo:PBLN_000000000128437",
+   "bizinfo:PBLN_000000000128448",
+   "kstartup:177922",
+   "bizinfo:PBLN_000000000128224",
+   "bizinfo:PBLN_000000000127789"
+  ]
+ },
+ {
+  "id": "Q25",
+  "star_rank": 7,
+  "elapsed_ms": 3152,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "해외 전시회",
+   "전자·IT",
+   "스타트업",
+   "바이어 상담",
+   "투자자 상담",
+   "후속관리",
+   "온라인 교육"
+  ],
+  "region": null,
+  "category_std": [
+   "수출·글로벌",
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000128339",
+   "bizinfo:PBLN_000000000128331",
+   "bizinfo:PBLN_000000000128407",
+   "bizinfo:PBLN_000000000128330",
+   "bizinfo:PBLN_000000000128218",
+   "kstartup:179995",
+   "kstartup:179994",
+   "bizinfo:PBLN_000000000128212",
+   "bizinfo:PBLN_000000000128356",
+   "kstartup:178113"
+  ]
+ },
+ {
+  "id": "Q26",
+  "star_rank": null,
+  "elapsed_ms": 2045,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "해외 창업",
+   "현지 진출",
+   "스타트업",
+   "해외진출",
+   "글로벌 네트워크",
+   "글로벌 액셀러레이팅",
+   "운영비"
+  ],
+  "region": null,
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000127549",
+   "kstartup:179995",
+   "bizinfo:PBLN_000000000128368",
+   "bizinfo:PBLN_000000000119941",
+   "bizinfo:PBLN_000000000127511",
+   "bizinfo:PBLN_000000000118682",
+   "bizinfo:PBLN_000000000121175",
+   "bizinfo:PBLN_000000000128333",
+   "bizinfo:PBLN_000000000128419",
+   "bizinfo:PBLN_000000000117705"
+  ]
+ },
+ {
+  "id": "Q27",
+  "star_rank": 8,
+  "elapsed_ms": 2444,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "외국인 창업",
+   "창업비자",
+   "사업계획서 평가",
+   "비자 추천서",
+   "창업 지원"
+  ],
+  "region": [
+   "전국"
+  ],
+  "category_std": [
+   "창업·사업화"
+  ],
+  "top": [
+   "kstartup:179937",
+   "bizinfo:PBLN_000000000128393",
+   "bizinfo:PBLN_000000000128397",
+   "kstartup:179908",
+   "bizinfo:PBLN_000000000128351",
+   "bizinfo:PBLN_000000000120562",
+   "bizinfo:PBLN_000000000127992",
+   "kstartup:171419",
+   "bizinfo:PBLN_000000000126930",
+   "bizinfo:PBLN_000000000128286"
+  ]
+ },
+ {
+  "id": "Q28",
+  "star_rank": null,
+  "elapsed_ms": 2023,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "청년",
+   "정규직",
+   "신규채용",
+   "인건비",
+   "고용장려금",
+   "청년고용"
+  ],
+  "region": [
+   "경기"
+  ],
+  "category_std": [
+   "인력"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000124273",
+   "bizinfo:PBLN_000000000117902",
+   "bizinfo:PBLN_000000000123790",
+   "bizinfo:PBLN_000000000125210",
+   "bizinfo:PBLN_000000000120698",
+   "bizinfo:PBLN_000000000119309",
+   "bizinfo:PBLN_000000000118876",
+   "bizinfo:PBLN_000000000117059",
+   "bizinfo:PBLN_000000000122145",
+   "bizinfo:PBLN_000000000119490"
+  ]
+ },
+ {
+  "id": "Q29",
+  "star_rank": 1,
+  "elapsed_ms": 2295,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "미국 진출",
+   "창업기업",
+   "현지 투자자",
+   "해외 투자유치",
+   "IR",
+   "글로벌 진출"
+  ],
+  "region": null,
+  "category_std": [
+   "수출·글로벌"
+  ],
+  "top": [
+   "kstartup:179995",
+   "bizinfo:PBLN_000000000128212",
+   "kstartup:180005",
+   "bizinfo:PBLN_000000000120306",
+   "bizinfo:PBLN_000000000128368",
+   "bizinfo:PBLN_000000000120946",
+   "bizinfo:PBLN_000000000128412",
+   "bizinfo:PBLN_000000000122332",
+   "bizinfo:PBLN_000000000119754",
+   "bizinfo:PBLN_000000000123140"
+  ]
+ },
+ {
+  "id": "Q30",
+  "star_rank": 7,
+  "elapsed_ms": 1865,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "여행",
+   "관광",
+   "행사",
+   "이벤트",
+   "경영컨설팅",
+   "행사기획",
+   "직원교육"
+  ],
+  "region": [
+   "부산"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000126265",
+   "bizinfo:PBLN_000000000128231",
+   "bizinfo:PBLN_000000000119951",
+   "bizinfo:PBLN_000000000128273",
+   "bizinfo:PBLN_000000000122247",
+   "bizinfo:PBLN_000000000117958",
+   "kstartup:176953",
+   "bizinfo:PBLN_000000000126884",
+   "bizinfo:PBLN_000000000125592",
+   "bizinfo:PBLN_000000000117336"
+  ]
+ },
+ {
+  "id": "Q31",
+  "star_rank": 10,
+  "elapsed_ms": 1967,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "창업",
+   "제조업",
+   "시제품",
+   "양산",
+   "입주공간",
+   "제조공간"
+  ],
+  "region": [
+   "충북"
+  ],
+  "category_std": [
+   "시설·공간"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000120673",
+   "bizinfo:PBLN_000000000128385",
+   "bizinfo:PBLN_000000000128432",
+   "bizinfo:PBLN_000000000128447",
+   "bizinfo:PBLN_000000000127669",
+   "bizinfo:PBLN_000000000125229",
+   "kstartup:179896",
+   "bizinfo:PBLN_000000000120679",
+   "bizinfo:PBLN_000000000128463",
+   "kstartup:179921"
+  ]
+ },
+ {
+  "id": "Q32",
+  "star_rank": 8,
+  "elapsed_ms": 2469,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "인공지능",
+   "웹앱",
+   "앱개발",
+   "창업",
+   "소상공인",
+   "디지털 역량",
+   "AI 활용 교육"
+  ],
+  "region": [
+   "대전"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "bizinfo:PBLN_000000000119051",
+   "bizinfo:PBLN_000000000126263",
+   "bizinfo:PBLN_000000000128455",
+   "bizinfo:PBLN_000000000121478",
+   "bizinfo:PBLN_000000000127545",
+   "bizinfo:PBLN_000000000117096",
+   "bizinfo:PBLN_000000000127238",
+   "kstartup:179951",
+   "kstartup:179656",
+   "bizinfo:PBLN_000000000117221"
+  ]
+ },
+ {
+  "id": "Q33",
+  "star_rank": null,
+  "elapsed_ms": 2258,
+  "fallback": false,
+  "query_type": "question",
+  "keywords": [
+   "기술창업",
+   "창업",
+   "사업화",
+   "창업아이디어",
+   "멘토링",
+   "컨설팅"
+  ],
+  "region": [
+   "경남"
+  ],
+  "category_std": [
+   "경영·컨설팅·교육"
+  ],
+  "top": [
+   "kstartup:180003",
+   "bizinfo:PBLN_000000000128116",
+   "bizinfo:PBLN_000000000128450",
+   "kstartup:176442",
+   "bizinfo:PBLN_000000000128177",
+   "bizinfo:PBLN_000000000128186",
+   "bizinfo:PBLN_000000000126286",
+   "bizinfo:PBLN_000000000128178",
+   "bizinfo:PBLN_000000000128347",
+   "bizinfo:PBLN_000000000128130"
+  ]
+ }
+]
