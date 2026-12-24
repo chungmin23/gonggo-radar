@@ -1,0 +1,1335 @@
+{
+ "원본 A사": {
+  "announcement_id": 1,
+  "company_id": 1,
+  "reference_date": {
+   "value": "2026-12-31",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unknown",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "대표자 만 19세 이상 39세 이하",
+    "field": "founder_age",
+    "custom_key": null,
+    "company_value": 29,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "19세 이상 ~ 39세 이하 청년"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "개인 신청자는 주민등록상 주소지가 경주시",
+    "field": "founder_region",
+    "custom_key": null,
+    "company_value": "경기 성남시",
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "주민등록상 주소지가 경주시"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "(최종 합격자 협약일 기준)"
+     }
+    ],
+    "remediation": {
+     "text": "협약일 전까지 경주시로 전입하면 인정",
+     "plan": null,
+     "deadline_unclear": false
+    },
+    "question": {
+     "target": "planned_changes",
+     "key": "founder_region",
+     "label": "보완 계획이 있나요? (협약일 전까지 경주시로 전입하면 인정) — 바꿀 값과 날짜",
+     "input": "text",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "팀 신청은 팀원 50% 이상이 청년으로 구성",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "대표자가 청년이면서 팀원 50% 이상이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "청년으로 구성된 팀"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "answers",
+     "key": "r3",
+     "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "기창업자는 협약 전 기존 사업을 모두 폐업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 업종과 관계없이 운영 중인 기존 사업을 협약 체결 전까지 모두"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "폐업하여야 함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업과 동종·유사한 사업을 사업장만 이전해 신청하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자가 기존 사업과 동종 또는 유사한 사업을 사업장만 이전하여 신청하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "경우, 기존 사업을 폐업하였더라도 지원 대상에서 제외함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r6",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기창업자는 기존 상호 및 유사상호를 사용할 수 없음",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 지원하고자 하는 사업(특구 내 창업)에서 기존 상호 및 유사상호를"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사용할 수 없음"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r7",
+    "group": null,
+    "kind": "exclusion",
+    "text": "배우자 사업장을 승계·이전하거나 동일 주체로 운영하는 등 위장 창업·이중 수혜에 해당하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "지원자의 배우자가 사업자등록을 보유(운영)하고 있는 경우, 배우자의 기존"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사업장까지 일괄 폐업할 의무는 없으나 다음 각 호에 해당하는 경우 위장 창업 및"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "이중 수혜로 간주하여 지원 대상에서 제외함"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "1. 지원자가 배우자 명의의 기존 사업장을 승계·이전하거나 사실상 동일 주체로"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 재고관리 SaaS 사업계획만 제시되어 있고, 배우자의 사업장 보유 여부나 승계·이전·동일 주체 운영 여부는 확인되지 않습니다. 따라서 위장 창업 또는 이중 수혜 해당 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "신청 아이템이 배우자 사업과 동종·유사하거나 기존·유사 상호를 사용하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "2. 지원자가 신청한 특구 내 창업 아이템이 배우자가 운영 중인 사업과 동종·유사"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "업종이거나 기존·유사 상호를 사용하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "신청 아이템은 AI 기반 소상공인 재고관리 SaaS로 확인되지만, 배우자가 운영 중인 사업의 업종이나 상호 정보가 없어 동종·유사 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업체 폐업 후 배우자 명의로 이전해 계속 운영하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "3. 지원자의 기존 사업체를 폐업한 후 배우자 명의로 명의를 이전하여 계속"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 4,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "제공된 정보에는 기존 사업체를 폐업한 뒤 배우자 명의로 이전해 계속 운영했는지 여부가 나타나지 않습니다. 예비창업자 여부만으로는 이 제외 조건 해당 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "타 중앙부처 창업 지원사업에 선정되어 현재 사업 수행 중인 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "타 중앙부처의 창업 지원사업에 선정되어 사업수행을 완료한 자는 신청이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "가능하나, 이미 타 사업에 선정되어 사업을 수행 중인 자는 신청이 불가함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 타 중앙부처 창업 지원사업에 선정되었거나 현재 수행 중인지에 대한 내용이 없습니다. 따라서 신청 제외 조건 해당 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "공고에 열거된 청년창업 지원 제외 업종 및 운영기관 판단 제외 업종",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "청년창업 지원 제외 업종"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "수의업, 무도장 운영업, 성인용품점. 성인용 게임장, 성인오락실, 성인 피시방 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "상법상 '비영리 및 단체'인 학교법인ㆍ의료법인ㆍ협회 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'민법' 및 특별법상 종교법인ㆍ재단법인ㆍ비영리특별법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'사회복지사업법'상 사회복지법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "교회 등 종교단체"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "프랜차이즈 가맹점 및 아이템의 독창성 없이 기존 업태를 그대로 개설하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "단순 서비스업 (예: 무인 판매점, 코인노래방·PC방, 단순 세탁·수선업 등)"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "기타 운영기관이 판단한 제외 업종"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "기업 업종은 소프트웨어 개발이며, 사업계획도 소상공인용 재고관리 SaaS로 제시되어 공고에 열거된 제외 업종과는 거리가 있어 보입니다. 다만 운영기관의 별도 판단 가능성은 확인이 필요합니다."
+    }
+   }
+  ],
+  "groups": [],
+  "questions": [
+   {
+    "target": "planned_changes",
+    "key": "founder_region",
+    "label": "보완 계획이 있나요? (협약일 전까지 경주시로 전입하면 인정) — 바꿀 값과 날짜",
+    "input": "text",
+    "options": null,
+    "rule_id": "r2"
+   },
+   {
+    "target": "answers",
+    "key": "r3",
+    "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r3"
+   }
+  ],
+  "preferences": [
+   {
+    "text": "도시재생 및 상권활성화 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "원도심 내 점포 운영 시 경쟁력 있는 아이템 우대",
+    "applies": null
+   },
+   {
+    "text": "발전가능성·지속가능성이 높은 아이디어 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "상권활성화 유력 사업 가점",
+    "applies": null
+   }
+  ],
+  "template_variant": {
+   "name": "경주시 청년용",
+   "applies_when": "all"
+  },
+  "stale_analysis": false,
+  "warnings": []
+ },
+ "사본: 회사 소재지 계획만 경주": {
+  "announcement_id": 1,
+  "company_id": 3,
+  "reference_date": {
+   "value": "2026-12-31",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unknown",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "대표자 만 19세 이상 39세 이하",
+    "field": "founder_age",
+    "custom_key": null,
+    "company_value": 29,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "19세 이상 ~ 39세 이하 청년"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "개인 신청자는 주민등록상 주소지가 경주시",
+    "field": "founder_region",
+    "custom_key": null,
+    "company_value": "경기 성남시",
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "주민등록상 주소지가 경주시"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "(최종 합격자 협약일 기준)"
+     }
+    ],
+    "remediation": {
+     "text": "협약일 전까지 경주시로 전입하면 인정",
+     "plan": null,
+     "deadline_unclear": false
+    },
+    "question": {
+     "target": "planned_changes",
+     "key": "founder_region",
+     "label": "보완 계획이 있나요? (협약일 전까지 경주시로 전입하면 인정) — 바꿀 값과 날짜",
+     "input": "text",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "팀 신청은 팀원 50% 이상이 청년으로 구성",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "대표자가 청년이면서 팀원 50% 이상이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "청년으로 구성된 팀"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "answers",
+     "key": "r3",
+     "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "기창업자는 협약 전 기존 사업을 모두 폐업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 업종과 관계없이 운영 중인 기존 사업을 협약 체결 전까지 모두"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "폐업하여야 함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업과 동종·유사한 사업을 사업장만 이전해 신청하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자가 기존 사업과 동종 또는 유사한 사업을 사업장만 이전하여 신청하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "경우, 기존 사업을 폐업하였더라도 지원 대상에서 제외함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r6",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기창업자는 기존 상호 및 유사상호를 사용할 수 없음",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 지원하고자 하는 사업(특구 내 창업)에서 기존 상호 및 유사상호를"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사용할 수 없음"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r7",
+    "group": null,
+    "kind": "exclusion",
+    "text": "배우자 사업장을 승계·이전하거나 동일 주체로 운영하는 등 위장 창업·이중 수혜에 해당하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "지원자의 배우자가 사업자등록을 보유(운영)하고 있는 경우, 배우자의 기존"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사업장까지 일괄 폐업할 의무는 없으나 다음 각 호에 해당하는 경우 위장 창업 및"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "이중 수혜로 간주하여 지원 대상에서 제외함"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "1. 지원자가 배우자 명의의 기존 사업장을 승계·이전하거나 사실상 동일 주체로"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "제공된 기업 정보에는 배우자의 사업자등록 여부나 사업장 승계·이전, 동일 주체 운영 여부가 없습니다. 따라서 위장 창업·이중 수혜 해당 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "신청 아이템이 배우자 사업과 동종·유사하거나 기존·유사 상호를 사용하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "2. 지원자가 신청한 특구 내 창업 아이템이 배우자가 운영 중인 사업과 동종·유사"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "업종이거나 기존·유사 상호를 사용하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "신청 아이템은 AI 기반 소상공인 재고관리 SaaS로 확인되지만, 배우자 운영 사업의 업종이나 상호 정보가 없어 동종·유사 여부와 상호 일치 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업체 폐업 후 배우자 명의로 이전해 계속 운영하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "3. 지원자의 기존 사업체를 폐업한 후 배우자 명의로 명의를 이전하여 계속"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 4,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "제공된 정보에는 기존 사업체를 폐업했는지, 배우자 명의로 이전해 계속 운영하는지에 대한 내용이 없습니다. 창업 전 상태와 사업 계획만으로는 이 제외 조건에 해당하지 않는다고 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "타 중앙부처 창업 지원사업에 선정되어 현재 사업 수행 중인 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "타 중앙부처의 창업 지원사업에 선정되어 사업수행을 완료한 자는 신청이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "가능하나, 이미 타 사업에 선정되어 사업을 수행 중인 자는 신청이 불가함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에 타 중앙부처 창업 지원사업의 선정 여부나 현재 수행 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "공고에 열거된 청년창업 지원 제외 업종 및 운영기관 판단 제외 업종",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "청년창업 지원 제외 업종"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "수의업, 무도장 운영업, 성인용품점. 성인용 게임장, 성인오락실, 성인 피시방 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "상법상 '비영리 및 단체'인 학교법인ㆍ의료법인ㆍ협회 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'민법' 및 특별법상 종교법인ㆍ재단법인ㆍ비영리특별법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'사회복지사업법'상 사회복지법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "교회 등 종교단체"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "프랜차이즈 가맹점 및 아이템의 독창성 없이 기존 업태를 그대로 개설하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "단순 서비스업 (예: 무인 판매점, 코인노래방·PC방, 단순 세탁·수선업 등)"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "기타 운영기관이 판단한 제외 업종"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "기업 정보상 소프트웨어 개발 및 소상공인 대상 재고관리 SaaS를 계획하고 있어, 열거된 수의업·무도장·성인용 업종이나 비영리·단체에 해당할 가능성은 낮아 보입니다. 다만 운영기관의 별도 판단 기준은 확인이 필요합니다."
+    }
+   }
+  ],
+  "groups": [],
+  "questions": [
+   {
+    "target": "planned_changes",
+    "key": "founder_region",
+    "label": "보완 계획이 있나요? (협약일 전까지 경주시로 전입하면 인정) — 바꿀 값과 날짜",
+    "input": "text",
+    "options": null,
+    "rule_id": "r2"
+   },
+   {
+    "target": "answers",
+    "key": "r3",
+    "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r3"
+   }
+  ],
+  "preferences": [
+   {
+    "text": "도시재생 및 상권활성화 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "원도심 내 점포 운영 시 경쟁력 있는 아이템 우대",
+    "applies": null
+   },
+   {
+    "text": "발전가능성·지속가능성이 높은 아이디어 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "상권활성화 유력 사업 가점",
+    "applies": null
+   }
+  ],
+  "template_variant": {
+   "name": "경주시 청년용",
+   "applies_when": "all"
+  },
+  "stale_analysis": false,
+  "warnings": []
+ },
+ "사본: 대표자 주소 계획도 경주": {
+  "announcement_id": 1,
+  "company_id": 3,
+  "reference_date": {
+   "value": "2026-12-31",
+   "source": "deadline",
+   "label": "마감일 기준"
+  },
+  "overall": "unknown",
+  "conditions": [
+   {
+    "rule_id": "r1",
+    "group": null,
+    "kind": "eligibility",
+    "text": "대표자 만 19세 이상 39세 이하",
+    "field": "founder_age",
+    "custom_key": null,
+    "company_value": 29,
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "19세 이상 ~ 39세 이하 청년"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r2",
+    "group": null,
+    "kind": "eligibility",
+    "text": "개인 신청자는 주민등록상 주소지가 경주시",
+    "field": "founder_region",
+    "custom_key": null,
+    "company_value": "경기 성남시",
+    "status": "remediable",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "주민등록상 주소지가 경주시"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "(최종 합격자 협약일 기준)"
+     }
+    ],
+    "remediation": {
+     "text": "협약일 전까지 경주시로 전입하면 인정",
+     "plan": {
+      "value": "경북 경주시",
+      "by": "2027-02-28"
+     },
+     "deadline_unclear": true
+    },
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r3",
+    "group": null,
+    "kind": "eligibility",
+    "text": "팀 신청은 팀원 50% 이상이 청년으로 구성",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "missing_info",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "대표자가 청년이면서 팀원 50% 이상이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 2,
+      "quote": "청년으로 구성된 팀"
+     }
+    ],
+    "remediation": null,
+    "question": {
+     "target": "answers",
+     "key": "r3",
+     "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+     "input": "boolean",
+     "options": null
+    },
+    "opinion": null
+   },
+   {
+    "rule_id": "r4",
+    "group": null,
+    "kind": "eligibility",
+    "text": "기창업자는 협약 전 기존 사업을 모두 폐업",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 업종과 관계없이 운영 중인 기존 사업을 협약 체결 전까지 모두"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "폐업하여야 함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r5",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업과 동종·유사한 사업을 사업장만 이전해 신청하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자가 기존 사업과 동종 또는 유사한 사업을 사업장만 이전하여 신청하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "경우, 기존 사업을 폐업하였더라도 지원 대상에서 제외함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r6",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기창업자는 기존 상호 및 유사상호를 사용할 수 없음",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": "예비창업자 (기창업자 대상 조건 아님)",
+    "status": "met",
+    "reason": null,
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "기창업자는 지원하고자 하는 사업(특구 내 창업)에서 기존 상호 및 유사상호를"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사용할 수 없음"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": null
+   },
+   {
+    "rule_id": "r7",
+    "group": null,
+    "kind": "exclusion",
+    "text": "배우자 사업장을 승계·이전하거나 동일 주체로 운영하는 등 위장 창업·이중 수혜에 해당하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "지원자의 배우자가 사업자등록을 보유(운영)하고 있는 경우, 배우자의 기존"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "사업장까지 일괄 폐업할 의무는 없으나 다음 각 호에 해당하는 경우 위장 창업 및"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "이중 수혜로 간주하여 지원 대상에서 제외함"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "1. 지원자가 배우자 명의의 기존 사업장을 승계·이전하거나 사실상 동일 주체로"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 배우자의 사업자등록 여부나 기존 사업장과의 승계·이전·동일 주체 운영 여부가 기재되어 있지 않습니다. 신규 SaaS 사업 계획은 확인되지만, 이 제외 조건 해당 여부를 판단하기에는 근거가 부족합니다."
+    }
+   },
+   {
+    "rule_id": "r8",
+    "group": null,
+    "kind": "exclusion",
+    "text": "신청 아이템이 배우자 사업과 동종·유사하거나 기존·유사 상호를 사용하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "2. 지원자가 신청한 특구 내 창업 아이템이 배우자가 운영 중인 사업과 동종·유사"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "업종이거나 기존·유사 상호를 사용하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "신청 아이템은 소상공인 대상 재고관리 SaaS로 확인되지만, 배우자가 운영 중인 사업의 업종이나 상호 정보가 없어 동종·유사 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r9",
+    "group": null,
+    "kind": "exclusion",
+    "text": "기존 사업체 폐업 후 배우자 명의로 이전해 계속 운영하는 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 3,
+      "quote": "3. 지원자의 기존 사업체를 폐업한 후 배우자 명의로 명의를 이전하여 계속"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 4,
+      "quote": "운영하는 경우"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에는 기존 사업체를 폐업했는지, 배우자 명의로 이전해 계속 운영하는지에 관한 내용이 없습니다. 현재 정보만으로는 제외 조건 해당 여부를 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r10",
+    "group": null,
+    "kind": "exclusion",
+    "text": "타 중앙부처 창업 지원사업에 선정되어 현재 사업 수행 중인 경우",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "타 중앙부처의 창업 지원사업에 선정되어 사업수행을 완료한 자는 신청이"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 9,
+      "quote": "가능하나, 이미 타 사업에 선정되어 사업을 수행 중인 자는 신청이 불가함"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "unclear",
+     "reason": "기업 정보에 타 중앙부처 창업 지원사업 선정 여부나 현재 수행 여부가 기재되어 있지 않아 판단하기 어렵습니다."
+    }
+   },
+   {
+    "rule_id": "r11",
+    "group": null,
+    "kind": "exclusion",
+    "text": "공고에 열거된 청년창업 지원 제외 업종 및 운영기관 판단 제외 업종",
+    "field": "custom",
+    "custom_key": null,
+    "company_value": null,
+    "status": "unknown",
+    "reason": "qualitative",
+    "evidence": [
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "청년창업 지원 제외 업종"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "수의업, 무도장 운영업, 성인용품점. 성인용 게임장, 성인오락실, 성인 피시방 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "상법상 '비영리 및 단체'인 학교법인ㆍ의료법인ㆍ협회 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'민법' 및 특별법상 종교법인ㆍ재단법인ㆍ비영리특별법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "'사회복지사업법'상 사회복지법인 등"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "교회 등 종교단체"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "프랜차이즈 가맹점 및 아이템의 독창성 없이 기존 업태를 그대로 개설하는"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "단순 서비스업 (예: 무인 판매점, 코인노래방·PC방, 단순 세탁·수선업 등)"
+     },
+     {
+      "file_id": 2,
+      "line": null,
+      "page": 11,
+      "quote": "기타 운영기관이 판단한 제외 업종"
+     }
+    ],
+    "remediation": null,
+    "question": null,
+    "opinion": {
+     "leaning": "likely_met",
+     "reason": "기업 정보상 소프트웨어 개발 및 소상공인 대상 재고관리 SaaS를 계획하고 있어, 열거된 수의업·무도장·성인용 업종에 해당하지 않을 가능성이 높습니다. 학교법인·의료법인·협회 등 비영리 단체라는 정보도 없습니다."
+    }
+   }
+  ],
+  "groups": [],
+  "questions": [
+   {
+    "target": "answers",
+    "key": "r3",
+    "label": "'팀 신청은 팀원 50% 이상이 청년으로 구성'에 해당하나요?",
+    "input": "boolean",
+    "options": null,
+    "rule_id": "r3"
+   }
+  ],
+  "preferences": [
+   {
+    "text": "도시재생 및 상권활성화 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "원도심 내 점포 운영 시 경쟁력 있는 아이템 우대",
+    "applies": null
+   },
+   {
+    "text": "발전가능성·지속가능성이 높은 아이디어 사업 우대",
+    "applies": null
+   },
+   {
+    "text": "상권활성화 유력 사업 가점",
+    "applies": null
+   }
+  ],
+  "template_variant": {
+   "name": "경주시 청년용",
+   "applies_when": "all"
+  },
+  "stale_analysis": false,
+  "warnings": []
+ }
+}
