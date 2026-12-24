@@ -1,4 +1,6 @@
-"""공고 검색 API (API_SPEC 4-1 `POST /v1/search`, 4-2 `GET /v1/search/filters`)."""
+"""공고 검색 API (API_SPEC 4-1 `POST /v1/search`, 4-2 `GET /v1/search/filters`,
+4-3 `POST /v1/search/answer`).
+"""
 
 from __future__ import annotations
 
@@ -11,7 +13,16 @@ from auth.deps import CurrentUserDep
 from auth.ownership import get_readable_company
 from llm.client import get_llm
 from schemas.announcement import CategoryStd
-from schemas.search import FilterOptions, Region, SearchRequest, SearchResponse, SourceOption
+from schemas.search import (
+    AnswerRequest,
+    AnswerResponse,
+    FilterOptions,
+    Region,
+    SearchRequest,
+    SearchResponse,
+    SourceOption,
+)
+from search.answer import AnswerRepo, SupabaseAnswerRepo, run_answer
 from search.cache import LLMCache, SupabaseCacheStore
 from search.service import SearchRepo, SupabaseSearchRepo, run_search
 from shared.db import get_db
@@ -22,6 +33,10 @@ router = APIRouter(tags=["search"])
 
 def get_search_repo() -> SearchRepo:
     return SupabaseSearchRepo(get_db())
+
+
+def get_answer_repo() -> AnswerRepo:
+    return SupabaseAnswerRepo(get_db())
 
 
 def get_search_llm() -> Any:
@@ -65,6 +80,34 @@ async def search(
         embedding_model=s.EMBEDDING_MODEL,
         company_region=company_region,
         with_precheck=req.company_id is not None,
+        cache=cache,
+    )
+
+
+@router.post("/v1/search/answer", response_model=AnswerResponse)
+async def answer(
+    req: AnswerRequest,
+    user: CurrentUserDep,
+    repo: Annotated[SearchRepo, Depends(get_search_repo)],
+    answer_repo: Annotated[AnswerRepo, Depends(get_answer_repo)],
+    llm: Annotated[Any, Depends(get_search_llm)],
+    cache: Annotated[Any, Depends(get_search_cache)],
+    load_company: Annotated[Any, Depends(get_company_loader)],
+) -> AnswerResponse:
+    s = get_settings()
+    company_region = None
+    if req.company_id is not None:
+        company_region = await asyncio.to_thread(load_company, user, req.company_id)
+    return await run_answer(
+        repo,
+        answer_repo,
+        llm,
+        req,
+        small_model=s.LLM_SMALL,
+        main_model=s.LLM_MAIN,
+        embedding_model=s.EMBEDDING_MODEL,
+        timeout_seconds=s.SEARCH_ANSWER_TIMEOUT_SECONDS,
+        company_region=company_region,
         cache=cache,
     )
 

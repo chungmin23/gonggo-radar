@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     # LLM 호출 1회 상한 (TRD 7장). 기본값(600초 × 재시도 2)이면 걸린 호출이 큐를 10분 넘게 막는다
     LLM_TIMEOUT_SECONDS: float = 90
     LLM_MAX_RETRIES: int = 1
+    # 근거 답변(FR-SRC-12)의 답 쓰기 시간 한도. 넘으면 검색 결과만 돌려준다
+    SEARCH_ANSWER_TIMEOUT_SECONDS: float = 20
     # 질문 해석 저장 (FR-SRC-10). 틀린 해석도 7일 굳어서 기본은 끈다 (eval/search-baseline.md)
     SEARCH_INTERPRET_CACHE: bool = False
 
