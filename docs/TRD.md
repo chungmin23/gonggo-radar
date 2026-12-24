@@ -749,6 +749,8 @@ finalize    status = done, needs_info 모음 저장
 | `LLM_EVAL` | `gpt-6-sol` (`LLM_MAIN`보다 상위 등급) | 계획서 평가 |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` (1536차원 = `vector(1536)`) | 임베딩 모델 교체 |
 | `SEARCH_INTERPRET_CACHE` | `false` | 질문 해석 캐시를 다시 비교할 때. `true`면 같은 질문의 해석을 7일 저장해 다시 씀 |
+| `SEARCH_SKIP_INTERPRET_SHORT` | `false` | 실험용. `true`면 3단어 이하 단어 나열은 질문 해석을 건너뛰고 원문 단어로만 검색 (`eval/experiments-1225/`) |
+| `SEARCH_KEYWORD_BASE_BY_TYPE` | `false` | 실험용. `true`면 문장형 질문만 해석 키워드를 기본으로 사용 (`eval/experiments-1225/`) |
 | `PLAN_DEMO_LLM` | `false` | 로컬 시연·화면 확인. `true`면 계획서 생성·평가에 가짜 LLM(`plans/demo_llm.py`)을 써서 비용 없이 흐름만 확인. 운영 금지 |
 - 모두 `apps/api/shared/settings.py`(Pydantic `BaseSettings`)에 기본값으로 둡니다. 같은 이름의 환경변수가 있으면 그 값이 우선합니다.
 - MVP에서 바꿀 일이 없는 값은 설정이 아니라 코드 상수입니다.

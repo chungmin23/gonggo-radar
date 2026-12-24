@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -36,6 +37,9 @@ STOPWORDS = frozenset(
 )
 # 긴 것부터 떼어 본다 ("으로"를 "로"보다 먼저)
 PARTICLES = ("으로", "에서", "은", "는", "이", "가", "을", "를", "에", "의", "도", "로")
+# 물음표나 서술어로 끝나면 문장·물음으로 본다 (실험용 SEARCH_SKIP_INTERPRET_SHORT)
+PREDICATE_END = re.compile(r"([?？]|다|요|까|줘|나|니|지|죠|어|해|돼)[\s.!~]*$")
+SHORT_WORDS = 3
 EDGE_PUNCTUATION = ".,?!…·:;~\"'“”‘’()[]{}<>「」『』"
 
 SYSTEM = """너는 한국 정부 지원사업 공고 검색창의 질문 해석기다.
@@ -89,11 +93,34 @@ def split_query(query: str) -> list[str]:
     return _clean_keywords(words or [query])
 
 
-def search_keywords(query: str, interpreted: list[str]) -> list[str]:
+def is_short_keywords(query: str) -> bool:
+    """짧은 단어 나열인가: 띄어쓰기 기준 3단어 이하이고 물음표·서술어가 없음."""
+    q = query.strip()
+    return (
+        0 < len(q.split()) <= SHORT_WORDS
+        and not re.search(r"[?？]", q)
+        and not PREDICATE_END.search(q)
+    )
+
+
+def without_interpret(query: str) -> InterpretResult:
+    """LLM을 부르지 않고 원문 단어로만 (실패가 아니므로 fallback = false)."""
+    return InterpretResult("keyword", split_query(query), None, None, None, False)
+
+
+def search_keywords(
+    query: str,
+    interpreted: list[str],
+    query_type: QueryType | None = None,
+    base_by_type: bool = False,
+) -> list[str]:
     """실제 검색 키워드 = 원문 단어 + 해석 키워드 중 겹치지 않는 것 (합쳐서 최대 8개).
 
     해석 키워드는 부를 때마다 조금씩 달라서, 늘 같은 원문 단어를 먼저 둔다.
+    base_by_type(실험용)이면 문장형만 해석 키워드를 그대로 쓴다.
     """
+    if base_by_type and query_type == "sentence":
+        return _clean_keywords(interpreted)
     return _clean_keywords(split_query(query) + interpreted)
 
 

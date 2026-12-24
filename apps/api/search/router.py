@@ -66,6 +66,8 @@ async def search(
         company_region=company_region,
         with_precheck=req.company_id is not None,
         cache=cache,
+        skip_interpret_short=s.SEARCH_SKIP_INTERPRET_SHORT,
+        keyword_base_by_type=s.SEARCH_KEYWORD_BASE_BY_TYPE,
     )
 
 

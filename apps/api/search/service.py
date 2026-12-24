@@ -24,7 +24,13 @@ from schemas.search import (
 )
 from search.cache import LLMCache
 from search.fuse import group_duplicates, rrf
-from search.interpret import InterpretResult, interpret, search_keywords
+from search.interpret import (
+    InterpretResult,
+    interpret,
+    is_short_keywords,
+    search_keywords,
+    without_interpret,
+)
 from shared.ksic import NATIONWIDE, split_area
 
 log = logging.getLogger(__name__)
@@ -148,6 +154,8 @@ async def run_search(
     with_precheck: bool = False,
     now: datetime | None = None,
     cache: LLMCache | None = None,
+    skip_interpret_short: bool = False,
+    keyword_base_by_type: bool = False,
 ) -> SearchResponse:
     today = today_kst(now)
     query = req.query.strip()
@@ -172,9 +180,15 @@ async def run_search(
             log.warning("질문 임베딩 실패: %s", type(e).__name__)
             return None
 
-    it, vec = await asyncio.gather(interpret(llm, small_model, query, cache), embed_query())
+    async def interpret_query() -> InterpretResult:
+        if skip_interpret_short and is_short_keywords(query):
+            return without_interpret(query)
+        return await interpret(llm, small_model, query, cache)
+
+    it, vec = await asyncio.gather(interpret_query(), embed_query())
     filters = merge_filters(req.filters, it)
-    keywords = [escape_like(k) for k in search_keywords(query, it.keywords)]
+    words = search_keywords(query, it.keywords, it.query_type, keyword_base_by_type)
+    keywords = [escape_like(k) for k in words]
 
     warnings: list[str] = []
     kw_task = asyncio.to_thread(repo.keyword, keywords, filters, CANDIDATES)

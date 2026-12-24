@@ -22,7 +22,13 @@ from schemas.search import (
 )
 from search.cache import TTL, LLMCache, cache_key, normalize_query
 from search.fuse import Fused, group_duplicates, rrf
-from search.interpret import TIMEOUT_SECONDS, interpret, search_keywords, split_query
+from search.interpret import (
+    TIMEOUT_SECONDS,
+    interpret,
+    is_short_keywords,
+    search_keywords,
+    split_query,
+)
 from search.router import get_company_loader, get_search_cache, get_search_llm, get_search_repo
 from search.service import escape_like, precheck, run_search
 from shared.errors import not_found
@@ -374,6 +380,103 @@ def test_cache_is_used_only_when_turned_on(monkeypatch, on):
     monkeypatch.setattr("search.router.get_db", lambda: None)
     assert (get_search_cache() is not None) is on
     assert Settings.model_fields["SEARCH_INTERPRET_CACHE"].default is False
+
+
+# ---------- 실험용 설정 (eval/experiments-1225, 기본 꺼짐) ----------
+
+
+def _search_with(repo, llm, query, **flags):
+    return asyncio.run(
+        run_search(
+            repo,
+            llm,
+            SearchRequest(query=query),
+            small_model="small",
+            embedding_model="emb",
+            now=NOW,
+            **flags,
+        )
+    )
+
+
+def test_experiment_settings_are_off_by_default():
+    for name in ("SEARCH_SKIP_INTERPRET_SHORT", "SEARCH_KEYWORD_BASE_BY_TYPE"):
+        assert Settings.model_fields[name].default is False
+
+
+@pytest.mark.parametrize(
+    ("query", "short"),
+    [
+        ("서울 예비창업 입주", True),
+        ("공정자동화 설비", True),
+        ("  AI   창업 교육 ", True),
+        ("건설기계 부품 해외 전시회", False),  # 4단어
+        ("창업 교육 있어?", False),  # 물음표
+        ("창업? 교육", False),
+        ("창업 교육 있나요", False),  # 서술어
+        ("사무실 지원받고 싶다", False),
+        ("", False),
+    ],
+)
+def test_is_short_keywords(query, short):
+    assert is_short_keywords(query) is short
+
+
+def test_skip_interpret_short_uses_original_words_without_llm():
+    llm, repo = FakeLLM(), FakeRepo([_ann(1)], keyword_ids=[1], vector_ids=[1])
+    res = _search_with(repo, llm, "특허 출원 바우처", skip_interpret_short=True)
+    assert llm.chat_calls == 0 and llm.embed_calls == 1  # 의미 검색은 그대로
+    assert repo.calls[0][1] == ["특허", "출원", "바우처"]
+    assert res.interpreted.fallback is False and res.interpreted.query_type == "keyword"
+
+
+@pytest.mark.parametrize(
+    ("query", "on"), [("특허 출원 바우처", False), ("창업 교육 받고 싶은 예비창업자", True)]
+)
+def test_interpret_still_runs_when_off_or_long(query, on):
+    llm = FakeLLM()
+    _search_with(FakeRepo([_ann(1)], keyword_ids=[1]), llm, query, skip_interpret_short=on)
+    assert llm.chat_calls == 1
+
+
+@pytest.mark.parametrize(
+    ("query_type", "on", "words"),
+    [
+        ("sentence", True, ["나무"]),  # 문장형만 해석 키워드
+        ("sentence", False, ["센서", "공장", "나무"]),
+        ("keyword", True, ["센서", "공장", "나무"]),
+        ("question", True, ["센서", "공장", "나무"]),
+    ],
+)
+def test_keyword_base_by_type(query_type, on, words):
+    out = _out(keywords=["나무"]).model_copy(update={"query_type": query_type})
+    repo = FakeRepo([_ann(1)], keyword_ids=[1])
+    _search_with(repo, FakeLLM([out]), "센서 공장", keyword_base_by_type=on)
+    assert repo.calls[0][1] == words
+
+
+def test_keyword_base_by_type_fallback_uses_original_words():
+    repo = FakeRepo([_ann(1)], keyword_ids=[1])
+    llm = FakeLLM([LLMError("x"), LLMError("y")])
+    _search_with(repo, llm, "센서 공장", keyword_base_by_type=True)
+    assert repo.calls[0][1] == ["센서", "공장"]
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_router_passes_experiment_settings(api, monkeypatch, on):
+    monkeypatch.setattr(
+        "search.router.get_settings",
+        lambda: SimpleNamespace(
+            LLM_SMALL="small",
+            EMBEDDING_MODEL="emb",
+            SEARCH_SKIP_INTERPRET_SHORT=on,
+            SEARCH_KEYWORD_BASE_BY_TYPE=on,
+        ),
+    )
+    llm = FakeLLM()
+    c = api(FakeRepo([_ann(1)], keyword_ids=[1]), llm=llm)
+    assert c.post("/v1/search", json={"query": "특허 출원 바우처"}).status_code == 200
+    assert llm.chat_calls == (0 if on else 1)
 
 
 def test_tc_src_07_embedding_error_keyword_only():
