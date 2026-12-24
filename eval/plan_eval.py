@@ -16,7 +16,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
+import subprocess
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
@@ -31,6 +34,7 @@ from plans.demo_llm import DemoLLM  # noqa: E402
 from plans.graph import run_plan  # noqa: E402
 from plans.prompts import PROMPT_VERSION  # noqa: E402
 from plans.repo import PlanJob  # noqa: E402
+from plans.rubric import RUBRIC_LABELS  # noqa: E402
 from plans.templates.psst import PSST  # noqa: E402
 from schemas.analysis_v1 import TemplateSection  # noqa: E402
 
@@ -128,34 +132,25 @@ def _checks(rows: list[dict], name: str) -> list[dict]:
     return [c for r in rows for c in r.get("code_checks") or [] if c["check"] == name]
 
 
-def measure(case: dict, store: MemoryStore) -> dict[str, Any]:
-    final = _final(store)
+def measure(case: dict, store: MemoryStore, final: dict[str, dict] | None = None) -> dict[str, Any]:
+    final = _final(store) if final is None else final
     rows = list(final.values())
     scored = [r["scores"] for r in rows if r.get("scores")]
-    rubric = (
-        round(sum(s["rubric_total"] for s in scored) / len(scored), 1)
-        if scored
-        else None
-    )
+    rubric = round(sum(s["rubric_total"] for s in scored) / len(scored), 1) if scored else None
     off = [s for s in scored if s.get("official_max")]
     official_pct = (
         round(
-            sum(s["official_total"] for s in off)
-            / sum(s["official_max"] for s in off)
-            * 100,
+            sum(s["official_total"] for s in off) / sum(s["official_max"] for s in off) * 100,
             1,
         )
         if off
         else None
     )
-    unknown = [
-        n["text"]
-        for c in _checks(rows, "unknown_number")
-        for n in c.get("numbers") or []
-    ]
+    unknown = [n["text"] for c in _checks(rows, "unknown_number") for n in c.get("numbers") or []]
     return {
         "sections": f"{len(final)}/{len(_sections(case))}",
         "all_sections": len(final) == len(_sections(case)),
+        "scored_sections": len(scored),
         "rubric": rubric,
         "official_pct": official_pct,
         "unknown": unknown,
@@ -178,6 +173,8 @@ def judge(expect: dict, m: dict) -> list[str]:
         return [f"생성 실패: {m['failed'][1]}"]
     if expect.get("all_sections") and not m["all_sections"]:
         why.append(f"섹션 {m['sections']}만 생성")
+    if m["scored_sections"] != int(m["sections"].split("/")[0]):
+        why.append("평가 점수가 없는 섹션이 있음")
     if "min_rubric_pct" in expect and (m["rubric"] or 0) < expect["min_rubric_pct"]:
         why.append(f"글 품질 {m['rubric']} < {expect['min_rubric_pct']}")
     if expect.get("no_unknown_number") and m["unknown"]:
@@ -185,19 +182,127 @@ def judge(expect: dict, m: dict) -> list[str]:
     if expect.get("asks_for_info") and m["needs"] == 0:
         why.append("추가 정보 질문 없음")
     if expect.get("budget_sum_ok") and m["budget_ok"] is not True:
-        why.append(
-            "사업비 합계 불일치" if m["budget_ok"] is False else "사업비 검사 없음"
-        )
+        why.append("사업비 합계 불일치" if m["budget_ok"] is False else "사업비 검사 없음")
     if expect.get("blind_ok") and m["blind_ok"] is not True:
-        why.append(
-            "기업명·대표자명 노출" if m["blind_ok"] is False else "블라인드 검사 없음"
-        )
-    if (
-        "min_official_pct" in expect
-        and (m["official_pct"] or 0) < expect["min_official_pct"]
-    ):
+        why.append("기업명·대표자명 노출" if m["blind_ok"] is False else "블라인드 검사 없음")
+    if "min_official_pct" in expect and (m["official_pct"] or 0) < expect["min_official_pct"]:
         why.append(f"공식 점수 {m['official_pct']}% < {expect['min_official_pct']}%")
     return why
+
+
+def capture(case: dict, store: MemoryStore) -> dict[str, Any]:
+    """초안부터 각 개선 회차까지 전체 문서 상태와 원본 버전을 보존한다."""
+    versions = sorted(store.versions.values(), key=lambda r: (r["section_key"], r["version"]))
+    stages = []
+    for iteration in sorted({0, *(r["iteration"] for r in versions)}):
+        current: dict[str, dict] = {}
+        for row in versions:
+            if row["iteration"] <= iteration:
+                current[row["section_key"]] = row
+        stages.append(
+            {
+                "iteration": iteration,
+                "section_versions": {k: r["version"] for k, r in current.items()},
+                "metrics": measure(case, store, current),
+            }
+        )
+    return {
+        "input": case,
+        "sections_def": [s.model_dump() for s in _sections(case)],
+        "versions": versions,
+        "stages": stages,
+        "needs_info": store.needs_info,
+    }
+
+
+def _cell(value: Any) -> str:
+    if value is None:
+        return "—"
+    return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
+def _fenced(text: str) -> str:
+    fence = "`" * max(3, 1 + max((len(m) for m in re.findall(r"`+", text)), default=0))
+    return f"{fence}\n{text}\n{fence}"
+
+
+def detail_report(case: dict, m: dict) -> list[str]:
+    lines = [
+        "",
+        f"## 사례 {case['id']}: {case['name']}",
+        "",
+        "점수는 생성된 섹션의 평균입니다. 미평가·누락 섹션이 있으면 비교에 주의하세요.",
+        "",
+        "| 단계 | 생성 섹션 | 채점 섹션 | 글 품질 | 공식 점수(%) | 직전 대비 |",
+        "|---|---|---|---|---|---|",
+    ]
+    previous = None
+    for stage in m["stages"]:
+        metrics = stage["metrics"]
+        complete = metrics["all_sections"] and metrics["scored_sections"] == len(_sections(case))
+        score = metrics["rubric"] if complete else None
+        delta = f"{score - previous:+.1f}" if score is not None and previous is not None else "—"
+        name = "초안" if stage["iteration"] == 0 else f"개선 {stage['iteration']}회"
+        lines.append(
+            f"| {name} | {metrics['sections']} | {metrics['scored_sections']} | "
+            f"{_cell(metrics['rubric'])} | {_cell(metrics['official_pct'])} | {delta} |"
+        )
+        previous = score
+    titles = {s.key: s.title for s in _sections(case)}
+    previous_grades: dict[str, dict] = {}
+    for row in m["versions"]:
+        key = row["section_key"]
+        evaluation = row.get("evaluation") or {}
+        lines += [
+            "",
+            f"### {_cell(titles[key])} · v{row['version']} · {row['source']}",
+            "",
+            _fenced(row["text"]),
+            "",
+            "| 항목 | 등급(0~5) | 직전 버전 대비 | 근거 문장 | 평가 이유 | 개선 제안 |",
+            "|---|---|---|---|---|---|",
+        ]
+        grades = {}
+        for grade in evaluation.get("rubric", []):
+            item = grade["item"]
+            old = previous_grades.get(key, {}).get(item)
+            delta = f"{grade['grade'] - old:+d}" if old is not None else "—"
+            values = [
+                RUBRIC_LABELS.get(item, item),
+                grade["grade"],
+                delta,
+                grade["quote"],
+                grade["reason"],
+                grade.get("suggestion") or "—",
+            ]
+            lines.append("| " + " | ".join(_cell(v) for v in values) + " |")
+            grades[item] = grade["grade"]
+        previous_grades[key] = grades
+        lines += [
+            "",
+            "공식 평가·코드 검사·추가 질문·평가 누락:",
+            "",
+            _fenced(
+                json.dumps(
+                    {
+                        "scores": row.get("scores"),
+                        "official": evaluation.get("official", []),
+                        "code_checks": row.get("code_checks", []),
+                        "needs_info": evaluation.get("needs_info", []),
+                        "invalid": evaluation.get("invalid", []),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            ),
+        ]
+    lines += [
+        "",
+        "최종 추가 정보 질문:",
+        "",
+        _fenced(json.dumps(m["needs_info"], ensure_ascii=False, indent=2)),
+    ]
+    return lines
 
 
 def _result_text(m: dict) -> str:
@@ -227,8 +332,11 @@ async def run(
     out = []
     for case in cases:
         store = MemoryStore(job=_job(case, models))
+        started = time.perf_counter()
         await run_plan(PLAN_ID, store=store, llm=llm)
         m = measure(case, store)
+        m.update(capture(case, store))
+        m["elapsed_seconds"] = round(time.perf_counter() - started, 3)
         out.append((case, m, judge(case["expect"], m)))
         print(
             f"  {case['id']}. {case['name']}: {'통과' if not out[-1][2] else '실패'}",
@@ -237,9 +345,7 @@ async def run(
     return out, records, models
 
 
-def report(
-    label: str, results, records: list[LLMCallRecord], models: dict, demo: bool
-) -> str:
+def report(label: str, results, records: list[LLMCallRecord], models: dict, demo: bool) -> str:
     passed = sum(1 for _, _, why in results if not why)
     cost = sum((r.cost_usd for r in records), Decimal(0))
     lines = [
@@ -259,36 +365,81 @@ def report(
             f"| {case['id']} | {case['name']} ({case['goal']}) | {_result_text(m)} | {'통과' if not why else '실패'} | {'; '.join(why)} |"
         )
     lines += ["", f"**통과한 개수: {passed} / {len(results)}**", ""]
+    for case, m, _ in results:
+        lines.extend(detail_report(case, m))
     return "\n".join(lines)
+
+
+def save_results(label: str, results, records, models: dict, demo: bool) -> Path:
+    """동일 label도 고유 파일명으로 보관한다. 원본 입력은 가상/비식별 자료만 사용한다."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", label):
+        raise ValueError("label은 영문·숫자로 시작하고 영문·숫자·점·밑줄·하이픈만 사용하세요")
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    path = RESULTS / f"{label}-{stamp}.md"
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        dirty = bool(
+            subprocess.run(
+                ["git", "status", "--porcelain", "--untracked-files=no"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+        )
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    artifact = {
+        "schema_version": 1,
+        "label": label,
+        "created_at": datetime.now().astimezone().isoformat(),
+        "prompt_version": PROMPT_VERSION,
+        "models": models,
+        "git_commit": commit,
+        "git_dirty": dirty,
+        "demo": demo,
+        "llm_calls": len(records),
+        "cost_usd": str(sum((r.cost_usd for r in records), Decimal(0))),
+        "cases": [
+            {"id": case["id"], "passed": not why, "failures": why, **m} for case, m, why in results
+        ],
+    }
+    path.with_suffix(".json").write_text(
+        json.dumps(artifact, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    path.write_text(report(label, results, records, models, demo), encoding="utf-8")
+    return path
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument(
-        "--demo", action="store_true", help="가짜 LLM으로 흐름만 확인 (비용 없음)"
-    )
-    p.add_argument(
-        "--case", type=int, action="append", help="이 번호만 실행 (여러 번 가능)"
-    )
-    p.add_argument(
-        "--label", default=None, help="결과 파일 이름 (예: plan-v2, before-budget-fix)"
-    )
+    p.add_argument("--demo", action="store_true", help="가짜 LLM으로 흐름만 확인 (비용 없음)")
+    p.add_argument("--case", type=int, action="append", help="이 번호만 실행 (여러 번 가능)")
+    p.add_argument("--label", default=None, help="결과 파일 이름 (예: plan-v2, before-budget-fix)")
     args = p.parse_args()
+    if args.label and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.label):
+        p.error("--label은 영문·숫자로 시작하고 영문·숫자·점·밑줄·하이픈만 사용하세요")
 
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
     if args.case:
         cases = [c for c in cases if c["id"] in args.case]
+    if not cases:
+        p.error("실행할 테스트 사례가 없습니다")
     label = args.label or ("demo" if args.demo else PROMPT_VERSION)
-    print(
-        f"계획서 Eval {len(cases)}개 실행 ({'가짜 LLM' if args.demo else '실제 OpenAI'})"
-    )
+    print(f"계획서 Eval {len(cases)}개 실행 ({'가짜 LLM' if args.demo else '실제 OpenAI'})")
     results, records, models = asyncio.run(run(cases, args.demo))
-    text = report(label, results, records, models, args.demo)
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    path = RESULTS / f"{label}.md"
-    path.write_text(text, encoding="utf-8")
-    print(f"\n{text}\n→ {path.relative_to(ROOT)}")
+    path = save_results(label, results, records, models, args.demo)
+    print(f"\n통과: {sum(not why for _, _, why in results)} / {len(results)}")
+    print(f"보고서 → {path.relative_to(ROOT)}")
+    print(f"원본 데이터 → {path.with_suffix('.json').relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
