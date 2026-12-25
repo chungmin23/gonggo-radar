@@ -10,8 +10,10 @@ export function useExport(planId: number) {
   const toast = useToast();
   const [downloading, setDownloading] = useState(false);
 
-  async function copy(text: string) {
-    toast((await copyText(text)) ? "복사했습니다" : "복사 권한이 없어 복사하지 못했습니다. 본문을 선택해 Ctrl+C로 복사하세요");
+  async function copy(text: string): Promise<boolean> {
+    const ok = await copyText(text);
+    toast(ok ? "복사했습니다" : "복사 권한이 없어 복사하지 못했습니다. 본문을 선택해 Ctrl+C로 복사하세요");
+    return ok;
   }
 
   async function downloadDocx() {

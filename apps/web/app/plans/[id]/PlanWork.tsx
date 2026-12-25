@@ -31,6 +31,7 @@ import {
   type VersionSummary,
 } from "@/lib/plans";
 import type { StatusValue } from "@/lib/status";
+import { CopyButton } from "../CopyButton";
 import { PendingBanner } from "../PendingBanner";
 import s from "../plans.module.css";
 import { useExport } from "../useExport";
@@ -250,9 +251,9 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
         <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
           사업계획서 보기
         </ButtonLink>
-        <Button size="sm" onClick={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
+        <CopyButton size="sm" onCopy={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
           전체 복사
-        </Button>
+        </CopyButton>
         <Button size="sm" onClick={downloadDocx} disabled={busy || downloading}>
           {downloading ? "만드는 중…" : "DOCX로 받기"}
         </Button>
@@ -356,7 +357,7 @@ function SectionCard({
   onKeep: (version: number) => void;
   onRewrite: () => void;
   reload: () => Promise<void>;
-  onCopy: (text: string) => void;
+  onCopy: (text: string) => Promise<boolean>;
 }) {
   const toast = useToast();
   const [editing, setEditing] = useState(false);
@@ -525,9 +526,7 @@ function SectionCard({
             </>
           ) : (
             <>
-              <Button size="sm" onClick={() => onCopy(adopted.text)} aria-label={`${section.title} 복사`}>
-                복사
-              </Button>
+              <CopyButton size="sm" onCopy={() => onCopy(adopted.text)} aria-label={`${section.title} 복사`} />
               <Button
                 size="sm"
                 disabled={busy}
