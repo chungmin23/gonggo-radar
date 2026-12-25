@@ -121,9 +121,14 @@ def build_graph(store: PlanStore, llm: StructuredLLM) -> Any:
         done = await asyncio.gather(*(write_and_save(w, s.section, s, iteration) for s in below))
         sections = dict(state["sections"])
         previous: dict[str, float] = {}
-        needs = list(state["needs_info"])
+        written = [r for r in done if r is not None]
+        # 다시 쓴 섹션은 이전 버전의 질문을 버리고 새 버전의 질문만 둔다
+        # (평가 질문은 다음 evaluate가 더함). 회차마다 비슷한 질문이 key만 바뀌어
+        # 쌓이지 않게 (eval plan-v4-style: 계획서 1건 32~89개)
+        rewritten = {saved.section.key for saved, _ in written}
+        needs = [n for n in state["needs_info"] if n.section_key not in rewritten]
         for prev, result in zip(below, done, strict=True):
-            if result is None:  # 개선 실패: 이전 버전을 그대로 둔다
+            if result is None:  # 개선 실패: 이전 버전과 그 질문을 그대로 둔다
                 continue
             saved, out = result
             key = prev.section.key
