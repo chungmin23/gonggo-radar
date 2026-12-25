@@ -1,5 +1,6 @@
 // 사업계획서: API 호출(API_SPEC 9장)과 화면에서 쓰는 계산. 화면 컴포넌트는 여기만 부릅니다.
 import { apiDownload, apiFetch } from "@/lib/api";
+import type { Tone } from "@/lib/status";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { components } from "@/lib/types/api";
 
@@ -87,6 +88,28 @@ export function scoreGain(sec: Pick<PlanSection, "adopted" | "candidate">): numb
   const next = sec.candidate?.scores?.rubric_total;
   if (now == null || next == null) return null;
   return Math.round((next - now) * 10) / 10;
+}
+
+/**
+ * 왼쪽 섹션 목록에 보일 상태 하나. 사용자가 고를 일(개선본) → 점수 갱신 → 선택 질문 순.
+ * 보완 질문은 답하지 않아도 되는 선택 항목이라 가장 뒤에 둡니다.
+ */
+export type SectionState = "missing" | "pending" | "unevaluated" | "needs" | "done";
+
+export const SECTION_STATE: Record<SectionState, readonly [string, Tone]> = {
+  missing: ["작성 안 됨", "gray"],
+  pending: ["개선본 대기", "acc"],
+  unevaluated: ["점수 갱신 전", "gray"],
+  needs: ["보완 질문", "fix"],
+  done: ["완료", "ok"],
+};
+
+export function sectionState(sec: Pick<PlanSection, "adopted" | "candidate">, needsCount: number, kept: boolean): SectionState {
+  if (!sec.adopted) return "missing";
+  if (sec.candidate && !kept) return "pending";
+  if (!sec.adopted.scores) return "unevaluated";
+  if (needsCount > 0) return "needs";
+  return "done";
 }
 
 /** 추가 질문을 섹션별로 묶음 (섹션 카드 안에 보여 줌) */
