@@ -340,6 +340,18 @@ export async function getPlanMeta(id: number): Promise<PlanMeta> {
   };
 }
 
+/** 준비 화면 상단에 보일 기업·공고 이름 (계획서가 아직 없어 공고·기업을 따로 읽음, RLS) */
+export async function getPrepareMeta(announcementId: number, companyId: number): Promise<Pick<PlanMeta, "announcementTitle" | "companyName">> {
+  const supabase = getSupabaseBrowserClient();
+  const [a, c] = await Promise.all([
+    supabase.from("announcements").select("title").eq("id", announcementId).single(),
+    supabase.from("company_profiles").select("name").eq("id", companyId).single(),
+  ]);
+  if (a.error) throw a.error;
+  if (c.error) throw c.error;
+  return { announcementTitle: (a.data as { title: string }).title, companyName: (c.data as { name: string }).name };
+}
+
 /** 계획서 입력 칸 이름 (plan_info 표준 키, DATA_MODEL 3-9). 양식이 준 키는 서버의 label을 씁니다. */
 export const PLAN_INFO_LABELS: Record<string, string> = {
   item_name: "창업 아이템명",
