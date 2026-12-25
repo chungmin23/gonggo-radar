@@ -1,6 +1,9 @@
 """섹션 필수 조건 검증 (FR-PLN-04, FR-PLN-18, DATA_MODEL 6-11 code_checks).
 
-LLM 없이 코드로만 판단한다. 실패한 검사가 하나라도 있으면 개선 대상이다 (TRD 4-6 decide).
+LLM 없이 코드로만 판단한다. 필수 검사가 하나라도 실패하면 개선 대상이다 (TRD 4-6 decide).
+참고 검사(ADVISORY_CHECKS)는 결과를 보여 주고 개선 프롬프트에 넘기기만 하고,
+미달 판정에는 쓰지 않는다. 정량 지표는 허용 사실이 없으면 쓸 수 없으므로,
+이것으로 개선을 돌리면 숫자를 지어내게 밀어붙이게 된다.
 """
 
 from __future__ import annotations
@@ -11,9 +14,15 @@ from plans.facts import AllowedFacts, extract_numbers, find_unknown_numbers
 from schemas.analysis_v1 import TemplateSection
 from schemas.plans import CodeCheck
 
+ADVISORY_CHECKS = frozenset({"style_structure", "kpi"})
+
 # 사업비는 표 행(| 항목 | 금액 |) 또는 목록(- 항목: 금액)으로 쓰게 한다 (생성 프롬프트).
 _BUDGET_ROW_RE = re.compile(r"^\s*(?:\||[-*·•])")
 _BUDGET_TOTAL_RE = re.compile(r"합\s*계|총\s*액|총\s*사업비|^\s*\|?\s*계\s*\|")
+# 개조식 줄: 글머리표·번호·표 행으로 시작
+_LIST_LINE_RE = re.compile(r"^\s*(?:[-*·•▪◦○●□■|]|\d+[.)]|\(\d+\)|[가-하][.)])")
+# 이보다 긴 줄글 한 줄(문단)은 심사위원이 핵심을 찾기 어렵다
+PROSE_LINE_MAX = 300
 
 
 def run_code_checks(section: TemplateSection, text: str, facts: AllowedFacts) -> list[CodeCheck]:
@@ -32,6 +41,24 @@ def run_code_checks(section: TemplateSection, text: str, facts: AllowedFacts) ->
         checks.append(CodeCheck(check="blind", ok=not exposed, found=exposed))
     unknown = find_unknown_numbers(text, facts)
     checks.append(CodeCheck(check="unknown_number", ok=not unknown, numbers=unknown))
+    if text.strip():
+        long_prose = [
+            line
+            for line in text.splitlines()
+            if len(line.strip()) > PROSE_LINE_MAX and not _LIST_LINE_RE.match(line)
+        ]
+        checks.append(
+            CodeCheck(
+                check="style_structure",
+                ok=not long_prose,
+                value=len(long_prose),
+                limit=PROSE_LINE_MAX,
+            )
+        )
+        # 측정 가능한 지표 = 단위가 붙은 금액·비율·수량.
+        # 연도·기간(2027년, 6개월)은 extract_numbers가 뺀다
+        metrics = [n for n in extract_numbers(text) if n.unit != "none"]
+        checks.append(CodeCheck(check="kpi", ok=bool(metrics), value=len(metrics)))
     return checks
 
 

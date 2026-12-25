@@ -106,3 +106,27 @@ def test_unknown_number_flags_numbers_outside_facts():
     c = checks["unknown_number"]
     assert not c.ok
     assert [n.normalized for n in c.numbers] == ["120"]
+
+
+def test_style_structure_fails_on_long_prose_line_fr_pln_04():
+    prose = "본 기업은 동네 마트의 재고 관리 문제를 해결한다. " * 12  # 줄글 한 줄 300자 초과
+    c = _by_check(run_code_checks(_section(), prose, FACTS))["style_structure"]
+    assert (c.ok, c.value, c.limit) == (False, 1, 300)
+
+
+def test_style_structure_passes_bullets_and_short_lines():
+    long_item = "- " + "가" * 400  # 개조식 줄은 길어도 줄글로 보지 않음
+    text = f"핵심: 재고 확인 시간을 줄인다.\n{long_item}\n1. 점주 인터뷰\n| 항목 | 금액 |"
+    assert _by_check(run_code_checks(_section(), text, FACTS))["style_structure"].ok
+
+
+def test_kpi_needs_number_with_unit():
+    checks = _by_check(run_code_checks(_section(), "고객을 크게 늘리겠다. 2027년까지 추진", FACTS))
+    assert (checks["kpi"].ok, checks["kpi"].value) == (False, 0)
+    checks = _by_check(run_code_checks(_section(), "협약 기간 내 고객사 15곳 확보", FACTS))
+    assert (checks["kpi"].ok, checks["kpi"].value) == (True, 1)
+
+
+def test_advisory_checks_skipped_when_text_blank():
+    checks = _by_check(run_code_checks(_section(), "  ", FACTS))
+    assert "style_structure" not in checks and "kpi" not in checks
