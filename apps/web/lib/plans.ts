@@ -331,6 +331,11 @@ export function toDraftRows(sections: SectionOut[]): DraftRow[] {
   );
 }
 
+/** 양식이 없는 공고에서 '목차 직접 입력'의 출발점: 기본 양식(PSST) 섹션을 새 섹션으로 채움 (FR-PLN-27) */
+export function starterDraftRows(sections: SectionOut[]): DraftRow[] {
+  return toDraftRows(sections).map((r) => ({ ...r, key: null }));
+}
+
 /** 이 목차로 만들 때 물어야 하는 입력 키: 남긴 섹션은 원래 입력, 새 섹션은 기본 세트, 사업비 섹션은 총액·항목 */
 export function requiredKeysFor(rows: DraftRow[], original: SectionOut[]): Set<string> {
   const byKey = new Map(original.map((s) => [s.key, s]));
