@@ -85,8 +85,32 @@ export const DEFAULT_TEMPLATE_NOTE =
 /** 채택을 기다리는 AI 개선본. 고르지 않으면 결과물(문서·DOCX)에는 처음 작성본이 들어갑니다 (FR-PLN-10) */
 export function pendingCandidates(sections: Pick<PlanSection, "key" | "title" | "adopted" | "candidate">[], kept: ReadonlySet<string> = new Set()) {
   return sections.flatMap((sec) =>
-    sec.adopted && sec.candidate && !kept.has(`${sec.key}:${sec.candidate.version}`) ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : [],
+    sec.adopted && sec.candidate && !kept.has(keptKey(sec.key, sec.candidate.version)) ? [{ key: sec.key, title: sec.title, version: sec.candidate.version }] : [],
   );
+}
+
+/**
+ * '지금 버전 유지'로 닫은 개선본 (섹션 key:버전). 서버에 저장하지 않으므로 같은 탭 안에서만
+ * 평가·개선 화면과 문서 보기가 함께 씁니다. 저장소를 못 쓰면 비어 있는 것으로 봅니다.
+ */
+const keptStorageKey = (planId: number) => `gonggo-radar:plan-kept:${planId}`;
+export const keptKey = (key: string, version: number) => `${key}:${version}`;
+
+export function loadKept(planId: number): Set<string> {
+  try {
+    const raw: unknown = JSON.parse(sessionStorage.getItem(keptStorageKey(planId)) ?? "[]");
+    return new Set(Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function saveKept(planId: number, kept: ReadonlySet<string>) {
+  try {
+    sessionStorage.setItem(keptStorageKey(planId), JSON.stringify([...kept]));
+  } catch {
+    // 저장소를 못 쓰면 이 화면에서만 기억
+  }
 }
 
 /** 개선본을 쓰면 오르는 글 완성도 점수. 둘 중 하나라도 평가 전이면 null */

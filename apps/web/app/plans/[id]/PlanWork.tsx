@@ -17,10 +17,13 @@ import {
   fullText,
   getPlanMeta,
   isBusy,
+  keptKey,
+  loadKept,
   needsBySection,
   pendingCandidates,
   planApi,
   rewriteBody,
+  saveKept,
   SECTION_STATE,
   scoreGain,
   sectionState,
@@ -182,15 +185,13 @@ function Progress({ plan }: { plan: PlanDetail }) {
   );
 }
 
-const keptKey = (key: string, version: number) => `${key}:${version}`;
-
 function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void> }) {
   const toast = useToast();
   const { copy, downloadDocx, downloading } = useExport(plan.plan_id);
   const busy = isBusy(plan.status);
   const [meta, setMeta] = useState<PlanMeta | null>(null);
-  // '지금 버전 유지'는 아직 서버에 저장하지 않으므로 이 화면에서만 기억합니다 (새로고침하면 다시 개선본 안내가 나옴)
-  const [kept, setKept] = useState<ReadonlySet<string>>(new Set());
+  // '지금 버전 유지'는 아직 서버에 저장하지 않으므로 같은 탭 안에서만 기억합니다 (문서 보기와 함께 씀)
+  const [kept, setKept] = useState<ReadonlySet<string>>(() => loadKept(plan.plan_id));
   const [openCompare, setOpenCompare] = useState<ReadonlySet<string>>(new Set());
   const [rewriting, setRewriting] = useState<string | null>(null);
   const [scrollTo, setScrollTo] = useState<{ key: string; n: number } | null>(null);
@@ -313,7 +314,11 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
               kept={sec.candidate ? kept.has(keptKey(sec.key, sec.candidate.version)) : false}
               onCompare={(open) => toggleCompare(sec.key, open)}
               onKeep={(version) => {
-                setKept((prev) => new Set(prev).add(keptKey(sec.key, version)));
+                setKept((prev) => {
+                  const next = new Set(prev).add(keptKey(sec.key, version));
+                  saveKept(plan.plan_id, next);
+                  return next;
+                });
                 toggleCompare(sec.key, false);
                 toast("지금 버전을 그대로 씁니다");
               }}

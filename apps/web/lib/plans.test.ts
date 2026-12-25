@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { ADVISORY_CHECKS, CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { describe, expect, it, vi } from "vitest";
+import { ADVISORY_CHECKS, CUSTOM_BASE_KEYS, loadKept, saveKept, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -105,6 +105,17 @@ describe("pendingCandidates (FR-PLN-10)", () => {
       { key: "s3", title: "해결", adopted: null, candidate: null },
     ];
     expect(pendingCandidates(sections)).toEqual([{ key: "s1", title: "개요", version: 3 }]);
+  });
+  it("유지한 개선본은 같은 탭의 다른 화면과 함께 씀, 저장소가 없거나 깨지면 빈 목록", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) });
+    saveKept(7, new Set(["s1:3"]));
+    expect([...loadKept(7)]).toEqual(["s1:3"]);
+    expect(loadKept(8).size).toBe(0);
+    store.set("gonggo-radar:plan-kept:9", "{깨짐");
+    expect(loadKept(9).size).toBe(0);
+    vi.unstubAllGlobals();
+    expect(loadKept(7).size).toBe(0); // sessionStorage 없음 (서버·막힌 환경)
   });
   it("이 화면에서 유지한 개선본은 빼고, 그 뒤 새 개선본은 다시 안내", () => {
     const sections = [{ key: "s1", title: "개요", adopted: v(1), candidate: v(3, "improved") }];
