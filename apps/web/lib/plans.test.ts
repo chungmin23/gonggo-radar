@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -114,6 +114,13 @@ describe("섹션 다시 개선 (FR-PLN-09·10)", () => {
     expect(scoreGain({ adopted: ver(64), candidate: ver(72.5) })).toBe(8.5);
     expect(scoreGain({ adopted: ver(null), candidate: ver(72) })).toBeNull();
     expect(scoreGain({ adopted: ver(64), candidate: null })).toBeNull();
+  });
+  it("sectionState: 개선본 대기 → 점수 갱신 전 → 보완 질문 → 완료 순으로 하나만", () => {
+    expect(sectionState({ adopted: null, candidate: null }, 2, false)).toBe("missing");
+    expect(sectionState({ adopted: ver(null), candidate: ver(70) }, 2, false)).toBe("pending");
+    expect(sectionState({ adopted: ver(null), candidate: ver(70) }, 0, true)).toBe("unevaluated"); // 유지한 개선본은 대기 아님
+    expect(sectionState({ adopted: ver(64), candidate: null }, 3, false)).toBe("needs");
+    expect(sectionState({ adopted: ver(64), candidate: null }, 0, false)).toBe("done");
   });
   it("needsBySection: 섹션별로 묶음", () => {
     const n = (section_key: string, key: string) => ({ section_key, key, label: key, scope: "plan" as const });

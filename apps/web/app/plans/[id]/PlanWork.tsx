@@ -20,7 +20,9 @@ import {
   pendingCandidates,
   planApi,
   rewriteBody,
+  SECTION_STATE,
   scoreGain,
+  sectionState,
   type CodeCheck,
   type NeedsInfo,
   type PlanDetail,
@@ -272,62 +274,83 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
         </div>
       )}
 
-      {plan.sections.map((sec) => (
-        <SectionCard
-          key={sec.key}
-          planId={plan.plan_id}
-          section={sec}
-          needs={needs.get(sec.key) ?? []}
-          busy={busy}
-          rewriting={rewriting === sec.key && busy}
-          compareOpen={openCompare.has(sec.key)}
-          kept={sec.candidate ? kept.has(keptKey(sec.key, sec.candidate.version)) : false}
-          onCompare={(open) => toggleCompare(sec.key, open)}
-          onKeep={(version) => {
-            setKept((prev) => new Set(prev).add(keptKey(sec.key, version)));
-            toggleCompare(sec.key, false);
-            toast("지금 버전을 그대로 씁니다");
-          }}
-          onRewrite={() => setRewriting(sec.key)}
-          reload={reload}
-          onCopy={copy}
-        />
-      ))}
+      <div className={s.workLayout}>
+        <nav className={s.rail} aria-label="섹션 목록">
+          <span className="note">섹션 {plan.sections.length}개</span>
+          {plan.sections.map((sec) => {
+            const count = needs.get(sec.key)?.length ?? 0;
+            const state = sectionState(sec, count, sec.candidate ? kept.has(keptKey(sec.key, sec.candidate.version)) : false);
+            const [label, tone] = SECTION_STATE[state];
+            return (
+              <a key={sec.key} href={`#sec-${sec.key}`}>
+                <span className={s.railTitle}>{sec.title}</span>
+                <span className="row" style={{ gap: 6 }}>
+                  <Badge tone={tone}>{state === "needs" ? `${label} ${count}` : label}</Badge>
+                  {sec.adopted?.scores && <span className="note mono">{sec.adopted.scores.rubric_total}</span>}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
+        <div className={s.workMain}>
+          {plan.sections.map((sec) => (
+            <SectionCard
+              key={sec.key}
+              planId={plan.plan_id}
+              section={sec}
+              needs={needs.get(sec.key) ?? []}
+              busy={busy}
+              rewriting={rewriting === sec.key && busy}
+              compareOpen={openCompare.has(sec.key)}
+              kept={sec.candidate ? kept.has(keptKey(sec.key, sec.candidate.version)) : false}
+              onCompare={(open) => toggleCompare(sec.key, open)}
+              onKeep={(version) => {
+                setKept((prev) => new Set(prev).add(keptKey(sec.key, version)));
+                toggleCompare(sec.key, false);
+                toast("지금 버전을 그대로 씁니다");
+              }}
+              onRewrite={() => setRewriting(sec.key)}
+              reload={reload}
+              onCopy={copy}
+            />
+          ))}
 
-      <details className={s.fold}>
-        <summary>평가 상세 보기</summary>
-        <div className={s.tiles} style={{ marginTop: 12 }}>
-          <Card aria-labelledby="h-official">
-            <h2 id="h-official">공고 기준 AI 예상 점수</h2>
-            {official.available ? (
-              <div className={s.score}>
-                <span className={s.to}>{official.total}</span>
-                <span className={s.from}>/ {official.max}</span>
-              </div>
-            ) : (
-              <p>공고 평가표 배점 없음</p>
-            )}
-            <p className="note">공고 평가표 배점으로 매긴 예상치입니다. 실제 심사 결과가 아닙니다 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
-          </Card>
-          <Card aria-labelledby="h-rubric">
-            <h2 id="h-rubric">글 완성도</h2>
-            {rubric.before == null ? (
-              <p>아직 평가 전</p>
-            ) : (
-              <div className={s.score}>
-                <span className={s.to}>{rubric.before}</span>
-                <span className={s.from}>지금 문서</span>
-                {rubric.after != null && rubric.after !== rubric.before && (
-                  <span className={s.plus}>
-                    개선본 모두 적용 시 {rubric.after}
-                  </span>
+          <details className={s.fold}>
+            <summary>평가 상세 보기</summary>
+            <div className={s.tiles} style={{ marginTop: 12 }}>
+              <Card aria-labelledby="h-official">
+                <h2 id="h-official">공고 기준 AI 예상 점수</h2>
+                {official.available ? (
+                  <div className={s.score}>
+                    <span className={s.to}>{official.total}</span>
+                    <span className={s.from}>/ {official.max}</span>
+                  </div>
+                ) : (
+                  <p>공고 평가표 배점 없음</p>
                 )}
-              </div>
-            )}
-            <p className="note">완전성·구체성·근거성 등 글의 완성도입니다 · 100점 기준 섹션 평균 · 심사 점수나 선정 가능성이 아니며 공고 기준 점수와 합산하지 않습니다</p>
-          </Card>
+                <p className="note">공고 평가표 배점으로 매긴 예상치입니다. 실제 심사 결과가 아닙니다 · AI는 등급과 근거만, 점수 환산은 코드가 합니다</p>
+              </Card>
+              <Card aria-labelledby="h-rubric">
+                <h2 id="h-rubric">글 완성도</h2>
+                {rubric.before == null ? (
+                  <p>아직 평가 전</p>
+                ) : (
+                  <div className={s.score}>
+                    <span className={s.to}>{rubric.before}</span>
+                    <span className={s.from}>지금 문서</span>
+                    {rubric.after != null && rubric.after !== rubric.before && (
+                      <span className={s.plus}>
+                        개선본 모두 적용 시 {rubric.after}
+                      </span>
+                    )}
+                  </div>
+                )}
+                <p className="note">완전성·구체성·근거성 등 글의 완성도입니다 · 100점 기준 섹션 평균 · 심사 점수나 선정 가능성이 아니며 공고 기준 점수와 합산하지 않습니다</p>
+              </Card>
+            </div>
+          </details>
         </div>
-      </details>
+      </div>
     </>
   );
 }
