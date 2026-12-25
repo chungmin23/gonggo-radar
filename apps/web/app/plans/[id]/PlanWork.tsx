@@ -11,6 +11,7 @@ import {
   planTemplateText,
   STEP_LABELS,
   STEP_ORDER,
+  charCount,
   describeCheck,
   fullText,
   getPlanMeta,
@@ -449,7 +450,7 @@ function SectionCard({
             직접 수정 · 저장하면 새 버전이 되어 문서에 들어갑니다
           </label>
           <textarea ref={editorRef} id={`ed-${section.key}`} className={s.editor} value={draft} onChange={(e) => setDraft(e.target.value)} />
-          <span className="note mono">{draft.length.toLocaleString("ko-KR")}자</span>
+          <span className="note mono">{charCount(draft)}</span>
         </div>
       ) : candidate && compareOpen ? (
         <div className={s.cmp}>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Card, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import { formatDate, formatManwon } from "@/lib/format";
-import { bodyBlocks, budgetItems, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { bodyBlocks, budgetItems, charCount, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
 import { PendingBanner } from "../../PendingBanner";
 import s from "../../plans.module.css";
 import { useExport } from "../../useExport";
@@ -136,6 +136,7 @@ export function PlanDocument({ planId }: { planId: number }) {
           {sections.map((sec) => (
             <a key={sec.key} href={`#doc-${sec.key}`}>
               {sec.title}
+              {sec.text && <span className={s.tocCount}>{charCount(sec.text)}</span>}
             </a>
           ))}
         </nav>

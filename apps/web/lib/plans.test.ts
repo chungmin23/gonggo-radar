@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -135,6 +135,14 @@ describe("budgetItems", () => {
   it("형식이 맞는 항목만", () => {
     expect(budgetItems({ budget: [{ item: "개발", amount: 1 }, { item: "x" }, null] })).toEqual([{ item: "개발", amount: 1 }]);
     expect(budgetItems(null)).toEqual([]);
+  });
+});
+
+describe("charCount (FR-PLN-25)", () => {
+  it("공백·줄바꿈 포함, 천 단위 쉼표", () => {
+    expect(charCount("가 나\n다")).toBe("5자");
+    expect(charCount("가".repeat(1420))).toBe("1,420자");
+    expect(charCount("")).toBe("0자");
   });
 });
 

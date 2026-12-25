@@ -133,6 +133,9 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** 글자 수 (공백·줄바꿈 포함). 공고 포털·한글 양식의 분량 제한과 같은 기준 */
+export const charCount = (text: string) => `${text.length.toLocaleString("ko-KR")}자`;
+
 /** Blob을 파일로 저장 */
 export function saveBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
