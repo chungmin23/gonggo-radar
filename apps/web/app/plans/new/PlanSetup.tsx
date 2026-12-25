@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
+import { useSelectedCompany } from "@/components/CompanyContext";
 import { ApiError } from "@/lib/api";
 import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
@@ -95,7 +96,8 @@ function ResolveCompany({ announcementId, companyId }: { announcementId: number;
     };
   }, [announcementId, companyId, router]);
   if (!resolved) return <Loading />;
-  return <Setup announcementId={announcementId} companyId={companyId} />;
+  // 기업이 바뀌면(사본으로 열기·헤더 전환) 입력·확인 상태를 새로 시작
+  return <Setup key={companyId} announcementId={announcementId} companyId={companyId} />;
 }
 
 function Setup({ announcementId, companyId }: { announcementId: number; companyId: number }) {
@@ -116,6 +118,27 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   useEffect(() => {
     getPrepareMeta(announcementId, companyId).then(setNames, () => setNames(null)); // 이름을 못 읽어도 준비는 계속
   }, [announcementId, companyId]);
+
+  // 헤더 기업 = 이 화면의 기업 (자격 판정 화면과 같게). 들어올 때 URL의 기업으로 맞춥니다
+  const { selected, select, reload: reloadCompanies } = useSelectedCompany();
+  const setupUrl = (id: number) => `/plans/new?announcement_id=${announcementId}&company_id=${id}`;
+  useEffect(() => {
+    select(companyId);
+  }, [companyId, select]);
+
+  // 헤더에서 다른 기업을 고르면 따라갑니다. 입력한 내용이 있으면 사라지지 않게 안내만 합니다
+  const dirty = Object.values(text).some((v) => v.trim()) || budget.some((b) => b.item.trim() || b.man.trim()) || mode === "edit";
+  const selectedId = selected?.id ?? null;
+  const [header, setHeader] = useState<{ seen: number | null; movedTo: number | null }>({ seen: selectedId, movedTo: null });
+  if (header.seen !== selectedId) {
+    // 이 기업 → 다른 기업으로 바뀐 때만 (생성 중 사본 선택은 제외)
+    const moved = header.seen === companyId && selectedId !== null && selectedId !== companyId && !submitting;
+    setHeader({ seen: selectedId, movedTo: moved ? selectedId : selectedId === companyId ? null : header.movedTo });
+  }
+  const switchTo = header.movedTo !== null && header.movedTo !== companyId ? header.movedTo : null;
+  useEffect(() => {
+    if (switchTo !== null && !dirty) router.replace(`/plans/new?announcement_id=${announcementId}&company_id=${switchTo}`);
+  }, [switchTo, dirty, router, announcementId]);
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -225,6 +248,11 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
       for (const m of missing) (m.scope === "profile" ? profile : inputs)[m.key] = valueOf(m);
       // 표준 키 답은 기업 정보에 저장 (샘플이면 내 사본을 만들어 그 기업으로 생성)
       const targetCompany = Object.keys(profile).length ? await savePlanInfo(companyId, profile) : companyId;
+      if (targetCompany !== companyId) {
+        // 샘플의 내 사본이 새로 생겼으면 헤더 목록·선택도 사본으로 (기업 화면·자격 판정과 같게)
+        await reloadCompanies();
+        select(targetCompany);
+      }
       const res = await planApi.create({
         announcement_id: announcementId,
         company_id: targetCompany,
@@ -276,6 +304,17 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
           <strong>{names.companyName}</strong>
           <span className={s.contextTitle}>{names.announcementTitle}</span>
           {data.eligibility.overall && <StatusBadge kind="eligibility" value={data.eligibility.overall as StatusValue<"eligibility">} />}
+        </div>
+      )}
+      {switchTo !== null && dirty && (
+        <div className={`${s.warn} ${s.warnFix}`} role="note">
+          <strong>헤더에서 고른 기업과 다른 기업으로 준비하고 있어요</strong>
+          <span>지금 입력한 내용은 {names?.companyName ?? "이 기업"} 기준입니다. 전환하면 입력한 내용이 사라집니다.</span>
+          <div className="row">
+            <Button size="sm" variant="primary" onClick={() => router.replace(setupUrl(switchTo))}>
+              선택한 기업으로 전환
+            </Button>
+          </div>
         </div>
       )}
       {unmet && (
