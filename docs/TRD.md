@@ -678,12 +678,14 @@ generate    섹션별 LLM_MAIN (계획서 목차 + 공고 평가표 + 지침·�
                     (양식이 없어 직접 입력한 목차·연습용 기본 양식도 공고 평가표를 보고 씀. 점수는 연결된 항목만 매김)
             → plan_section_versions (source = generated, version 1, adopted = true)
 code_check  섹션별: 누락 / 분량 / 예산 합계 = 총액 / 블라인드(기업명·대표자명 노출) / unknown_number
+            참고 검사: 300자 넘는 줄글(style_structure) / 측정 지표 없음(kpi) — 화면에 '참고'로만 표시
 evaluate    섹션별 LLM_EVAL, temperature 0(모델이 거절하면 기본값), 생성 프롬프트·맥락 없이 계획서 텍스트 + 기준만
             ② 공식 기준 (배점 있을 때) ③ 루브릭 6항목 → 등급 0~5 + 인용 + reason + suggestion + needs_info
             인용이 섹션 텍스트에 없으면 그 항목 무효 → 1회 재평가
             eval_cache_key 같은 평가가 있으면 재사용
             scoring.py: 등급 → 배점 (코드), ④ 가점 표시
-decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 code_check 실패
+decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 필수 code_check 실패 (참고 검사는 제외: 허용 사실에 숫자가 없을 때
+            개선 루프가 숫자를 지어내게 밀어붙이지 않도록)
             종료: 미달 없음 / iteration = 2 / 이전 회차보다 미달 섹션 점수 합이 오르지 않음 / 비용 상한(P1)
 improve     미달 섹션만 LLM_MAIN (계획서 목차 + 공고 평가표 + 기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
             허용 사실에 없는 숫자·실적이 필요하면 쓰지 않고 needs_info로 반환
