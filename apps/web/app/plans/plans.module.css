@@ -76,6 +76,10 @@
 .seg button[aria-pressed="true"] { background: var(--dark); color: var(--on-dark) }
 .versions li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--line) }
 .fold > summary { cursor: pointer; font-size: 14px; color: var(--ink-2) }
+.evidence { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; font-size: 14px }
+.evidence li { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px dashed var(--line) }
+.evHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.quote { margin: 0; padding: 4px 10px; border-left: 3px solid var(--line-3); color: var(--muted); font-size: 13px; overflow-wrap: anywhere }
 .workBar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: sticky; top: 8px; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, .05) }
 .workTitle { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px }
 .workTitle strong { overflow-wrap: anywhere }
@@ -161,10 +165,15 @@
 /* 목차 직접 입력·편집 (FR-PLN-27) */
 .choice { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--subtle) }
 .choice strong { font-size: 15px }
+/* 세로 flex 안에서 배지·선택 버튼이 가로로 늘어나지 않게 */
+.choice > .seg, .choice > span:not(.note) { align-self: flex-start }
+.pickPill { padding: 3px 10px; border-radius: 999px; background: var(--fix-soft); color: var(--fix); font-size: 12px; font-weight: 700; white-space: nowrap }
 .sectionList { display: flex; flex-direction: column; gap: 10px }
 .sectionRow { display: grid; grid-template-columns: 26px minmax(0, 1fr) 120px; gap: 8px; align-items: start; padding: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface) }
 .sectionRow .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); font-size: 13px; font-weight: 600; margin-top: 9px }
 .sectionRow input, .sectionRow textarea { width: 100%; border: 1px solid var(--line-3); border-radius: 10px; padding: 8px 10px; background: var(--surface); line-height: 1.5; min-height: 40px }
+.sectionRow input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; flex: none }
+.sectionRow .checkLine { white-space: nowrap }
 .sectionRow .wide { grid-column: 2 / -1 }
 .sectionRow .tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 @media (max-width: 720px) {

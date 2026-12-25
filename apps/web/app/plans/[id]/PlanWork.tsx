@@ -17,10 +17,15 @@ import {
   fullText,
   getPlanMeta,
   isBusy,
+  keptKey,
+  loadKept,
   needsBySection,
+  PASS_GRADE,
   pendingCandidates,
   planApi,
   rewriteBody,
+  rubricRows,
+  saveKept,
   SECTION_STATE,
   scoreGain,
   sectionState,
@@ -30,6 +35,8 @@ import {
   type PlanMeta,
   type PlanSection,
   type PlanStep,
+  type RubricGrade,
+  type RubricRow,
   type VersionOut,
   type VersionSummary,
 } from "@/lib/plans";
@@ -182,15 +189,13 @@ function Progress({ plan }: { plan: PlanDetail }) {
   );
 }
 
-const keptKey = (key: string, version: number) => `${key}:${version}`;
-
 function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void> }) {
   const toast = useToast();
   const { copy, downloadDocx, downloading } = useExport(plan.plan_id);
   const busy = isBusy(plan.status);
   const [meta, setMeta] = useState<PlanMeta | null>(null);
-  // '지금 버전 유지'는 아직 서버에 저장하지 않으므로 이 화면에서만 기억합니다 (새로고침하면 다시 개선본 안내가 나옴)
-  const [kept, setKept] = useState<ReadonlySet<string>>(new Set());
+  // '지금 버전 유지'는 아직 서버에 저장하지 않으므로 같은 탭 안에서만 기억합니다 (문서 보기와 함께 씀)
+  const [kept, setKept] = useState<ReadonlySet<string>>(() => loadKept(plan.plan_id));
   const [openCompare, setOpenCompare] = useState<ReadonlySet<string>>(new Set());
   const [rewriting, setRewriting] = useState<string | null>(null);
   const [scrollTo, setScrollTo] = useState<{ key: string; n: number } | null>(null);
@@ -251,9 +256,16 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
             )}
           </span>
         </div>
-        <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
-          사업계획서 보기
-        </ButtonLink>
+        {/* 문서 보기는 완성된 계획서만 보여 주므로, 작업 중·실패면 눌러도 막힘 화면으로 가지 않게 끔 */}
+        {plan.status === "done" ? (
+          <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
+            사업계획서 보기
+          </ButtonLink>
+        ) : (
+          <Button size="sm" variant="primary" disabled title={busy ? "AI 작업이 끝나면 볼 수 있습니다" : "계획서가 완성되지 않았습니다"}>
+            사업계획서 보기
+          </Button>
+        )}
         <CopyButton size="sm" onCopy={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
           전체 복사
         </CopyButton>
@@ -306,7 +318,11 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
               kept={sec.candidate ? kept.has(keptKey(sec.key, sec.candidate.version)) : false}
               onCompare={(open) => toggleCompare(sec.key, open)}
               onKeep={(version) => {
-                setKept((prev) => new Set(prev).add(keptKey(sec.key, version)));
+                setKept((prev) => {
+                  const next = new Set(prev).add(keptKey(sec.key, version));
+                  saveKept(plan.plan_id, next);
+                  return next;
+                });
                 toggleCompare(sec.key, false);
                 toast("지금 버전을 그대로 씁니다");
               }}
@@ -573,6 +589,7 @@ function SectionCard({
           )}
         </div>
       )}
+      {adopted?.scores && !editing && !rewriting && <EvidenceFold planId={planId} sectionKey={section.key} candidateVersion={candidate?.version ?? null} />}
       {adopted && <VersionHistory planId={planId} sectionKey={section.key} busy={busy} onAdopt={adopt} />}
     </Card>
   );
@@ -621,6 +638,65 @@ function Checks({ checks, title }: { checks: CodeCheck[] | null | undefined; tit
         </ul>
       )}
     </div>
+  );
+}
+
+/** 평가 근거: 루브릭 항목별 등급·인용·이유. 개선본이 있으면 항목별로 무엇이 올랐는지 나란히 (펼칠 때 읽음) */
+function EvidenceFold({ planId, sectionKey, candidateVersion }: { planId: number; sectionKey: string; candidateVersion: number | null }) {
+  const [rows, setRows] = useState<RubricRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const compare = candidateVersion !== null;
+
+  async function open(e: SyntheticEvent<HTMLDetailsElement>) {
+    if (!e.currentTarget.open) return;
+    try {
+      // 열 때마다 새로 읽음 (다시 평가·개선으로 바뀌었을 수 있음)
+      const items = (await planApi.versions(planId, sectionKey)).items;
+      const now = items.find((v) => v.adopted)?.evaluation;
+      setRows(rubricRows(now, compare ? (items.find((v) => v.version === candidateVersion)?.evaluation ?? null) : undefined));
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  const gradeText = (g: RubricGrade | null, invalid: boolean) => (invalid ? "인용 무효" : g ? `${g.grade}/5` : "-");
+  return (
+    <details className={s.fold} onToggle={open}>
+      <summary>평가 근거 보기{compare ? " · 개선본과 항목별 비교" : ""}</summary>
+      {failed && <p className="note">평가 근거를 불러오지 못했습니다.</p>}
+      {!rows && !failed && <Loading />}
+      {rows && (
+        <ul className={s.evidence}>
+          {rows.map((r) => {
+            const diff = r.now && r.next && !r.nowInvalid && !r.nextInvalid ? r.next.grade - r.now.grade : null;
+            const shown = compare && r.next ? r.next : r.now;
+            return (
+              <li key={r.item}>
+                <div className={s.evHead}>
+                  <strong>{r.label}</strong>
+                  <span className="mono">
+                    {gradeText(r.now, r.nowInvalid)}
+                    {compare && ` → ${gradeText(r.next, r.nextInvalid)}`}
+                  </span>
+                  {diff !== null && diff !== 0 && <Badge tone={diff > 0 ? "ok" : "gray"}>{diff > 0 ? `+${diff}` : diff}</Badge>}
+                </div>
+                {shown?.reason && (
+                  <p>
+                    {compare && r.next && <span className="note">개선본 · </span>}
+                    {shown.reason}
+                  </p>
+                )}
+                {shown?.quote && <blockquote className={s.quote}>“{shown.quote}”</blockquote>}
+                {shown?.suggestion && shown.grade < PASS_GRADE && <p className="note">고칠 점: {shown.suggestion}</p>}
+                {(r.nowInvalid || r.nextInvalid) && <p className="note">평가 AI가 본문에 없는 문장을 인용해 이 항목은 점수에서 뺐습니다.</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="note">등급 0~5 · {PASS_GRADE} 미만이면 AI가 고칠 대상으로 봅니다 · AI는 등급과 근거만 내고 점수 환산은 코드가 합니다</p>
+    </details>
   );
 }
 

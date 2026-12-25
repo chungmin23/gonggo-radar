@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Card, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import { formatDate, formatManwon } from "@/lib/format";
-import { bodyBlocks, budgetItems, charCount, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { bodyBlocks, budgetItems, charCount, fullText, getPlanMeta, loadKept, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
 import { CopyButton } from "../../CopyButton";
 import { PendingBanner } from "../../PendingBanner";
 import s from "../../plans.module.css";
@@ -110,7 +110,7 @@ export function PlanDocument({ planId }: { planId: number }) {
           <span>계획서를 만든 뒤 바뀐 내용이 반영되지 않았습니다.</span>
         </div>
       )}
-      <PendingBanner plan={plan} reload={load} compareHref={`/plans/${planId}`} />
+      <PendingBanner plan={plan} reload={load} compareHref={`/plans/${planId}`} kept={loadKept(planId)} />
       <div className={s.docBar} role="toolbar" aria-label="문서 도구">
         <ButtonLink size="sm" href="/plans">
           목록

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Loading, PageHeader, StatusBadge } from "@/components/ui";
+import { useSelectedCompany } from "@/components/CompanyContext";
 import { ApiError } from "@/lib/api";
 import { ownCopyId, savePlanInfo } from "@/lib/companies";
 import { formatManwon } from "@/lib/format";
@@ -16,6 +17,7 @@ import {
   draftErrors,
   getPrepareMeta,
   newDraftRow,
+  starterDraftRows,
   planApi,
   requiredKeysFor,
   toDraftRows,
@@ -95,7 +97,8 @@ function ResolveCompany({ announcementId, companyId }: { announcementId: number;
     };
   }, [announcementId, companyId, router]);
   if (!resolved) return <Loading />;
-  return <Setup announcementId={announcementId} companyId={companyId} />;
+  // 기업이 바뀌면(사본으로 열기·헤더 전환) 입력·확인 상태를 새로 시작
+  return <Setup key={companyId} announcementId={announcementId} companyId={companyId} />;
 }
 
 function Setup({ announcementId, companyId }: { announcementId: number; companyId: number }) {
@@ -116,6 +119,27 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   useEffect(() => {
     getPrepareMeta(announcementId, companyId).then(setNames, () => setNames(null)); // 이름을 못 읽어도 준비는 계속
   }, [announcementId, companyId]);
+
+  // 헤더 기업 = 이 화면의 기업 (자격 판정 화면과 같게). 들어올 때 URL의 기업으로 맞춥니다
+  const { selected, select, reload: reloadCompanies } = useSelectedCompany();
+  const setupUrl = (id: number) => `/plans/new?announcement_id=${announcementId}&company_id=${id}`;
+  useEffect(() => {
+    select(companyId);
+  }, [companyId, select]);
+
+  // 헤더에서 다른 기업을 고르면 따라갑니다. 입력한 내용이 있으면 사라지지 않게 안내만 합니다
+  const dirty = Object.values(text).some((v) => v.trim()) || budget.some((b) => b.item.trim() || b.man.trim()) || mode === "edit";
+  const selectedId = selected?.id ?? null;
+  const [header, setHeader] = useState<{ seen: number | null; movedTo: number | null }>({ seen: selectedId, movedTo: null });
+  if (header.seen !== selectedId) {
+    // 이 기업 → 다른 기업으로 바뀐 때만 (생성 중 사본 선택은 제외)
+    const moved = header.seen === companyId && selectedId !== null && selectedId !== companyId && !submitting;
+    setHeader({ seen: selectedId, movedTo: moved ? selectedId : selectedId === companyId ? null : header.movedTo });
+  }
+  const switchTo = header.movedTo !== null && header.movedTo !== companyId ? header.movedTo : null;
+  useEffect(() => {
+    if (switchTo !== null && !dirty) router.replace(`/plans/new?announcement_id=${announcementId}&company_id=${switchTo}`);
+  }, [switchTo, dirty, router, announcementId]);
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -181,6 +205,9 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   const existing = data.existing_plan;
   const existingBusy = Boolean(existing && isBusyStatus(existing.status));
   const usedStep = data.decision_steps.find((step) => step.result === "used");
+  // 양식이 없는 공고: 기본 양식을 자동으로 쓰지 않고 사용자가 고름 (FR-PLN-01)
+  const choosing = data.custom.choice_required && !blocked;
+  const startFromTemplate = data.custom.practice_allowed && data.sections.length > 0;
   const analyzed = t.source === "designated" || t.source === "guideline";
   const original = analyzed ? data.sections : [];
   const errors = mode === "edit" ? draftErrors(rows) : [];
@@ -190,7 +217,8 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
 
   function startEdit() {
     if (mode !== "edit" && !rows.length) {
-      setRows(analyzed ? toDraftRows(data!.sections) : [newDraftRow()]);
+      // 공고 목차가 있으면 그 목차, 양식이 없는 공고면 기본 양식(PSST) 목차에서 시작
+      setRows(analyzed ? toDraftRows(data!.sections) : startFromTemplate ? starterDraftRows(data!.sections) : [newDraftRow()]);
       setBlindAll(analyzed && data!.sections.some((x) => x.blind));
     }
     setMode("edit");
@@ -225,6 +253,11 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
       for (const m of missing) (m.scope === "profile" ? profile : inputs)[m.key] = valueOf(m);
       // 표준 키 답은 기업 정보에 저장 (샘플이면 내 사본을 만들어 그 기업으로 생성)
       const targetCompany = Object.keys(profile).length ? await savePlanInfo(companyId, profile) : companyId;
+      if (targetCompany !== companyId) {
+        // 샘플의 내 사본이 새로 생겼으면 헤더 목록·선택도 사본으로 (기업 화면·자격 판정과 같게)
+        await reloadCompanies();
+        select(targetCompany);
+      }
       const res = await planApi.create({
         announcement_id: announcementId,
         company_id: targetCompany,
@@ -254,12 +287,18 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
           const detail = used && step.step !== "blocked" ? [t.label, t.variant].filter(Boolean).join(" · ") : "";
           return (
             <li key={step.step} className={used ? s.use : undefined}>
-              <span className={s.num}>{used ? "✓" : i + 1}</span>
+              <span className={s.num}>{used && !choosing ? "✓" : i + 1}</span>
               <div className={s.txt}>
                 <strong>{name}</strong>
-                <span>{detail || desc}</span>
+                <span>{used && choosing ? (t.source === "blocked" ? "양식 파일을 읽지 못해 아래에서 목차를 입력해야 해요" : "공고에 양식이 없어 아래에서 목차를 골라야 해요") : detail || desc}</span>
               </div>
-              {used ? <span className={s.usePill}>사용</span> : <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>}
+              {used && choosing ? (
+                <span className={s.pickPill}>선택 필요</span>
+              ) : used ? (
+                <span className={s.usePill}>사용</span>
+              ) : (
+                <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>
+              )}
             </li>
           );
         })}
@@ -276,6 +315,17 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
           <strong>{names.companyName}</strong>
           <span className={s.contextTitle}>{names.announcementTitle}</span>
           {data.eligibility.overall && <StatusBadge kind="eligibility" value={data.eligibility.overall as StatusValue<"eligibility">} />}
+        </div>
+      )}
+      {switchTo !== null && dirty && (
+        <div className={`${s.warn} ${s.warnFix}`} role="note">
+          <strong>헤더에서 고른 기업과 다른 기업으로 준비하고 있어요</strong>
+          <span>지금 입력한 내용은 {names?.companyName ?? "이 기업"} 기준입니다. 전환하면 입력한 내용이 사라집니다.</span>
+          <div className="row">
+            <Button size="sm" variant="primary" onClick={() => router.replace(setupUrl(switchTo))}>
+              선택한 기업으로 전환
+            </Button>
+          </div>
         </div>
       )}
       {unmet && (
@@ -309,15 +359,17 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
         <div className={s.main}>
           <Card aria-labelledby="h-decide">
             <h2 id="h-decide">1. 양식 결정</h2>
-            {/* 양식이 정해진 공고는 결과 한 줄만, 고를 것이 있는 공고만 결정 과정을 펼쳐 둡니다 */}
-            {data.custom.choice_required || !usedStep ? (
+            {/* 결정 과정은 접어 둡니다. 양식이 정해진 공고는 결과 한 줄, 고를 것이 있는 공고는 아래 선택 박스가 결과 */}
+            {!usedStep ? (
               ladder
             ) : (
               <>
-                <p>
-                  <strong>{STEP_TEXT[usedStep.step]?.[0] ?? usedStep.step}</strong>
-                  {usedStep.step !== "blocked" && [t.label, t.variant].some(Boolean) && ` · ${[t.label, t.variant].filter(Boolean).join(" · ")}`}
-                </p>
+                {!choosing && (
+                  <p>
+                    <strong>{STEP_TEXT[usedStep.step]?.[0] ?? usedStep.step}</strong>
+                    {usedStep.step !== "blocked" && [t.label, t.variant].some(Boolean) && ` · ${[t.label, t.variant].filter(Boolean).join(" · ")}`}
+                  </p>
+                )}
                 <details className={s.fold}>
                   <summary>양식 결정 과정 보기</summary>
                   <div className={s.stack} style={{ marginTop: 10 }}>
@@ -326,7 +378,7 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                 </details>
               </>
             )}
-            {data.custom.choice_required && !blocked && (
+            {choosing && (
               <div className={s.choice}>
                 <strong>{t.source === "blocked" ? "공고의 양식 파일을 읽지 못했어요" : "공고에서 계획서 양식을 찾지 못했어요"}</strong>
                 <span className="note">
@@ -350,10 +402,21 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                     </button>
                   )}
                 </div>
+                {mode === "edit" && startFromTemplate && (
+                  <p className="note">창업 기본 양식(PSST) 목차로 채워 두었어요. 아래에서 공고 원문 양식에 맞게 제목·분량을 고치거나 섹션을 더하고 빼세요.</p>
+                )}
                 {mode === "practice" && (
                   <>
                     <Badge tone="fix">기본 양식 · 공고 요구와 다를 수 있음</Badge>
                     <p className="note">{DEFAULT_TEMPLATE_NOTE}</p>
+                    <ol className={s.plain} aria-label="연습용 기본 양식 목차">
+                      {data.sections.map((sec) => (
+                        <li key={sec.key}>
+                          {sec.title}
+                          {sec.max_chars ? <span className="note"> · {sec.max_chars.toLocaleString("ko-KR")}자</span> : null}
+                        </li>
+                      ))}
+                    </ol>
                   </>
                 )}
               </div>
