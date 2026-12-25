@@ -143,6 +143,46 @@ export function sectionState(sec: Pick<PlanSection, "adopted" | "candidate">, ne
   return "done";
 }
 
+/** 루브릭 6항목 이름·순서 (API plans/rubric RUBRIC_LABELS). 등급 3 미만이면 AI가 고칠 대상 */
+export const RUBRIC_ITEMS: readonly (readonly [string, string])[] = [
+  ["completeness", "완전성"],
+  ["specificity", "구체성"],
+  ["evidence", "근거성"],
+  ["consistency", "일관성"],
+  ["feasibility", "실현 가능성"],
+  ["differentiation", "차별성"],
+];
+export const PASS_GRADE = 3;
+
+export type RubricGrade = { grade: number; quote: string; reason: string; suggestion: string | null };
+/** 평가 근거 한 줄: 지금 버전과 (있으면) 개선본의 같은 항목. invalid = 인용이 본문에 없어 무효 처리된 항목 */
+export type RubricRow = { item: string; label: string; now: RubricGrade | null; next: RubricGrade | null; nowInvalid: boolean; nextInvalid: boolean };
+
+function rubricOf(evaluation: unknown): { grades: Map<string, RubricGrade>; invalid: Set<string> } {
+  const ev = (evaluation ?? {}) as { rubric?: unknown; invalid?: unknown };
+  const grades = new Map<string, RubricGrade>();
+  for (const g of Array.isArray(ev.rubric) ? ev.rubric : []) {
+    if (!g || typeof g.item !== "string" || typeof g.grade !== "number") continue;
+    grades.set(g.item, { grade: g.grade, quote: String(g.quote ?? ""), reason: String(g.reason ?? ""), suggestion: typeof g.suggestion === "string" ? g.suggestion : null });
+  }
+  const invalid = new Set(Array.isArray(ev.invalid) ? ev.invalid.filter((x): x is string => typeof x === "string") : []);
+  return { grades, invalid };
+}
+
+/** 평가 근거 (VersionOut.evaluation): 루브릭 항목별 지금 버전 등급·근거와, 개선본이 있으면 같은 항목의 등급 (FR-PLN-06·10) */
+export function rubricRows(now: unknown, next?: unknown): RubricRow[] {
+  const a = rubricOf(now);
+  const b = next === undefined ? null : rubricOf(next);
+  return RUBRIC_ITEMS.map(([item, label]) => ({
+    item,
+    label,
+    now: a.grades.get(item) ?? null,
+    next: b?.grades.get(item) ?? null,
+    nowInvalid: a.invalid.has(item),
+    nextInvalid: b?.invalid.has(item) ?? false,
+  }));
+}
+
 /** 추가 질문을 섹션별로 묶음 (섹션 카드 안에 보여 줌) */
 export function needsBySection(needs: NeedsInfo[]): Map<string, NeedsInfo[]> {
   const map = new Map<string, NeedsInfo[]>();

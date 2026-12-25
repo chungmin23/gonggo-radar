@@ -20,9 +20,11 @@ import {
   keptKey,
   loadKept,
   needsBySection,
+  PASS_GRADE,
   pendingCandidates,
   planApi,
   rewriteBody,
+  rubricRows,
   saveKept,
   SECTION_STATE,
   scoreGain,
@@ -33,6 +35,8 @@ import {
   type PlanMeta,
   type PlanSection,
   type PlanStep,
+  type RubricGrade,
+  type RubricRow,
   type VersionOut,
   type VersionSummary,
 } from "@/lib/plans";
@@ -585,6 +589,7 @@ function SectionCard({
           )}
         </div>
       )}
+      {adopted?.scores && !editing && !rewriting && <EvidenceFold planId={planId} sectionKey={section.key} candidateVersion={candidate?.version ?? null} />}
       {adopted && <VersionHistory planId={planId} sectionKey={section.key} busy={busy} onAdopt={adopt} />}
     </Card>
   );
@@ -633,6 +638,65 @@ function Checks({ checks, title }: { checks: CodeCheck[] | null | undefined; tit
         </ul>
       )}
     </div>
+  );
+}
+
+/** 평가 근거: 루브릭 항목별 등급·인용·이유. 개선본이 있으면 항목별로 무엇이 올랐는지 나란히 (펼칠 때 읽음) */
+function EvidenceFold({ planId, sectionKey, candidateVersion }: { planId: number; sectionKey: string; candidateVersion: number | null }) {
+  const [rows, setRows] = useState<RubricRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const compare = candidateVersion !== null;
+
+  async function open(e: SyntheticEvent<HTMLDetailsElement>) {
+    if (!e.currentTarget.open) return;
+    try {
+      // 열 때마다 새로 읽음 (다시 평가·개선으로 바뀌었을 수 있음)
+      const items = (await planApi.versions(planId, sectionKey)).items;
+      const now = items.find((v) => v.adopted)?.evaluation;
+      setRows(rubricRows(now, compare ? (items.find((v) => v.version === candidateVersion)?.evaluation ?? null) : undefined));
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  const gradeText = (g: RubricGrade | null, invalid: boolean) => (invalid ? "인용 무효" : g ? `${g.grade}/5` : "-");
+  return (
+    <details className={s.fold} onToggle={open}>
+      <summary>평가 근거 보기{compare ? " · 개선본과 항목별 비교" : ""}</summary>
+      {failed && <p className="note">평가 근거를 불러오지 못했습니다.</p>}
+      {!rows && !failed && <Loading />}
+      {rows && (
+        <ul className={s.evidence}>
+          {rows.map((r) => {
+            const diff = r.now && r.next && !r.nowInvalid && !r.nextInvalid ? r.next.grade - r.now.grade : null;
+            const shown = compare && r.next ? r.next : r.now;
+            return (
+              <li key={r.item}>
+                <div className={s.evHead}>
+                  <strong>{r.label}</strong>
+                  <span className="mono">
+                    {gradeText(r.now, r.nowInvalid)}
+                    {compare && ` → ${gradeText(r.next, r.nextInvalid)}`}
+                  </span>
+                  {diff !== null && diff !== 0 && <Badge tone={diff > 0 ? "ok" : "gray"}>{diff > 0 ? `+${diff}` : diff}</Badge>}
+                </div>
+                {shown?.reason && (
+                  <p>
+                    {compare && r.next && <span className="note">개선본 · </span>}
+                    {shown.reason}
+                  </p>
+                )}
+                {shown?.quote && <blockquote className={s.quote}>“{shown.quote}”</blockquote>}
+                {shown?.suggestion && shown.grade < PASS_GRADE && <p className="note">고칠 점: {shown.suggestion}</p>}
+                {(r.nowInvalid || r.nextInvalid) && <p className="note">평가 AI가 본문에 없는 문장을 인용해 이 항목은 점수에서 뺐습니다.</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="note">등급 0~5 · {PASS_GRADE} 미만이면 AI가 고칠 대상으로 봅니다 · AI는 등급과 근거만 내고 점수 환산은 코드가 합니다</p>
+    </details>
   );
 }
 

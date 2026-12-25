@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ADVISORY_CHECKS, CUSTOM_BASE_KEYS, loadKept, saveKept, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { ADVISORY_CHECKS, CUSTOM_BASE_KEYS, loadKept, saveKept, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, rubricRows, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -137,6 +137,15 @@ describe("섹션 다시 개선 (FR-PLN-09·10)", () => {
     expect(sectionState({ adopted: ver(null), candidate: ver(70) }, 0, true)).toBe("unevaluated"); // 유지한 개선본은 대기 아님
     expect(sectionState({ adopted: ver(64), candidate: null }, 3, false)).toBe("needs");
     expect(sectionState({ adopted: ver(64), candidate: null }, 0, false)).toBe("done");
+  });
+  it("rubricRows: 항목 순서대로 지금·개선본 등급, 무효 항목 표시, 형식이 틀린 값은 버림 (FR-PLN-06·10)", () => {
+    const g = (item: string, grade: number) => ({ item, grade, quote: "인용", reason: "이유", suggestion: null });
+    const rows = rubricRows({ rubric: [g("specificity", 2), { item: "evidence" }], invalid: [] }, { rubric: [g("specificity", 4)], invalid: ["differentiation"] });
+    expect(rows.map((r) => r.label)).toEqual(["완전성", "구체성", "근거성", "일관성", "실현 가능성", "차별성"]);
+    expect([rows[1].now?.grade, rows[1].next?.grade]).toEqual([2, 4]);
+    expect(rows[2].now).toBeNull();
+    expect([rows[5].nowInvalid, rows[5].nextInvalid]).toEqual([false, true]);
+    expect(rubricRows(null).every((r) => r.now === null && r.next === null)).toBe(true);
   });
   it("needsBySection: 섹션별로 묶음", () => {
     const n = (section_key: string, key: string) => ({ section_key, key, label: key, scope: "plan" as const });
