@@ -251,9 +251,16 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
             )}
           </span>
         </div>
-        <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
-          사업계획서 보기
-        </ButtonLink>
+        {/* 문서 보기는 완성된 계획서만 보여 주므로, 작업 중·실패면 눌러도 막힘 화면으로 가지 않게 끔 */}
+        {plan.status === "done" ? (
+          <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
+            사업계획서 보기
+          </ButtonLink>
+        ) : (
+          <Button size="sm" variant="primary" disabled title={busy ? "AI 작업이 끝나면 볼 수 있습니다" : "계획서가 완성되지 않았습니다"}>
+            사업계획서 보기
+          </Button>
+        )}
         <CopyButton size="sm" onCopy={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
           전체 복사
         </CopyButton>
