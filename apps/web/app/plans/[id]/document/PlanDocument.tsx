@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Card, ErrorState, Loading, PageHeader, useToast } from "@/components/ui";
 import { formatDate, formatManwon } from "@/lib/format";
-import { bodyBlocks, budgetItems, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { bodyBlocks, budgetItems, charCount, fullText, getPlanMeta, planApi, planTemplateText, type BudgetItem, type PlanDetail, type PlanMeta } from "@/lib/plans";
+import { CopyButton } from "../../CopyButton";
 import { PendingBanner } from "../../PendingBanner";
 import s from "../../plans.module.css";
 import { useExport } from "../../useExport";
@@ -119,9 +120,9 @@ export function PlanDocument({ planId }: { planId: number }) {
         </ButtonLink>
         <span className={s.grow} />
         {unevaluated > 0 && <span className="note">미평가 섹션 {unevaluated}개</span>}
-        <Button size="sm" onClick={() => copy(fullText(sections))}>
+        <CopyButton size="sm" onCopy={() => copy(fullText(sections))}>
           전체 복사
-        </Button>
+        </CopyButton>
         <Button size="sm" onClick={print}>
           인쇄
         </Button>
@@ -136,6 +137,7 @@ export function PlanDocument({ planId }: { planId: number }) {
           {sections.map((sec) => (
             <a key={sec.key} href={`#doc-${sec.key}`}>
               {sec.title}
+              {sec.text && <span className={s.tocCount}>{charCount(sec.text)}</span>}
             </a>
           ))}
         </nav>
@@ -172,9 +174,7 @@ export function PlanDocument({ planId }: { planId: number }) {
                 {sec.title}
                 <span className={s.grow} />
                 {sec.text && (
-                  <Button size="sm" className={s.noPrint} onClick={() => copy(sec.text ?? "")} aria-label={`${sec.title} 복사`}>
-                    복사
-                  </Button>
+                  <CopyButton size="sm" className={s.noPrint} onCopy={() => copy(sec.text ?? "")} aria-label={`${sec.title} 복사`} />
                 )}
               </h2>
               {sec.text ? <Body text={sec.text} keepTables={sec.key !== budgetKey} /> : <p className="note">(작성되지 않음)</p>}

@@ -14,6 +14,7 @@ import {
   PLAN_INFO_LABELS,
   SECTION_LIMITS,
   draftErrors,
+  getPrepareMeta,
   newDraftRow,
   planApi,
   requiredKeysFor,
@@ -110,6 +111,11 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   const [mode, setMode] = useState<Mode>(null);
   const [rows, setRows] = useState<DraftRow[]>([]);
   const [blindAll, setBlindAll] = useState(false);
+  const [names, setNames] = useState<{ announcementTitle: string; companyName: string } | null>(null);
+
+  useEffect(() => {
+    getPrepareMeta(announcementId, companyId).then(setNames, () => setNames(null)); // 이름을 못 읽어도 준비는 계속
+  }, [announcementId, companyId]);
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -173,6 +179,8 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   const blocked = !data.custom.allowed; // 계획서를 받지 않는 공고만 완전히 막힘
   const unmet = data.eligibility.overall === "unmet";
   const existing = data.existing_plan;
+  const existingBusy = Boolean(existing && isBusyStatus(existing.status));
+  const usedStep = data.decision_steps.find((step) => step.result === "used");
   const analyzed = t.source === "designated" || t.source === "guideline";
   const original = analyzed ? data.sections : [];
   const errors = mode === "edit" ? draftErrors(rows) : [];
@@ -202,7 +210,7 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
   };
   const allFilled = missing.every((m) => valueOf(m) !== null);
   const canGenerate =
-    !blocked && mode !== null && errors.length === 0 && allFilled && (!unmet || confirmUnmet) && !submitting && !(existing && isBusyStatus(existing.status));
+    !blocked && mode !== null && errors.length === 0 && allFilled && (!unmet || confirmUnmet) && !submitting && !existingBusy;
 
   async function generate() {
     if (existing && !regenArmed) {
@@ -236,10 +244,40 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
     }
   }
 
+  const ladder = (
+    <>
+      <p className="note">위에서부터 찾은 첫 번째 양식을 씁니다.</p>
+      <ol className={s.ladder}>
+        {data.decision_steps.map((step, i) => {
+          const used = step.result === "used";
+          const [name, desc] = STEP_TEXT[step.step] ?? [step.step, ""];
+          const detail = used && step.step !== "blocked" ? [t.label, t.variant].filter(Boolean).join(" · ") : "";
+          return (
+            <li key={step.step} className={used ? s.use : undefined}>
+              <span className={s.num}>{used ? "✓" : i + 1}</span>
+              <div className={s.txt}>
+                <strong>{name}</strong>
+                <span>{detail || desc}</span>
+              </div>
+              {used ? <span className={s.usePill}>사용</span> : <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+
   return (
     <>
       {crumb}
       {head}
+      {names && (
+        <div className={s.context} aria-label="이 계획서의 기업과 공고">
+          <strong>{names.companyName}</strong>
+          <span className={s.contextTitle}>{names.announcementTitle}</span>
+          {data.eligibility.overall && <StatusBadge kind="eligibility" value={data.eligibility.overall as StatusValue<"eligibility">} />}
+        </div>
+      )}
       {unmet && (
         <div className={s.alert} role="note">
           <span className={s.alertIcon} aria-hidden="true">
@@ -270,27 +308,24 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
       <div className={s.cols}>
         <div className={s.main}>
           <Card aria-labelledby="h-decide">
-            <div className={s.cardHead}>
-              <h2 id="h-decide">1. 양식 결정</h2>
-              <span className="note">위에서부터 찾은 첫 번째 양식을 씁니다</span>
-            </div>
-            <ol className={s.ladder}>
-              {data.decision_steps.map((step, i) => {
-                const used = step.result === "used";
-                const [name, desc] = STEP_TEXT[step.step] ?? [step.step, ""];
-                const detail = used && step.step !== "blocked" ? [t.label, t.variant].filter(Boolean).join(" · ") : "";
-                return (
-                  <li key={step.step} className={used ? s.use : undefined}>
-                    <span className={s.num}>{used ? "✓" : i + 1}</span>
-                    <div className={s.txt}>
-                      <strong>{name}</strong>
-                      <span>{detail || desc}</span>
-                    </div>
-                    {used ? <span className={s.usePill}>사용</span> : <span className="note">{RESULT_TEXT[step.result] ?? step.result}</span>}
-                  </li>
-                );
-              })}
-            </ol>
+            <h2 id="h-decide">1. 양식 결정</h2>
+            {/* 양식이 정해진 공고는 결과 한 줄만, 고를 것이 있는 공고만 결정 과정을 펼쳐 둡니다 */}
+            {data.custom.choice_required || !usedStep ? (
+              ladder
+            ) : (
+              <>
+                <p>
+                  <strong>{STEP_TEXT[usedStep.step]?.[0] ?? usedStep.step}</strong>
+                  {usedStep.step !== "blocked" && [t.label, t.variant].some(Boolean) && ` · ${[t.label, t.variant].filter(Boolean).join(" · ")}`}
+                </p>
+                <details className={s.fold}>
+                  <summary>양식 결정 과정 보기</summary>
+                  <div className={s.stack} style={{ marginTop: 10 }}>
+                    {ladder}
+                  </div>
+                </details>
+              </>
+            )}
             {data.custom.choice_required && !blocked && (
               <div className={s.choice}>
                 <strong>{t.source === "blocked" ? "공고의 양식 파일을 읽지 못했어요" : "공고에서 계획서 양식을 찾지 못했어요"}</strong>
@@ -381,7 +416,34 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
           )}
         </div>
 
-        <aside className={s.side} aria-label="미리 입력된 정보">
+        <aside className={`${s.side} ${s.sideSticky}`} aria-label="생성과 미리 입력된 정보">
+          {!blocked && (
+            <Card className={s.genCard}>
+              <Button variant="primary" disabled={!canGenerate} onClick={generate}>
+                {submitting
+                  ? "요청 중…"
+                  : regenArmed
+                    ? "한 번 더 누르면 기존 계획서를 지우고 다시 생성"
+                    : `${existing ? "다시 생성" : "사업계획서 생성"} · 약 3분`}
+              </Button>
+              {(unmet && !confirmUnmet) || !allFilled || mode === null || errors.length > 0 || existingBusy ? (
+                <ul className={s.todo}>
+                  {existingBusy && <li>이 기업·공고의 계획서를 지금 만들고 있어요. 끝난 뒤 다시 생성할 수 있어요.</li>}
+                  {mode === null && <li>양식을 골라 주세요: 목차 직접 입력{data.custom.practice_allowed ? " 또는 연습용 기본 양식" : ""}.</li>}
+                  {errors.length > 0 && <li>{errors[0]}</li>}
+                  {unmet && !confirmUnmet && <li>자격 극복 불가 확인에 체크해 주세요.</li>}
+                  {!allFilled && <li>추가 입력 {missing.length}개를 모두 채워 주세요.</li>}
+                </ul>
+              ) : (
+                <p className="note">생성 · 평가 · 개선까지 약 3분 걸려요.</p>
+              )}
+              {submitError && (
+                <p role="alert" className={s.bad}>
+                  {submitError}
+                </p>
+              )}
+            </Card>
+          )}
           <Card>
             <h2>이미 있는 정보</h2>
             {Object.keys(data.prefilled).length ? (
@@ -405,32 +467,6 @@ function Setup({ announcementId, companyId }: { announcementId: number; companyI
                   <li key={sec.key}>{sec.title}</li>
                 ))}
               </ol>
-            </Card>
-          )}
-          {!blocked && (
-            <Card className={s.genCard}>
-              <Button variant="primary" disabled={!canGenerate} onClick={generate}>
-                {submitting
-                  ? "요청 중…"
-                  : regenArmed
-                    ? "한 번 더 누르면 기존 계획서를 지우고 다시 생성"
-                    : `${existing ? "다시 생성" : "사업계획서 생성"} · 약 3분`}
-              </Button>
-              {(unmet && !confirmUnmet) || !allFilled || mode === null || errors.length > 0 ? (
-                <ul className={s.todo}>
-                  {mode === null && <li>양식을 골라 주세요: 목차 직접 입력{data.custom.practice_allowed ? " 또는 연습용 기본 양식" : ""}.</li>}
-                  {errors.length > 0 && <li>{errors[0]}</li>}
-                  {unmet && !confirmUnmet && <li>자격 극복 불가 확인에 체크해 주세요.</li>}
-                  {!allFilled && <li>추가 입력 {missing.length}개를 모두 채워 주세요.</li>}
-                </ul>
-              ) : (
-                <p className="note">생성 · 평가 · 개선까지 약 3분 걸려요.</p>
-              )}
-              {submitError && (
-                <p role="alert" className={s.bad}>
-                  {submitError}
-                </p>
-              )}
             </Card>
           )}
         </aside>

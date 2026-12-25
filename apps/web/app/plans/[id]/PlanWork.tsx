@@ -11,6 +11,7 @@ import {
   planTemplateText,
   STEP_LABELS,
   STEP_ORDER,
+  charCount,
   describeCheck,
   fullText,
   getPlanMeta,
@@ -30,6 +31,7 @@ import {
   type VersionSummary,
 } from "@/lib/plans";
 import type { StatusValue } from "@/lib/status";
+import { CopyButton } from "../CopyButton";
 import { PendingBanner } from "../PendingBanner";
 import s from "../plans.module.css";
 import { useExport } from "../useExport";
@@ -249,9 +251,9 @@ function Result({ plan, reload }: { plan: PlanDetail; reload: () => Promise<void
         <ButtonLink size="sm" variant="primary" href={`/plans/${plan.plan_id}/document`}>
           사업계획서 보기
         </ButtonLink>
-        <Button size="sm" onClick={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
+        <CopyButton size="sm" onCopy={() => copy(fullText(plan.sections.map((sec) => ({ title: sec.title, text: sec.adopted?.text }))))}>
           전체 복사
-        </Button>
+        </CopyButton>
         <Button size="sm" onClick={downloadDocx} disabled={busy || downloading}>
           {downloading ? "만드는 중…" : "DOCX로 받기"}
         </Button>
@@ -355,7 +357,7 @@ function SectionCard({
   onKeep: (version: number) => void;
   onRewrite: () => void;
   reload: () => Promise<void>;
-  onCopy: (text: string) => void;
+  onCopy: (text: string) => Promise<boolean>;
 }) {
   const toast = useToast();
   const [editing, setEditing] = useState(false);
@@ -449,7 +451,7 @@ function SectionCard({
             직접 수정 · 저장하면 새 버전이 되어 문서에 들어갑니다
           </label>
           <textarea ref={editorRef} id={`ed-${section.key}`} className={s.editor} value={draft} onChange={(e) => setDraft(e.target.value)} />
-          <span className="note mono">{draft.length.toLocaleString("ko-KR")}자</span>
+          <span className="note mono">{charCount(draft)}</span>
         </div>
       ) : candidate && compareOpen ? (
         <div className={s.cmp}>
@@ -524,9 +526,7 @@ function SectionCard({
             </>
           ) : (
             <>
-              <Button size="sm" onClick={() => onCopy(adopted.text)} aria-label={`${section.title} 복사`}>
-                복사
-              </Button>
+              <CopyButton size="sm" onCopy={() => onCopy(adopted.text)} aria-label={`${section.title} 복사`} />
               <Button
                 size="sm"
                 disabled={busy}
