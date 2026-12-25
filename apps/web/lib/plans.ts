@@ -59,13 +59,20 @@ export const CHECK_LABELS: Record<string, string> = {
   budget_sum: "예산 합계 = 총액",
   blind: "블라인드 (기업명·대표자명)",
   unknown_number: "입력하지 않은 수치·실적",
+  style_structure: "개조식 (긴 줄글 문단)",
+  kpi: "측정 가능한 목표 수치",
 };
+
+/** 참고 검사: 실패해도 미달이 아니라 회색 '참고'로 보여 줌 (API plans/code_check.ADVISORY_CHECKS) */
+export const ADVISORY_CHECKS: ReadonlySet<string> = new Set(["style_structure", "kpi"]);
 
 export function describeCheck(c: CodeCheck): string {
   if (c.check === "length") return `${c.value ?? 0}자 / 최대 ${c.limit ?? "-"}자`;
   if (c.check === "budget_sum") return c.ok ? "일치" : `항목 합계 ${won(c.value)} ≠ 총액 ${won(c.expected)}`;
   if (c.check === "blind") return c.ok ? "노출 없음" : `노출: ${(c.found ?? []).join(", ")}`;
   if (c.check === "unknown_number") return c.ok ? "0건" : (c.numbers ?? []).map((n) => n.text).join(", ");
+  if (c.check === "style_structure") return c.ok ? "통과" : `${c.limit ?? 300}자 넘는 줄글 ${c.value ?? 0}개 · 개조식으로 나누면 읽기 쉬워요`;
+  if (c.check === "kpi") return c.ok ? `${c.value ?? 0}개` : "없음 · 수치가 있으면 '보완하면 좋은 점'에 답해 주세요";
   return c.ok ? "통과" : "본문이 비어 있음";
 }
 

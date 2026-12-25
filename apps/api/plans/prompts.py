@@ -14,7 +14,8 @@ from plans.rubric import RUBRIC_CRITERIA, RUBRIC_LABELS, RUBRIC_POINTS, load_exa
 from schemas.analysis_v1 import OfficialCriterionRef, TemplateSection
 from schemas.plans import CodeCheck, RubricGrade
 
-PROMPT_VERSION = "plan-v3"  # v2: 계획서 목차 (섹션 간 일관성), v3: 공고 평가표 전체
+# v2: 계획서 목차 (섹션 간 일관성), v3: 공고 평가표 전체, v4: 개조식·정량 지표
+PROMPT_VERSION = "plan-v4"
 
 _TEXT_DIR = Path(__file__).parent / "prompt_text"
 
@@ -98,7 +99,8 @@ def improve_messages(
         f"## 지금 본문\n{text}\n\n## 평가 피드백\n{_json(feedback)}\n\n"
         f"## 자동 검증 실패\n{_json(checks)}\n\n"
         "피드백과 검증 실패를 반영해 본문 전체를 다시 쓰세요. "
-        "unknown_number에 나온 숫자는 허용 사실에 없으므로 빼거나 needs_info로 돌립니다."
+        "unknown_number에 나온 숫자는 허용 사실에 없으므로 빼거나 needs_info로 돌립니다. "
+        "kpi(측정 지표 없음)는 허용 사실에 있는 숫자로만 보완하고, 없으면 needs_info로 돌립니다."
     )
     return [{"role": "system", "content": WRITE_SYSTEM}, {"role": "user", "content": user}]
 

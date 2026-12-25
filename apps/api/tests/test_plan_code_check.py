@@ -67,6 +67,23 @@ def test_budget_sum_ok_with_bullets():
     assert checks["budget_sum"].ok
 
 
+def test_budget_sum_ignores_bullet_sentences_when_table_exists_tc_pln_05():
+    """plan-v4 개조식 본문: 표가 있으면 표 행만 더한다. 전에는 '- 월 20,000원 구독'까지 더해
+    50,020,000원 ≠ 50,000,000원으로 실패 (eval plan-v4-style 사례 1)."""
+    text = (
+        "- 개발·사업화 일정: 협약 6개월 안에 시제품을 완성하고 시범 매장 10곳을 운영한다.\n"
+        "- 사업화는 매장당 월 20,000원 구독으로 추진하며 첫 달은 무료로 제공한다.\n"
+        "| 외주 개발비 | 30,000,000원 |\n"
+        "| 마케팅비 | 12,000,000원 |\n"
+        "| 재료비 | 8,000,000원 |\n"
+        "| 합계 | 50,000,000원 |\n"
+    )
+    checks = _by_check(
+        run_code_checks(_section(budget=BudgetRule(total_key="budget_total")), text, FACTS)
+    )
+    assert (checks["budget_sum"].ok, checks["budget_sum"].value) == (True, 50_000_000)
+
+
 def test_budget_sum_reads_amounts_without_won():
     """머리글이 '금액(원)'이고 칸에는 숫자만 있어도 합계를 계산한다. 전에는 0원으로 실패."""
     text = (
@@ -106,3 +123,27 @@ def test_unknown_number_flags_numbers_outside_facts():
     c = checks["unknown_number"]
     assert not c.ok
     assert [n.normalized for n in c.numbers] == ["120"]
+
+
+def test_style_structure_fails_on_long_prose_line_fr_pln_04():
+    prose = "본 기업은 동네 마트의 재고 관리 문제를 해결한다. " * 12  # 줄글 한 줄 300자 초과
+    c = _by_check(run_code_checks(_section(), prose, FACTS))["style_structure"]
+    assert (c.ok, c.value, c.limit) == (False, 1, 300)
+
+
+def test_style_structure_passes_bullets_and_short_lines():
+    long_item = "- " + "가" * 400  # 개조식 줄은 길어도 줄글로 보지 않음
+    text = f"핵심: 재고 확인 시간을 줄인다.\n{long_item}\n1. 점주 인터뷰\n| 항목 | 금액 |"
+    assert _by_check(run_code_checks(_section(), text, FACTS))["style_structure"].ok
+
+
+def test_kpi_needs_number_with_unit():
+    checks = _by_check(run_code_checks(_section(), "고객을 크게 늘리겠다. 2027년까지 추진", FACTS))
+    assert (checks["kpi"].ok, checks["kpi"].value) == (False, 0)
+    checks = _by_check(run_code_checks(_section(), "협약 기간 내 고객사 15곳 확보", FACTS))
+    assert (checks["kpi"].ok, checks["kpi"].value) == (True, 1)
+
+
+def test_advisory_checks_skipped_when_text_blank():
+    checks = _by_check(run_code_checks(_section(), "  ", FACTS))
+    assert "style_structure" not in checks and "kpi" not in checks

@@ -55,6 +55,14 @@ def test_below_bar_when_any_grade_under_3_or_check_failed():
     assert is_below_bar(_rubric(ALL_FOUR), [CodeCheck(check="blind", ok=False)])
 
 
+def test_advisory_check_failure_is_not_below_bar_fr_pln_04():
+    """문체·정량 지표는 참고 검사: 실패해도 개선 루프를 돌리지 않는다 (숫자 지어내기 압박 방지)."""
+    advisory = [CodeCheck(check="style_structure", ok=False), CodeCheck(check="kpi", ok=False)]
+    assert not is_below_bar(_rubric(ALL_FOUR), advisory)
+    # 필수 검사 실패는 그대로 미달
+    assert is_below_bar(_rubric(ALL_FOUR), [*advisory, CodeCheck(check="budget_sum", ok=False)])
+
+
 def test_rubric_examples_cover_items_at_three_levels():
     examples = load_examples()
     assert len(examples) == 18

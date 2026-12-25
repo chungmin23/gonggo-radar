@@ -88,7 +88,10 @@ class UnknownNumber(Schema):
 
 
 class CodeCheck(Schema):
-    check: Literal["missing", "length", "budget_sum", "blind", "unknown_number"]
+    # style_structure·kpi는 참고 검사: 실패해도 미달 섹션이 아님 (plans/code_check.ADVISORY_CHECKS)
+    check: Literal[
+        "missing", "length", "budget_sum", "blind", "unknown_number", "style_structure", "kpi"
+    ]
     ok: bool
     value: int | None = None
     limit: int | None = None

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from plans.code_check import ADVISORY_CHECKS
 from plans.rubric import PASS_GRADE, RUBRIC_POINTS
 from schemas.analysis_v1 import OfficialCriterionRef
 from schemas.plans import CodeCheck, OfficialGrade, RubricGrade, SectionScores
@@ -53,5 +54,8 @@ def score_section(
 
 
 def is_below_bar(rubric: list[RubricGrade], code_checks: list[CodeCheck]) -> bool:
-    """미달 섹션: 루브릭 등급 3 미만 항목이 있거나 코드 검증 실패 (TRD 4-6 decide)."""
-    return any(g.grade < PASS_GRADE for g in rubric) or any(not c.ok for c in code_checks)
+    """미달 섹션: 루브릭 등급 3 미만 항목이 있거나 필수 코드 검증 실패 (TRD 4-6 decide).
+    참고 검사(문체·정량 지표)는 실패해도 미달이 아니다."""
+    return any(g.grade < PASS_GRADE for g in rubric) or any(
+        not c.ok for c in code_checks if c.check not in ADVISORY_CHECKS
+    )

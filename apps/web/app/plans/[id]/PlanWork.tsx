@@ -6,6 +6,7 @@ import { Badge, Button, ButtonLink, Card, ErrorState, Loading, PageHeader, Spinn
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import {
+  ADVISORY_CHECKS,
   CHECK_LABELS,
   DEFAULT_TEMPLATE_NOTE,
   planTemplateText,
@@ -593,18 +594,28 @@ const versionName = (v: { source: string }) =>
 
 function Checks({ checks, title }: { checks: CodeCheck[] | null | undefined; title?: string }) {
   if (!checks?.length) return null;
-  const failed = checks.filter((c) => !c.ok);
+  // 참고 검사(문체·정량 지표)는 실패해도 빨간색이 아니라 '참고'로, 통과 개수는 필수 검사만 셉니다
+  const required = checks.filter((c) => !ADVISORY_CHECKS.has(c.check));
+  const failed = required.filter((c) => !c.ok);
+  const hints = checks.filter((c) => ADVISORY_CHECKS.has(c.check) && !c.ok);
   return (
     <div>
       {title && <h3 className="note">{title}</h3>}
-      {failed.length === 0 ? (
-        <p className={`note ${s.ok}`}>모두 통과 ({checks.length}개)</p>
-      ) : (
+      {failed.length === 0 && <p className={`note ${s.ok}`}>모두 통과 ({required.length}개)</p>}
+      {failed.length + hints.length > 0 && (
         <ul className={s.checks}>
           {failed.map((c) => (
             <li key={c.check}>
               <span>{CHECK_LABELS[c.check] ?? c.check}</span>
               <span className={s.bad}>{describeCheck(c)}</span>
+            </li>
+          ))}
+          {hints.map((c) => (
+            <li key={c.check}>
+              <span>
+                <Badge tone="gray">참고</Badge> {CHECK_LABELS[c.check] ?? c.check}
+              </span>
+              <span className="note">{describeCheck(c)}</span>
             </li>
           ))}
         </ul>
