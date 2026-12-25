@@ -593,7 +593,7 @@ export interface components {
              * Check
              * @enum {string}
              */
-            check: "missing" | "length" | "budget_sum" | "blind" | "unknown_number";
+            check: "missing" | "length" | "budget_sum" | "blind" | "unknown_number" | "style_structure" | "kpi";
             /** Ok */
             ok: boolean;
             /** Value */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
+import { ADVISORY_CHECKS, CUSTOM_BASE_KEYS, PLAN_INFO_EXAMPLES, bodyBlocks, charCount, draftErrors, newDraftRow, planTemplateText, requiredKeysFor, toDraftRows, toSectionsPayload, budgetItems, describeCheck, fullText, matchesFilter, pendingCandidates, planHref, rewriteBody, needsBySection, scoreGain, sectionState, staleReason, templateLabel, type PlanListRow } from "./plans";
 
 const row = (over: Partial<PlanListRow> = {}): PlanListRow => ({
   id: 57,
@@ -63,6 +63,11 @@ describe("describeCheck", () => {
     expect(describeCheck({ check: "budget_sum", ok: false, value: 48_000_000, expected: 50_000_000 })).toBe(
       "항목 합계 48,000,000원 ≠ 총액 50,000,000원",
     );
+  });
+  it("참고 검사 (FR-PLN-04)", () => {
+    expect(describeCheck({ check: "style_structure", ok: false, value: 2, limit: 300 })).toBe("300자 넘는 줄글 2개 · 개조식으로 나누면 읽기 쉬워요");
+    expect(describeCheck({ check: "kpi", ok: true, value: 3 })).toBe("3개");
+    expect(ADVISORY_CHECKS.has("kpi") && !ADVISORY_CHECKS.has("unknown_number")).toBe(true);
   });
   it("없는 숫자는 본문 표현으로", () => {
     expect(describeCheck({ check: "unknown_number", ok: false, numbers: [{ text: "30억", normalized: "3000000000원" }] })).toBe("30억");
