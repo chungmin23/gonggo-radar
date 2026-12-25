@@ -16,8 +16,11 @@ from schemas.plans import CodeCheck
 
 ADVISORY_CHECKS = frozenset({"style_structure", "kpi"})
 
-# 사업비는 표 행(| 항목 | 금액 |) 또는 목록(- 항목: 금액)으로 쓰게 한다 (생성 프롬프트).
-_BUDGET_ROW_RE = re.compile(r"^\s*(?:\||[-*·•])")
+# 사업비는 표 행(| 항목 | 금액 |)으로 쓰게 한다 (생성 프롬프트).
+# 표가 없을 때만 목록(- 항목: 금액)을 본다.
+# 본문이 개조식이면 '- 월 20,000원 구독' 같은 일반 문장도 목록 줄이라, 표가 있으면 표만 더한다.
+_BUDGET_TABLE_ROW_RE = re.compile(r"^\s*\|")
+_BUDGET_LIST_ROW_RE = re.compile(r"^\s*[-*·•]")
 _BUDGET_TOTAL_RE = re.compile(r"합\s*계|총\s*액|총\s*사업비|^\s*\|?\s*계\s*\|")
 # 개조식 줄: 글머리표·번호·표 행으로 시작
 _LIST_LINE_RE = re.compile(r"^\s*(?:[-*·•▪◦○●□■|]|\d+[.)]|\(\d+\)|[가-하][.)])")
@@ -76,9 +79,15 @@ def _budget_check(text: str, expected: int | None) -> CodeCheck | None:
     """항목 행의 첫 금액을 더해 총액과 비교. 총액을 모르면 검사하지 않는다 (준비 단계에서 막힘)."""
     if expected is None:
         return None
+    lines = text.splitlines()
+    row_re = (
+        _BUDGET_TABLE_ROW_RE
+        if any(_BUDGET_TABLE_ROW_RE.match(line) for line in lines)
+        else _BUDGET_LIST_ROW_RE
+    )
     total = 0
-    for line in text.splitlines():
-        if not _BUDGET_ROW_RE.match(line) or _BUDGET_TOTAL_RE.search(line):
+    for line in lines:
+        if not row_re.match(line) or _BUDGET_TOTAL_RE.search(line):
             continue
         numbers = extract_numbers(line)
         # '금액(원)' 머리글 표는 칸에 '원'을 안 붙이는 일이 많다.

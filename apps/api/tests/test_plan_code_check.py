@@ -67,6 +67,23 @@ def test_budget_sum_ok_with_bullets():
     assert checks["budget_sum"].ok
 
 
+def test_budget_sum_ignores_bullet_sentences_when_table_exists_tc_pln_05():
+    """plan-v4 개조식 본문: 표가 있으면 표 행만 더한다. 전에는 '- 월 20,000원 구독'까지 더해
+    50,020,000원 ≠ 50,000,000원으로 실패 (eval plan-v4-style 사례 1)."""
+    text = (
+        "- 개발·사업화 일정: 협약 6개월 안에 시제품을 완성하고 시범 매장 10곳을 운영한다.\n"
+        "- 사업화는 매장당 월 20,000원 구독으로 추진하며 첫 달은 무료로 제공한다.\n"
+        "| 외주 개발비 | 30,000,000원 |\n"
+        "| 마케팅비 | 12,000,000원 |\n"
+        "| 재료비 | 8,000,000원 |\n"
+        "| 합계 | 50,000,000원 |\n"
+    )
+    checks = _by_check(
+        run_code_checks(_section(budget=BudgetRule(total_key="budget_total")), text, FACTS)
+    )
+    assert (checks["budget_sum"].ok, checks["budget_sum"].value) == (True, 50_000_000)
+
+
 def test_budget_sum_reads_amounts_without_won():
     """머리글이 '금액(원)'이고 칸에는 숫자만 있어도 합계를 계산한다. 전에는 0원으로 실패."""
     text = (
