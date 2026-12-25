@@ -210,6 +210,47 @@ async def test_generation_needs_info_is_collected():
     ]
 
 
+async def test_improved_section_keeps_only_latest_version_questions():
+    """개선한 섹션은 마지막 버전의 질문만 남긴다. 회차마다 비슷한 질문이 key만 바뀌어 쌓이던 문제
+    (eval plan-v4-style: 계획서 1건 32~89개). 개선하지 않은 섹션의 질문은 그대로 둔다."""
+    from schemas.plans import NeedsInfoOut
+
+    def ask(key):
+        return NeedsInfoOut(key=key, label=key, reason="근거 필요")
+
+    texts = iter(["첫 번째 개선 본문이다.", "두 번째 개선 본문이다."])
+    asks = iter([[ask("interview_findings")], [ask("interview_method")]])
+
+    def gen(messages):
+        if "실현 가능성" in current_section(messages):
+            return write(WEAK, [ask("interview_details")])
+        return write(GOOD, [ask("market_size")])
+
+    def evaluate(messages):
+        body = messages[1]["content"].split("## 섹션 본문\n", 1)[1]
+        if body == GOOD:
+            return evaluation(body, {})
+        # 회차마다 점수가 올라 2회까지 개선
+        grades = {WEAK: {"specificity": 1}, "첫 번째 개선 본문이다.": {"specificity": 2}}
+        return evaluation(body, grades.get(body, {"specificity": 2, "evidence": 5}))
+
+    llm = FakeLLM(
+        default={
+            "plan_generate": gen,
+            "plan_improve": lambda _m: write(next(texts), next(asks)),
+            "plan_evaluate": evaluate,
+        }
+    )
+    store = FakeStore()
+    await run_plan(57, store=store, llm=llm)
+
+    assert llm.count("plan_improve") == 2
+    assert sorted((n["section_key"], n["key"]) for n in store.finished) == [
+        ("s1", "market_size"),  # 개선하지 않은 섹션: 처음 질문 유지
+        ("s2", "interview_method"),  # 개선한 섹션: 마지막 버전 질문만
+    ]
+
+
 async def test_budget_section_fails_check_and_is_improved_tc_pln_05():
     section = TemplateSection(key="s3", title="사업비", budget=BudgetRule(total_key="budget_total"))
     bad = "| 항목 | 금액 |\n|---|---|\n| 개발 | 4,800만 원 |\n| 합계 | 4,800만 원 |"

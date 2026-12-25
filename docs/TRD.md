@@ -688,7 +688,7 @@ decide      미달 섹션 = 루브릭 등급 3 미만 항목이 있거나 code_c
 improve     미달 섹션만 LLM_MAIN (계획서 목차 + 공고 평가표 + 기존 텍스트 + suggestion + code_check 실패 내용 + 허용 사실)
             허용 사실에 없는 숫자·실적이 필요하면 쓰지 않고 needs_info로 반환
             → plan_section_versions (source = improved, adopted = false)  → code_check
-finalize    status = done, needs_info 모음 저장
+finalize    status = done, needs_info 모음 저장 (섹션마다 최신 버전의 작성·평가 질문만. 개선한 섹션은 이전 버전 질문을 버림)
 ```
 - 개선 버전은 자동 채택하지 않습니다. 사용자가 비교 화면에서 채택합니다.
 

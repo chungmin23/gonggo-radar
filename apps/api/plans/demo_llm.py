@@ -53,7 +53,9 @@ class DemoLLM:
             lines += [f"| {b['item']} | {b['amount']:,}원 |" for b in info["budget"]]
             lines.append(f"| 합계 | {sum(b['amount'] for b in info['budget']):,}원 |")
         needs = []
-        if "성장" in title and not improve:
+        # 시장 규모는 입력이 없으면 개선해도 계속 없으므로 개선본도 같은 질문을 낸다
+        # (질문은 섹션의 최신 버전 기준)
+        if "성장" in title:
             needs.append(
                 NeedsInfoOut(
                     key="target_market_evidence",
