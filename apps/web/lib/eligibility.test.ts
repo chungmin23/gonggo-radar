@@ -28,12 +28,23 @@ describe("판단 불가 나눠 보기 (FR-ELG-04·06, NFR-ELG-03)", () => {
 
   it("이유별 개수와 코드로 비교한 조건이 모두 충족인지", () => {
     const r = result("unknown", [cond("met"), cond("remediable"), cond("unknown", "missing_info"), cond("unknown", "qualitative"), cond("unknown", "ambiguous")]);
-    expect(unknownBreakdown(r)).toEqual({ missing: 1, human: 2, checked: 2, checkedOk: true });
+    expect(unknownBreakdown(r)).toEqual({ missing: 1, human: 2, checked: 2, remediable: 1, checkedOk: true });
   });
 
   it("비교한 조건이 모두 충족이면 먼저 알리고, 질문과 사람 확인을 안내", () => {
     const r = withQ(result("unknown", [cond("met"), cond("met"), cond("unknown", "missing_info"), cond("unknown", "qualitative")]), 1);
     expect(nextStepText(r)).toBe("코드로 비교한 조건 2개는 모두 충족했어요. 아래 질문 1개에 답하면 바로 다시 판정해요. 사람 확인 1개는 수행기관에 문의하세요.");
+  });
+
+  it("보완 가능은 충족과 따로 셈 (FR-ELG-04)", () => {
+    const r = withQ(result("unknown", [cond("met"), cond("met"), cond("remediable"), cond("unknown", "missing_info")]), 1);
+    expect(nextStepText(r)).toBe("코드로 비교한 조건 3개 중 2개는 충족, 1개는 보완 가능이에요. 아래 질문 1개에 답하면 바로 다시 판정해요.");
+  });
+
+  it("보완 가능만 있으면 충족 0개라고 쓰지 않음", () => {
+    expect(nextStepText(result("unknown", [cond("remediable"), cond("unknown", "qualitative")]))).toBe(
+      "코드로 비교한 조건 1개는 보완 가능이에요. 남은 1개는 코드가 판단하지 않는 조건이라 공고 수행기관에 확인하세요.",
+    );
   });
 
   it("사람 확인만 남으면 수행기관 확인 안내", () => {
