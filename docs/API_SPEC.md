@@ -71,7 +71,7 @@
 | GET | `/internal/collect/runs/{run_id}` | 수집 실행 1건 상세 | 관리자 비밀값 | 운영자 | FR-COL-07 |
 | GET | `/v1/me` | 내 사용자 정보와 오늘 남은 횟수 | 사용자 토큰 | 웹 | FR-USR-06 |
 | POST | `/v1/search` | 공고 검색 (질문 있음 / 질문 없는 목록) | 사용자 토큰 | 웹 | FR-SRC-01~08 |
-| POST | `/v1/search/answer` | 검색 결과에 근거를 붙인 답 (RAG) | 사용자 토큰 | 웹 (화면은 아직 없음) | FR-SRC-12 |
+| POST | `/v1/search/answer` | 검색 결과에 근거를 붙인 답 (RAG) | 사용자 토큰 | 웹 `/search?mode=ask` (프롬프트 검색 탭) | FR-SRC-12 |
 | POST | `/v1/announcements/{id}/analysis` | 공고 분석 요청 (재사용·합류·새 작업) | 사용자 토큰 | 웹 | FR-ANA-01, FR-ANA-19 |
 | GET | `/v1/analysis-jobs/{job_id}` | 분석 작업 진행 상태 | 사용자 토큰 | 웹 (폴링) | FR-ANA-02 |
 | GET | `/v1/announcements/{id}/analysis` | 분석 결과 | 사용자 토큰 | 웹 | FR-ANA-10 |

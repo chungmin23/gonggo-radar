@@ -18,6 +18,19 @@ export async function analyzedIds(ids: number[]): Promise<Set<number>> {
   return new Set((data ?? []).map((r: { announcement_id: number }) => r.announcement_id));
 }
 
+/** id 목록의 공고를 그 순서대로 (프롬프트 검색의 근거 결과를 카드로 보여 줄 때). 없어진 공고는 뺍니다 */
+export async function rowsByIds(ids: number[]): Promise<NoticeRow[]> {
+  if (!ids.length) return [];
+  const { data, error } = await getSupabaseBrowserClient().from("announcements").select(ROW_COLUMNS).in("id", ids);
+  if (error) throw error;
+  return orderByIds(ids, (data ?? []) as NoticeRow[]);
+}
+
+export function orderByIds<T extends { id: number }>(ids: number[], rows: T[]): T[] {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  return ids.flatMap((id) => byId.get(id) ?? []);
+}
+
 // ---- 목록 모드 필터 (API_SPEC 4-1 filters, 4-2 선택지) ----
 // GET /v1/search/filters가 생기면 그 값으로 바꿉니다. 지금은 4-2 응답 예시와 같은 값
 
@@ -41,6 +54,7 @@ export const PAGE_SIZE = 20;
 
 // ---- 주소(URL)에 필터·페이지를 둡니다: 뒤로 가기·새로고침·링크 공유 때 같은 목록으로 ----
 // /search?q=창업&region=서울&category=창업·사업화&source=bizinfo&closed=1&page=3 (closed=1이면 마감 지난 공고도)
+// 프롬프트 검색은 mode=ask (q가 질문)
 
 export function listStateFromParams(params: URLSearchParams): { filters: NoticeFilters; page: number } {
   const pick = (key: string, allowed: readonly string[]) => {
@@ -50,7 +64,7 @@ export function listStateFromParams(params: URLSearchParams): { filters: NoticeF
   const page = Number(params.get("page"));
   return {
     filters: {
-      q: (params.get("q") ?? "").trim().slice(0, 50),
+      q: (params.get("q") ?? "").trim().slice(0, 200),
       open_only: params.get("closed") !== "1",
       region: pick("region", REGION_OPTIONS),
       category_std: pick("category", CATEGORY_OPTIONS),
@@ -60,8 +74,11 @@ export function listStateFromParams(params: URLSearchParams): { filters: NoticeF
   };
 }
 
-export function listStateToQuery(filters: NoticeFilters, page = 1): string {
+export const isAskMode = (params: URLSearchParams) => params.get("mode") === "ask";
+
+export function listStateToQuery(filters: NoticeFilters, page = 1, ask = false): string {
   const q = new URLSearchParams();
+  if (ask) q.set("mode", "ask");
   if (filters.q) q.set("q", filters.q);
   if (filters.region) q.set("region", filters.region);
   if (filters.category_std) q.set("category", filters.category_std);

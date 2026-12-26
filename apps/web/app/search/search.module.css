@@ -24,3 +24,17 @@
 .grayTile { background: var(--chip); color: var(--ink-2) }
 .noTile { background: var(--no-soft); color: var(--no) }
 .fine { font-size: 12px; color: var(--muted); line-height: 1.6 }
+
+/* 프롬프트 검색 답변 (API_SPEC 4-3) */
+.answer { display: flex; flex-direction: column; gap: 10px }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.chip { padding: 2px 10px; border-radius: 999px; background: var(--chip); font-size: 13px; color: var(--ink-2) }
+.answerBox { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft) }
+.answerBox h2 { font-size: 15px; color: var(--accent-deep) }
+.answerText { font-size: 15px; line-height: 1.7; color: var(--ink) }
+.recs { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
+.rec { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px }
+.recHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700 }
+.rank { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--dark); color: var(--on-dark); font-size: 13px }
+.quote { margin: 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--subtle); color: var(--ink-2); line-height: 1.6 }
+.quote small { color: var(--muted) }
