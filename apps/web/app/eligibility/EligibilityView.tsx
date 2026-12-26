@@ -13,10 +13,12 @@ import {
   countByStatus,
   eligibilityApi,
   LEANING_LABEL,
+  nextStepText,
   REASON_LABEL,
   saveAnswer,
   STATUS_ORDER,
   summaryText,
+  unknownBreakdown,
   type Condition,
   type EligibilityResult,
   type QuestionItem,
@@ -174,6 +176,8 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
   const remediable = result.conditions.filter((c) => c.status === "remediable");
   const human = result.conditions.filter((c) => c.reason === "qualitative" || c.reason === "ambiguous");
   const questions = result.questions ?? [];
+  const unknown = unknownBreakdown(result);
+  const nextStep = nextStepText(result);
   const planHref = `/plans/new?announcement_id=${result.announcement_id}&company_id=${result.company_id}`;
   return (
     <>
@@ -196,6 +200,12 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
               <div key={k} className={`${s.tile} ${s[statusOf("eligibility", k).tone]}`}>
                 <div className={s.tileNum}>{counts[k]}</div>
                 <div className={s.tileLabel}>{statusOf("eligibility", k).label}</div>
+                {/* 판단 불가는 이유별로: 답하면 판정되는 것과 사람이 확인할 것 */}
+                {k === "unknown" && counts.unknown > 0 && (
+                  <div className={s.tileSub}>
+                    답하면 판정 {unknown.missing} · 사람 확인 {unknown.human}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -206,7 +216,18 @@ function Verdict({ result, onSaved }: { result: EligibilityResult; onSaved: (com
             counts[k] ? <span key={k} className={s[`${statusOf("eligibility", k).tone}Bar`]} style={{ flexGrow: counts[k] / total }} /> : null,
           )}
         </div>
-        <p className="note">판정 순서: 극복 불가 › 판단 불가 › 보완 가능 › 충족</p>
+        {nextStep && (
+          <p className={s.nextStep}>
+            {nextStep}
+            {questions.length > 0 && (
+              <>
+                {" "}
+                <a href="#h-q">질문으로 이동</a>
+              </>
+            )}
+          </p>
+        )}
+        <p className="note">판정 순서: 극복 불가 › 판단 불가 › 보완 가능 › 충족 · 판단 불가는 “아니오”가 아니라 아직 모른다는 뜻이에요</p>
       </Card>
 
       {questions.length > 0 && <Questions result={result} questions={questions} onSaved={onSaved} />}
