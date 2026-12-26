@@ -64,6 +64,25 @@ export function summaryText(result: EligibilityResult): string {
   }
 }
 
+/** 판단 불가를 이유별로 나눔: 답하면 판정되는 조건(정보 없음)과 사람 확인 조건(정성·모호). 상태는 바꾸지 않습니다 (NFR-ELG-03) */
+export function unknownBreakdown(result: EligibilityResult) {
+  const missing = result.conditions.filter((c) => c.status === "unknown" && c.reason === "missing_info").length;
+  const human = result.conditions.filter((c) => c.status === "unknown" && c.reason !== "missing_info").length;
+  const checked = result.conditions.filter((c) => c.status !== "unknown");
+  return { missing, human, checked: checked.length, checkedOk: checked.every((c) => c.status !== "unmet") };
+}
+
+/** 판단 불가일 때 다음에 할 일. 코드로 비교한 조건이 모두 충족이면 그걸 먼저 알려 줍니다. 판단 불가가 아니면 null */
+export function nextStepText(result: EligibilityResult): string | null {
+  if (result.overall !== "unknown") return null;
+  const { missing, human, checked, checkedOk } = unknownBreakdown(result);
+  const questions = result.questions?.length ?? 0;
+  const head = checked && checkedOk ? `코드로 비교한 조건 ${checked}개는 모두 충족했어요. ` : "";
+  if (missing && questions) return `${head}아래 질문 ${questions}개에 답하면 바로 다시 판정해요.${human ? ` 사람 확인 ${human}개는 수행기관에 문의하세요.` : ""}`;
+  if (human) return `${head}남은 ${human}개는 코드가 판단하지 않는 조건이라 공고 수행기관에 확인하세요.`;
+  return head ? head.trim() : null;
+}
+
 /** 기업 값 표시: 금액은 만 원, 업력은 소수 1자리, 참거짓은 예/아니오 */
 export function companyValueText(field: string, value: unknown): string {
   if (value === null || value === undefined) return "모름";

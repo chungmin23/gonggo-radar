@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ambiguousNote, companyValueText, countByStatus, summaryText, type EligibilityResult } from "./eligibility";
+import { ambiguousNote, companyValueText, countByStatus, nextStepText, summaryText, unknownBreakdown, type EligibilityResult } from "./eligibility";
 
 const cond = (status: string, reason: string | null = null) => ({ rule_id: "r", kind: "eligibility", text: "t", field: "custom", status, reason });
 const result = (overall: string, conditions: ReturnType<typeof cond>[]) => ({ overall, conditions }) as unknown as EligibilityResult;
@@ -20,6 +20,30 @@ describe("판정 요약", () => {
     ["met", [cond("met")], "모든 조건을 충족합니다"],
   ])("%s", (overall, conditions, text) => {
     expect(summaryText(result(overall, conditions))).toBe(text);
+  });
+});
+
+describe("판단 불가 나눠 보기 (FR-ELG-04·06, NFR-ELG-03)", () => {
+  const withQ = (r: EligibilityResult, n: number) => ({ ...r, questions: Array(n).fill({}) }) as EligibilityResult;
+
+  it("이유별 개수와 코드로 비교한 조건이 모두 충족인지", () => {
+    const r = result("unknown", [cond("met"), cond("remediable"), cond("unknown", "missing_info"), cond("unknown", "qualitative"), cond("unknown", "ambiguous")]);
+    expect(unknownBreakdown(r)).toEqual({ missing: 1, human: 2, checked: 2, checkedOk: true });
+  });
+
+  it("비교한 조건이 모두 충족이면 먼저 알리고, 질문과 사람 확인을 안내", () => {
+    const r = withQ(result("unknown", [cond("met"), cond("met"), cond("unknown", "missing_info"), cond("unknown", "qualitative")]), 1);
+    expect(nextStepText(r)).toBe("코드로 비교한 조건 2개는 모두 충족했어요. 아래 질문 1개에 답하면 바로 다시 판정해요. 사람 확인 1개는 수행기관에 문의하세요.");
+  });
+
+  it("사람 확인만 남으면 수행기관 확인 안내", () => {
+    expect(nextStepText(result("unknown", [cond("met"), cond("unknown", "qualitative")]))).toBe(
+      "코드로 비교한 조건 1개는 모두 충족했어요. 남은 1개는 코드가 판단하지 않는 조건이라 공고 수행기관에 확인하세요.",
+    );
+  });
+
+  it("판단 불가가 아니면 안내 없음", () => {
+    expect(nextStepText(result("met", [cond("met")]))).toBeNull();
   });
 });
 
