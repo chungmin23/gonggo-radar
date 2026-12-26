@@ -294,7 +294,7 @@
 | — | — | NFR-SRC-04 | TC-SRC-08 | 구현 (API) |
 | — | FR-SRC-09 | — | TC-SRC-11 | 구현 (API, search/service.py) |
 | — | FR-SRC-10 | — | TC-SRC-12 | 구현 (API, search/cache.py, 기본 꺼짐) |
-| — | FR-SRC-12 | — | TC-SRC-14 | 구현 (API, search/answer.py·evidence.py. 화면 없음) |
+| — | FR-SRC-12 | — | TC-SRC-14 | 구현 (API search/answer.py·evidence.py, 화면 /search 프롬프트 검색 탭) |
 | US-ANA-01 | FR-ANA-03~07, FR-ANA-13, FR-ANA-14 | NFR-ANA-01 | TC-ANA-02, TC-ANA-03, TC-ANA-04 | 미구현 |
 | US-ANA-02 | FR-ANA-08, FR-ANA-09 | NFR-ANA-02, NFR-ANA-07 | TC-ANA-05 | 미구현 |
 | US-ANA-03 | FR-ANA-02, FR-ANA-11, FR-ANA-16, FR-ANA-17 | — | TC-ANA-06, TC-ANA-07, TC-ANA-11 | 미구현 |
